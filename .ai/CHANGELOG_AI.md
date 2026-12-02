@@ -2,6 +2,23 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-02 23:26 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Android-сборка приведена к шаблону Flutter 3.50: Gradle 8.12 → 9.5.0, AGP 8.9.1 → 9.3.1, Kotlin 2.1.0 → 2.4.20, Java 11 → 17, `kotlinOptions` заменён на `kotlin { compilerOptions }`, плагин `kotlin-android` убран из `app` (как в шаблоне), в `gradle.properties` флаги `android.newDsl=false` и `android.builtInKotlin=false` вместо `android.enableJetifier`.
+- **Затронутые файлы:**
+  - `android/gradle/wrapper/gradle-wrapper.properties`
+  - `android/settings.gradle.kts`
+  - `android/gradle.properties`
+  - `android/app/build.gradle.kts`
+  - `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* CI на `main` упал на `flutter build apk`: «Gradle 8.12.0 is lower than Flutter's minimum supported version of 9.3.1».
+  - *Что пробовал:* сверил файлы с шаблонами `flutter_tools/templates/app` из Flutter 3.50.1; Android SDK в среде недоступен (dl.google.com заблокирован).
+  - *Что сработало:* проверка сборки — CI этого PR.
+
+---
+
 ## 2026-12-02 23:20 CET
 
 - **AI-агент и версия:** Claude Code
