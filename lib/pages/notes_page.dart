@@ -286,6 +286,24 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     await Clipboard.setData(ClipboardData(text: buf.toString()));
   }
 
+  void _showDayInfo(String key) {
+    final l10n = AppLocalizations.of(context)!;
+    final count = _groupByDate()[key]?.length ?? 0;
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_formatDate(key)),
+        content: Text('${l10n.notesCount}: $count'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.close),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _copyNote(Note note) async {
     await Clipboard.setData(ClipboardData(text: note.text));
     if (!mounted) return;
@@ -920,6 +938,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
                         });
                       },
                       onCopy: () => _copyDay(key),
+                      onInfo: () => _showDayInfo(key),
                       onEditNote: _editNote,
                       onCopyNote: _copyNote,
                       onDeleteNote: _deleteNote,
@@ -1120,6 +1139,7 @@ class _DaySection extends StatelessWidget {
   final bool animationsEnabled;
   final VoidCallback onToggle;
   final VoidCallback onCopy;
+  final VoidCallback onInfo;
   final Function(Note) onEditNote;
   final Function(Note) onCopyNote;
   final Function(Note) onDeleteNote;
@@ -1135,6 +1155,7 @@ class _DaySection extends StatelessWidget {
     required this.animationsEnabled,
     required this.onToggle,
     required this.onCopy,
+    required this.onInfo,
     required this.onEditNote,
     required this.onCopyNote,
     required this.onDeleteNote,
@@ -1169,6 +1190,11 @@ class _DaySection extends StatelessWidget {
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                 ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.info_outline, size: 18),
+                onPressed: onInfo,
+                tooltip: l10n.dayInfo,
               ),
               IconButton(
                 icon: const Icon(Icons.copy, size: 18),

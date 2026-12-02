@@ -54,4 +54,37 @@ void main() {
     expect(clipboard, 'Вторая запись');
     expect(find.text('Запись скопирована'), findsOneWidget);
   });
+
+  testWidgets('day info button shows the number of notes for that day',
+      (WidgetTester tester) async {
+    final today = DateTime.now();
+    final noon = DateTime(today.year, today.month, today.day, 12);
+    final yesterday = noon.subtract(const Duration(days: 1));
+    SharedPreferences.setMockInitialValues({
+      'notes_json': jsonEncode([
+        {'text': 'A', 'createdAt': noon.toIso8601String()},
+        {
+          'text': 'B',
+          'createdAt': noon.subtract(const Duration(hours: 1)).toIso8601String(),
+        },
+        {'text': 'C', 'createdAt': yesterday.toIso8601String()},
+      ]),
+    });
+
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    // Days are sorted newest first: the first info button is today.
+    await tester.tap(find.byIcon(Icons.info_outline).first);
+    await tester.pumpAndSettle();
+    expect(find.text('Записей: 2'), findsOneWidget);
+    await tester.tap(find.text('Закрыть'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.info_outline).at(1));
+    await tester.pumpAndSettle();
+    expect(find.text('Записей: 1'), findsOneWidget);
+  });
 }

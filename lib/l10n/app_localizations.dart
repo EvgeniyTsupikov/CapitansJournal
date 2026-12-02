@@ -34,6 +34,8 @@ class AppLocalizations {
       'edit_text': 'Редактировать текст',
       'copy': 'Копировать',
       'note_copied': 'Запись скопирована',
+      'day_info': 'Информация о дне',
+      'notes_count': 'Записей',
       
       // Settings Page
       'settings': 'Настройки',
@@ -84,6 +86,8 @@ class AppLocalizations {
       'edit_text': 'Edit Text',
       'copy': 'Copy',
       'note_copied': 'Note copied',
+      'day_info': 'Day info',
+      'notes_count': 'Notes',
       
       // Settings Page
       'settings': 'Settings',
@@ -136,6 +140,8 @@ class AppLocalizations {
       'edit_text': 'Редагувати текст',
       'copy': 'Копіювати',
       'note_copied': 'Запис скопійовано',
+      'day_info': 'Інформація про день',
+      'notes_count': 'Записів',
       
       // Settings Page
       'settings': 'Налаштування',
@@ -188,6 +194,8 @@ class AppLocalizations {
       'edit_text': 'Text bearbeiten',
       'copy': 'Kopieren',
       'note_copied': 'Eintrag kopiert',
+      'day_info': 'Tagesinfo',
+      'notes_count': 'Einträge',
       
       // Settings Page
       'settings': 'Einstellungen',
@@ -245,6 +253,8 @@ class AppLocalizations {
   String get editText => translate('edit_text');
   String get copy => translate('copy');
   String get noteCopied => translate('note_copied');
+  String get dayInfo => translate('day_info');
+  String get notesCount => translate('notes_count');
   String get settings => translate('settings');
   String get appearance => translate('appearance');
   String get darkTheme => translate('dark_theme');
