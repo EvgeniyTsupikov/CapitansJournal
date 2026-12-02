@@ -46,7 +46,8 @@
 - [ ] Локализация через ARB-файлы и `flutter gen-l10n`
 - [ ] Блокировка приложения (PIN и биометрия), скрытие содержимого в списке недавних приложений
 - [ ] Поиск по записям
-- [ ] Публикация релизов (GitHub Releases, затем F-Droid)
+- [x] Публикация релизов в GitHub Releases
+- [ ] Публикация в F-Droid
 
 Дальнейшие идеи:
 
@@ -72,6 +73,24 @@ flutter run
 ```bash
 flutter build apk --release
 ```
+
+## Релизы
+
+История версий ведётся в [`CHANGELOG.md`](CHANGELOG.md) в формате [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/). Готовые APK лежат в [GitHub Releases](https://github.com/EvgeniyTsupikov/CapitansJournal/releases).
+
+Как выпустить версию `X.Y.Z`:
+
+1. Перенести пункты из `## [Unreleased]` в новый раздел `## [X.Y.Z] - ГГГГ-ММ-ДД` в `CHANGELOG.md` и обновить ссылки сравнения внизу файла.
+2. Поднять `version: X.Y.Z+N` в `pubspec.yaml` (`N` — номер сборки, всегда растёт).
+3. Закоммитить изменения в `main` и поставить тег:
+   ```bash
+   git tag -a vX.Y.Z -m "Release X.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
+Workflow `.github/workflows/release.yml` проверит, что тег совпадает с версией в `pubspec.yaml`, прогонит тесты, соберёт APK и создаст релиз с заметками из `CHANGELOG.md`. Тег с суффиксом (например `v1.1.0-beta.1`) публикуется как pre-release.
+
+Заметки к версии локально можно посмотреть так: `tool/release_notes.sh X.Y.Z`.
 
 ## Структура проекта
 
