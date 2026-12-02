@@ -1,6 +1,8 @@
 // lib/pages/settings_page.dart
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import '../models/note.dart';
 import '../l10n/app_localizations.dart';
@@ -24,7 +26,13 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  static const String _repositoryUrl =
+      'https://github.com/EvgeniyTsupikov/CapitansJournal';
+  static const String _authorName = 'Evgeniy Tsupikov';
+  static const String _authorUrl = 'https://evgeniy-tsupikov.com/';
+
   late bool _isDarkTheme;
+  String _appVersion = '';
   int _totalNotes = 0;
   int _totalDays = 0;
   bool _animationsEnabled = true;
@@ -36,6 +44,82 @@ class _SettingsPageState extends State<SettingsPage> {
     _isDarkTheme = widget.isDarkTheme;
     _loadStatistics();
     _loadAnimationsSetting();
+    _loadAppVersion();
+  }
+
+  Future<void> _loadAppVersion() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (!mounted) return;
+      setState(() => _appVersion = info.version);
+    } catch (_) {
+      // Version is informational only; keep the label without a number.
+    }
+  }
+
+  Future<void> _openUrl(String url) async {
+    final opened = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(url)));
+    }
+  }
+
+  Widget _link(String text, String url) {
+    return InkWell(
+      onTap: () => _openUrl(url),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.primary,
+            decoration: TextDecoration.underline,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showAboutDialog(AppLocalizations l10n) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.aboutDialogTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                "Captain's Journal",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              Text(l10n.aboutDialogContent),
+              const SizedBox(height: 12),
+              if (_appVersion.isNotEmpty) Text('${l10n.version} $_appVersion'),
+              const SizedBox(height: 4),
+              _link(l10n.sourceCode, _repositoryUrl),
+              const Divider(height: 24),
+              const Text(
+                'Created by $_authorName',
+                style: TextStyle(color: Colors.grey),
+              ),
+              _link(_authorUrl, _authorUrl),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.close),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _loadAnimationsSetting() async {
@@ -251,22 +335,12 @@ class _SettingsPageState extends State<SettingsPage> {
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(l10n.aboutApp),
-            subtitle: Text(l10n.version),
-            onTap: () {
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text(l10n.aboutDialogTitle),
-                  content: Text(l10n.aboutDialogContent),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: Text(l10n.close),
-                    ),
-                  ],
-                ),
-              );
-            },
+            subtitle: Text(
+              _appVersion.isEmpty
+                  ? l10n.version
+                  : '${l10n.version} $_appVersion',
+            ),
+            onTap: () => _showAboutDialog(l10n),
           ),
         ],
       ),

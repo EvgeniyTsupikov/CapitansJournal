@@ -44,9 +44,10 @@ class AppLocalizations {
       'days_with_notes': 'Дней с заметками',
       'data': 'Данные',
       'about_app': 'О приложении',
-      'version': 'Версия 1.0.0',
+      'version': 'Версия',
       'about_dialog_title': 'О приложении',
-      'about_dialog_content': 'Captain\'s Journal\n\nПростое приложение для ведения дневника и заметок.\n\nВерсия: 1.0.0',
+      'about_dialog_content': 'Приложение с открытым исходным кодом для ведения дневника и заметок.',
+      'source_code': 'Исходный код на GitHub',
       'close': 'Закрыть',
       'language': 'Язык',
       'language_subtitle': 'Выберите язык интерфейса',
@@ -92,9 +93,10 @@ class AppLocalizations {
       'days_with_notes': 'Days with Notes',
       'data': 'Data',
       'about_app': 'About',
-      'version': 'Version 1.0.0',
+      'version': 'Version',
       'about_dialog_title': 'About',
-      'about_dialog_content': 'Captain\'s Journal\n\nSimple app for keeping a diary and notes.\n\nVersion: 1.0.0',
+      'about_dialog_content': 'Open-source app for keeping a diary and notes.',
+      'source_code': 'Source code on GitHub',
       'close': 'Close',
       'language': 'Language',
       'language_subtitle': 'Select interface language',
@@ -142,9 +144,10 @@ class AppLocalizations {
       'days_with_notes': 'Днів з нотатками',
       'data': 'Дані',
       'about_app': 'Про додаток',
-      'version': 'Версія 1.0.0',
+      'version': 'Версія',
       'about_dialog_title': 'Про додаток',
-      'about_dialog_content': 'Captain\'s Journal\n\nПростий додаток для ведення щоденника та нотаток.\n\nВерсія: 1.0.0',
+      'about_dialog_content': 'Застосунок з відкритим вихідним кодом для ведення щоденника та нотаток.',
+      'source_code': 'Вихідний код на GitHub',
       'close': 'Закрити',
       'language': 'Мова',
       'language_subtitle': 'Виберіть мову інтерфейсу',
@@ -192,9 +195,10 @@ class AppLocalizations {
       'days_with_notes': 'Tage mit Notizen',
       'data': 'Daten',
       'about_app': 'Über',
-      'version': 'Version 1.0.0',
+      'version': 'Version',
       'about_dialog_title': 'Über',
-      'about_dialog_content': 'Captain\'s Journal\n\nEinfache App zum Führen eines Tagebuchs und von Notizen.\n\nVersion: 1.0.0',
+      'about_dialog_content': 'Open-Source-App zum Führen eines Tagebuchs und von Notizen.',
+      'source_code': 'Quellcode auf GitHub',
       'close': 'Schließen',
       'language': 'Sprache',
       'language_subtitle': 'Interface-Sprache auswählen',
@@ -248,6 +252,7 @@ class AppLocalizations {
   String get version => translate('version');
   String get aboutDialogTitle => translate('about_dialog_title');
   String get aboutDialogContent => translate('about_dialog_content');
+  String get sourceCode => translate('source_code');
   String get close => translate('close');
   String get language => translate('language');
   String get languageSubtitle => translate('language_subtitle');
