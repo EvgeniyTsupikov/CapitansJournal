@@ -286,6 +286,14 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     await Clipboard.setData(ClipboardData(text: buf.toString()));
   }
 
+  Future<void> _copyNote(Note note) async {
+    await Clipboard.setData(ClipboardData(text: note.text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.noteCopied)),
+    );
+  }
+
   void _editNote(Note note, {String? savedText}) {
     final l10n = AppLocalizations.of(context)!;
     final editController = TextEditingController(text: savedText ?? note.text);
@@ -913,6 +921,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
                       },
                       onCopy: () => _copyDay(key),
                       onEditNote: _editNote,
+                      onCopyNote: _copyNote,
                       onDeleteNote: _deleteNote,
                       onChangeNoteDate: _changeNoteDate,
                       onChangeNoteTime: _changeNoteTime,
@@ -1112,6 +1121,7 @@ class _DaySection extends StatelessWidget {
   final VoidCallback onToggle;
   final VoidCallback onCopy;
   final Function(Note) onEditNote;
+  final Function(Note) onCopyNote;
   final Function(Note) onDeleteNote;
   final Function(Note) onChangeNoteDate;
   final Function(Note) onChangeNoteTime;
@@ -1126,6 +1136,7 @@ class _DaySection extends StatelessWidget {
     required this.onToggle,
     required this.onCopy,
     required this.onEditNote,
+    required this.onCopyNote,
     required this.onDeleteNote,
     required this.onChangeNoteDate,
     required this.onChangeNoteTime,
@@ -1195,6 +1206,14 @@ class _DaySection extends StatelessWidget {
                                   onTap: () {
                                     Navigator.pop(context);
                                     onEditNote(note);
+                                  },
+                                ),
+                                ListTile(
+                                  leading: const Icon(Icons.copy),
+                                  title: Text(l10n.copy),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    onCopyNote(note);
                                   },
                                 ),
                                 ListTile(
@@ -1274,6 +1293,14 @@ class _DaySection extends StatelessWidget {
                                     onTap: () {
                                       Navigator.pop(context);
                                       onEditNote(note);
+                                    },
+                                  ),
+                                  ListTile(
+                                    leading: const Icon(Icons.copy),
+                                    title: Text(l10n.copy),
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                      onCopyNote(note);
                                     },
                                   ),
                                   ListTile(

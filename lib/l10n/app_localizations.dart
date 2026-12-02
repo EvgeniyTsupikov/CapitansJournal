@@ -33,6 +33,7 @@ class AppLocalizations {
       'note_deleted': 'Заметка удалена',
       'edit_text': 'Редактировать текст',
       'copy': 'Копировать',
+      'note_copied': 'Запись скопирована',
       
       // Settings Page
       'settings': 'Настройки',
@@ -82,6 +83,7 @@ class AppLocalizations {
       'note_deleted': 'Note deleted',
       'edit_text': 'Edit Text',
       'copy': 'Copy',
+      'note_copied': 'Note copied',
       
       // Settings Page
       'settings': 'Settings',
@@ -133,6 +135,7 @@ class AppLocalizations {
       'note_deleted': 'Нотатку видалено',
       'edit_text': 'Редагувати текст',
       'copy': 'Копіювати',
+      'note_copied': 'Запис скопійовано',
       
       // Settings Page
       'settings': 'Налаштування',
@@ -184,6 +187,7 @@ class AppLocalizations {
       'note_deleted': 'Notiz gelöscht',
       'edit_text': 'Text bearbeiten',
       'copy': 'Kopieren',
+      'note_copied': 'Eintrag kopiert',
       
       // Settings Page
       'settings': 'Einstellungen',
@@ -240,6 +244,7 @@ class AppLocalizations {
   String get noteDeleted => translate('note_deleted');
   String get editText => translate('edit_text');
   String get copy => translate('copy');
+  String get noteCopied => translate('note_copied');
   String get settings => translate('settings');
   String get appearance => translate('appearance');
   String get darkTheme => translate('dark_theme');
