@@ -43,3 +43,16 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secrets: SSH keys, signing keys, env files
+/\\
+/\\.pub
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.pem
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
