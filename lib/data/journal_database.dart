@@ -185,7 +185,7 @@ class JournalDatabase extends GeneratedDatabase {
           Variable<String>(note.id!),
           Variable<int>(_utcMilliseconds(note.createdAt)),
           Variable<int>(_utcMilliseconds(note.entryAt)),
-          Variable<String>.withNullable(note.entryTimezone),
+          Variable<String>(note.entryTimezone),
           Variable<String>(note.text),
         ],
       );
@@ -227,7 +227,7 @@ class JournalDatabase extends GeneratedDatabase {
         'updated_at_utc = ? WHERE id = ? AND deleted_at_utc IS NULL',
         variables: [
           Variable<int>(_utcMilliseconds(newEntryAt.toUtc())),
-          Variable<String>.withNullable(entryTimezone),
+          Variable<String>(entryTimezone),
           Variable<int>(_utcMilliseconds(DateTime.now().toUtc())),
           Variable<String>(id),
         ],

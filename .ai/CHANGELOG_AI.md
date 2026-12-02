@@ -2,6 +2,26 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-02 23:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Исправлена сборка, сломанная правкой от 2026-11-22 (выявлено первым запуском релиза `v1.1.0`): `drift_flutter` поднят до `^0.3.1` (0.2.x несовместим с `drift ^2.32`), `Variable.withNullable` заменён на `Variable(...)`, `Note.createdAt` снова изменяемый и при загрузке из JSON переводится в местное время (экран менял дату через это поле и выводил часы в UTC). Тесты: исправлена проверка исключения в `journal_database_test`, тесты календаря больше не зависят от текущего месяца (новый параметр `CalendarViewPage.initialMonth`) и ожидают текущий формат даты, шаблонный `widget_test` заменён проверкой запуска приложения. Добавлен CI (`.github/workflows/ci.yml`): анализ, тесты и сборка APK на каждый PR.
+- **Затронутые файлы:**
+  - `pubspec.yaml`, `pubspec.lock`
+  - `linux/flutter/generated_plugins.cmake`, `windows/flutter/generated_plugins.cmake`
+  - `lib/data/journal_database.dart`
+  - `lib/models/note.dart`
+  - `lib/pages/calendar_view_page.dart`
+  - `test/journal_database_test.dart`, `test/calendar_view_page_test.dart`, `test/widget_test.dart`
+  - `.github/workflows/ci.yml`
+  - `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `flutter pub get` не разрешал зависимости; 4 ошибки компиляции в `lib/`; 15 из 22 тестов падали (тесты календаря проходили только в декабре 2025).
+  - *Что пробовал:* установил Flutter 3.50.1 (как в CI) во временную папку, воспроизвёл ошибки, проверил `flutter analyze` и `flutter test`.
+  - *Что сработало:* 26/26 тестов проходят, ошибок анализатора нет. Сборка APK локально не проверена (нет Android SDK) — её проверяет CI.
+
+---
+
 ## 2026-12-02 23:01 CET
 
 - **AI-агент и версия:** Claude Code

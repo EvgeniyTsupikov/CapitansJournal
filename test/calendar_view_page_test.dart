@@ -37,7 +37,7 @@ void main() {
     testWidgets('отображает календарный вид с заметками', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -49,7 +49,7 @@ void main() {
     testWidgets('отображает заголовки таблицы', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -65,7 +65,7 @@ void main() {
     testWidgets('группирует заметки по дням месяца', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -75,7 +75,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Проверяем, что заметки за 1 декабря отображаются
-      expect(find.textContaining('01.12.2025'), findsOneWidget);
+      // (колонка даты показывает только число дня)
+      expect(find.text('01'), findsOneWidget);
       expect(find.textContaining('Note 1'), findsOneWidget);
       expect(find.textContaining('Note 2'), findsOneWidget);
       expect(find.textContaining('Note 3'), findsOneWidget);
@@ -84,7 +85,7 @@ void main() {
     testWidgets('не отображает заметки из других месяцев', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -95,7 +96,7 @@ void main() {
     testWidgets('отображает "No notes" для дней без заметок', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -115,7 +116,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: manyNotes),
+          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
         ),
       );
 
@@ -131,7 +132,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: manyNotes),
+          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
         ),
       );
 
@@ -148,7 +149,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: oneNote),
+          home: CalendarViewPage(notes: oneNote, initialMonth: testDate),
         ),
       );
 
@@ -164,7 +165,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: manyNotes),
+          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
         ),
       );
 
@@ -189,7 +190,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: manyNotes),
+          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
         ),
       );
 
@@ -211,7 +212,7 @@ void main() {
     testWidgets('отображает правильный месяц в заголовке', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -228,19 +229,19 @@ void main() {
     testWidgets('форматирует дату правильно', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
-      // Проверяем формат даты
-      expect(find.textContaining('01.12.2025'), findsOneWidget);
-      expect(find.textContaining('02.12.2025'), findsOneWidget);
+      // Колонка даты показывает только число дня с ведущим нулём
+      expect(find.text('01'), findsOneWidget);
+      expect(find.text('02'), findsOneWidget);
     });
 
     testWidgets('форматирует время заметки правильно', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -261,7 +262,7 @@ void main() {
     testWidgets('показывает меню при долгом нажатии на заметки', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 
@@ -286,7 +287,7 @@ void main() {
     testWidgets('обрабатывает пустой список заметок', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: []),
+          home: CalendarViewPage(notes: [], initialMonth: testDate),
         ),
       );
 
@@ -309,7 +310,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: unsortedNotes),
+          home: CalendarViewPage(notes: unsortedNotes, initialMonth: testDate),
         ),
       );
 
@@ -336,7 +337,7 @@ void main() {
     testWidgets('применяет минимальную высоту строки', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: CalendarViewPage(notes: testNotes),
+          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
         ),
       );
 

@@ -1,7 +1,9 @@
 class Note {
   final String? id;
   String text;
-  final DateTime createdAt;
+  // Mutable while the notes screen still edits date/time through createdAt
+  // (JSON storage). The Drift layer treats it as immutable and uses entryAt.
+  DateTime createdAt;
   DateTime entryAt;
   String? entryTimezone;
   final DateTime? updatedAt;
@@ -32,7 +34,8 @@ class Note {
   factory Note.fromJson(Map<String, dynamic> json) => Note(
         id: json['id'] as String?,
         text: json['text'] as String,
-        createdAt: DateTime.parse(json['createdAt']).toUtc(),
+        // Local time: the UI groups and formats notes by createdAt fields.
+        createdAt: DateTime.parse(json['createdAt']).toLocal(),
         entryAt: json['entryAt'] == null
             ? DateTime.parse(json['createdAt']).toUtc()
             : DateTime.parse(json['entryAt'] as String).toUtc(),
