@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
 ### Добавлено
 - Обновлён экран «О приложении»: описание проекта с открытым исходным кодом, ссылка на GitHub, автор и сайт автора. Номер версии берётся из сборки, а не записан вручную.
 - Пункт «Копировать» в меню записи (долгое нажатие): копирует текст одной записи в буфер обмена.
@@ -37,6 +39,7 @@
 - Журнал действий (последние 1000 операций).
 - Светлая и тёмная тема, русский и английский язык, статистика.
 
-[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/releases/tag/v1.0.0
