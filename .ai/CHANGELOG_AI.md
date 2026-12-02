@@ -5,6 +5,22 @@
 ## 2026-12-02 (время и часовой пояс не предоставлены средой)
 
 - **AI-агент и версия:** Claude Code
+- **Суть изменения:** Release-сборка Android подписывается ключом из `android/key.properties` (локально или созданным в CI из GitHub Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`); без файла остаётся debug-подпись. Workflow релиза прерывается, если секреты не заданы.
+- **Затронутые файлы:**
+  - `android/app/build.gradle.kts`
+  - `.github/workflows/release.yml`
+  - `CHANGELOG.md`
+  - `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* Flutter в среде отсутствует, сборка не проверена; `applicationId` пока шаблонный (`com.example.flutter_test_logger`), его смена ждёт решения владельца.
+  - *Что пробовал:* проверил синтаксис YAML.
+  - *Что сработало:* стандартная схема подписи Flutter через `key.properties` без новых зависимостей; `key.properties` и `*.jks` уже в `android/.gitignore`.
+
+---
+
+## 2026-12-02 (время и часовой пояс не предоставлены средой)
+
+- **AI-агент и версия:** Claude Code
 - **Суть изменения:** Обновлён `.ai/CONTEXT.md`: правило вести `CHANGELOG.md` (раздел Unreleased), раздел о секретах, актуальный список файлов (Drift-хранилище, `dev.notes`, файлы релизов), уточнён пункт о фиксации правил. Из репозитория удалена случайно закоммиченная пара SSH-ключей в корне; в `.gitignore` добавлены шаблоны ключей и секретов.
 - **Затронутые файлы:**
   - `.ai/CONTEXT.md`
