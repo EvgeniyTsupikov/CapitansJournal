@@ -45,16 +45,27 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # Имя ключа не секретное: оно задаётся при создании keystore (-alias upload).
+          KEY_ALIAS: upload
         run: |
-          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_PASSWORD; do
             if [ -z "${!v}" ]; then
               echo "::error::Не задан секрет для $v — релиз без постоянной подписи не публикуется"
               exit 1
             fi
           done
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+          # Диагностика: ключи в файле и их отпечатки (не секретны, сверяются с keytool -list у владельца).
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload-keystore.jks" -storepass "$KEYSTORE_PASSWORD" > "$RUNNER_TEMP/keystore.txt" 2>&1; then
+            echo "::error::Не удалось открыть keystore: проверьте ANDROID_KEYSTORE_BASE64 и ANDROID_KEYSTORE_PASSWORD"
+            exit 1
+          fi
+          grep -E 'Entry|fingerprint' "$RUNNER_TEMP/keystore.txt"
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload-keystore.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::В keystore нет ключа '$KEY_ALIAS'"
+            exit 1
+          fi
           {
             echo "storeFile=$RUNNER_TEMP/upload-keystore.jks"
             echo "storePassword=$KEYSTORE_PASSWORD"
