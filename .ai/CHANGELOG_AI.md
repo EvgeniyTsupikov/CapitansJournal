@@ -5,6 +5,22 @@
 ## 2026-12-02 (время и часовой пояс не предоставлены средой)
 
 - **AI-агент и версия:** Claude Code
+- **Суть изменения:** `applicationId` сменён на `io.github.evgeniytsupikov.captainsjournal` (по решению владельца; `namespace` и пакет `MainActivity` не менялись). Подготовлен выпуск 1.1.0: `pubspec.yaml` → `1.1.0+2`, раздел `[1.1.0]` в `CHANGELOG.md`.
+- **Затронутые файлы:**
+  - `android/app/build.gradle.kts`
+  - `pubspec.yaml`
+  - `CHANGELOG.md`
+  - `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* смена идентификатора делает 1.1.0 отдельным приложением; данные 1.0.0 не переносятся автоматически. Сборка не проверена (нет Flutter).
+  - *Что пробовал:* —
+  - *Что сработало:* `applicationId` теперь нельзя менять после релиза — отмечено комментарием в Gradle.
+
+---
+
+## 2026-12-02 (время и часовой пояс не предоставлены средой)
+
+- **AI-агент и версия:** Claude Code
 - **Суть изменения:** Release-сборка Android подписывается ключом из `android/key.properties` (локально или созданным в CI из GitHub Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`); без файла остаётся debug-подпись. Workflow релиза прерывается, если секреты не заданы.
 - **Затронутые файлы:**
   - `android/app/build.gradle.kts`

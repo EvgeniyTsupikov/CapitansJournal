@@ -8,10 +8,15 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Добавлено
 - Хранилище активных записей на Drift (SQLite): идентификаторы UUIDv7, раздельные `createdAt`/`entryAt` в UTC, мягкое удаление, транзакционная миграция из JSON.
 - Автоматическая публикация релизов в GitHub Releases по git-тегу `vX.Y.Z`.
 - Постоянная подпись release-сборок Android: APK новых версий устанавливаются поверх предыдущих.
+
+### Изменено
+- Идентификатор приложения сменён на `io.github.evgeniytsupikov.captainsjournal`. Версия 1.1.0 устанавливается как отдельное приложение рядом с 1.0.0; записи из старой версии автоматически не переносятся.
 
 ## [1.0.0] - 2026-02-20
 
@@ -22,5 +27,6 @@
 - Журнал действий (последние 1000 операций).
 - Светлая и тёмная тема, русский и английский язык, статистика.
 
-[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/releases/tag/v1.0.0
