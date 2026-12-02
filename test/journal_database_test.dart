@@ -101,6 +101,9 @@ void main() {
       database.migrateLegacyNotes(malformed),
       throwsA(isA<JournalStorageException>()),
     );
-    expect(await database.migrateLegacyNotes(malformed), throwsA(isA<JournalStorageException>()));
+    await expectLater(
+      database.migrateLegacyNotes(malformed),
+      throwsA(isA<JournalStorageException>()),
+    );
   });
 }

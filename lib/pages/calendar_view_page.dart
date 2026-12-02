@@ -30,6 +30,9 @@ class CalendarViewPage extends StatefulWidget {
   /// Список команд для парсинга (например, #location)
   final List<Command> commands;
 
+  /// Месяц, открываемый при запуске; по умолчанию — текущий.
+  final DateTime? initialMonth;
+
   const CalendarViewPage({
     super.key,
     required this.notes,
@@ -37,6 +40,7 @@ class CalendarViewPage extends StatefulWidget {
     this.onDeleteNote,
     this.scrollController,
     this.commands = const [],
+    this.initialMonth,
   });
 
   @override
@@ -81,7 +85,7 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
   @override
   void initState() {
     super.initState();
-    _currentMonth = DateTime.now();
+    _currentMonth = widget.initialMonth ?? DateTime.now();
     _previousMonth = null; // При первом запуске предыдущего месяца нет
     // Инициализируем состояние для текущего месяца (все дни свернуты)
     final lastDay = DateTime(_currentMonth.year, _currentMonth.month + 1, 0);
