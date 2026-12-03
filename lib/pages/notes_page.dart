@@ -1,7 +1,10 @@
 // lib/pages/notes_page.dart
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/note.dart';
@@ -93,6 +96,10 @@ class CapitalizeNewLineFormatter extends TextInputFormatter {
 const double _headerHeight = 56;
 
 class NotesPage extends StatefulWidget {
+  /// Ссылка, которую открывает виджет «поле ввода» на главном экране.
+  static bool isNewNoteUri(Uri? uri) =>
+      uri != null && uri.scheme == 'captainsjournal' && uri.host == 'new-note';
+
   final void Function(bool isDark)? onThemeChanged;
   final void Function(Locale locale)? onLanguageChanged;
   final Locale? currentLocale;
@@ -221,12 +228,46 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
   final FocusNode _inputFocus = FocusNode();
   bool _pendingLaunchFocus = false;
 
+  StreamSubscription<Uri?>? _widgetClicks;
+
   Future<void> _onLaunch() async {
     await _showWelcomeOnFirstLaunch();
     final prefs = await SharedPreferences.getInstance();
-    if (!mounted || !(prefs.getBool(keyboardOnLaunchKey) ?? false)) return;
+    var openInput = prefs.getBool(keyboardOnLaunchKey) ?? false;
+    if (Platform.isAndroid) {
+      try {
+        // Запуск с виджета — сразу к вводу, независимо от настройки.
+        if (NotesPage.isNewNoteUri(await HomeWidget.initiallyLaunchedFromHomeWidget())) {
+          openInput = true;
+        }
+        // Нажатие на виджет, когда приложение уже запущено.
+        _widgetClicks = HomeWidget.widgetClicked.listen((uri) {
+          if (NotesPage.isNewNoteUri(uri)) _openNewNoteInput();
+        });
+      } catch (_) {
+        // Нет плагина (например, в тестах) — виджет просто не используется.
+      }
+    }
+    if (!mounted || !openInput) return;
+    _openNewNoteInput();
+  }
+
+  /// Переходит на вкладку «Заметки» и ставит курсор в поле новой записи.
+  void _openNewNoteInput() {
+    if (!mounted) return;
+    final notesIndex = _getVisibleTabs().indexOf('notes');
+    final controller = _tabController;
+    if (notesIndex >= 0 && controller != null && controller.index != notesIndex) {
+      controller.index = notesIndex;
+    }
+    if (_inputFocus.hasFocus) {
+      // Поле уже в фокусе, но клавиатура могла быть скрыта.
+      SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+      return;
+    }
     _pendingLaunchFocus = true;
     _focusInputIfPending();
+    if (_pendingLaunchFocus) setState(() {});
   }
 
   /// Поле ввода может появиться позже (вкладки строятся асинхронно),
@@ -264,6 +305,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
 
   @override
   void dispose() {
+    _widgetClicks?.cancel();
     _inputFocus.dispose();
     _controller.removeListener(_saveDraftText);
     _scroll.removeListener(_saveNotesScrollPosition);

@@ -36,6 +36,8 @@ class AppLocalizations {
       'note_copied': 'Запись скопирована',
       'day_info': 'Информация о дне',
       'notes_count': 'Записей',
+      'export_menu': 'Экспорт и резервная копия',
+      'export_menu_subtitle': 'Obsidian, ZIP-архив со всеми данными',
       'export_markdown': 'Экспорт в Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: файл на каждый день и полная резервная копия',
       'export_no_notes': 'Нет записей для экспорта',
@@ -74,6 +76,9 @@ class AppLocalizations {
       'enable_animations': 'Включить анимации',
       'on_launch': 'При запуске',
       'keyboard_on_launch': 'Открывать клавиатуру',
+      'add_widget': 'Добавить виджет на главный экран',
+      'add_widget_subtitle': 'Поле «Введите заметку…»: нажатие открывает приложение сразу с клавиатурой',
+      'add_widget_manual': 'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Сразу ставить курсор в поле новой записи, чтобы можно было писать',
     },
     'en': {
@@ -98,6 +103,8 @@ class AppLocalizations {
       'note_copied': 'Note copied',
       'day_info': 'Day info',
       'notes_count': 'Notes',
+      'export_menu': 'Export and backup',
+      'export_menu_subtitle': 'Obsidian, ZIP archive with all data',
       'export_markdown': 'Export to Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: one file per day plus a full backup',
       'export_no_notes': 'No notes to export',
@@ -138,6 +145,9 @@ class AppLocalizations {
       'enable_animations': 'Enable Animations',
       'on_launch': 'On launch',
       'keyboard_on_launch': 'Open keyboard',
+      'add_widget': 'Add widget to home screen',
+      'add_widget_subtitle': 'A “Enter a note…” field: a tap opens the app ready to type',
+      'add_widget_manual': 'Add the widget manually: long-press the home screen → Widgets → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Put the cursor in the new note field right away so you can start typing',
     },
     'uk': {
@@ -162,6 +172,8 @@ class AppLocalizations {
       'note_copied': 'Запис скопійовано',
       'day_info': 'Інформація про день',
       'notes_count': 'Записів',
+      'export_menu': 'Експорт і резервна копія',
+      'export_menu_subtitle': 'Obsidian, ZIP-архів з усіма даними',
       'export_markdown': 'Експорт у Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: файл на кожен день і повна резервна копія',
       'export_no_notes': 'Немає записів для експорту',
@@ -202,6 +214,9 @@ class AppLocalizations {
       'enable_animations': 'Увімкнути анімації',
       'on_launch': 'Під час запуску',
       'keyboard_on_launch': 'Відкривати клавіатуру',
+      'add_widget': 'Додати віджет на головний екран',
+      'add_widget_subtitle': 'Поле «Введіть нотатку…»: натискання відкриває застосунок одразу з клавіатурою',
+      'add_widget_manual': 'Додайте віджет вручну: довге натискання на головному екрані → Віджети → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Одразу ставити курсор у поле нового запису, щоб можна було писати',
     },
     'de': {
@@ -226,6 +241,8 @@ class AppLocalizations {
       'note_copied': 'Eintrag kopiert',
       'day_info': 'Tagesinfo',
       'notes_count': 'Einträge',
+      'export_menu': 'Export und Sicherung',
+      'export_menu_subtitle': 'Obsidian, ZIP-Archiv mit allen Daten',
       'export_markdown': 'Export nach Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: eine Datei pro Tag plus vollständige Sicherung',
       'export_no_notes': 'Keine Einträge zum Exportieren',
@@ -266,6 +283,9 @@ class AppLocalizations {
       'enable_animations': 'Animationen aktivieren',
       'on_launch': 'Beim Start',
       'keyboard_on_launch': 'Tastatur öffnen',
+      'add_widget': 'Widget zum Startbildschirm hinzufügen',
+      'add_widget_subtitle': 'Feld „Notiz eingeben…“: Antippen öffnet die App direkt mit Tastatur',
+      'add_widget_manual': 'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben',
     },
   };
@@ -295,6 +315,8 @@ class AppLocalizations {
   String get noteCopied => translate('note_copied');
   String get dayInfo => translate('day_info');
   String get notesCount => translate('notes_count');
+  String get exportMenu => translate('export_menu');
+  String get exportMenuSubtitle => translate('export_menu_subtitle');
   String get exportMarkdown => translate('export_markdown');
   String get exportMarkdownSubtitle => translate('export_markdown_subtitle');
   String get exportNoNotes => translate('export_no_notes');
@@ -333,6 +355,9 @@ class AppLocalizations {
   String get enableAnimations => translate('enable_animations');
   String get onLaunch => translate('on_launch');
   String get keyboardOnLaunch => translate('keyboard_on_launch');
+  String get addWidget => translate('add_widget');
+  String get addWidgetSubtitle => translate('add_widget_subtitle');
+  String get addWidgetManual => translate('add_widget_manual');
   String get keyboardOnLaunchSubtitle =>
       translate('keyboard_on_launch_subtitle');
 }

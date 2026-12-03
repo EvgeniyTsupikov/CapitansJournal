@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_hint">Notiz eingeben…</string>
+    <string name="widget_send">Neuer Eintrag</string>
+    <string name="widget_description">Schnelle Notiz: öffnet die App direkt mit Tastatur</string>
+</resources>

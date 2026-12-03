@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
+import 'package:flutter_test_logger/pages/export_page.dart';
 import 'package:flutter_test_logger/pages/settings_page.dart';
 
 void main() {
@@ -50,5 +51,37 @@ void main() {
     expect(find.text('Исходный код на GitHub'), findsOneWidget);
     expect(find.text('Created by Evgeniy Tsupikov'), findsOneWidget);
     expect(find.text('https://evgeniy-tsupikov.com/'), findsOneWidget);
+  });
+
+  testWidgets('export lives in its own settings menu', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ru'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('ru'), Locale('en')],
+        home: SettingsPage(isDarkTheme: false, onThemeChanged: (_) {}),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // The export action itself is not on the main settings screen.
+    expect(find.text('Экспорт в Markdown (Obsidian)'), findsNothing);
+
+    final menu = find.text('Экспорт и резервная копия');
+    await tester.scrollUntilVisible(menu, 200);
+    await tester.ensureVisible(menu);
+    await tester.pumpAndSettle();
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ExportPage), findsOneWidget);
+    expect(find.text('Экспорт в Markdown (Obsidian)'), findsOneWidget);
   });
 }
