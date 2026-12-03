@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/main.dart';
 import 'package:flutter_test_logger/pages/notes_page.dart';
+import 'package:flutter_test_logger/widgets/note_input.dart';
 
 void main() {
   testWidgets('app starts on the notes screen', (WidgetTester tester) async {
@@ -50,5 +51,44 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Привет!'), findsNothing);
+  });
+
+  testWidgets('keyboard opens on launch when the setting is on', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(NoteInput),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isTrue);
+  });
+
+  testWidgets('keyboard stays closed on launch by default', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(NoteInput),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isFalse);
   });
 }
