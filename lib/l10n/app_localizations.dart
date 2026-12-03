@@ -36,6 +36,11 @@ class AppLocalizations {
       'note_copied': 'Запись скопирована',
       'day_info': 'Информация о дне',
       'notes_count': 'Записей',
+      'export_markdown': 'Экспорт в Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: файл на каждый день и полная резервная копия',
+      'export_no_notes': 'Нет записей для экспорта',
+      'export_failed': 'Не удалось выполнить экспорт',
+      'export_notes_heading': 'Записи',
       
       // Settings Page
       'settings': 'Настройки',
@@ -88,6 +93,11 @@ class AppLocalizations {
       'note_copied': 'Note copied',
       'day_info': 'Day info',
       'notes_count': 'Notes',
+      'export_markdown': 'Export to Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: one file per day plus a full backup',
+      'export_no_notes': 'No notes to export',
+      'export_failed': 'Export failed',
+      'export_notes_heading': 'Notes',
       
       // Settings Page
       'settings': 'Settings',
@@ -142,6 +152,11 @@ class AppLocalizations {
       'note_copied': 'Запис скопійовано',
       'day_info': 'Інформація про день',
       'notes_count': 'Записів',
+      'export_markdown': 'Експорт у Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: файл на кожен день і повна резервна копія',
+      'export_no_notes': 'Немає записів для експорту',
+      'export_failed': 'Не вдалося виконати експорт',
+      'export_notes_heading': 'Записи',
       
       // Settings Page
       'settings': 'Налаштування',
@@ -196,6 +211,11 @@ class AppLocalizations {
       'note_copied': 'Eintrag kopiert',
       'day_info': 'Tagesinfo',
       'notes_count': 'Einträge',
+      'export_markdown': 'Export nach Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: eine Datei pro Tag plus vollständige Sicherung',
+      'export_no_notes': 'Keine Einträge zum Exportieren',
+      'export_failed': 'Export fehlgeschlagen',
+      'export_notes_heading': 'Einträge',
       
       // Settings Page
       'settings': 'Einstellungen',
@@ -255,6 +275,11 @@ class AppLocalizations {
   String get noteCopied => translate('note_copied');
   String get dayInfo => translate('day_info');
   String get notesCount => translate('notes_count');
+  String get exportMarkdown => translate('export_markdown');
+  String get exportMarkdownSubtitle => translate('export_markdown_subtitle');
+  String get exportNoNotes => translate('export_no_notes');
+  String get exportFailed => translate('export_failed');
+  String get exportNotesHeading => translate('export_notes_heading');
   String get settings => translate('settings');
   String get appearance => translate('appearance');
   String get darkTheme => translate('dark_theme');

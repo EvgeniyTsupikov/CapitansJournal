@@ -52,6 +52,7 @@
 - `CHANGELOG.md` — пользовательская история версий (Keep a Changelog, SemVer).
 - `dev.notes` — заметки разработчика о реализованных функциях.
 - `.github/workflows/release.yml` — публикация GitHub Release: кнопкой Run workflow с `main` (стабильная `X.Y.Z`) или с `beta` (pre-release `X.Y.Z-beta.N`), либо по тегу; порядок выпуска описан в README, раздел «Релизы».
+- `lib/export/markdown_export.dart` — экспорт записей в Markdown (файл на день для Obsidian) и ZIP с полной копией SharedPreferences; кнопка в настройках.
 - `tool/release_notes.sh` — извлекает раздел версии из `CHANGELOG.md`.
 - Платформенные каталоги: `android/`, `linux/`, `windows/`, `web/`.
 
