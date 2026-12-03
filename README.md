@@ -99,6 +99,14 @@ flutter pub get
 flutter run
 ```
 
+Запуск из IDE и `flutter run` собирают debug-версию. Она ставится **отдельным приложением «Dev Captain's Journal»** (`…captainsjournal.dev`) со своими данными, поэтому не конфликтует с установленными релизом и бетой.
+
+В Android Studio:
+1. Установите плагины **Flutter** и **Dart** (Settings → Plugins) и укажите путь к Flutter SDK (Settings → Languages & Frameworks → Flutter).
+2. Run → Edit Configurations → **+** → **Flutter**. Dart entrypoint: `lib/main.dart`.
+3. Выберите устройство: эмулятор (Device Manager) или телефон по USB с включённой отладкой по USB.
+4. Нажмите Run ▶. Во время работы изменения применяются через Hot reload (⚡).
+
 ### Сборка APK
 
 ```bash

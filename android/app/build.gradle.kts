@@ -17,6 +17,7 @@ if (keystorePropertiesFile.exists()) {
 // Beta builds (CJ_BETA=true, set by CI for the beta branch and -beta versions)
 // install as a separate app with its own data next to the stable one.
 val isBeta = System.getenv("CJ_BETA") == "true"
+val appLabel = if (isBeta) "β Captain’s Journal" else "Captain’s Journal"
 
 android {
     namespace = "com.example.flutter_test_logger"
@@ -40,8 +41,7 @@ android {
         if (isBeta) {
             applicationIdSuffix = ".beta"
         }
-        manifestPlaceholders["appLabel"] =
-            if (isBeta) "β Captain’s Journal" else "Captain’s Journal"
+        manifestPlaceholders["appLabel"] = appLabel
     }
 
     signingConfigs {
@@ -56,6 +56,12 @@ android {
     }
 
     buildTypes {
+        // Local runs from the IDE (flutter run) install a separate "Dev" app with
+        // its own data, so they never clash with the signed release or beta.
+        debug {
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appLabel"] = "Dev $appLabel"
+        }
         release {
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")

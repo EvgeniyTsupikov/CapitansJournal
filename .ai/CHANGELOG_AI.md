@@ -2,6 +2,22 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-03 23:45 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Debug-сборка (запуск из IDE, `flutter run`) — отдельное приложение: `applicationIdSuffix ".dev"`, название «Dev Captain's Journal» (для беты — «Dev β Captain's Journal»). Теперь её можно ставить на телефон рядом с релизом и бетой, без конфликта подписей и без риска для данных. В CI добавлена сборка `flutter build apk --debug`. В README — инструкция для Android Studio.
+- **Затронутые файлы:**
+  - `android/app/build.gradle.kts`
+  - `.github/workflows/ci.yml`
+  - `README.md`
+  - `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* владелец создал в Android Studio конфигурацию типа «Android App» («Module not specified»), а для Flutter нужна конфигурация «Flutter». Debug-сборка с тем же `applicationId`, что и у релиза, не ставится поверх подписанного релиза (другая подпись).
+  - *Что пробовал:* —
+  - *Что сработало:* отдельный `applicationId` для debug. Проверяется сборкой debug APK в CI (локально нет Android SDK).
+
+---
+
 ## 2026-12-03 23:41 CET
 
 - **AI-агент и версия:** Claude Code
