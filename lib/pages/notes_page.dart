@@ -96,6 +96,14 @@ class CapitalizeNewLineFormatter extends TextInputFormatter {
 const double _headerHeight = 56;
 
 class NotesPage extends StatefulWidget {
+  /// Задержки повторного показа клавиатуры после запуска.
+  static const List<Duration> keyboardRetryDelays = [
+    Duration(milliseconds: 150),
+    Duration(milliseconds: 400),
+    Duration(milliseconds: 800),
+    Duration(milliseconds: 1500),
+  ];
+
   /// Ссылка, которую открывает виджет «поле ввода» на главном экране.
   static bool isNewNoteUri(Uri? uri) =>
       uri != null && uri.scheme == 'captainsjournal' && uri.host == 'new-note';
@@ -262,7 +270,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     }
     if (_inputFocus.hasFocus) {
       // Поле уже в фокусе, но клавиатура могла быть скрыта.
-      SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+      _showKeyboardWithRetries();
       return;
     }
     _pendingLaunchFocus = true;
@@ -277,6 +285,20 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     if (_inputFocus.context != null) {
       _pendingLaunchFocus = false;
       _inputFocus.requestFocus();
+      _showKeyboardWithRetries();
+    }
+  }
+
+  /// При запуске Android игнорирует запрос клавиатуры, пока окно приложения
+  /// не получило фокус: курсор уже стоит, а клавиатуры нет. Поэтому просьбу
+  /// показать клавиатуру повторяем несколько раз в первые полторы секунды —
+  /// если она уже открыта, повтор ничего не меняет.
+  void _showKeyboardWithRetries() {
+    for (final delay in NotesPage.keyboardRetryDelays) {
+      Future<void>.delayed(delay, () {
+        if (!mounted || !_inputFocus.hasFocus) return;
+        SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+      });
     }
   }
 
