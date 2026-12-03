@@ -72,6 +72,15 @@ void main() {
       ),
     );
     expect(field.focusNode.hasFocus, isTrue);
+
+    // Keyboard is requested again after launch (Android ignores the first
+    // request until the window has focus).
+    tester.testTextInput.log.clear();
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      tester.testTextInput.log.where((c) => c.method == 'TextInput.show'),
+      isNotEmpty,
+    );
   });
 
   testWidgets('keyboard stays closed on launch by default', (

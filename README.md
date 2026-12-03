@@ -109,7 +109,7 @@ flutter run
 
 В Android Studio:
 1. Установите плагины **Flutter** и **Dart** (Settings → Plugins) и укажите путь к Flutter SDK (Settings → Languages & Frameworks → Flutter).
-2. Run → Edit Configurations → **+** → **Flutter**. Dart entrypoint: `lib/main.dart`.
+2. Конфигурация запуска **«Captain's Journal (dev)»** лежит в репозитории (`.run/`), Android Studio подхватит её сама: она появится в списке рядом с кнопкой Run ▶. Если её нет, создайте вручную: Run → Edit Configurations → **+** → **Flutter**, Dart entrypoint: `lib/main.dart`.
 3. Выберите устройство: эмулятор (Device Manager) или телефон по USB с включённой отладкой по USB.
 4. Нажмите Run ▶. Во время работы изменения применяются через Hot reload (⚡).
 
