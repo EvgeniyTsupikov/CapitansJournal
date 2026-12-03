@@ -41,7 +41,7 @@ android {
             applicationIdSuffix = ".beta"
         }
         manifestPlaceholders["appLabel"] =
-            if (isBeta) "Captain’s Journal β" else "Captain’s Journal"
+            if (isBeta) "β Captain’s Journal" else "Captain’s Journal"
     }
 
     signingConfigs {
