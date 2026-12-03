@@ -2,6 +2,28 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-03 23:53 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Виджет главного экрана (вариант 1, согласован с владельцем по его картинке): скруглённая полоса «Введите заметку…» со стрелкой ➤ в цветах поля ввода приложения, светлая и тёмная тема, тексты RU/EN/UK/DE через ресурсы Android, размер 4×1 с растягиванием по ширине. Нажатие открывает `MainActivity` со ссылкой `captainsjournal://new-note` (`HomeWidgetLaunchIntent`). `NotesPage` при запуске с виджета или по нажатию на него, когда приложение уже открыто (`HomeWidget.widgetClicked`), переключается на вкладку «Заметки» и ставит курсор в поле ввода; если поле уже в фокусе, показывает клавиатуру. В настройках (Интерфейс) кнопка «Добавить виджет на главный экран» — `requestPinWidget`, а если лаунчер его не поддерживает, подсказка, как добавить вручную. Версия `1.3.0-beta.3+6`.
+- **Затронутые файлы:**
+  - `android/app/src/main/kotlin/com/example/flutter_test_logger/NoteInputWidgetProvider.kt`
+  - `android/app/src/main/res/layout/note_input_widget.xml`
+  - `android/app/src/main/res/xml/note_input_widget_info.xml`
+  - `android/app/src/main/res/drawable/widget_input_background.xml`, `ic_widget_send.xml`
+  - `android/app/src/main/res/values*/widget_colors.xml`, `widget_strings.xml`
+  - `android/app/src/main/AndroidManifest.xml`
+  - `lib/pages/notes_page.dart`, `lib/pages/settings_page.dart`, `lib/l10n/app_localizations.dart`
+  - `test/widget_test.dart`
+  - `pubspec.yaml`, `pubspec.lock`
+  - `README.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* настоящего текстового поля в виджете Android быть не может.
+  - *Что пробовал:* —
+  - *Что сработало:* виджет только выглядит как поле и открывает приложение для ввода. `requestPinWidget` использует полное имя класса (`com.example.flutter_test_logger.…`), потому что `applicationId` у беты и Dev другой. Локально `flutter test` (38) проходит; сборку проверяет CI, внешний вид и поведение — владелец на телефоне.
+
+---
+
 ## 2026-12-03 23:45 CET
 
 - **AI-агент и версия:** Claude Code

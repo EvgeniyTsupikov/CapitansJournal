@@ -53,6 +53,7 @@
 - `dev.notes` — заметки разработчика о реализованных функциях.
 - `.github/workflows/release.yml` — публикация GitHub Release: кнопкой Run workflow с `main` (стабильная `X.Y.Z`) или с `beta` (pre-release `X.Y.Z-beta.N`), либо по тегу; порядок выпуска описан в README, раздел «Релизы».
 - `lib/export/markdown_export.dart` — экспорт записей в Markdown (файл на день для Obsidian) и ZIP с полной копией SharedPreferences; кнопка в настройках.
+- `android/app/src/main/kotlin/.../NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`, `res/xml/note_input_widget_info.xml` — виджет главного экрана «поле ввода»; нажатие открывает `captainsjournal://new-note`, обработка в `NotesPage` через `home_widget`.
 - `tool/release_notes.sh` — извлекает раздел версии из `CHANGELOG.md`.
 - Платформенные каталоги: `android/`, `linux/`, `windows/`, `web/`.
 

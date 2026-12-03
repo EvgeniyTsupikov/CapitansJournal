@@ -74,6 +74,9 @@ class AppLocalizations {
       'enable_animations': 'Включить анимации',
       'on_launch': 'При запуске',
       'keyboard_on_launch': 'Открывать клавиатуру',
+      'add_widget': 'Добавить виджет на главный экран',
+      'add_widget_subtitle': 'Поле «Введите заметку…»: нажатие открывает приложение сразу с клавиатурой',
+      'add_widget_manual': 'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Сразу ставить курсор в поле новой записи, чтобы можно было писать',
     },
     'en': {
@@ -138,6 +141,9 @@ class AppLocalizations {
       'enable_animations': 'Enable Animations',
       'on_launch': 'On launch',
       'keyboard_on_launch': 'Open keyboard',
+      'add_widget': 'Add widget to home screen',
+      'add_widget_subtitle': 'A “Enter a note…” field: a tap opens the app ready to type',
+      'add_widget_manual': 'Add the widget manually: long-press the home screen → Widgets → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Put the cursor in the new note field right away so you can start typing',
     },
     'uk': {
@@ -202,6 +208,9 @@ class AppLocalizations {
       'enable_animations': 'Увімкнути анімації',
       'on_launch': 'Під час запуску',
       'keyboard_on_launch': 'Відкривати клавіатуру',
+      'add_widget': 'Додати віджет на головний екран',
+      'add_widget_subtitle': 'Поле «Введіть нотатку…»: натискання відкриває застосунок одразу з клавіатурою',
+      'add_widget_manual': 'Додайте віджет вручну: довге натискання на головному екрані → Віджети → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Одразу ставити курсор у поле нового запису, щоб можна було писати',
     },
     'de': {
@@ -266,6 +275,9 @@ class AppLocalizations {
       'enable_animations': 'Animationen aktivieren',
       'on_launch': 'Beim Start',
       'keyboard_on_launch': 'Tastatur öffnen',
+      'add_widget': 'Widget zum Startbildschirm hinzufügen',
+      'add_widget_subtitle': 'Feld „Notiz eingeben…“: Antippen öffnet die App direkt mit Tastatur',
+      'add_widget_manual': 'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal',
       'keyboard_on_launch_subtitle': 'Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben',
     },
   };
@@ -333,6 +345,9 @@ class AppLocalizations {
   String get enableAnimations => translate('enable_animations');
   String get onLaunch => translate('on_launch');
   String get keyboardOnLaunch => translate('keyboard_on_launch');
+  String get addWidget => translate('add_widget');
+  String get addWidgetSubtitle => translate('add_widget_subtitle');
+  String get addWidgetManual => translate('add_widget_manual');
   String get keyboardOnLaunchSubtitle =>
       translate('keyboard_on_launch_subtitle');
 }

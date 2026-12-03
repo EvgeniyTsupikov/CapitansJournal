@@ -91,4 +91,14 @@ void main() {
     );
     expect(field.focusNode.hasFocus, isFalse);
   });
+
+  test('home screen widget link is recognised', () {
+    expect(
+      NotesPage.isNewNoteUri(Uri.parse('captainsjournal://new-note')),
+      isTrue,
+    );
+    expect(NotesPage.isNewNoteUri(Uri.parse('captainsjournal://other')), isFalse);
+    expect(NotesPage.isNewNoteUri(Uri.parse('https://new-note')), isFalse);
+    expect(NotesPage.isNewNoteUri(null), isFalse);
+  });
 }

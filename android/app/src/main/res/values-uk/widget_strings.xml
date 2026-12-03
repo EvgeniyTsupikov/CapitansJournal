@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_hint">Введіть нотатку…</string>
+    <string name="widget_send">Новий запис</string>
+    <string name="widget_description">Швидкий запис: відкриває застосунок одразу з клавіатурою</string>
+</resources>

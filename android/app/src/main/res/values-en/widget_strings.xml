@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_hint">Enter a note…</string>
+    <string name="widget_send">New note</string>
+    <string name="widget_description">Quick note: opens the app ready to type</string>
+</resources>

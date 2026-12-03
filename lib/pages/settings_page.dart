@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import 'dart:io';
+import 'package:home_widget/home_widget.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../export/markdown_export.dart';
@@ -134,6 +135,26 @@ class _SettingsPageState extends State<SettingsPage> {
     setState(() {
       _animationsEnabled = prefs.getBool(_animationsEnabledKey) ?? true;
     });
+  }
+
+  /// Класс виджета в Android-коде (пакет — namespace, а не applicationId).
+  static const String _widgetProvider =
+      'com.example.flutter_test_logger.NoteInputWidgetProvider';
+
+  /// Системное окно «Добавить виджет?» (Android 8+, если лаунчер умеет);
+  /// иначе — подсказка, как добавить виджет вручную.
+  Future<void> _addHomeWidget(AppLocalizations l10n) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final supported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
+      if (supported) {
+        await HomeWidget.requestPinWidget(qualifiedAndroidName: _widgetProvider);
+        return;
+      }
+    } catch (_) {
+      // Падаем на ручную инструкцию ниже.
+    }
+    messenger.showSnackBar(SnackBar(content: Text(l10n.addWidgetManual)));
   }
 
   Future<void> _loadKeyboardOnLaunch() async {
@@ -330,6 +351,13 @@ class _SettingsPageState extends State<SettingsPage> {
             },
             secondary: const Icon(Icons.keyboard),
           ),
+          if (Platform.isAndroid)
+            ListTile(
+              leading: const Icon(Icons.widgets_outlined),
+              title: Text(l10n.addWidget),
+              subtitle: Text(l10n.addWidgetSubtitle),
+              onTap: () => _addHomeWidget(l10n),
+            ),
 
           const Divider(),
 

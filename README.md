@@ -22,6 +22,12 @@
 - Кнопка ⓘ у дня: количество записей за день
 - Черновик в поле ввода сохраняется при выходе из приложения
 
+### Виджет
+- Виджет на главном экране выглядит как поле «Введите заметку…»
+- Нажатие открывает приложение сразу на вкладке «Заметки» с курсором в поле ввода
+- Добавить: Настройки → Интерфейс → «Добавить виджет на главный экран», или долгое нажатие на главном экране → Виджеты
+- Текст записей на главном экране не показывается
+
 ### Экспорт в Obsidian
 - Настройки → Данные → «Экспорт в Markdown (Obsidian)»
 - Получается ZIP-архив. Папку `Captain's Journal/` из него можно целиком положить в хранилище Obsidian: там по файлу `ГГГГ-ММ-ДД.md` на каждый день, со свойствами `date`, `notes`, `location` и записями по времени
@@ -191,7 +197,7 @@ tool/release_notes.sh          # Заметки к релизу из CHANGELOG.m
 ## Технические детали
 
 - Данные хранятся локально через `shared_preferences` в виде JSON-строк: записи, корзина, журнал, черновик, квесты, команды, настройки. Это временное решение: записи переедут в SQLite (`lib/data/journal_database.dart`, Drift).
-- Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`, `archive`, `share_plus`, `path_provider`.
+- Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`, `archive`, `share_plus`, `path_provider`, `home_widget`.
 - Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`.
 - Проверки: на каждый PR CI запускает `flutter analyze`, `flutter test` и сборку APK.
 
