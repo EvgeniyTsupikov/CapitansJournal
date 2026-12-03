@@ -210,11 +210,61 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     // Восстанавливаем состояние редактирования после загрузки заметок
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _restoreEditingNoteState();
+      _onLaunch();
     });
+  }
+
+  static const String _welcomeShownKey = 'welcome_shown';
+  static const String keyboardOnLaunchKey = 'keyboard_on_launch';
+
+  /// Поле ввода новой записи — для открытия клавиатуры при запуске.
+  final FocusNode _inputFocus = FocusNode();
+  bool _pendingLaunchFocus = false;
+
+  Future<void> _onLaunch() async {
+    await _showWelcomeOnFirstLaunch();
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted || !(prefs.getBool(keyboardOnLaunchKey) ?? false)) return;
+    _pendingLaunchFocus = true;
+    _focusInputIfPending();
+  }
+
+  /// Поле ввода может появиться позже (вкладки строятся асинхронно),
+  /// поэтому фокус ставится, как только оно оказалось на экране.
+  void _focusInputIfPending() {
+    if (!_pendingLaunchFocus || !mounted) return;
+    if (_inputFocus.context != null) {
+      _pendingLaunchFocus = false;
+      _inputFocus.requestFocus();
+    }
+  }
+
+  /// Приветствие при первом запуске: показывается один раз.
+  Future<void> _showWelcomeOnFirstLaunch() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_welcomeShownKey) ?? false) return;
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.welcomeTitle),
+        content: Text(l10n.aboutDialogContent),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.ok),
+          ),
+        ],
+      ),
+    );
+    await prefs.setBool(_welcomeShownKey, true);
   }
 
   @override
   void dispose() {
+    _inputFocus.dispose();
     _controller.removeListener(_saveDraftText);
     _scroll.removeListener(_saveNotesScrollPosition);
     _calendarScroll.removeListener(_saveCalendarScrollPosition);
@@ -905,6 +955,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: NoteInput(
+                focusNode: _inputFocus,
                 controller: _controller,
                 onSend: () => _addNote(),
                 onSendWithDateTime: (dateTime) {
@@ -972,6 +1023,9 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
+    if (_pendingLaunchFocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusInputIfPending());
+    }
     final l10n = AppLocalizations.of(context)!;
     final grouped = _groupByDate();
     final keys = grouped.keys.toList()..sort((a, b) => b.compareTo(a));

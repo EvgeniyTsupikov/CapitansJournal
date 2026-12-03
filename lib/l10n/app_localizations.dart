@@ -55,6 +55,8 @@ class AppLocalizations {
       'version': 'Версия',
       'about_dialog_title': 'О приложении',
       'about_dialog_content': 'Приложение с открытым исходным кодом для ведения дневника и заметок.',
+      'welcome_title': 'Привет!',
+      'ok': 'ОК',
       'source_code': 'Исходный код на GitHub',
       'close': 'Закрыть',
       'language': 'Язык',
@@ -70,6 +72,9 @@ class AppLocalizations {
       'animations': 'Анимации',
       'animations_subtitle': 'Включить или выключить анимации в приложении',
       'enable_animations': 'Включить анимации',
+      'on_launch': 'При запуске',
+      'keyboard_on_launch': 'Открывать клавиатуру',
+      'keyboard_on_launch_subtitle': 'Сразу ставить курсор в поле новой записи, чтобы можно было писать',
     },
     'en': {
       // Notes Page
@@ -112,6 +117,8 @@ class AppLocalizations {
       'version': 'Version',
       'about_dialog_title': 'About',
       'about_dialog_content': 'Open-source app for keeping a diary and notes.',
+      'welcome_title': 'Hi!',
+      'ok': 'OK',
       'source_code': 'Source code on GitHub',
       'close': 'Close',
       'language': 'Language',
@@ -129,6 +136,9 @@ class AppLocalizations {
       'animations': 'Animations',
       'animations_subtitle': 'Enable or disable animations in the app',
       'enable_animations': 'Enable Animations',
+      'on_launch': 'On launch',
+      'keyboard_on_launch': 'Open keyboard',
+      'keyboard_on_launch_subtitle': 'Put the cursor in the new note field right away so you can start typing',
     },
     'uk': {
       // Notes Page
@@ -171,6 +181,8 @@ class AppLocalizations {
       'version': 'Версія',
       'about_dialog_title': 'Про додаток',
       'about_dialog_content': 'Застосунок з відкритим вихідним кодом для ведення щоденника та нотаток.',
+      'welcome_title': 'Привіт!',
+      'ok': 'ОК',
       'source_code': 'Вихідний код на GitHub',
       'close': 'Закрити',
       'language': 'Мова',
@@ -188,6 +200,9 @@ class AppLocalizations {
       'animations': 'Анімації',
       'animations_subtitle': 'Увімкнути або вимкнути анімації в додатку',
       'enable_animations': 'Увімкнути анімації',
+      'on_launch': 'Під час запуску',
+      'keyboard_on_launch': 'Відкривати клавіатуру',
+      'keyboard_on_launch_subtitle': 'Одразу ставити курсор у поле нового запису, щоб можна було писати',
     },
     'de': {
       // Notes Page
@@ -230,6 +245,8 @@ class AppLocalizations {
       'version': 'Version',
       'about_dialog_title': 'Über',
       'about_dialog_content': 'Open-Source-App zum Führen eines Tagebuchs und von Notizen.',
+      'welcome_title': 'Hallo!',
+      'ok': 'OK',
       'source_code': 'Quellcode auf GitHub',
       'close': 'Schließen',
       'language': 'Sprache',
@@ -247,6 +264,9 @@ class AppLocalizations {
       'animations': 'Animationen',
       'animations_subtitle': 'Animationen in der App aktivieren oder deaktivieren',
       'enable_animations': 'Animationen aktivieren',
+      'on_launch': 'Beim Start',
+      'keyboard_on_launch': 'Tastatur öffnen',
+      'keyboard_on_launch_subtitle': 'Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben',
     },
   };
 
@@ -292,6 +312,8 @@ class AppLocalizations {
   String get version => translate('version');
   String get aboutDialogTitle => translate('about_dialog_title');
   String get aboutDialogContent => translate('about_dialog_content');
+  String get welcomeTitle => translate('welcome_title');
+  String get ok => translate('ok');
   String get sourceCode => translate('source_code');
   String get close => translate('close');
   String get language => translate('language');
@@ -309,6 +331,10 @@ class AppLocalizations {
   String get animations => translate('animations');
   String get animationsSubtitle => translate('animations_subtitle');
   String get enableAnimations => translate('enable_animations');
+  String get onLaunch => translate('on_launch');
+  String get keyboardOnLaunch => translate('keyboard_on_launch');
+  String get keyboardOnLaunchSubtitle =>
+      translate('keyboard_on_launch_subtitle');
 }
 
 class _AppLocalizationsDelegate

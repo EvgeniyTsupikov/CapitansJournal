@@ -32,3 +32,5 @@ jobs:
         env:
           CJ_BETA: ${{ github.base_ref == 'beta' || github.ref_name == 'beta' }}
         run: flutter build apk --release
+      # Debug-сборка — отдельное приложение «Dev …» для запуска из IDE; проверяем, что собирается.
+      - run: flutter build apk --debug
