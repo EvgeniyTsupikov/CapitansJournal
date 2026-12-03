@@ -1,12 +1,15 @@
 name: Release
 
-# Публикует релиз в GitHub Releases при пуше тега вида vX.Y.Z.
-# Тег должен совпадать с version в pubspec.yaml, а в CHANGELOG.md
-# должен быть раздел "## [X.Y.Z]".
+# Публикует релиз в GitHub Releases. Два способа запуска:
+#  1) пуш тега вида vX.Y.Z — тег должен совпадать с version в pubspec.yaml;
+#  2) кнопка "Run workflow" (Actions → Release) на ветке main — тег vX.Y.Z
+#     создаётся из version в pubspec.yaml; удобно с телефона.
+# В CHANGELOG.md должен быть раздел "## [X.Y.Z]".
 on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,14 +22,30 @@ jobs:
 
       - name: Проверить версию и подготовить заметки
         id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${GITHUB_REF_NAME}"
-          version="${tag#v}"
           pubspec_version="$(sed -n 's/^version:[[:space:]]*\([^+[:space:]]*\).*/\1/p' pubspec.yaml)"
-          if [ "$version" != "$pubspec_version" ]; then
-            echo "::error::Тег $tag не совпадает с version $pubspec_version в pubspec.yaml"
-            exit 1
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$GITHUB_REF_NAME" != "main" ]; then
+              echo "::error::Ручной релиз запускается только с ветки main (сейчас: $GITHUB_REF_NAME)"
+              exit 1
+            fi
+            version="$pubspec_version"
+            tag="v$version"
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+              echo "::error::Тег $tag уже существует. Поднимите version в pubspec.yaml"
+              exit 1
+            fi
+          else
+            tag="${GITHUB_REF_NAME}"
+            version="${tag#v}"
+            if [ "$version" != "$pubspec_version" ]; then
+              echo "::error::Тег $tag не совпадает с version $pubspec_version в pubspec.yaml"
+              exit 1
+            fi
           fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
           tool/release_notes.sh "$version" > "$RUNNER_TEMP/notes.md"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           case "$version" in *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;; *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;; esac
@@ -90,7 +109,13 @@ jobs:
         run: |
           flags=()
           if [ "${{ steps.meta.outputs.prerelease }}" = "true" ]; then flags+=(--prerelease); fi
-          gh release create "$GITHUB_REF_NAME" dist/* \
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            # Тег создаётся вместе с релизом на проверенном коммите.
+            flags+=(--target "$GITHUB_SHA")
+          else
+            flags+=(--verify-tag)
+          fi
+          gh release create "${{ steps.meta.outputs.tag }}" dist/* \
             --title "Captain's Journal ${{ steps.meta.outputs.version }}" \
             --notes-file "$RUNNER_TEMP/notes.md" \
-            --verify-tag "${flags[@]}"
+            "${flags[@]}"

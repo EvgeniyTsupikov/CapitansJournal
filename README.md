@@ -85,13 +85,15 @@ flutter build apk --release
 
 1. Перенести пункты из `## [Unreleased]` в новый раздел `## [X.Y.Z] - ГГГГ-ММ-ДД` в `CHANGELOG.md` и обновить ссылки сравнения внизу файла.
 2. Поднять `version: X.Y.Z+N` в `pubspec.yaml` (`N` — номер сборки, всегда растёт).
-3. Закоммитить изменения в `main` и поставить тег:
-   ```bash
-   git tag -a vX.Y.Z -m "Release X.Y.Z"
-   git push origin vX.Y.Z
-   ```
+3. Влить изменения в `main` и запустить релиз одним из способов:
+   - **Кнопкой (в том числе с телефона):** Actions → Release → **Run workflow** → ветка `main` → **Run workflow**. Тег `vX.Y.Z` создастся сам из версии в `pubspec.yaml`.
+   - **Тегом из терминала:**
+     ```bash
+     git tag -a vX.Y.Z -m "Release X.Y.Z"
+     git push origin vX.Y.Z
+     ```
 
-Workflow `.github/workflows/release.yml` проверит, что тег совпадает с версией в `pubspec.yaml`, прогонит тесты, соберёт APK и создаст релиз с заметками из `CHANGELOG.md`. Тег с суффиксом (например `v1.1.0-beta.1`) публикуется как pre-release.
+Workflow `.github/workflows/release.yml` проверит, что тег совпадает с версией в `pubspec.yaml` (при запуске кнопкой — что такого тега ещё нет), прогонит тесты, соберёт APK и создаст релиз с заметками из `CHANGELOG.md`. Тег с суффиксом (например `v1.1.0-beta.1`) публикуется как pre-release.
 
 Заметки к версии локально можно посмотреть так: `tool/release_notes.sh X.Y.Z`.
 
