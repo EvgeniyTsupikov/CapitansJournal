@@ -12,6 +12,7 @@ void main() {
       (WidgetTester tester) async {
     final now = DateTime.now();
     SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
       'notes_json': jsonEncode([
         {'text': 'Первая запись', 'createdAt': now.toIso8601String()},
         {
@@ -61,6 +62,7 @@ void main() {
     final noon = DateTime(today.year, today.month, today.day, 12);
     final yesterday = noon.subtract(const Duration(days: 1));
     SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
       'notes_json': jsonEncode([
         {'text': 'A', 'createdAt': noon.toIso8601String()},
         {

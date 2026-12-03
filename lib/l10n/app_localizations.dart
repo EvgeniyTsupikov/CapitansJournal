@@ -55,6 +55,8 @@ class AppLocalizations {
       'version': 'Версия',
       'about_dialog_title': 'О приложении',
       'about_dialog_content': 'Приложение с открытым исходным кодом для ведения дневника и заметок.',
+      'welcome_title': 'Привет!',
+      'ok': 'ОК',
       'source_code': 'Исходный код на GitHub',
       'close': 'Закрыть',
       'language': 'Язык',
@@ -112,6 +114,8 @@ class AppLocalizations {
       'version': 'Version',
       'about_dialog_title': 'About',
       'about_dialog_content': 'Open-source app for keeping a diary and notes.',
+      'welcome_title': 'Hi!',
+      'ok': 'OK',
       'source_code': 'Source code on GitHub',
       'close': 'Close',
       'language': 'Language',
@@ -171,6 +175,8 @@ class AppLocalizations {
       'version': 'Версія',
       'about_dialog_title': 'Про додаток',
       'about_dialog_content': 'Застосунок з відкритим вихідним кодом для ведення щоденника та нотаток.',
+      'welcome_title': 'Привіт!',
+      'ok': 'ОК',
       'source_code': 'Вихідний код на GitHub',
       'close': 'Закрити',
       'language': 'Мова',
@@ -230,6 +236,8 @@ class AppLocalizations {
       'version': 'Version',
       'about_dialog_title': 'Über',
       'about_dialog_content': 'Open-Source-App zum Führen eines Tagebuchs und von Notizen.',
+      'welcome_title': 'Hallo!',
+      'ok': 'OK',
       'source_code': 'Quellcode auf GitHub',
       'close': 'Schließen',
       'language': 'Sprache',
@@ -292,6 +300,8 @@ class AppLocalizations {
   String get version => translate('version');
   String get aboutDialogTitle => translate('about_dialog_title');
   String get aboutDialogContent => translate('about_dialog_content');
+  String get welcomeTitle => translate('welcome_title');
+  String get ok => translate('ok');
   String get sourceCode => translate('source_code');
   String get close => translate('close');
   String get language => translate('language');

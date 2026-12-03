@@ -8,11 +8,8 @@ import 'package:flutter_test_logger/main.dart';
 import 'package:flutter_test_logger/pages/notes_page.dart';
 
 void main() {
-  setUp(() {
-    SharedPreferences.setMockInitialValues({});
-  });
-
   testWidgets('app starts on the notes screen', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
     await tester.pumpWidget(
       const MyApp(initialDark: false, initialLocale: Locale('ru')),
     );
@@ -20,5 +17,38 @@ void main() {
 
     expect(find.byType(NotesPage), findsOneWidget);
     expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('welcome dialog is shown on first launch only', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Привет!'), findsOneWidget);
+    expect(
+      find.text(
+        'Приложение с открытым исходным кодом для ведения дневника и заметок.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('ОК'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('welcome_shown'), isTrue);
+
+    // Second launch: no dialog.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Привет!'), findsNothing);
   });
 }

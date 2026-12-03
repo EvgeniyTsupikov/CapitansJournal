@@ -210,7 +210,33 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     // Восстанавливаем состояние редактирования после загрузки заметок
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _restoreEditingNoteState();
+      _showWelcomeOnFirstLaunch();
     });
+  }
+
+  static const String _welcomeShownKey = 'welcome_shown';
+
+  /// Приветствие при первом запуске: показывается один раз.
+  Future<void> _showWelcomeOnFirstLaunch() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_welcomeShownKey) ?? false) return;
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.welcomeTitle),
+        content: Text(l10n.aboutDialogContent),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.ok),
+          ),
+        ],
+      ),
+    );
+    await prefs.setBool(_welcomeShownKey, true);
   }
 
   @override
