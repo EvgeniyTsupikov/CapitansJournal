@@ -2,7 +2,7 @@ name: flutter_test_logger
 description: "Captain's Journal - A simple app for keeping a diary and notes."
 publish_to: 'none'
 
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.9.2
@@ -24,6 +24,8 @@ dependencies:
   drift: ^2.32.1
   drift_flutter: ^0.3.1
   uuid: ^4.5.1
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
 
 flutter_icons:
   android: true

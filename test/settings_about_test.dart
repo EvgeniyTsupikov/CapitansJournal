@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
+import 'package:flutter_test_logger/pages/settings_page.dart';
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    PackageInfo.setMockInitialValues(
+      appName: "Captain's Journal",
+      packageName: 'io.github.evgeniytsupikov.captainsjournal',
+      version: '1.2.3',
+      buildNumber: '7',
+      buildSignature: '',
+    );
+  });
+
+  testWidgets('About dialog shows description, version and links', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ru'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('ru'), Locale('en')],
+        home: SettingsPage(isDarkTheme: false, onThemeChanged: (_) {}),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Version from the build is shown in the settings list.
+    final aboutTile = find.text('Версия 1.2.3');
+    await tester.scrollUntilVisible(aboutTile, 200);
+    await tester.ensureVisible(aboutTile);
+    await tester.pumpAndSettle();
+    await tester.tap(aboutTile);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('открытым исходным кодом'), findsOneWidget);
+    expect(find.text('Версия 1.2.3'), findsNWidgets(2));
+    expect(find.text('Исходный код на GitHub'), findsOneWidget);
+    expect(find.text('Created by Evgeniy Tsupikov'), findsOneWidget);
+    expect(find.text('https://evgeniy-tsupikov.com/'), findsOneWidget);
+  });
+}

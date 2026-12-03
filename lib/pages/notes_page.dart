@@ -286,6 +286,32 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     await Clipboard.setData(ClipboardData(text: buf.toString()));
   }
 
+  void _showDayInfo(String key) {
+    final l10n = AppLocalizations.of(context)!;
+    final count = _groupByDate()[key]?.length ?? 0;
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_formatDate(key)),
+        content: Text('${l10n.notesCount}: $count'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.close),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _copyNote(Note note) async {
+    await Clipboard.setData(ClipboardData(text: note.text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.noteCopied)),
+    );
+  }
+
   void _editNote(Note note, {String? savedText}) {
     final l10n = AppLocalizations.of(context)!;
     final editController = TextEditingController(text: savedText ?? note.text);
@@ -912,7 +938,9 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
                         });
                       },
                       onCopy: () => _copyDay(key),
+                      onInfo: () => _showDayInfo(key),
                       onEditNote: _editNote,
+                      onCopyNote: _copyNote,
                       onDeleteNote: _deleteNote,
                       onChangeNoteDate: _changeNoteDate,
                       onChangeNoteTime: _changeNoteTime,
@@ -1111,7 +1139,9 @@ class _DaySection extends StatelessWidget {
   final bool animationsEnabled;
   final VoidCallback onToggle;
   final VoidCallback onCopy;
+  final VoidCallback onInfo;
   final Function(Note) onEditNote;
+  final Function(Note) onCopyNote;
   final Function(Note) onDeleteNote;
   final Function(Note) onChangeNoteDate;
   final Function(Note) onChangeNoteTime;
@@ -1125,7 +1155,9 @@ class _DaySection extends StatelessWidget {
     required this.animationsEnabled,
     required this.onToggle,
     required this.onCopy,
+    required this.onInfo,
     required this.onEditNote,
+    required this.onCopyNote,
     required this.onDeleteNote,
     required this.onChangeNoteDate,
     required this.onChangeNoteTime,
@@ -1158,6 +1190,11 @@ class _DaySection extends StatelessWidget {
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                 ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.info_outline, size: 18),
+                onPressed: onInfo,
+                tooltip: l10n.dayInfo,
               ),
               IconButton(
                 icon: const Icon(Icons.copy, size: 18),
@@ -1195,6 +1232,14 @@ class _DaySection extends StatelessWidget {
                                   onTap: () {
                                     Navigator.pop(context);
                                     onEditNote(note);
+                                  },
+                                ),
+                                ListTile(
+                                  leading: const Icon(Icons.copy),
+                                  title: Text(l10n.copy),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    onCopyNote(note);
                                   },
                                 ),
                                 ListTile(
@@ -1274,6 +1319,14 @@ class _DaySection extends StatelessWidget {
                                     onTap: () {
                                       Navigator.pop(context);
                                       onEditNote(note);
+                                    },
+                                  ),
+                                  ListTile(
+                                    leading: const Icon(Icons.copy),
+                                    title: Text(l10n.copy),
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                      onCopyNote(note);
                                     },
                                   ),
                                   ListTile(
