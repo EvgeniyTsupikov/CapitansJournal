@@ -2,7 +2,15 @@
 
 Приватный дневник и заметки для Android на Flutter. Записи группируются по дням, есть календарный вид, корзина с восстановлением и журнал действий. Всё хранится на устройстве: без аккаунтов, без облака, без трекеров.
 
-> **Статус:** ранняя версия (1.0.0), проект активно развивается. Планы и дорожная карта: [см. ниже](#дорожная-карта).
+> **Статус:** версия 1.2.0, проект активно развивается. Планы: [дорожная карта](#дорожная-карта).
+
+## Установка на телефон
+
+1. Откройте [GitHub Releases](https://github.com/EvgeniyTsupikov/CapitansJournal/releases) на телефоне и скачайте `captains-journal-X.Y.Z.apk` из последнего релиза.
+2. Откройте файл и разрешите установку из этого источника, если Android спросит.
+3. Новые версии ставятся поверх старой, записи сохраняются.
+
+Релизы с пометкой **Pre-release** — бета-версии. Они ставятся отдельным приложением «Captain's Journal β» со своими данными и не трогают основной дневник. Подробнее в разделе [Релизы](#релизы).
 
 ## Возможности
 
@@ -10,12 +18,18 @@
 - Быстрое добавление записи, время сохраняется автоматически
 - Редактирование текста, отдельное изменение даты и времени
 - Группировка по дням, сворачивание дня, «липкий» заголовок даты
-- Копирование всех записей дня в буфер обмена
+- Копирование всех записей дня или одной записи (долгое нажатие → «Копировать»)
+- Кнопка ⓘ у дня: количество записей за день
 - Черновик в поле ввода сохраняется при выходе из приложения
 
 ### Календарь
 - Табличный вид: дата и записи за день (с временем)
 - Переключение между месяцами
+- Колонка «Локация» из команды `#location: Страна, Город` в записях; значения выбираются из заранее заданного списка (меню → команды)
+
+### Квесты
+- Задачи, разложенные по папкам
+- Приоритет, заметки и чек-лист у каждого квеста
 
 ### Корзина
 - Удалённые записи попадают в корзину, а не стираются сразу
@@ -29,8 +43,11 @@
 
 ### Настройки
 - Светлая и тёмная тема
-- Русский и английский язык
+- Язык: русский, английский, украинский, немецкий
+- Порядок вкладок, их видимость и вкладка по умолчанию
+- Включение и отключение анимаций
 - Статистика: количество записей и дней с записями
+- «О приложении»: версия, ссылка на исходный код, автор
 
 ## Приватность
 
@@ -61,7 +78,8 @@
 ## Установка и запуск
 
 ### Требования
-- Flutter SDK 3.9.2 или выше
+- Flutter (канал stable) с Dart 3.9.2 или новее
+- Android SDK: проще всего поставить через Android Studio
 - Android Studio или VS Code с расширением Flutter
 
 ### Запуск
@@ -120,29 +138,42 @@ Workflow `.github/workflows/release.yml` проверит версию: с `main
 ```
 lib/
 ├── main.dart                  # Точка входа
+├── data/
+│   └── journal_database.dart  # Будущее SQLite-хранилище (Drift), экраны пока не используют
 ├── l10n/
-│   └── app_localizations.dart # Локализация (RU/EN)
+│   └── app_localizations.dart # Локализация (RU/EN/UK/DE)
 ├── models/
 │   ├── note.dart              # Запись
+│   ├── deleted_note.dart      # Запись в корзине
 │   ├── action_log.dart        # Журнал действий
-│   └── deleted_note.dart      # Удалённая запись
+│   ├── command.dart           # Команды вроде #location
+│   ├── quest.dart, quest_folder.dart, quest_checklist_item.dart
+│   └── template.dart
 ├── pages/
-│   ├── notes_page.dart        # Главная: записи по дням
+│   ├── notes_page.dart        # Главная: вкладки, записи по дням
 │   ├── calendar_view_page.dart
-│   ├── logs_page.dart
-│   ├── trash_page.dart
-│   └── settings_page.dart
+│   ├── quests_page.dart, quest_folder_page.dart, quest_edit_page.dart
+│   ├── commands_page.dart     # Настройка команд
+│   ├── logs_page.dart         # Журнал действий
+│   ├── trash_page.dart        # Корзина
+│   ├── settings_page.dart
+│   └── templates_page.dart
 └── widgets/
     ├── note_input.dart
     ├── note_item.dart
-    ├── note_list.dart
     └── day_section.dart
+
+test/                          # Тесты (flutter test)
+tool/release_notes.sh          # Заметки к релизу из CHANGELOG.md
+.github/workflows/             # CI и публикация релизов
 ```
 
 ## Технические детали
 
-- Данные хранятся локально через `shared_preferences` (JSON): записи, корзина, журнал, черновик, тема, язык. Это временное решение, планируется переход на новое хранилище.
-- Зависимости: `flutter`, `flutter_localizations`, `intl`, `shared_preferences`, `cupertino_icons`.
+- Данные хранятся локально через `shared_preferences` в виде JSON-строк: записи, корзина, журнал, черновик, квесты, команды, настройки. Это временное решение: записи переедут в SQLite (`lib/data/journal_database.dart`, Drift).
+- Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`.
+- Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`.
+- Проверки: на каждый PR CI запускает `flutter analyze`, `flutter test` и сборку APK.
 
 ### Формат данных (текущий)
 
@@ -165,9 +196,17 @@ lib/
 
 ## Разработка
 
+### Проверки перед PR
+
+```bash
+flutter analyze
+flutter test
+```
+
 ### Добавить язык
-1. Откройте `lib/l10n/app_localizations.dart` и добавьте ключи в `_localizedValues`
+1. Откройте `lib/l10n/app_localizations.dart` и добавьте переводы всех ключей в `_localizedValues`
 2. Добавьте локаль в `supportedLocales` в `main.dart`
+3. Добавьте язык в выбор языка в `settings_page.dart`
 
 ### Добавить тип действия
 1. Добавьте тип в `ActionLog.actionName` и `ActionLog.actionNameEn`
@@ -176,12 +215,12 @@ lib/
 
 ## Участие в разработке
 
-Идеи, баги и pull request'ы приветствуются. Откройте issue, чтобы обсудить изменение перед большим PR.
+Идеи, баги и pull request'ы приветствуются. Откройте issue, чтобы обсудить изменение перед большим PR. PR с новыми функциями направляйте в ветку `beta`, а изменения кратко описывайте в разделе `[Unreleased]` файла [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Лицензия
 
-Лицензия: MIT (см. файл `LICENSE`).
+Лицензия: MIT. Файла `LICENSE` в репозитории пока нет.
 
 ## Автор
 
-[Evgeniy Tsupikov](https://github.com/EvgeniyTsupikov)
+Evgeniy Tsupikov — [evgeniy-tsupikov.com](https://evgeniy-tsupikov.com/), [GitHub](https://github.com/EvgeniyTsupikov)
