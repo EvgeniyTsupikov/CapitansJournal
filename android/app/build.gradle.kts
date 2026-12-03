@@ -14,6 +14,10 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// Beta builds (CJ_BETA=true, set by CI for the beta branch and -beta versions)
+// install as a separate app with its own data next to the stable one.
+val isBeta = System.getenv("CJ_BETA") == "true"
+
 android {
     namespace = "com.example.flutter_test_logger"
     compileSdk = flutter.compileSdkVersion
@@ -33,6 +37,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        if (isBeta) {
+            applicationIdSuffix = ".beta"
+        }
+        manifestPlaceholders["appLabel"] =
+            if (isBeta) "Captain’s Journal β" else "Captain’s Journal"
     }
 
     signingConfigs {
