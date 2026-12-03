@@ -36,6 +36,8 @@ class AppLocalizations {
       'note_copied': 'Запись скопирована',
       'day_info': 'Информация о дне',
       'notes_count': 'Записей',
+      'export_menu': 'Экспорт и резервная копия',
+      'export_menu_subtitle': 'Obsidian, ZIP-архив со всеми данными',
       'export_markdown': 'Экспорт в Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: файл на каждый день и полная резервная копия',
       'export_no_notes': 'Нет записей для экспорта',
@@ -101,6 +103,8 @@ class AppLocalizations {
       'note_copied': 'Note copied',
       'day_info': 'Day info',
       'notes_count': 'Notes',
+      'export_menu': 'Export and backup',
+      'export_menu_subtitle': 'Obsidian, ZIP archive with all data',
       'export_markdown': 'Export to Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: one file per day plus a full backup',
       'export_no_notes': 'No notes to export',
@@ -168,6 +172,8 @@ class AppLocalizations {
       'note_copied': 'Запис скопійовано',
       'day_info': 'Інформація про день',
       'notes_count': 'Записів',
+      'export_menu': 'Експорт і резервна копія',
+      'export_menu_subtitle': 'Obsidian, ZIP-архів з усіма даними',
       'export_markdown': 'Експорт у Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: файл на кожен день і повна резервна копія',
       'export_no_notes': 'Немає записів для експорту',
@@ -235,6 +241,8 @@ class AppLocalizations {
       'note_copied': 'Eintrag kopiert',
       'day_info': 'Tagesinfo',
       'notes_count': 'Einträge',
+      'export_menu': 'Export und Sicherung',
+      'export_menu_subtitle': 'Obsidian, ZIP-Archiv mit allen Daten',
       'export_markdown': 'Export nach Markdown (Obsidian)',
       'export_markdown_subtitle': 'ZIP: eine Datei pro Tag plus vollständige Sicherung',
       'export_no_notes': 'Keine Einträge zum Exportieren',
@@ -307,6 +315,8 @@ class AppLocalizations {
   String get noteCopied => translate('note_copied');
   String get dayInfo => translate('day_info');
   String get notesCount => translate('notes_count');
+  String get exportMenu => translate('export_menu');
+  String get exportMenuSubtitle => translate('export_menu_subtitle');
   String get exportMarkdown => translate('export_markdown');
   String get exportMarkdownSubtitle => translate('export_markdown_subtitle');
   String get exportNoNotes => translate('export_no_notes');
