@@ -1,10 +1,10 @@
 name: CI
 
-# Проверка каждого PR и коммита в main: зависимости, анализ, тесты, сборка APK.
+# Проверка каждого PR и коммита в main/beta: зависимости, анализ, тесты, сборка APK.
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, beta]
 
 jobs:
   build:
@@ -27,4 +27,8 @@ jobs:
       - run: flutter analyze --no-fatal-warnings --no-fatal-infos
       - run: flutter test
       # Без секретов сборка подписывается debug-ключом — это только проверка, что APK собирается.
-      - run: flutter build apk --release
+      # PR в beta и коммиты в beta собираются как бета-приложение.
+      - name: Собрать APK
+        env:
+          CJ_BETA: ${{ github.base_ref == 'beta' || github.ref_name == 'beta' }}
+        run: flutter build apk --release

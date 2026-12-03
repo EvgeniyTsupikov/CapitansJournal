@@ -81,11 +81,29 @@ flutter build apk --release
 
 История версий ведётся в [`CHANGELOG.md`](CHANGELOG.md) в формате [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/). Готовые APK лежат в [GitHub Releases](https://github.com/EvgeniyTsupikov/CapitansJournal/releases).
 
-Как выпустить версию `X.Y.Z`:
+### Ветки
+
+- **`main`** — стабильная версия. Отсюда выпускаются обычные релизы `X.Y.Z`.
+- **`beta`** — тестовая версия. Новые функции сначала вливаются сюда и выходят как pre-release `X.Y.Z-beta.N`.
+
+```
+фича → PR в beta → бета-релиз → проверка на телефоне → PR beta → main → стабильный релиз
+```
+
+Бета-сборка ставится **отдельным приложением** «Captain's Journal β» (`io.github.evgeniytsupikov.captainsjournal.beta`) со своими данными, рядом со стабильной. Если бета что-то сломает, основной дневник не пострадает. Отдельное приложение включается переменной окружения `CJ_BETA=true` при сборке. CI сам задаёт её для ветки `beta` и для версий с суффиксом.
+
+### Бета-релиз `X.Y.Z-beta.N`
+
+1. В ветке `beta` поднять `version: X.Y.Z-beta.N+B` в `pubspec.yaml` (`B` — номер сборки, всегда растёт).
+2. Actions → Release → **Run workflow** → ветка `beta` → **Run workflow**.
+
+Раздел в `CHANGELOG.md` для беты не обязателен: если раздела `## [X.Y.Z-beta.N]` нет, в заметки попадает `## [Unreleased]`.
+
+### Стабильный релиз `X.Y.Z`
 
 1. Перенести пункты из `## [Unreleased]` в новый раздел `## [X.Y.Z] - ГГГГ-ММ-ДД` в `CHANGELOG.md` и обновить ссылки сравнения внизу файла.
-2. Поднять `version: X.Y.Z+N` в `pubspec.yaml` (`N` — номер сборки, всегда растёт).
-3. Влить изменения в `main` и запустить релиз одним из способов:
+2. Поднять `version: X.Y.Z+B` в `pubspec.yaml` (без суффикса).
+3. Влить изменения в `main` (обычно PR `beta` → `main`) и запустить релиз одним из способов:
    - **Кнопкой (в том числе с телефона):** Actions → Release → **Run workflow** → ветка `main` → **Run workflow**. Тег `vX.Y.Z` создастся сам из версии в `pubspec.yaml`.
    - **Тегом из терминала:**
      ```bash
@@ -93,7 +111,7 @@ flutter build apk --release
      git push origin vX.Y.Z
      ```
 
-Workflow `.github/workflows/release.yml` проверит, что тег совпадает с версией в `pubspec.yaml` (при запуске кнопкой — что такого тега ещё нет), прогонит тесты, соберёт APK и создаст релиз с заметками из `CHANGELOG.md`. Тег с суффиксом (например `v1.1.0-beta.1`) публикуется как pre-release.
+Workflow `.github/workflows/release.yml` проверит версию: с `main` — только `X.Y.Z`, с `beta` — только `X.Y.Z-beta.N`, тег должен совпадать с `pubspec.yaml` и ещё не существовать. Затем он прогонит тесты, соберёт APK и создаст релиз с заметками из `CHANGELOG.md`. Повторное нажатие кнопки не запускает параллельную сборку.
 
 Заметки к версии локально можно посмотреть так: `tool/release_notes.sh X.Y.Z`.
 

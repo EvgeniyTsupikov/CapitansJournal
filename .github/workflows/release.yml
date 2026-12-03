@@ -2,9 +2,14 @@ name: Release
 
 # Публикует релиз в GitHub Releases. Два способа запуска:
 #  1) пуш тега вида vX.Y.Z — тег должен совпадать с version в pubspec.yaml;
-#  2) кнопка "Run workflow" (Actions → Release) на ветке main — тег vX.Y.Z
-#     создаётся из version в pubspec.yaml; удобно с телефона.
-# В CHANGELOG.md должен быть раздел "## [X.Y.Z]".
+#  2) кнопка "Run workflow" (Actions → Release) — тег создаётся из version
+#     в pubspec.yaml; удобно с телефона:
+#       - ветка main → стабильный релиз, версия строго X.Y.Z;
+#       - ветка beta → pre-release, версия строго X.Y.Z-beta.N.
+# Версия с суффиксом (-beta.N) собирается как отдельное приложение
+# «Captain's Journal β» (applicationId …captainsjournal.beta) со своими данными.
+# Для стабильной версии в CHANGELOG.md нужен раздел "## [X.Y.Z]"; для беты он
+# необязателен — тогда в заметки идёт раздел [Unreleased].
 on:
   push:
     tags:
@@ -13,6 +18,12 @@ on:
 
 permissions:
   contents: write
+
+# Повторное нажатие кнопки не запускает вторую сборку параллельно: она ждёт
+# первую и затем останавливается на проверке «тег уже существует».
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -27,11 +38,22 @@ jobs:
         run: |
           pubspec_version="$(sed -n 's/^version:[[:space:]]*\([^+[:space:]]*\).*/\1/p' pubspec.yaml)"
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            if [ "$GITHUB_REF_NAME" != "main" ]; then
-              echo "::error::Ручной релиз запускается только с ветки main (сейчас: $GITHUB_REF_NAME)"
-              exit 1
-            fi
             version="$pubspec_version"
+            case "$GITHUB_REF_NAME" in
+              main)
+                if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                  echo "::error::С main выпускается только стабильная версия X.Y.Z (в pubspec.yaml: $version)"
+                  exit 1
+                fi ;;
+              beta)
+                if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]]; then
+                  echo "::error::С beta выпускается только версия X.Y.Z-beta.N (в pubspec.yaml: $version)"
+                  exit 1
+                fi ;;
+              *)
+                echo "::error::Ручной релиз запускается только с веток main или beta (сейчас: $GITHUB_REF_NAME)"
+                exit 1 ;;
+            esac
             tag="v$version"
             if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
               echo "::error::Тег $tag уже существует. Поднимите version в pubspec.yaml"
@@ -46,9 +68,21 @@ jobs:
             fi
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          tool/release_notes.sh "$version" > "$RUNNER_TEMP/notes.md"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          case "$version" in *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;; *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;; esac
+          case "$version" in
+            *-*)
+              echo "prerelease=true" >> "$GITHUB_OUTPUT"
+              {
+                echo "Бета-версия: ставится отдельным приложением «Captain's Journal β» со своими данными, стабильная версия не затрагивается."
+                echo
+                tool/release_notes.sh "$version" 2>/dev/null \
+                  || tool/release_notes.sh Unreleased 2>/dev/null \
+                  || echo "Изменения ещё не описаны в CHANGELOG.md."
+              } > "$RUNNER_TEMP/notes.md" ;;
+            *)
+              echo "prerelease=false" >> "$GITHUB_OUTPUT"
+              tool/release_notes.sh "$version" > "$RUNNER_TEMP/notes.md" ;;
+          esac
 
       - uses: actions/setup-java@v4
         with:
@@ -94,7 +128,11 @@ jobs:
 
       - run: flutter pub get
       - run: flutter test
-      - run: flutter build apk --release
+      - name: Собрать APK
+        env:
+          # Бета — отдельное приложение (см. android/app/build.gradle.kts).
+          CJ_BETA: ${{ steps.meta.outputs.prerelease }}
+        run: flutter build apk --release
 
       - name: Переименовать APK
         run: |
