@@ -4,6 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
+import 'dart:io';
+import 'package:home_widget/home_widget.dart';
+import 'export_page.dart';
 import '../models/note.dart';
 import '../l10n/app_localizations.dart';
 
@@ -37,6 +40,8 @@ class _SettingsPageState extends State<SettingsPage> {
   int _totalDays = 0;
   bool _animationsEnabled = true;
   static const String _animationsEnabledKey = 'animations_enabled';
+  bool _keyboardOnLaunch = false;
+  static const String _keyboardOnLaunchKey = 'keyboard_on_launch';
 
   @override
   void initState() {
@@ -44,6 +49,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _isDarkTheme = widget.isDarkTheme;
     _loadStatistics();
     _loadAnimationsSetting();
+    _loadKeyboardOnLaunch();
     _loadAppVersion();
   }
 
@@ -127,6 +133,39 @@ class _SettingsPageState extends State<SettingsPage> {
     setState(() {
       _animationsEnabled = prefs.getBool(_animationsEnabledKey) ?? true;
     });
+  }
+
+  /// Класс виджета в Android-коде (пакет — namespace, а не applicationId).
+  static const String _widgetProvider =
+      'com.example.flutter_test_logger.NoteInputWidgetProvider';
+
+  /// Системное окно «Добавить виджет?» (Android 8+, если лаунчер умеет);
+  /// иначе — подсказка, как добавить виджет вручную.
+  Future<void> _addHomeWidget(AppLocalizations l10n) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final supported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
+      if (supported) {
+        await HomeWidget.requestPinWidget(qualifiedAndroidName: _widgetProvider);
+        return;
+      }
+    } catch (_) {
+      // Падаем на ручную инструкцию ниже.
+    }
+    messenger.showSnackBar(SnackBar(content: Text(l10n.addWidgetManual)));
+  }
+
+  Future<void> _loadKeyboardOnLaunch() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _keyboardOnLaunch = prefs.getBool(_keyboardOnLaunchKey) ?? false;
+    });
+  }
+
+  Future<void> _saveKeyboardOnLaunch(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keyboardOnLaunchKey, value);
   }
 
   Future<void> _saveAnimationsSetting(bool value) async {
@@ -245,6 +284,30 @@ class _SettingsPageState extends State<SettingsPage> {
               );
             },
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text(
+              l10n.onLaunch,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+          ),
+          SwitchListTile(
+            title: Text(l10n.keyboardOnLaunch),
+            subtitle: Text(l10n.keyboardOnLaunchSubtitle),
+            value: _keyboardOnLaunch,
+            onChanged: (value) {
+              setState(() => _keyboardOnLaunch = value);
+              _saveKeyboardOnLaunch(value);
+            },
+            secondary: const Icon(Icons.keyboard),
+          ),
+          if (Platform.isAndroid)
+            ListTile(
+              leading: const Icon(Icons.widgets_outlined),
+              title: Text(l10n.addWidget),
+              subtitle: Text(l10n.addWidgetSubtitle),
+              onTap: () => _addHomeWidget(l10n),
+            ),
 
           const Divider(),
 
@@ -330,6 +393,16 @@ class _SettingsPageState extends State<SettingsPage> {
                 fontWeight: FontWeight.w600,
                 color: Colors.grey,
               ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.import_export),
+            title: Text(l10n.exportMenu),
+            subtitle: Text(l10n.exportMenuSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ExportPage()),
             ),
           ),
           ListTile(

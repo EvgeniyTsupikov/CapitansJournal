@@ -36,6 +36,13 @@ class AppLocalizations {
       'note_copied': 'Запись скопирована',
       'day_info': 'Информация о дне',
       'notes_count': 'Записей',
+      'export_menu': 'Экспорт и резервная копия',
+      'export_menu_subtitle': 'Obsidian, ZIP-архив со всеми данными',
+      'export_markdown': 'Экспорт в Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: файл на каждый день и полная резервная копия',
+      'export_no_notes': 'Нет записей для экспорта',
+      'export_failed': 'Не удалось выполнить экспорт',
+      'export_notes_heading': 'Записи',
       
       // Settings Page
       'settings': 'Настройки',
@@ -50,6 +57,9 @@ class AppLocalizations {
       'version': 'Версия',
       'about_dialog_title': 'О приложении',
       'about_dialog_content': 'Приложение с открытым исходным кодом для ведения дневника и заметок.',
+      'welcome_title': 'Привет!',
+      'welcome_theme_hint': 'Тему можно выбрать сейчас или позже в настройках.',
+      'ok': 'ОК',
       'source_code': 'Исходный код на GitHub',
       'close': 'Закрыть',
       'language': 'Язык',
@@ -65,6 +75,12 @@ class AppLocalizations {
       'animations': 'Анимации',
       'animations_subtitle': 'Включить или выключить анимации в приложении',
       'enable_animations': 'Включить анимации',
+      'on_launch': 'При запуске',
+      'keyboard_on_launch': 'Открывать клавиатуру',
+      'add_widget': 'Добавить виджет на главный экран',
+      'add_widget_subtitle': 'Поле «Введите заметку…»: нажатие открывает приложение сразу с клавиатурой',
+      'add_widget_manual': 'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal',
+      'keyboard_on_launch_subtitle': 'Сразу ставить курсор в поле новой записи, чтобы можно было писать',
     },
     'en': {
       // Notes Page
@@ -88,6 +104,13 @@ class AppLocalizations {
       'note_copied': 'Note copied',
       'day_info': 'Day info',
       'notes_count': 'Notes',
+      'export_menu': 'Export and backup',
+      'export_menu_subtitle': 'Obsidian, ZIP archive with all data',
+      'export_markdown': 'Export to Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: one file per day plus a full backup',
+      'export_no_notes': 'No notes to export',
+      'export_failed': 'Export failed',
+      'export_notes_heading': 'Notes',
       
       // Settings Page
       'settings': 'Settings',
@@ -102,6 +125,9 @@ class AppLocalizations {
       'version': 'Version',
       'about_dialog_title': 'About',
       'about_dialog_content': 'Open-source app for keeping a diary and notes.',
+      'welcome_title': 'Hi!',
+      'welcome_theme_hint': 'You can choose the theme now or later in Settings.',
+      'ok': 'OK',
       'source_code': 'Source code on GitHub',
       'close': 'Close',
       'language': 'Language',
@@ -119,6 +145,12 @@ class AppLocalizations {
       'animations': 'Animations',
       'animations_subtitle': 'Enable or disable animations in the app',
       'enable_animations': 'Enable Animations',
+      'on_launch': 'On launch',
+      'keyboard_on_launch': 'Open keyboard',
+      'add_widget': 'Add widget to home screen',
+      'add_widget_subtitle': 'A “Enter a note…” field: a tap opens the app ready to type',
+      'add_widget_manual': 'Add the widget manually: long-press the home screen → Widgets → Captain’s Journal',
+      'keyboard_on_launch_subtitle': 'Put the cursor in the new note field right away so you can start typing',
     },
     'uk': {
       // Notes Page
@@ -142,6 +174,13 @@ class AppLocalizations {
       'note_copied': 'Запис скопійовано',
       'day_info': 'Інформація про день',
       'notes_count': 'Записів',
+      'export_menu': 'Експорт і резервна копія',
+      'export_menu_subtitle': 'Obsidian, ZIP-архів з усіма даними',
+      'export_markdown': 'Експорт у Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: файл на кожен день і повна резервна копія',
+      'export_no_notes': 'Немає записів для експорту',
+      'export_failed': 'Не вдалося виконати експорт',
+      'export_notes_heading': 'Записи',
       
       // Settings Page
       'settings': 'Налаштування',
@@ -156,6 +195,9 @@ class AppLocalizations {
       'version': 'Версія',
       'about_dialog_title': 'Про додаток',
       'about_dialog_content': 'Застосунок з відкритим вихідним кодом для ведення щоденника та нотаток.',
+      'welcome_title': 'Привіт!',
+      'welcome_theme_hint': 'Тему можна вибрати зараз або пізніше в налаштуваннях.',
+      'ok': 'ОК',
       'source_code': 'Вихідний код на GitHub',
       'close': 'Закрити',
       'language': 'Мова',
@@ -173,6 +215,12 @@ class AppLocalizations {
       'animations': 'Анімації',
       'animations_subtitle': 'Увімкнути або вимкнути анімації в додатку',
       'enable_animations': 'Увімкнути анімації',
+      'on_launch': 'Під час запуску',
+      'keyboard_on_launch': 'Відкривати клавіатуру',
+      'add_widget': 'Додати віджет на головний екран',
+      'add_widget_subtitle': 'Поле «Введіть нотатку…»: натискання відкриває застосунок одразу з клавіатурою',
+      'add_widget_manual': 'Додайте віджет вручну: довге натискання на головному екрані → Віджети → Captain’s Journal',
+      'keyboard_on_launch_subtitle': 'Одразу ставити курсор у поле нового запису, щоб можна було писати',
     },
     'de': {
       // Notes Page
@@ -196,6 +244,13 @@ class AppLocalizations {
       'note_copied': 'Eintrag kopiert',
       'day_info': 'Tagesinfo',
       'notes_count': 'Einträge',
+      'export_menu': 'Export und Sicherung',
+      'export_menu_subtitle': 'Obsidian, ZIP-Archiv mit allen Daten',
+      'export_markdown': 'Export nach Markdown (Obsidian)',
+      'export_markdown_subtitle': 'ZIP: eine Datei pro Tag plus vollständige Sicherung',
+      'export_no_notes': 'Keine Einträge zum Exportieren',
+      'export_failed': 'Export fehlgeschlagen',
+      'export_notes_heading': 'Einträge',
       
       // Settings Page
       'settings': 'Einstellungen',
@@ -210,6 +265,9 @@ class AppLocalizations {
       'version': 'Version',
       'about_dialog_title': 'Über',
       'about_dialog_content': 'Open-Source-App zum Führen eines Tagebuchs und von Notizen.',
+      'welcome_title': 'Hallo!',
+      'welcome_theme_hint': 'Das Design kannst du jetzt oder später in den Einstellungen wählen.',
+      'ok': 'OK',
       'source_code': 'Quellcode auf GitHub',
       'close': 'Schließen',
       'language': 'Sprache',
@@ -227,6 +285,12 @@ class AppLocalizations {
       'animations': 'Animationen',
       'animations_subtitle': 'Animationen in der App aktivieren oder deaktivieren',
       'enable_animations': 'Animationen aktivieren',
+      'on_launch': 'Beim Start',
+      'keyboard_on_launch': 'Tastatur öffnen',
+      'add_widget': 'Widget zum Startbildschirm hinzufügen',
+      'add_widget_subtitle': 'Feld „Notiz eingeben…“: Antippen öffnet die App direkt mit Tastatur',
+      'add_widget_manual': 'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal',
+      'keyboard_on_launch_subtitle': 'Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben',
     },
   };
 
@@ -255,6 +319,13 @@ class AppLocalizations {
   String get noteCopied => translate('note_copied');
   String get dayInfo => translate('day_info');
   String get notesCount => translate('notes_count');
+  String get exportMenu => translate('export_menu');
+  String get exportMenuSubtitle => translate('export_menu_subtitle');
+  String get exportMarkdown => translate('export_markdown');
+  String get exportMarkdownSubtitle => translate('export_markdown_subtitle');
+  String get exportNoNotes => translate('export_no_notes');
+  String get exportFailed => translate('export_failed');
+  String get exportNotesHeading => translate('export_notes_heading');
   String get settings => translate('settings');
   String get appearance => translate('appearance');
   String get darkTheme => translate('dark_theme');
@@ -267,6 +338,9 @@ class AppLocalizations {
   String get version => translate('version');
   String get aboutDialogTitle => translate('about_dialog_title');
   String get aboutDialogContent => translate('about_dialog_content');
+  String get welcomeTitle => translate('welcome_title');
+  String get welcomeThemeHint => translate('welcome_theme_hint');
+  String get ok => translate('ok');
   String get sourceCode => translate('source_code');
   String get close => translate('close');
   String get language => translate('language');
@@ -284,6 +358,13 @@ class AppLocalizations {
   String get animations => translate('animations');
   String get animationsSubtitle => translate('animations_subtitle');
   String get enableAnimations => translate('enable_animations');
+  String get onLaunch => translate('on_launch');
+  String get keyboardOnLaunch => translate('keyboard_on_launch');
+  String get addWidget => translate('add_widget');
+  String get addWidgetSubtitle => translate('add_widget_subtitle');
+  String get addWidgetManual => translate('add_widget_manual');
+  String get keyboardOnLaunchSubtitle =>
+      translate('keyboard_on_launch_subtitle');
 }
 
 class _AppLocalizationsDelegate

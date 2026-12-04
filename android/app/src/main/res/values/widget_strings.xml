@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_hint">Введите заметку…</string>
+    <string name="widget_send">Новая запись</string>
+    <string name="widget_description">Быстрая запись: открывает приложение сразу с клавиатурой</string>
+</resources>

@@ -1,7 +1,10 @@
 // lib/pages/notes_page.dart
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/note.dart';
@@ -93,6 +96,18 @@ class CapitalizeNewLineFormatter extends TextInputFormatter {
 const double _headerHeight = 56;
 
 class NotesPage extends StatefulWidget {
+  /// Задержки повторного показа клавиатуры после запуска.
+  static const List<Duration> keyboardRetryDelays = [
+    Duration(milliseconds: 150),
+    Duration(milliseconds: 400),
+    Duration(milliseconds: 800),
+    Duration(milliseconds: 1500),
+  ];
+
+  /// Ссылка, которую открывает виджет «поле ввода» на главном экране.
+  static bool isNewNoteUri(Uri? uri) =>
+      uri != null && uri.scheme == 'captainsjournal' && uri.host == 'new-note';
+
   final void Function(bool isDark)? onThemeChanged;
   final void Function(Locale locale)? onLanguageChanged;
   final Locale? currentLocale;
@@ -210,11 +225,130 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     // Восстанавливаем состояние редактирования после загрузки заметок
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _restoreEditingNoteState();
+      _onLaunch();
     });
+  }
+
+  static const String _welcomeShownKey = 'welcome_shown';
+  static const String keyboardOnLaunchKey = 'keyboard_on_launch';
+
+  /// Поле ввода новой записи — для открытия клавиатуры при запуске.
+  final FocusNode _inputFocus = FocusNode();
+  bool _pendingLaunchFocus = false;
+
+  StreamSubscription<Uri?>? _widgetClicks;
+
+  Future<void> _onLaunch() async {
+    await _showWelcomeOnFirstLaunch();
+    final prefs = await SharedPreferences.getInstance();
+    var openInput = prefs.getBool(keyboardOnLaunchKey) ?? false;
+    if (Platform.isAndroid) {
+      try {
+        // Запуск с виджета — сразу к вводу, независимо от настройки.
+        if (NotesPage.isNewNoteUri(await HomeWidget.initiallyLaunchedFromHomeWidget())) {
+          openInput = true;
+        }
+        // Нажатие на виджет, когда приложение уже запущено.
+        _widgetClicks = HomeWidget.widgetClicked.listen((uri) {
+          if (NotesPage.isNewNoteUri(uri)) _openNewNoteInput();
+        });
+      } catch (_) {
+        // Нет плагина (например, в тестах) — виджет просто не используется.
+      }
+    }
+    if (!mounted || !openInput) return;
+    _openNewNoteInput();
+  }
+
+  /// Переходит на вкладку «Заметки» и ставит курсор в поле новой записи.
+  void _openNewNoteInput() {
+    if (!mounted) return;
+    final notesIndex = _getVisibleTabs().indexOf('notes');
+    final controller = _tabController;
+    if (notesIndex >= 0 && controller != null && controller.index != notesIndex) {
+      controller.index = notesIndex;
+    }
+    if (_inputFocus.hasFocus) {
+      // Поле уже в фокусе, но клавиатура могла быть скрыта.
+      _showKeyboardWithRetries();
+      return;
+    }
+    _pendingLaunchFocus = true;
+    _focusInputIfPending();
+    if (_pendingLaunchFocus) setState(() {});
+  }
+
+  /// Поле ввода может появиться позже (вкладки строятся асинхронно),
+  /// поэтому фокус ставится, как только оно оказалось на экране.
+  void _focusInputIfPending() {
+    if (!_pendingLaunchFocus || !mounted) return;
+    if (_inputFocus.context != null) {
+      _pendingLaunchFocus = false;
+      _inputFocus.requestFocus();
+      _showKeyboardWithRetries();
+    }
+  }
+
+  /// При запуске Android игнорирует запрос клавиатуры, пока окно приложения
+  /// не получило фокус: курсор уже стоит, а клавиатуры нет. Поэтому просьбу
+  /// показать клавиатуру повторяем несколько раз в первые полторы секунды —
+  /// если она уже открыта, повтор ничего не меняет.
+  void _showKeyboardWithRetries() {
+    for (final delay in NotesPage.keyboardRetryDelays) {
+      Future<void>.delayed(delay, () {
+        if (!mounted || !_inputFocus.hasFocus) return;
+        SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+      });
+    }
+  }
+
+  /// Приветствие при первом запуске: показывается один раз.
+  Future<void> _showWelcomeOnFirstLaunch() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_welcomeShownKey) ?? false) return;
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.welcomeTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.aboutDialogContent),
+            const SizedBox(height: 16),
+            Text(l10n.welcomeThemeHint),
+            // Тема меняется сразу; диалог перестраивается вместе с приложением.
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.darkTheme),
+              secondary: Icon(
+                Theme.of(context).brightness == Brightness.dark
+                    ? Icons.dark_mode
+                    : Icons.light_mode,
+              ),
+              value: Theme.of(context).brightness == Brightness.dark,
+              onChanged: (value) => widget.onThemeChanged?.call(value),
+            ),
+          ],
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.ok),
+          ),
+        ],
+      ),
+    );
+    await prefs.setBool(_welcomeShownKey, true);
   }
 
   @override
   void dispose() {
+    _widgetClicks?.cancel();
+    _inputFocus.dispose();
     _controller.removeListener(_saveDraftText);
     _scroll.removeListener(_saveNotesScrollPosition);
     _calendarScroll.removeListener(_saveCalendarScrollPosition);
@@ -905,6 +1039,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: NoteInput(
+                focusNode: _inputFocus,
                 controller: _controller,
                 onSend: () => _addNote(),
                 onSendWithDateTime: (dateTime) {
@@ -972,6 +1107,9 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
+    if (_pendingLaunchFocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusInputIfPending());
+    }
     final l10n = AppLocalizations.of(context)!;
     final grouped = _groupByDate();
     final keys = grouped.keys.toList()..sort((a, b) => b.compareTo(a));

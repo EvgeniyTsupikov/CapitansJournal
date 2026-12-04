@@ -18,7 +18,7 @@
 - Минимизировать область изменений, не рефакторить сторонний код без явного запроса.
 - Не нарушать существующее поведение и учитывать пограничные случаи и ошибки.
 - После любого изменения проекта обновлять `.ai/CHANGELOG_AI.md`.
-- Ветки: `main` — стабильная, `beta` — тестовая. Новые функции по умолчанию идут PR в `beta`; в `main` — через PR `beta` → `main`. Бета собирается как отдельное приложение (`CJ_BETA=true` → `applicationIdSuffix ".beta"`, название «Captain's Journal β»), поэтому у неё свои данные.
+- Ветки: `main` — стабильная, `beta` — тестовая. Новые функции по умолчанию идут PR в `beta`; в `main` — через PR `beta` → `main`. Бета собирается как отдельное приложение (`CJ_BETA=true` → `applicationIdSuffix ".beta"`, название «β Captain's Journal»), поэтому у неё свои данные.
 - Если изменение заметно пользователю или важно для релиза, добавить пункт в раздел `## [Unreleased]` файла `CHANGELOG.md` (подразделы «Добавлено», «Изменено», «Исправлено», «Удалено»). Версию и тег не ставить без явного запроса.
 
 ## Принципы продукта
@@ -52,6 +52,8 @@
 - `CHANGELOG.md` — пользовательская история версий (Keep a Changelog, SemVer).
 - `dev.notes` — заметки разработчика о реализованных функциях.
 - `.github/workflows/release.yml` — публикация GitHub Release: кнопкой Run workflow с `main` (стабильная `X.Y.Z`) или с `beta` (pre-release `X.Y.Z-beta.N`), либо по тегу; порядок выпуска описан в README, раздел «Релизы».
+- `lib/export/markdown_export.dart` — экспорт записей в Markdown (файл на день для Obsidian) и ZIP с полной копией SharedPreferences; меню `lib/pages/export_page.dart` (Настройки → Данные → «Экспорт и резервная копия»).
+- `android/app/src/main/kotlin/.../NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`, `res/xml/note_input_widget_info.xml` — виджет главного экрана «поле ввода»; нажатие открывает `captainsjournal://new-note`, обработка в `NotesPage` через `home_widget`.
 - `tool/release_notes.sh` — извлекает раздел версии из `CHANGELOG.md`.
 - Платформенные каталоги: `android/`, `linux/`, `windows/`, `web/`.
 

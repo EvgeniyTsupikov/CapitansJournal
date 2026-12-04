@@ -6,13 +6,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/main.dart';
 import 'package:flutter_test_logger/pages/notes_page.dart';
+import 'package:flutter_test_logger/widgets/note_input.dart';
 
 void main() {
-  setUp(() {
-    SharedPreferences.setMockInitialValues({});
-  });
-
   testWidgets('app starts on the notes screen', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
     await tester.pumpWidget(
       const MyApp(initialDark: false, initialLocale: Locale('ru')),
     );
@@ -20,5 +18,107 @@ void main() {
 
     expect(find.byType(NotesPage), findsOneWidget);
     expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('welcome dialog is shown on first launch only', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Привет!'), findsOneWidget);
+    expect(
+      find.text(
+        'Приложение с открытым исходным кодом для ведения дневника и заметок.',
+      ),
+      findsOneWidget,
+    );
+    // Theme switch in the welcome dialog changes the app theme right away.
+    expect(find.text('Тему можно выбрать сейчас или позже в настройках.'), findsOneWidget);
+    BuildContext appContext() => tester.element(find.byType(NotesPage));
+    expect(Theme.of(appContext()).brightness, Brightness.light);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(Theme.of(appContext()).brightness, Brightness.dark);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    final prefsAfterToggle = await SharedPreferences.getInstance();
+    expect(prefsAfterToggle.getBool('isDarkTheme'), isTrue);
+
+    await tester.tap(find.text('ОК'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('welcome_shown'), isTrue);
+
+    // Second launch: no dialog.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Привет!'), findsNothing);
+  });
+
+  testWidgets('keyboard opens on launch when the setting is on', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(NoteInput),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isTrue);
+
+    // Keyboard is requested again after launch (Android ignores the first
+    // request until the window has focus).
+    tester.testTextInput.log.clear();
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      tester.testTextInput.log.where((c) => c.method == 'TextInput.show'),
+      isNotEmpty,
+    );
+  });
+
+  testWidgets('keyboard stays closed on launch by default', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(NoteInput),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isFalse);
+  });
+
+  test('home screen widget link is recognised', () {
+    expect(
+      NotesPage.isNewNoteUri(Uri.parse('captainsjournal://new-note')),
+      isTrue,
+    );
+    expect(NotesPage.isNewNoteUri(Uri.parse('captainsjournal://other')), isFalse);
+    expect(NotesPage.isNewNoteUri(Uri.parse('https://new-note')), isFalse);
+    expect(NotesPage.isNewNoteUri(null), isFalse);
   });
 }

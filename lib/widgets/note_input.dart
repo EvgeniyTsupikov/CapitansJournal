@@ -7,11 +7,15 @@ class NoteInput extends StatefulWidget {
   final VoidCallback onSend;
   final Function(DateTime?)? onSendWithDateTime;
 
+  /// Внешний узел фокуса — чтобы экран мог открыть клавиатуру при запуске.
+  final FocusNode? focusNode;
+
   const NoteInput({
     super.key,
     required this.controller,
     required this.onSend,
     this.onSendWithDateTime,
+    this.focusNode,
   });
 
   @override
@@ -19,11 +23,14 @@ class NoteInput extends StatefulWidget {
 }
 
 class _NoteInputState extends State<NoteInput> {
-  final FocusNode _focusNode = FocusNode();
+  FocusNode? _ownFocusNode;
+
+  FocusNode get _focusNode =>
+      widget.focusNode ?? (_ownFocusNode ??= FocusNode());
 
   @override
   void dispose() {
-    _focusNode.dispose();
+    _ownFocusNode?.dispose();
     super.dispose();
   }
 
