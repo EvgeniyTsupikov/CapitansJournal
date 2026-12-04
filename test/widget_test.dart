@@ -38,7 +38,10 @@ void main() {
       findsOneWidget,
     );
     // Theme switch in the welcome dialog changes the app theme right away.
-    expect(find.text('Тему можно выбрать сейчас или позже в настройках.'), findsOneWidget);
+    expect(
+      find.text('Язык и тему можно выбрать сейчас или позже в настройках.'),
+      findsOneWidget,
+    );
     BuildContext appContext() => tester.element(find.byType(NotesPage));
     expect(Theme.of(appContext()).brightness, Brightness.light);
     await tester.tap(find.byType(Switch));
@@ -62,6 +65,33 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Привет!'), findsNothing);
+  });
+
+  testWidgets('language can be changed in the welcome dialog', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Привет!'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('welcome_language')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English').last);
+    await tester.pumpAndSettle();
+
+    // The dialog stays open and is re-localized right away.
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('Hi!'), findsOneWidget);
+    expect(find.text('Привет!'), findsNothing);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('languageCode'), 'en');
+
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
   });
 
   testWidgets('keyboard opens on launch when the setting is on', (
