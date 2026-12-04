@@ -307,40 +307,66 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool(_welcomeShownKey) ?? false) return;
     if (!mounted) return;
-    final l10n = AppLocalizations.of(context)!;
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.welcomeTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.aboutDialogContent),
-            const SizedBox(height: 16),
-            Text(l10n.welcomeThemeHint),
-            // Тема меняется сразу; диалог перестраивается вместе с приложением.
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.darkTheme),
-              secondary: Icon(
-                Theme.of(context).brightness == Brightness.dark
-                    ? Icons.dark_mode
-                    : Icons.light_mode,
-              ),
-              value: Theme.of(context).brightness == Brightness.dark,
-              onChanged: (value) => widget.onThemeChanged?.call(value),
+      // Тексты берутся из контекста диалога: язык и тема меняются сразу,
+      // диалог перестраивается вместе с приложением.
+      builder: (context) {
+        final l10n = AppLocalizations.of(context)!;
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final languageCode = Localizations.localeOf(context).languageCode;
+        return AlertDialog(
+          title: Text(l10n.welcomeTitle),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.aboutDialogContent),
+                const SizedBox(height: 16),
+                Text(l10n.welcomeThemeHint),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.language),
+                  title: Text(l10n.language),
+                  trailing: DropdownButton<String>(
+                    key: const Key('welcome_language'),
+                    value: languageCode,
+                    underline: const SizedBox.shrink(),
+                    items: [
+                      DropdownMenuItem(value: 'ru', child: Text(l10n.russian)),
+                      DropdownMenuItem(value: 'en', child: Text(l10n.english)),
+                      DropdownMenuItem(
+                          value: 'uk', child: Text(l10n.ukrainian)),
+                      DropdownMenuItem(value: 'de', child: Text(l10n.german)),
+                    ],
+                    onChanged: (code) {
+                      if (code != null) {
+                        widget.onLanguageChanged?.call(Locale(code));
+                      }
+                    },
+                  ),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.darkTheme),
+                  secondary:
+                      Icon(isDark ? Icons.dark_mode : Icons.light_mode),
+                  value: isDark,
+                  onChanged: (value) => widget.onThemeChanged?.call(value),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.ok),
             ),
           ],
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.ok),
-          ),
-        ],
-      ),
+        );
+      },
     );
     await prefs.setBool(_welcomeShownKey, true);
   }
