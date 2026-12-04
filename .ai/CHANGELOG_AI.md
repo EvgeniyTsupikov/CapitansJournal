@@ -2,6 +2,37 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 04:54 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 3 — календарь (1319 → 226 строк экрана) и настройки (660 → 327) разделены. Календарь: `data/calendar_notes.dart` (группировка по дням, поиск `#команд`, текст дня, запись локации), `calendar_day_row.dart` (заголовок и строка дня), `calendar_day_menu.dart`, `location_dialog.dart`, `calendar_strings.dart`. Удалены 12 `debugPrint`, неиспользуемые `_buildDateCell`/`_buildNotesCell`/`_defaultMaxNotes`. Настройки: `tab_order_page.dart` на `TabSettings`, `about_app_dialog.dart`, `data/ui_preferences.dart` (ключ анимаций — одно место вместо двух), `data/notes_statistics.dart`.
+- **Затронутые файлы:**
+  - `lib/features/calendar/**`, `lib/features/settings/**`, `lib/features/notes/ui/notes_page.dart`
+  - тесты: `calendar_notes_test` (новый, вместо фиктивных «утилит»), `tab_order_page_test` (новый)
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* нет.
+  - *Что пробовал:* —
+  - *Что сработало:* состояние развёрнутых дней сведено к `Set` дней текущего месяца, очищаемому при смене месяца (раньше то же делалось сбросом карты во время build). Пересборка списка по счётчику и восстановление прокрутки сохранены как были. `flutter test`: 68 из 68.
+
+---
+
+## 2026-12-04 04:47 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 2 — `notes_page.dart` (1633 → ~530 строк) разделён: `NotesController` (записи + «История» + корзина), `ActionLogStore`, `TrashStore`, `CommandsStore`, `TemplatesStore`, `TabSettings`, `NotesSessionStore`, общий `JsonListStore` и `date_format`; UI — `NotesTab`, `DaySection` (две копии плитки записи сведены в одну), `note_dialogs`, `CapitalizeNewLineFormatter`, mixin `LaunchKeyboard`, `welcome_dialog` (onboarding), `home_widget_launch` (виджет; настройки тоже пользуются им). `ARCHITECTURE.md` обновлён.
+- **Затронутые файлы:**
+  - `lib/features/notes/ui/notes_page.dart` и новые файлы в `lib/core/`, `lib/features/{notes,history,trash,commands,templates,settings,onboarding,home_widget}/`
+  - `lib/features/settings/ui/settings_page.dart`
+  - тесты: `notes_controller_test`, `trash_store_test`, `action_log_store_test`, `commands_store_test`, `tab_settings_test`; `app_test` (isNewNoteUri)
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* при восстановлении незаконченной правки, если запись не найдена, открывался диалог для пустой записи (проверка `createdAt == DateTime.now()` никогда не срабатывала).
+  - *Что пробовал:* —
+  - *Что сработало:* теперь правка сбрасывается. Раскрытые дни хранятся на экране (не в вкладке), чтобы не сбрасываться при переключении вкладок. `flutter test`: 61 из 61.
+
+---
+
 ## 2026-12-04 04:41 CET
 
 - **AI-агент и версия:** Claude Code

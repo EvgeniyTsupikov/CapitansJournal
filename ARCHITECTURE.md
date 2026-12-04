@@ -38,9 +38,13 @@ lib/
 │   ├── app.dart                                # MyApp: MaterialApp, тема, язык, сохранение выбора
 │   └── route_observer.dart                     # Наблюдатель навигации (экраны узнают, что поверх них открылось/закрылось)
 ├── core/
-│   └── debug/
-│       ├── debug_log.dart                      # Журнал отладки: файл на телефоне, последние 500 строк
-│       └── error_hooks.dart                    # Подключение журнала к ошибкам Flutter/платформы, строка о запуске
+│   ├── debug/
+│   │   ├── debug_log.dart                      # Журнал отладки: файл на телефоне, последние 500 строк
+│   │   └── error_hooks.dart                    # Подключение журнала к ошибкам Flutter/платформы, строка о запуске
+│   ├── storage/
+│   │   └── json_list_store.dart                # Список объектов одной JSON-строкой в SharedPreferences
+│   └── utils/
+│       └── date_format.dart                    # Ключ дня ГГГГ-ММ-ДД, форматы ДД.ММ.ГГГГ и ЧЧ:ММ
 ├── l10n/
 │   └── app_localizations.dart                  # Все строки интерфейса на 4 языках + геттеры
 └── features/
@@ -48,10 +52,22 @@ lib/
     │   ├── models/note.dart                    # Запись
     │   ├── data/journal_database.dart          # SQLite (Drift): таблица active_notes, перенос из JSON
     │   ├── data/notes_repository.dart          # Хранилище записей для экранов; запасной режим на JSON
-    │   ├── ui/notes_page.dart                  # Главный экран: вкладки, записи по дням, ввод, меню
-    │   └── ui/note_input.dart                  # Поле ввода новой записи
-    ├── calendar/
-    │   └── ui/calendar_view_page.dart          # Вкладка «Календарь»: таблица дней месяца
+    │   ├── data/notes_controller.dart          # Состояние записей: добавить/править/перенести/в корзину/вернуть + «История»
+    │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, позиции прокрутки
+    │   ├── ui/notes_page.dart                  # Главный экран: собирает вкладки, меню «⋯», настройки
+    │   ├── ui/notes_tab.dart                   # Вкладка «Заметки»: поле ввода + дни
+    │   ├── ui/day_section.dart                 # День: заголовок, записи, меню долгого нажатия
+    │   ├── ui/note_dialogs.dart                # Диалоги: правка, удаление, дата, время, сведения о дне
+    │   ├── ui/note_input.dart                  # Поле ввода новой записи
+    │   ├── ui/capitalize_new_line_formatter.dart # Заглавная буква в начале каждой строки
+    │   └── ui/launch_keyboard.dart             # Клавиатура при запуске и возврате из фона (mixin)
+    ├── calendar/                               # Вкладка «Календарь»
+    │   ├── data/calendar_notes.dart            # Записи по дням месяца, #команды, текст дня, запись локации
+    │   ├── ui/calendar_view_page.dart          # Экран: месяц, развёрнутые дни, прокрутка
+    │   ├── ui/calendar_day_row.dart            # Заголовок таблицы и строка дня
+    │   ├── ui/calendar_day_menu.dart           # Меню долгого нажатия: правка, копирование, удаление
+    │   ├── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
+    │   └── ui/calendar_strings.dart            # Строки календаря и названия месяцев (до перехода на ARB)
     ├── quests/                                 # Вкладка «Квесты»
     │   ├── models/quest.dart                   # Квест
     │   ├── models/quest_folder.dart            # Папка квестов
@@ -61,20 +77,33 @@ lib/
     │   └── ui/quest_edit_page.dart             # Редактор квеста
     ├── trash/                                  # Корзина (30 дней)
     │   ├── models/deleted_note.dart
+    │   ├── data/trash_store.dart               # Список корзины, сохранение, очистка старше 30 дней
     │   └── ui/trash_page.dart
     ├── history/                                # Журнал действий с записями («История»)
     │   ├── models/action_log.dart
+    │   ├── data/action_log_store.dart          # Журнал: новые сверху, не больше 1000
     │   └── ui/logs_page.dart
     ├── commands/                               # Команды вроде #location
     │   ├── models/command.dart
+    │   ├── data/commands_store.dart            # Команды и значения по умолчанию
     │   └── ui/commands_page.dart
     ├── templates/                              # Шаблоны записей (экрана пока нет, данные хранятся)
-    │   └── models/template.dart
+    │   ├── models/template.dart
+    │   └── data/templates_store.dart
+    ├── onboarding/
+    │   └── ui/welcome_dialog.dart              # Приветствие при первом запуске: язык и тема
+    ├── home_widget/                            # Виджет «Введите заметку…» на главном экране Android
+    │   └── data/home_widget_launch.dart        # Ссылка new-note, запуск/нажатия, «Добавить виджет?»
     ├── export/                                 # Экспорт и резервная копия
     │   ├── data/markdown_export.dart           # Markdown для Obsidian + ZIP с копией данных
     │   └── ui/export_page.dart                 # Меню «Экспорт и резервная копия»
     ├── settings/
-    │   └── ui/settings_page.dart               # Настройки, порядок вкладок, «О приложении»
+    │   ├── data/tab_settings.dart              # Порядок, видимость и вкладка по умолчанию
+    │   ├── data/ui_preferences.dart            # Анимации вкл/выкл
+    │   ├── data/notes_statistics.dart          # Сколько записей и дней — для статистики
+    │   ├── ui/settings_page.dart               # Экран настроек
+    │   ├── ui/tab_order_page.dart              # «Порядок вкладок»
+    │   └── ui/about_app_dialog.dart            # «О приложении»
     └── developers/                             # Раздел «Для разработчиков»
         └── ui/debug_log_page.dart              # Просмотр журнала отладки
 
@@ -103,12 +132,20 @@ test/                                           # Повторяет струк�
 | Данные | Где | Код |
 |---|---|---|
 | Записи | SQLite, таблица `active_notes` | `features/notes/data/` |
-| Корзина, журнал действий, команды, шаблоны | JSON в SharedPreferences (`deleted_notes_json`, `action_logs_json`, `commands_json`, `templates_json`) | пока в `features/notes/ui/notes_page.dart` |
+| Корзина | JSON в SharedPreferences (`deleted_notes_json`) | `features/trash/data/trash_store.dart` |
+| Журнал действий | JSON (`action_logs_json`) | `features/history/data/action_log_store.dart` |
+| Команды, шаблоны | JSON (`commands_json`, `templates_json`) | `features/commands/data/`, `features/templates/data/` |
+| Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
+| Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | JSON в SharedPreferences (`quests_json`, `quest_folders_json`) | `features/quests/ui/quests_page.dart` |
-| Настройки (тема, язык, вкладки, черновик, флаги) | SharedPreferences | экраны, которые их используют |
+| Прочие настройки (тема, язык, анимации, клавиатура, приветствие) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
 Корзину, журнал, квесты, шаблоны и команды планируется перенести в SQLite.
+
+## Как связаны части главного экрана
+
+`NotesPage` создаёт хранилища (`ActionLogStore`, `TrashStore`, `CommandsStore`, `TemplatesStore`, `NotesSessionStore`) и `NotesController`, подписывается на их изменения и передаёт данные вкладкам и экранам меню. Логика записей живёт в `NotesController`, диалоги возвращают ответ, а экран решает, что с ним делать. Хранилища — `ChangeNotifier` из Flutter, без сторонних библиотек.
 
 ## Как добавить новую функцию
 
@@ -123,8 +160,7 @@ test/                                           # Повторяет струк�
 
 Над этим идёт работа, описанная структура — целевая:
 
-- `features/notes/ui/notes_page.dart` (~1600 строк) держит состояние сразу нескольких функций: корзины, истории, шаблонов, команд, вкладок, черновика, клавиатуры при запуске, виджета и приветствия. Его разрежут на контроллеры по функциям и отдельные виджеты.
-- `features/calendar/ui/calendar_view_page.dart` (~1300 строк) и `features/settings/ui/settings_page.dart` (~670) тоже будут разрезаны.
+- `features/notes/ui/notes_page.dart` по сути — главный экран всего приложения (вкладки и меню), а не только записей. Позже его стоит перенести в `app/home_page.dart`.
 - Квесты хранят данные прямо в экране, хранение переедет в `features/quests/data/`.
-- Переводы будут перенесены в ARB-файлы Flutter (по файлу на язык).
+- Переводы будут перенесены в ARB-файлы Flutter (по файлу на язык). Пока часть строк написана прямо в экранах (`isEnglish ? … : …`, `calendar_strings.dart`).
 - Технические имена `flutter_test_logger` (Dart-пакет) и `com.example.flutter_test_logger` (namespace Android) оставлены специально: от них не зависит ID приложения, а переименование задело бы весь код.

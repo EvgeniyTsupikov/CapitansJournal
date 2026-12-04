@@ -345,33 +345,4 @@ void main() {
       expect(find.byType(Column), findsWidgets);
     });
   });
-
-  // ─────────────────────────────────────────────
-  // Группа тестов для утилит (если бы они были публичными)
-  // ─────────────────────────────────────────────
-  
-  group('CalendarViewPage Utilities', () {
-    test('форматирует дату правильно', () {
-      // Этот тест проверяет логику форматирования, которая используется внутри виджета
-      final day = 15;
-      final month = DateTime(2025, 12, 1);
-      final formatted = '${day.toString().padLeft(2, '0')}.${month.month.toString().padLeft(2, '0')}.${month.year}';
-      
-      expect(formatted, '15.12.2025');
-    });
-
-    test('форматирует время заметки правильно', () {
-      final note = Note(
-        text: 'Test',
-        createdAt: DateTime(2025, 12, 1, 9, 5),
-      );
-      
-      final hour = note.createdAt.hour.toString().padLeft(2, '0');
-      final minute = note.createdAt.minute.toString().padLeft(2, '0');
-      final formatted = '$hour:$minute';
-      
-      expect(formatted, '09:05');
-    });
-  });
 }
-
