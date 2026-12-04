@@ -77,6 +77,8 @@ class AppLocalizations {
       'language_subtitle': 'Выберите язык интерфейса',
       'russian': 'Русский',
       'english': 'English',
+      'ukrainian': 'Українська',
+      'german': 'Deutsch',
       'ui': 'Интерфейс',
       'ui_subtitle': 'Настройка отображения элементов интерфейса',
       'tab_order': 'Порядок вкладок',
