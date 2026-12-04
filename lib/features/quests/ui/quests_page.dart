@@ -138,10 +138,8 @@ class _QuestsPageState extends State<QuestsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    // Без своей шапки: вкладка показывается под общей шапкой приложения.
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.tabQuests),
-      ),
       body: _store.folders.isEmpty
           ? Center(
               child: Text(

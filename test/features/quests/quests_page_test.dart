@@ -19,6 +19,7 @@ void main() {
       expect(find.text(name), findsOneWidget);
     }
     expect(find.text('0 quests'), findsNWidgets(4));
+    expect(find.byType(AppBar), findsNothing);
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
