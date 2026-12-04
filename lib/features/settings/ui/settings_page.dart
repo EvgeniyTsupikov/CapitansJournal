@@ -5,10 +5,11 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import 'dart:io';
-import 'package:home_widget/home_widget.dart';
 import 'package:flutter_test_logger/features/developers/ui/debug_log_page.dart';
 import 'package:flutter_test_logger/features/export/ui/export_page.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
+import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
+import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -42,7 +43,6 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _animationsEnabled = true;
   static const String _animationsEnabledKey = 'animations_enabled';
   bool _keyboardOnLaunch = false;
-  static const String _keyboardOnLaunchKey = 'keyboard_on_launch';
 
   @override
   void initState() {
@@ -136,23 +136,11 @@ class _SettingsPageState extends State<SettingsPage> {
     });
   }
 
-  /// Класс виджета в Android-коде (пакет — namespace, а не applicationId).
-  static const String _widgetProvider =
-      'com.example.flutter_test_logger.NoteInputWidgetProvider';
-
-  /// Системное окно «Добавить виджет?» (Android 8+, если лаунчер умеет);
-  /// иначе — подсказка, как добавить виджет вручную.
+  /// Системное окно «Добавить виджет?»; если не поддерживается —
+  /// подсказка, как добавить виджет вручную.
   Future<void> _addHomeWidget(AppLocalizations l10n) async {
     final messenger = ScaffoldMessenger.of(context);
-    try {
-      final supported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
-      if (supported) {
-        await HomeWidget.requestPinWidget(qualifiedAndroidName: _widgetProvider);
-        return;
-      }
-    } catch (_) {
-      // Падаем на ручную инструкцию ниже.
-    }
+    if (await requestPinNoteWidget()) return;
     messenger.showSnackBar(SnackBar(content: Text(l10n.addWidgetManual)));
   }
 
@@ -160,13 +148,13 @@ class _SettingsPageState extends State<SettingsPage> {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() {
-      _keyboardOnLaunch = prefs.getBool(_keyboardOnLaunchKey) ?? false;
+      _keyboardOnLaunch = prefs.getBool(keyboardOnLaunchKey) ?? false;
     });
   }
 
   Future<void> _saveKeyboardOnLaunch(bool value) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_keyboardOnLaunchKey, value);
+    await prefs.setBool(keyboardOnLaunchKey, value);
   }
 
   Future<void> _saveAnimationsSetting(bool value) async {

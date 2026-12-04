@@ -1,0 +1,129 @@
+// lib/features/notes/ui/launch_keyboard.dart
+//
+// Клавиатура при запуске: курсор в поле новой записи и клавиатура —
+// при запуске (если включено в настройках или запуск с виджета) и при
+// возврате приложения из фона. После возврата из настроек, меню или
+// диалога клавиатура сама не открывается.
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/app/route_observer.dart';
+
+/// Ключ настройки «Открывать клавиатуру при запуске».
+const String keyboardOnLaunchKey = 'keyboard_on_launch';
+
+/// Задержки повторного показа клавиатуры после запуска.
+const List<Duration> keyboardRetryDelays = [
+  Duration(milliseconds: 150),
+  Duration(milliseconds: 400),
+  Duration(milliseconds: 800),
+  Duration(milliseconds: 1500),
+];
+
+/// Подмешивается к состоянию экрана с полем ввода:
+/// `with WidgetsBindingObserver, RouteAware, LaunchKeyboard<…>`.
+mixin LaunchKeyboard<T extends StatefulWidget>
+    on State<T>, WidgetsBindingObserver, RouteAware {
+  /// Фокус поля новой записи.
+  FocusNode get inputFocus;
+
+  /// Показать вкладку с полем ввода (если оно на другой вкладке).
+  void showInputTab();
+
+  bool _pendingFocus = false;
+
+  /// Вызывать из build(): поле могло появиться только сейчас.
+  void focusInputIfPending() {
+    if (_pendingFocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusIfPending());
+    }
+  }
+
+  void initLaunchKeyboard() => WidgetsBinding.instance.addObserver(this);
+
+  void subscribeLaunchKeyboardRoute() {
+    final route = ModalRoute.of(context);
+    if (route != null) {
+      routeObserver.unsubscribe(this);
+      routeObserver.subscribe(this, route);
+    }
+  }
+
+  void disposeLaunchKeyboard() {
+    WidgetsBinding.instance.removeObserver(this);
+    routeObserver.unsubscribe(this);
+  }
+
+  Future<bool> keyboardOnLaunchEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(keyboardOnLaunchKey) ?? false;
+  }
+
+  /// Поверх экрана открылись настройки, меню «⋯», диалог и т.п.
+  /// Снимаем фокус с поля ввода, иначе при возврате Flutter вернёт его
+  /// в поле и снова откроет клавиатуру.
+  @override
+  void didPushNext() {
+    _pendingFocus = false;
+    inputFocus.unfocus();
+  }
+
+  /// Вернулись на экран: клавиатуру сами не открываем.
+  @override
+  void didPopNext() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && inputFocus.hasFocus) inputFocus.unfocus();
+    });
+  }
+
+  /// Приложение снова открыто (из фона): при включённой настройке —
+  /// курсор в поле и клавиатура, если сверху нет других экранов.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    if (ModalRoute.of(context)?.isCurrent == false) return;
+    keyboardOnLaunchEnabled().then((enabled) {
+      if (mounted && enabled) openNewNoteInput();
+    });
+  }
+
+  /// Переходит к полю новой записи и открывает клавиатуру.
+  void openNewNoteInput() {
+    if (!mounted) return;
+    showInputTab();
+    if (inputFocus.hasFocus) {
+      // Поле уже в фокусе, но клавиатура могла быть скрыта.
+      _showKeyboardWithRetries();
+      return;
+    }
+    _pendingFocus = true;
+    _focusIfPending();
+    if (_pendingFocus) setState(() {});
+  }
+
+  /// Поле ввода может появиться позже (вкладки строятся асинхронно),
+  /// поэтому фокус ставится, как только оно оказалось на экране.
+  void _focusIfPending() {
+    if (!_pendingFocus || !mounted) return;
+    if (inputFocus.context != null) {
+      _pendingFocus = false;
+      inputFocus.requestFocus();
+      _showKeyboardWithRetries();
+    }
+  }
+
+  /// При запуске Android игнорирует запрос клавиатуры, пока окно приложения
+  /// не получило фокус: курсор уже стоит, а клавиатуры нет. Поэтому просьбу
+  /// показать клавиатуру повторяем несколько раз в первые полторы секунды —
+  /// если она уже открыта, повтор ничего не меняет.
+  void _showKeyboardWithRetries() {
+    for (final delay in keyboardRetryDelays) {
+      Future<void>.delayed(delay, () {
+        if (!mounted || !inputFocus.hasFocus) return;
+        SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+      });
+    }
+  }
+}

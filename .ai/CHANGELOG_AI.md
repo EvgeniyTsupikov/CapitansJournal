@@ -2,6 +2,22 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 04:47 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 2 — `notes_page.dart` (1633 → ~530 строк) разделён: `NotesController` (записи + «История» + корзина), `ActionLogStore`, `TrashStore`, `CommandsStore`, `TemplatesStore`, `TabSettings`, `NotesSessionStore`, общий `JsonListStore` и `date_format`; UI — `NotesTab`, `DaySection` (две копии плитки записи сведены в одну), `note_dialogs`, `CapitalizeNewLineFormatter`, mixin `LaunchKeyboard`, `welcome_dialog` (onboarding), `home_widget_launch` (виджет; настройки тоже пользуются им). `ARCHITECTURE.md` обновлён.
+- **Затронутые файлы:**
+  - `lib/features/notes/ui/notes_page.dart` и новые файлы в `lib/core/`, `lib/features/{notes,history,trash,commands,templates,settings,onboarding,home_widget}/`
+  - `lib/features/settings/ui/settings_page.dart`
+  - тесты: `notes_controller_test`, `trash_store_test`, `action_log_store_test`, `commands_store_test`, `tab_settings_test`; `app_test` (isNewNoteUri)
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* при восстановлении незаконченной правки, если запись не найдена, открывался диалог для пустой записи (проверка `createdAt == DateTime.now()` никогда не срабатывала).
+  - *Что пробовал:* —
+  - *Что сработало:* теперь правка сбрасывается. Раскрытые дни хранятся на экране (не в вкладке), чтобы не сбрасываться при переключении вкладок. `flutter test`: 61 из 61.
+
+---
+
 ## 2026-12-04 04:41 CET
 
 - **AI-агент и версия:** Claude Code

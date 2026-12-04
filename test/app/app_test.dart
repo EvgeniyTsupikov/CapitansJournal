@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/app.dart';
+import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_input.dart';
 
@@ -217,11 +218,11 @@ void main() {
 
   test('home screen widget link is recognised', () {
     expect(
-      NotesPage.isNewNoteUri(Uri.parse('captainsjournal://new-note')),
+      isNewNoteUri(Uri.parse('captainsjournal://new-note')),
       isTrue,
     );
-    expect(NotesPage.isNewNoteUri(Uri.parse('captainsjournal://other')), isFalse);
-    expect(NotesPage.isNewNoteUri(Uri.parse('https://new-note')), isFalse);
-    expect(NotesPage.isNewNoteUri(null), isFalse);
+    expect(isNewNoteUri(Uri.parse('captainsjournal://other')), isFalse);
+    expect(isNewNoteUri(Uri.parse('https://new-note')), isFalse);
+    expect(isNewNoteUri(null), isFalse);
   });
 }
