@@ -61,8 +61,13 @@ lib/
     │   ├── ui/note_input.dart                  # Поле ввода новой записи
     │   ├── ui/capitalize_new_line_formatter.dart # Заглавная буква в начале каждой строки
     │   └── ui/launch_keyboard.dart             # Клавиатура при запуске и возврате из фона (mixin)
-    ├── calendar/
-    │   └── ui/calendar_view_page.dart          # Вкладка «Календарь»: таблица дней месяца
+    ├── calendar/                               # Вкладка «Календарь»
+    │   ├── data/calendar_notes.dart            # Записи по дням месяца, #команды, текст дня, запись локации
+    │   ├── ui/calendar_view_page.dart          # Экран: месяц, развёрнутые дни, прокрутка
+    │   ├── ui/calendar_day_row.dart            # Заголовок таблицы и строка дня
+    │   ├── ui/calendar_day_menu.dart           # Меню долгого нажатия: правка, копирование, удаление
+    │   ├── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
+    │   └── ui/calendar_strings.dart            # Строки календаря и названия месяцев (до перехода на ARB)
     ├── quests/                                 # Вкладка «Квесты»
     │   ├── models/quest.dart                   # Квест
     │   ├── models/quest_folder.dart            # Папка квестов
@@ -94,7 +99,11 @@ lib/
     │   └── ui/export_page.dart                 # Меню «Экспорт и резервная копия»
     ├── settings/
     │   ├── data/tab_settings.dart              # Порядок, видимость и вкладка по умолчанию
-    │   └── ui/settings_page.dart               # Настройки, порядок вкладок, «О приложении»
+    │   ├── data/ui_preferences.dart            # Анимации вкл/выкл
+    │   ├── data/notes_statistics.dart          # Сколько записей и дней — для статистики
+    │   ├── ui/settings_page.dart               # Экран настроек
+    │   ├── ui/tab_order_page.dart              # «Порядок вкладок»
+    │   └── ui/about_app_dialog.dart            # «О приложении»
     └── developers/                             # Раздел «Для разработчиков»
         └── ui/debug_log_page.dart              # Просмотр журнала отладки
 
@@ -129,7 +138,7 @@ test/                                           # Повторяет струк�
 | Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | JSON в SharedPreferences (`quests_json`, `quest_folders_json`) | `features/quests/ui/quests_page.dart` |
-| Прочие настройки (тема, язык, анимации, клавиатура, приветствие) | SharedPreferences | `app/app.dart`, экраны настроек |
+| Прочие настройки (тема, язык, анимации, клавиатура, приветствие) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
 Корзину, журнал, квесты, шаблоны и команды планируется перенести в SQLite.
@@ -152,7 +161,6 @@ test/                                           # Повторяет струк�
 Над этим идёт работа, описанная структура — целевая:
 
 - `features/notes/ui/notes_page.dart` по сути — главный экран всего приложения (вкладки и меню), а не только записей. Позже его стоит перенести в `app/home_page.dart`.
-- `features/calendar/ui/calendar_view_page.dart` (~1300 строк) и `features/settings/ui/settings_page.dart` (~670) тоже будут разрезаны.
 - Квесты хранят данные прямо в экране, хранение переедет в `features/quests/data/`.
-- Переводы будут перенесены в ARB-файлы Flutter (по файлу на язык).
+- Переводы будут перенесены в ARB-файлы Flutter (по файлу на язык). Пока часть строк написана прямо в экранах (`isEnglish ? … : …`, `calendar_strings.dart`).
 - Технические имена `flutter_test_logger` (Dart-пакет) и `com.example.flutter_test_logger` (namespace Android) оставлены специально: от них не зависит ID приложения, а переименование задело бы весь код.

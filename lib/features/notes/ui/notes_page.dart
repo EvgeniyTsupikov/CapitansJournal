@@ -9,7 +9,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
@@ -29,6 +28,7 @@ import 'package:flutter_test_logger/features/notes/ui/notes_tab.dart';
 import 'package:flutter_test_logger/features/onboarding/ui/welcome_dialog.dart';
 import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
+import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/settings_page.dart';
 import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
@@ -57,7 +57,6 @@ class _NotesPageState extends State<NotesPage>
         WidgetsBindingObserver,
         RouteAware,
         LaunchKeyboard<NotesPage> {
-  static const String _animationsEnabledKey = 'animations_enabled';
 
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scroll = ScrollController();
@@ -174,11 +173,9 @@ class _NotesPageState extends State<NotesPage>
   // ─────────────────────────────────────────────
 
   Future<void> _loadAnimationsSetting() async {
-    final prefs = await SharedPreferences.getInstance();
+    final enabled = await loadAnimationsEnabled();
     if (!mounted) return;
-    setState(() {
-      _animationsEnabled = prefs.getBool(_animationsEnabledKey) ?? true;
-    });
+    setState(() => _animationsEnabled = enabled);
   }
 
   Future<void> _loadTabSettings() async {

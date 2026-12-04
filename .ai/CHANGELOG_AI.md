@@ -2,6 +2,21 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 04:54 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 3 — календарь (1319 → 226 строк экрана) и настройки (660 → 327) разделены. Календарь: `data/calendar_notes.dart` (группировка по дням, поиск `#команд`, текст дня, запись локации), `calendar_day_row.dart` (заголовок и строка дня), `calendar_day_menu.dart`, `location_dialog.dart`, `calendar_strings.dart`. Удалены 12 `debugPrint`, неиспользуемые `_buildDateCell`/`_buildNotesCell`/`_defaultMaxNotes`. Настройки: `tab_order_page.dart` на `TabSettings`, `about_app_dialog.dart`, `data/ui_preferences.dart` (ключ анимаций — одно место вместо двух), `data/notes_statistics.dart`.
+- **Затронутые файлы:**
+  - `lib/features/calendar/**`, `lib/features/settings/**`, `lib/features/notes/ui/notes_page.dart`
+  - тесты: `calendar_notes_test` (новый, вместо фиктивных «утилит»), `tab_order_page_test` (новый)
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* нет.
+  - *Что пробовал:* —
+  - *Что сработало:* состояние развёрнутых дней сведено к `Set` дней текущего месяца, очищаемому при смене месяца (раньше то же делалось сбросом карты во время build). Пересборка списка по счётчику и восстановление прокрутки сохранены как были. `flutter test`: 68 из 68.
+
+---
+
 ## 2026-12-04 04:47 CET
 
 - **AI-агент и версия:** Claude Code
