@@ -5,6 +5,7 @@
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
 
@@ -12,7 +13,7 @@ class CommandsStore extends ChangeNotifier {
   CommandsStore({JsonListStore<Command>? storage})
       : _storage = storage ?? defaultStorage;
 
-  static final JsonListStore<Command> defaultStorage = JsonListStore(
+  static final JsonListStore<Command> defaultStorage = DbListStore(
     key: 'commands_json',
     fromJson: Command.fromJson,
     toJson: (c) => c.toJson(),

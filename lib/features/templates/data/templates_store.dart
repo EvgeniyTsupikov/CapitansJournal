@@ -3,6 +3,7 @@
 // Шаблоны записей. Экрана для них пока нет; при первом запуске создаются
 // шаблоны «Утро» и «Вечер», чтобы данные были на месте.
 
+import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/templates/models/template.dart';
 
@@ -10,7 +11,7 @@ class TemplatesStore {
   TemplatesStore({JsonListStore<Template>? storage})
       : _storage = storage ?? defaultStorage;
 
-  static final JsonListStore<Template> defaultStorage = JsonListStore(
+  static final JsonListStore<Template> defaultStorage = DbListStore(
     key: 'templates_json',
     fromJson: Template.fromJson,
     toJson: (t) => t.toJson(),

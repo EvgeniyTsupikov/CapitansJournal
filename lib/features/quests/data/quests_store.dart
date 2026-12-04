@@ -8,6 +8,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
@@ -19,13 +20,13 @@ class QuestsStore extends ChangeNotifier {
   })  : _folderStorage = folderStorage ?? defaultFolderStorage,
         _questStorage = questStorage ?? defaultQuestStorage;
 
-  static final JsonListStore<QuestFolder> defaultFolderStorage = JsonListStore(
+  static final JsonListStore<QuestFolder> defaultFolderStorage = DbListStore(
     key: 'quest_folders_json',
     fromJson: QuestFolder.fromJson,
     toJson: (f) => f.toJson(),
   );
 
-  static final JsonListStore<Quest> defaultQuestStorage = JsonListStore(
+  static final JsonListStore<Quest> defaultQuestStorage = DbListStore(
     key: 'quests_json',
     fromJson: Quest.fromJson,
     toJson: (q) => q.toJson(),

@@ -75,7 +75,7 @@
 - [ ] Конвертер старых записей из Google Таблицы в файлы дней Obsidian (скрипт для ПК)
 - [ ] Выбор папки хранилища Obsidian на телефоне и автоматический экспорт после каждой записи
 - [x] Записи хранятся в SQLite (Drift); старые записи переносятся из JSON автоматически
-- [ ] Корзина, журнал, квесты, шаблоны и команды — тоже в SQLite
+- [x] Корзина, журнал, квесты, шаблоны и команды — тоже в SQLite
 - [ ] Итог дня, который пишет пользователь (в окне ⓘ у дня)
 - [ ] Итоги недели, месяца и года
 - [ ] Новое хранилище: неизменяемый журнал оригиналов, слой правок и слой итогов
@@ -165,7 +165,7 @@ Workflow `.github/workflows/release.yml` проверит версию: с `main
 ## Технические детали
 
 - Записи хранятся локально в SQLite (Drift, `lib/features/notes/data/journal_database.dart`); экраны работают с ними через `lib/features/notes/data/notes_repository.dart`. При первом запуске новой версии записи один раз переносятся из старого JSON (`notes_json` в `shared_preferences`); сам JSON не удаляется и остаётся копией на момент переноса. Если база не откроется, приложение продолжит работать со старым JSON.
-- Корзина, журнал, черновик, квесты, шаблоны, команды и настройки пока хранятся через `shared_preferences` в виде JSON-строк; их перенос в SQLite — следующие шаги.
+- Корзина, журнал, квесты, шаблоны и команды хранятся в той же базе, в общей таблице `records` (`lib/core/storage/db_list_store.dart`); при первом запуске они так же один раз переносятся из JSON, JSON остаётся копией. Черновик и настройки — в `shared_preferences`.
 - Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`, `archive`, `share_plus`, `path_provider`, `home_widget`.
 - Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`.
 - Проверки: на каждый PR CI запускает `flutter analyze`, `flutter test` и сборку APK.

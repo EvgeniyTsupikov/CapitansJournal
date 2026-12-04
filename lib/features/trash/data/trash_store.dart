@@ -4,6 +4,7 @@
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
@@ -14,7 +15,7 @@ class TrashStore extends ChangeNotifier {
 
   static const int keepDays = 30;
 
-  static final JsonListStore<DeletedNote> defaultStorage = JsonListStore(
+  static final JsonListStore<DeletedNote> defaultStorage = DbListStore(
     key: 'deleted_notes_json',
     fromJson: DeletedNote.fromJson,
     toJson: (item) => item.toJson(),
