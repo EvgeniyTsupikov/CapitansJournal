@@ -232,6 +232,55 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('keyboard comes back after the app returns from the background',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 2));
+    FocusNode inputFocus() => tester
+        .widget<EditableText>(find.descendant(
+          of: find.byType(NoteInput),
+          matching: find.byType(EditableText),
+        ))
+        .focusNode;
+    expect(inputFocus().hasFocus, isTrue);
+
+    // Свернули и открыли снова. На Android поле остаётся в фокусе, а связь
+    // с клавиатурой система закрывает — поле должно подключиться заново.
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pump();
+    expect(inputFocus().hasFocus, isTrue);
+    tester.testTextInput.log.clear();
+    for (final state in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 2));
+
+    final methods = tester.testTextInput.log.map((c) => c.method).toList();
+    expect(inputFocus().hasFocus, isTrue);
+    expect(methods, contains('TextInput.setClient'));
+    expect(methods.lastIndexOf('TextInput.show'),
+        greaterThan(methods.indexOf('TextInput.setClient')));
+    expect(tester.testTextInput.isVisible, isTrue);
+  });
+
   testWidgets('keyboard stays closed on launch by default', (
     WidgetTester tester,
   ) async {

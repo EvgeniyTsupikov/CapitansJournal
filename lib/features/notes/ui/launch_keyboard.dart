@@ -94,8 +94,15 @@ mixin LaunchKeyboard<T extends StatefulWidget>
     if (!mounted) return;
     showInputTab();
     if (inputFocus.hasFocus) {
-      // Поле уже в фокусе, но клавиатура могла быть скрыта.
-      _showKeyboardWithRetries();
+      // На Android Flutter не снимает фокус, когда приложение уходит в фон,
+      // а система при этом закрывает связь поля с клавиатурой. Поэтому после
+      // возврата одной просьбы «показать клавиатуру» мало — Android её
+      // игнорирует. Снимаем фокус и ставим заново через кадр: поле заново
+      // подключается к клавиатуре, как при первом запуске.
+      inputFocus.unfocus();
+      _pendingFocus = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusIfPending());
+      setState(() {});
       return;
     }
     _pendingFocus = true;
