@@ -67,8 +67,7 @@ lib/
     │   ├── ui/calendar_view_page.dart          # Экран: месяц, развёрнутые дни, прокрутка
     │   ├── ui/calendar_day_row.dart            # Заголовок таблицы и строка дня
     │   ├── ui/calendar_day_menu.dart           # Меню долгого нажатия: правка, копирование, удаление
-    │   ├── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
-    │   └── ui/calendar_strings.dart            # Строки календаря и названия месяцев (до перехода на ARB)
+    │   └── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
     ├── quests/                                 # Вкладка «Квесты»
     │   ├── models/quest.dart                   # Квест
     │   ├── models/quest_folder.dart            # Папка квестов
@@ -104,6 +103,7 @@ lib/
     │   ├── data/notes_statistics.dart          # Сколько записей и дней — для статистики
     │   ├── ui/settings_page.dart               # Экран настроек
     │   ├── ui/tab_order_page.dart              # «Порядок вкладок»
+    │   ├── ui/tab_names.dart                   # Названия вкладок на языке интерфейса
     │   └── ui/about_app_dialog.dart            # «О приложении»
     └── developers/                             # Раздел «Для разработчиков»
         └── ui/debug_log_page.dart              # Просмотр журнала отладки
@@ -112,7 +112,8 @@ test/                                           # Повторяет струк�
 ├── app/app_test.dart                           # Запуск, приветствие, клавиатура
 ├── core/debug/debug_log_test.dart
 ├── features/<функция>/…_test.dart
-└── helpers/in_memory_notes.dart                # База записей в памяти для тестов
+├── l10n/app_localizations_test.dart            # Одинаковые ключи во всех ARB, множественное число
+└── helpers/                                    # in_memory_notes.dart — база в памяти, localized_app.dart — MaterialApp с переводами
 ```
 
 Вне `lib/`:
@@ -164,5 +165,4 @@ test/                                           # Повторяет струк�
 
 - `features/notes/ui/notes_page.dart` по сути — главный экран всего приложения (вкладки и меню), а не только записей. Позже его стоит перенести в `app/home_page.dart`.
 - Квесты хранят данные прямо в экране, хранение переедет в `features/quests/data/`.
-- Переводы будут перенесены в ARB-файлы Flutter (по файлу на язык). Пока часть строк написана прямо в экранах (`isEnglish ? … : …`, `calendar_strings.dart`).
 - Технические имена `flutter_test_logger` (Dart-пакет) и `com.example.flutter_test_logger` (namespace Android) оставлены специально: от них не зависит ID приложения, а переименование задело бы весь код.

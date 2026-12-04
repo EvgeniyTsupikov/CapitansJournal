@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class CommandsPage extends StatefulWidget {
   final List<Command> commands;
@@ -73,17 +74,16 @@ class _CommandsPageState extends State<CommandsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEnglish ? 'Commands' : 'Команды'),
+        title: Text(l10n.menuCommands),
       ),
       body: _commands.isEmpty
           ? Center(
               child: Text(
-                isEnglish ? 'No commands yet' : 'Команды пока не добавлены',
+                l10n.commandsEmpty,
                 style: TextStyle(color: Colors.grey.shade600),
               ),
             )
@@ -100,7 +100,7 @@ class _CommandsPageState extends State<CommandsPage> {
                       children: [
                         const SizedBox(height: 4),
                         Text(
-                          isEnglish ? 'Values:' : 'Значения:',
+                          l10n.commandValues,
                           style: TextStyle(
                             fontSize: 12,
                             color: Colors.grey.shade600,
@@ -167,7 +167,7 @@ class _AddCommandDialogState extends State<_AddCommandDialog> {
     
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Name cannot be empty')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.nameCannotBeEmpty)),
       );
       return;
     }
@@ -179,18 +179,17 @@ class _AddCommandDialogState extends State<_AddCommandDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
 
     return AlertDialog(
-      title: Text(isEnglish ? 'Add Command' : 'Добавить команду'),
+      title: Text(l10n.addCommand),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
-              labelText: isEnglish ? 'Command name (without #)' : 'Имя команды (без #)',
+              labelText: l10n.commandNameLabel,
               hintText: 'location',
             ),
           ),
@@ -199,11 +198,11 @@ class _AddCommandDialogState extends State<_AddCommandDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(isEnglish ? 'Cancel' : 'Отмена'),
+          child: Text(l10n.cancel),
         ),
         TextButton(
           onPressed: _save,
-          child: Text(isEnglish ? 'Add' : 'Добавить'),
+          child: Text(l10n.add),
         ),
       ],
     );
@@ -252,7 +251,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
     
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Name cannot be empty')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.nameCannotBeEmpty)),
       );
       return;
     }
@@ -265,7 +264,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
     showDialog(
       context: context,
       builder: (context) => _AddLocationDialog(
-        title: 'Add Country',
+        title: AppLocalizations.of(context)!.addCountry,
         onAdd: (name) {
           setState(() {
             _values.add(LocationValue(name: name));
@@ -279,7 +278,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
     showDialog(
       context: context,
       builder: (context) => _AddLocationDialog(
-        title: 'Add City',
+        title: AppLocalizations.of(context)!.addCity,
         onAdd: (name) {
           setState(() {
             _values[countryIndex].children.add(LocationValue(name: name));
@@ -293,7 +292,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
     showDialog(
       context: context,
       builder: (context) => _AddLocationDialog(
-        title: 'Add Location',
+        title: AppLocalizations.of(context)!.addLocation,
         onAdd: (name) {
           setState(() {
             _values[countryIndex].children[cityIndex].children.add(LocationValue(name: name));
@@ -323,12 +322,11 @@ class _EditCommandPageState extends State<_EditCommandPage> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEnglish ? 'Edit Command' : 'Редактировать команду'),
+        title: Text(l10n.editCommand),
         actions: [
           IconButton(
             icon: const Icon(Icons.save),
@@ -343,7 +341,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
             child: TextField(
               controller: _nameController,
               decoration: InputDecoration(
-                labelText: isEnglish ? 'Command name (without #)' : 'Имя команды (без #)',
+                labelText: l10n.commandNameLabel,
               ),
             ),
           ),
@@ -361,7 +359,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
                   trailing: IconButton(
                     icon: const Icon(Icons.add),
                     onPressed: () => _addCity(countryIndex),
-                    tooltip: isEnglish ? 'Add city' : 'Добавить город',
+                    tooltip: l10n.addCity,
                   ),
                   children: country.children.asMap().entries.map((cityEntry) {
                     final cityIndex = cityEntry.key;
@@ -377,7 +375,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
                       ),
                       trailing: IconButton(
                         icon: const Icon(Icons.add, size: 20),
-                        tooltip: isEnglish ? 'Add location' : 'Добавить локацию',
+                        tooltip: l10n.addLocation,
                         onPressed: () => _addLocation(countryIndex, cityIndex),
                       ),
                       children: city.children.asMap().entries.map((locationEntry) {
@@ -405,7 +403,7 @@ class _EditCommandPageState extends State<_EditCommandPage> {
       floatingActionButton: FloatingActionButton(
         onPressed: _addCountry,
         child: const Icon(Icons.add),
-        tooltip: isEnglish ? 'Add country' : 'Добавить страну',
+        tooltip: l10n.addCountry,
       ),
     );
   }
@@ -446,8 +444,8 @@ class _AddLocationDialogState extends State<_AddLocationDialog> {
       title: Text(widget.title),
       content: TextField(
         controller: _controller,
-        decoration: const InputDecoration(
-          hintText: 'Enter name',
+        decoration: InputDecoration(
+          hintText: AppLocalizations.of(context)!.enterName,
         ),
         autofocus: true,
         onSubmitted: (_) => _save(),
@@ -455,11 +453,11 @@ class _AddLocationDialogState extends State<_AddLocationDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.cancel),
         ),
         TextButton(
           onPressed: _save,
-          child: const Text('Add'),
+          child: Text(AppLocalizations.of(context)!.add),
         ),
       ],
     );

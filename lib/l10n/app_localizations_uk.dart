@@ -243,4 +243,313 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get keyboardOnLaunchSubtitle =>
       'Одразу ставити курсор у поле нового запису, щоб можна було писати';
+
+  @override
+  String get add => 'Додати';
+
+  @override
+  String get edit => 'Редагувати';
+
+  @override
+  String get untitled => 'Без назви';
+
+  @override
+  String get tabNotes => 'Нотатки';
+
+  @override
+  String get tabCalendar => 'Календар';
+
+  @override
+  String get tabQuests => 'Квести';
+
+  @override
+  String get menuCommands => 'Команди';
+
+  @override
+  String get menuHistory => 'Історія';
+
+  @override
+  String get menuTrash => 'Кошик';
+
+  @override
+  String get noTabsAvailable => 'Немає доступних вкладок';
+
+  @override
+  String get saveChanges => 'Зберегти зміни';
+
+  @override
+  String get tabVisible => 'Видима';
+
+  @override
+  String get tabHidden => 'Прихована';
+
+  @override
+  String get currentTabDisplay => 'Поточне відображення вкладок';
+
+  @override
+  String get noVisibleTabs => 'Немає видимих вкладок';
+
+  @override
+  String get defaultTab => 'Вкладка за замовчуванням';
+
+  @override
+  String get trashEmpty => 'Кошик порожній';
+
+  @override
+  String get clearTrashTitle => 'Очистити кошик?';
+
+  @override
+  String get clearTrashMessage =>
+      'Усі нотатки буде видалено назавжди. Цю дію не можна скасувати.';
+
+  @override
+  String get trashCleared => 'Кошик очищено';
+
+  @override
+  String get clearAll => 'Очистити все';
+
+  @override
+  String trashCreatedAt(String date) {
+    return 'Створено: $date';
+  }
+
+  @override
+  String trashDeletedAt(String date) {
+    return 'Видалено: $date';
+  }
+
+  @override
+  String trashDeletedIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days днів',
+      few: '$days дні',
+      one: '$days день',
+    );
+    return 'Буде видалено через: $_temp0';
+  }
+
+  @override
+  String get trashDeletedSoon => 'Буде видалено найближчим часом';
+
+  @override
+  String get noteRestored => 'Нотатку відновлено';
+
+  @override
+  String get restore => 'Відновити';
+
+  @override
+  String get deleteForeverTitle => 'Видалити назавжди?';
+
+  @override
+  String get deleteForeverMessage =>
+      'Цю нотатку буде видалено назавжди, її не можна буде відновити.';
+
+  @override
+  String get notePermanentlyDeleted => 'Нотатку видалено назавжди';
+
+  @override
+  String get deleteForever => 'Видалити назавжди';
+
+  @override
+  String get actionLogsTitle => 'Журнал дій';
+
+  @override
+  String get noLogsYet => 'Записів у журналі поки немає';
+
+  @override
+  String get actionCreate => 'Створення';
+
+  @override
+  String get actionEdit => 'Редагування';
+
+  @override
+  String get actionDelete => 'Видалення';
+
+  @override
+  String get actionRestore => 'Відновлення';
+
+  @override
+  String get actionChangeDate => 'Зміна дати';
+
+  @override
+  String get actionChangeTime => 'Зміна часу';
+
+  @override
+  String get commandsEmpty => 'Команди ще не додано';
+
+  @override
+  String get commandValues => 'Значення:';
+
+  @override
+  String get addCommand => 'Додати команду';
+
+  @override
+  String get editCommand => 'Редагувати команду';
+
+  @override
+  String get commandNameLabel => 'Назва команди (без #)';
+
+  @override
+  String get nameCannotBeEmpty => 'Назва не може бути порожньою';
+
+  @override
+  String get addCountry => 'Додати країну';
+
+  @override
+  String get addCity => 'Додати місто';
+
+  @override
+  String get addLocation => 'Додати локацію';
+
+  @override
+  String get enterName => 'Введіть назву';
+
+  @override
+  String get calendarDate => 'Дата';
+
+  @override
+  String get calendarLocation => 'Локація';
+
+  @override
+  String get calendarDailyLog => 'Щоденний лог';
+
+  @override
+  String get calendarNoLocation => 'Немає локації';
+
+  @override
+  String get calendarNoNotes => 'Немає записів';
+
+  @override
+  String get showAll => 'Показати все';
+
+  @override
+  String get collapse => 'Згорнути';
+
+  @override
+  String get copiedToClipboard => 'Скопійовано в буфер обміну';
+
+  @override
+  String get selectLocation => 'Виберіть локацію';
+
+  @override
+  String get countryLabel => 'Країна:';
+
+  @override
+  String get cityLabel => 'Місто:';
+
+  @override
+  String get locationLabel => 'Локація:';
+
+  @override
+  String get customLocation => 'Довільна локація';
+
+  @override
+  String get enterLocation => 'Введіть локацію';
+
+  @override
+  String monthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Січень',
+      '2': 'Лютий',
+      '3': 'Березень',
+      '4': 'Квітень',
+      '5': 'Травень',
+      '6': 'Червень',
+      '7': 'Липень',
+      '8': 'Серпень',
+      '9': 'Вересень',
+      '10': 'Жовтень',
+      '11': 'Листопад',
+      '12': 'Грудень',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newFolder => 'Нова папка';
+
+  @override
+  String get folderName => 'Назва папки';
+
+  @override
+  String get editFolder => 'Редагувати папку';
+
+  @override
+  String get deleteFolderTitle => 'Видалити папку?';
+
+  @override
+  String get deleteFolderMessage =>
+      'Усі квести в цій папці також буде видалено. Цю дію не можна скасувати.';
+
+  @override
+  String get noFoldersYet => 'Поки немає папок';
+
+  @override
+  String questCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count квестів',
+      few: '$count квести',
+      one: '$count квест',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addFolder => 'Додати папку';
+
+  @override
+  String get deleteQuestTitle => 'Видалити квест?';
+
+  @override
+  String get priorityHigh => 'Високий';
+
+  @override
+  String get priorityMedium => 'Середній';
+
+  @override
+  String get priorityLow => 'Низький';
+
+  @override
+  String get noQuestsYet => 'Поки немає квестів';
+
+  @override
+  String get addQuest => 'Додати квест';
+
+  @override
+  String get addChecklistItem => 'Додати пункт';
+
+  @override
+  String get addItem => 'Додати пункт';
+
+  @override
+  String get itemText => 'Текст пункту';
+
+  @override
+  String get editChecklistItem => 'Редагувати пункт';
+
+  @override
+  String get editQuest => 'Редагувати квест';
+
+  @override
+  String get questTitle => 'Назва';
+
+  @override
+  String get priority => 'Пріоритет';
+
+  @override
+  String get questNotes => 'Нотатки';
+
+  @override
+  String get enterNotes => 'Введіть нотатки...';
+
+  @override
+  String get checklist => 'Чекліст';
+
+  @override
+  String get noChecklistItems => 'Поки немає пунктів';
 }

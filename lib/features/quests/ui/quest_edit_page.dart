@@ -45,20 +45,18 @@ class _QuestEditPageState extends State<QuestEditPage> {
   }
 
   void _addChecklistItem() {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
     final l10n = AppLocalizations.of(context)!;
 
     final controller = TextEditingController();
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(isEnglish ? 'Add Checklist Item' : 'Добавить элемент'),
+        title: Text(l10n.addChecklistItem),
         content: TextField(
           controller: controller,
           autofocus: true,
           decoration: InputDecoration(
-            hintText: isEnglish ? 'Item text' : 'Текст элемента',
+            hintText: l10n.itemText,
           ),
         ),
         actions: [
@@ -94,8 +92,6 @@ class _QuestEditPageState extends State<QuestEditPage> {
   }
 
   void _editChecklistItem(int index) {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
     final l10n = AppLocalizations.of(context)!;
     final item = _checklist[index];
 
@@ -103,12 +99,12 @@ class _QuestEditPageState extends State<QuestEditPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(isEnglish ? 'Edit Checklist Item' : 'Редактировать элемент'),
+        title: Text(l10n.editChecklistItem),
         content: TextField(
           controller: controller,
           autofocus: true,
           decoration: InputDecoration(
-            hintText: isEnglish ? 'Item text' : 'Текст элемента',
+            hintText: l10n.itemText,
           ),
         ),
         actions: [
@@ -139,13 +135,12 @@ class _QuestEditPageState extends State<QuestEditPage> {
   }
 
   void _save() {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
     
     // Разрешаем сохранение даже с пустым названием
     final updatedQuest = widget.quest.copyWith(
       title: _titleController.text.trim().isEmpty 
-          ? (isEnglish ? 'Untitled' : 'Без названия')
+          ? l10n.untitled
           : _titleController.text.trim(),
       notes: _notesController.text.trim(),
       priority: _priority,
@@ -169,13 +164,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEnglish ? 'Edit Quest' : 'Редактировать квест'),
+        title: Text(l10n.editQuest),
         actions: [
           TextButton.icon(
             icon: const Icon(Icons.check),
@@ -193,7 +186,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
             TextField(
               controller: _titleController,
               decoration: InputDecoration(
-                labelText: isEnglish ? 'Title' : 'Название',
+                labelText: l10n.questTitle,
                 border: const OutlineInputBorder(),
               ),
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
@@ -202,7 +195,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
 
             // Приоритет
             Text(
-              isEnglish ? 'Priority' : 'Приоритет',
+              l10n.priority,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
@@ -210,17 +203,17 @@ class _QuestEditPageState extends State<QuestEditPage> {
               segments: [
                 ButtonSegment(
                   value: QuestPriority.low,
-                  label: Text(isEnglish ? 'Low' : 'Низкий'),
+                  label: Text(l10n.priorityLow),
                   icon: Icon(Icons.arrow_downward, color: _getPriorityColor(QuestPriority.low)),
                 ),
                 ButtonSegment(
                   value: QuestPriority.medium,
-                  label: Text(isEnglish ? 'Medium' : 'Средний'),
+                  label: Text(l10n.priorityMedium),
                   icon: Icon(Icons.remove, color: _getPriorityColor(QuestPriority.medium)),
                 ),
                 ButtonSegment(
                   value: QuestPriority.high,
-                  label: Text(isEnglish ? 'High' : 'Высокий'),
+                  label: Text(l10n.priorityHigh),
                   icon: Icon(Icons.arrow_upward, color: _getPriorityColor(QuestPriority.high)),
                 ),
               ],
@@ -235,7 +228,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
 
             // Заметки
             Text(
-              isEnglish ? 'Notes' : 'Заметки',
+              l10n.questNotes,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
@@ -243,7 +236,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
               controller: _notesController,
               maxLines: 5,
               decoration: InputDecoration(
-                hintText: isEnglish ? 'Enter notes...' : 'Введите заметки...',
+                hintText: l10n.enterNotes,
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -254,13 +247,13 @@ class _QuestEditPageState extends State<QuestEditPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  isEnglish ? 'Checklist' : 'Чеклист',
+                  l10n.checklist,
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
                 IconButton(
                   icon: const Icon(Icons.add),
                   onPressed: _addChecklistItem,
-                  tooltip: isEnglish ? 'Add Item' : 'Добавить элемент',
+                  tooltip: l10n.addItem,
                 ),
               ],
             ),
@@ -269,7 +262,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  isEnglish ? 'No checklist items yet' : 'Пока нет элементов',
+                  l10n.noChecklistItems,
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
               )
@@ -313,7 +306,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
                             children: [
                               const Icon(Icons.edit, size: 20),
                               const SizedBox(width: 12),
-                              Text(isEnglish ? 'Edit' : 'Редактировать'),
+                              Text(l10n.edit),
                             ],
                           ),
                         ),
@@ -324,7 +317,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
                               const Icon(Icons.delete, size: 20, color: Colors.red),
                               const SizedBox(width: 12),
                               Text(
-                                isEnglish ? 'Delete' : 'Удалить',
+                                l10n.delete,
                                 style: const TextStyle(color: Colors.red),
                               ),
                             ],

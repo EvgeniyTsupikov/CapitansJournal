@@ -205,7 +205,7 @@ flutter test
 4. Добавьте язык в выбор языка в `settings_page.dart` и `welcome_dialog.dart`
 
 ### Добавить тип действия
-1. Добавьте тип в `ActionLog.actionName` и `ActionLog.actionNameEn` (`lib/features/history/models/action_log.dart`)
+1. Добавьте название в `LogsPage._actionName()` (`lib/features/history/ui/logs_page.dart`) и ключ `action…` во все `lib/l10n/app_*.arb`
 2. Добавьте иконку в `LogsPage._getActionIcon()` (`lib/features/history/ui/logs_page.dart`)
 3. Добавьте цвет в `LogsPage._getActionColor()`
 

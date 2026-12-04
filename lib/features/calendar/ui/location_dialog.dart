@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 /// Показывает диалог и возвращает выбранную локацию (null — отмена).
 Future<String?> showLocationDialog(
@@ -12,13 +13,11 @@ Future<String?> showLocationDialog(
   required String? currentLocation,
   required Command locationCommand,
 }) {
-  final isEnglish = Localizations.localeOf(context).languageCode == 'en';
   return showDialog<String>(
     context: context,
     builder: (context) => LocationDialog(
       currentLocation: currentLocation,
       locationCommand: locationCommand,
-      isEnglish: isEnglish,
     ),
   );
 }
@@ -27,13 +26,11 @@ Future<String?> showLocationDialog(
 class LocationDialog extends StatefulWidget {
   final String? currentLocation;
   final Command locationCommand;
-  final bool isEnglish;
 
   const LocationDialog({
     super.key,
     required this.currentLocation,
     required this.locationCommand,
-    required this.isEnglish,
   });
 
   @override
@@ -101,9 +98,9 @@ class _LocationDialogState extends State<LocationDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final en = widget.isEnglish;
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      title: Text(en ? 'Select Location' : 'Выберите локацию'),
+      title: Text(l10n.selectLocation),
       content: SizedBox(
         width: double.maxFinite,
         child: SingleChildScrollView(
@@ -112,7 +109,7 @@ class _LocationDialogState extends State<LocationDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                en ? 'Country:' : 'Страна:',
+                l10n.countryLabel,
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
@@ -134,7 +131,7 @@ class _LocationDialogState extends State<LocationDialog> {
                   _selectedCountry!.children.isNotEmpty) ...[
                 const Divider(),
                 Text(
-                  en ? 'City:' : 'Город:',
+                  l10n.cityLabel,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
@@ -156,7 +153,7 @@ class _LocationDialogState extends State<LocationDialog> {
                   _selectedCity!.children.isNotEmpty) ...[
                 const Divider(),
                 Text(
-                  en ? 'Location:' : 'Локация:',
+                  l10n.locationLabel,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
@@ -175,8 +172,8 @@ class _LocationDialogState extends State<LocationDialog> {
               TextField(
                 controller: _customController,
                 decoration: InputDecoration(
-                  labelText: en ? 'Custom location' : 'Произвольная локация',
-                  hintText: en ? 'Enter location' : 'Введите локацию',
+                  labelText: l10n.customLocation,
+                  hintText: l10n.enterLocation,
                 ),
                 onChanged: (value) {
                   setState(() {
@@ -195,13 +192,13 @@ class _LocationDialogState extends State<LocationDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(en ? 'Cancel' : 'Отмена'),
+          child: Text(l10n.cancel),
         ),
         TextButton(
           onPressed: _getSelectedPath() != null
               ? () => Navigator.pop(context, _getSelectedPath())
               : null,
-          child: Text(en ? 'Save' : 'Сохранить'),
+          child: Text(l10n.save),
         ),
       ],
     );

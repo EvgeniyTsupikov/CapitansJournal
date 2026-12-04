@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
+import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class TabOrderSettingsPage extends StatefulWidget {
@@ -31,19 +32,6 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
 
   Future<void> _save() => _tabs.save();
 
-  String _tabName(String tabId, bool isEnglish) {
-    switch (tabId) {
-      case 'notes':
-        return isEnglish ? 'Notes' : 'Заметки';
-      case 'calendar':
-        return isEnglish ? 'Calendar' : 'Календарь';
-      case 'quests':
-        return isEnglish ? 'Quests' : 'Квесты';
-      default:
-        return tabId;
-    }
-  }
-
   void _reorder(int oldIndex, int newIndex) {
     setState(() {
       if (newIndex > oldIndex) newIndex -= 1;
@@ -68,7 +56,6 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
 
     return Scaffold(
       appBar: AppBar(
@@ -76,7 +63,7 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
         actions: [
           TextButton.icon(
             icon: const Icon(Icons.check),
-            label: Text(isEnglish ? 'Save Changes' : 'Сохранить изменения'),
+            label: Text(l10n.saveChanges),
             onPressed: () {
               _save();
               Navigator.pop(context);
@@ -86,7 +73,7 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
       ),
       body: Column(
         children: [
-          _preview(context, isEnglish),
+          _preview(context, l10n),
           Expanded(
             child: ReorderableListView.builder(
               itemCount: _tabs.order.length,
@@ -96,11 +83,9 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
                 final isVisible = _tabs.visibility[tabId] ?? true;
                 return ListTile(
                   key: ValueKey(tabId),
-                  title: Text(_tabName(tabId, isEnglish)),
+                  title: Text(tabName(l10n, tabId)),
                   subtitle: Text(
-                    isVisible
-                        ? (isEnglish ? 'Visible' : 'Видима')
-                        : (isEnglish ? 'Hidden' : 'Скрыта'),
+                    isVisible ? l10n.tabVisible : l10n.tabHidden,
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -123,7 +108,7 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
   }
 
   /// Блок сверху: какие вкладки видны и какая открывается по умолчанию.
-  Widget _preview(BuildContext context, bool isEnglish) {
+  Widget _preview(BuildContext context, AppLocalizations l10n) {
     final visibleTabs = _tabs.visibleTabs;
     return Container(
       margin: const EdgeInsets.all(16),
@@ -136,13 +121,13 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            isEnglish ? 'Current Tab Display' : 'Текущее отображение вкладок',
+            l10n.currentTabDisplay,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
           if (visibleTabs.isEmpty)
             Text(
-              isEnglish ? 'No visible tabs' : 'Нет видимых вкладок',
+              l10n.noVisibleTabs,
               style: TextStyle(color: Colors.grey.shade600),
             )
           else
@@ -152,7 +137,7 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
               children: visibleTabs.map((tabId) {
                 final isDefault = tabId == _tabs.defaultTab;
                 return Chip(
-                  label: Text(_tabName(tabId, isEnglish)),
+                  label: Text(tabName(l10n, tabId)),
                   avatar: isDefault ? const Icon(Icons.star, size: 16) : null,
                   backgroundColor: isDefault
                       ? Theme.of(context).colorScheme.primaryContainer
@@ -164,13 +149,13 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
           DropdownButtonFormField<String>(
             value: _tabs.defaultTab,
             decoration: InputDecoration(
-              labelText: isEnglish ? 'Default Tab' : 'Вкладка по умолчанию',
+              labelText: l10n.defaultTab,
               border: const OutlineInputBorder(),
             ),
             items: visibleTabs.map((tabId) {
               return DropdownMenuItem(
                 value: tabId,
-                child: Text(_tabName(tabId, isEnglish)),
+                child: Text(tabName(l10n, tabId)),
               );
             }).toList(),
             onChanged: visibleTabs.isEmpty

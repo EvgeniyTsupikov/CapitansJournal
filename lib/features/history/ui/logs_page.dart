@@ -16,20 +16,38 @@ class LogsPage extends StatelessWidget {
         '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}:${dt.second.toString().padLeft(2, '0')}';
   }
 
+  /// Название действия для заголовка; неизвестное действие — как есть.
+  String _actionName(AppLocalizations l10n, String action) {
+    switch (action) {
+      case 'create':
+        return l10n.actionCreate;
+      case 'edit':
+        return l10n.actionEdit;
+      case 'delete':
+        return l10n.actionDelete;
+      case 'restore':
+        return l10n.actionRestore;
+      case 'change_date':
+        return l10n.actionChangeDate;
+      case 'change_time':
+        return l10n.actionChangeTime;
+      default:
+        return action;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEnglish ? 'Action Logs' : 'Логи действий'),
+        title: Text(l10n.actionLogsTitle),
       ),
       body: actionLogs.isEmpty
           ? Center(
               child: Text(
-                isEnglish ? 'No logs yet' : 'Логов пока нет',
+                l10n.noLogsYet,
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.grey.shade600,
@@ -49,7 +67,7 @@ class LogsPage extends StatelessWidget {
                       color: _getActionColor(log.action),
                     ),
                     title: Text(
-                      isEnglish ? log.actionNameEn : log.actionName,
+                      _actionName(l10n, log.action),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     subtitle: Column(

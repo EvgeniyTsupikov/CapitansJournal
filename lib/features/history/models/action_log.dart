@@ -29,43 +29,4 @@ class ActionLog {
     timestamp: DateTime.parse(json['timestamp']),
     metadata: json['metadata'] as Map<String, dynamic>?,
   );
-
-  String get actionName {
-    switch (action) {
-      case 'create':
-        return 'Создание';
-      case 'edit':
-        return 'Редактирование';
-      case 'delete':
-        return 'Удаление';
-      case 'restore':
-        return 'Восстановление';
-      case 'change_date':
-        return 'Изменение даты';
-      case 'change_time':
-        return 'Изменение времени';
-      default:
-        return action;
-    }
-  }
-
-  String get actionNameEn {
-    switch (action) {
-      case 'create':
-        return 'Created';
-      case 'edit':
-        return 'Edited';
-      case 'delete':
-        return 'Deleted';
-      case 'restore':
-        return 'Restored';
-      case 'change_date':
-        return 'Date Changed';
-      case 'change_time':
-        return 'Time Changed';
-      default:
-        return action;
-    }
-  }
 }
-

@@ -83,18 +83,14 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
   }
 
   void _deleteQuest(Quest quest) async {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
     final l10n = AppLocalizations.of(context)!;
 
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(isEnglish ? 'Delete Quest?' : 'Удалить квест?'),
+        title: Text(l10n.deleteQuestTitle),
         content: Text(
-          isEnglish
-              ? 'This action cannot be undone.'
-              : 'Это действие нельзя отменить.',
+          l10n.cannotUndo,
         ),
         actions: [
           TextButton(
@@ -129,21 +125,20 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
     }
   }
 
-  String _getPriorityText(QuestPriority priority, bool isEnglish) {
+  String _getPriorityText(QuestPriority priority, AppLocalizations l10n) {
     switch (priority) {
       case QuestPriority.high:
-        return isEnglish ? 'High' : 'Высокий';
+        return l10n.priorityHigh;
       case QuestPriority.medium:
-        return isEnglish ? 'Medium' : 'Средний';
+        return l10n.priorityMedium;
       case QuestPriority.low:
-        return isEnglish ? 'Low' : 'Низкий';
+        return l10n.priorityLow;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
@@ -152,7 +147,7 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
       body: _quests.isEmpty
           ? Center(
               child: Text(
-                isEnglish ? 'No quests yet' : 'Пока нет квестов',
+                l10n.noQuestsYet,
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.grey.shade600,
@@ -175,7 +170,7 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
                       color: priorityColor,
                     ),
                     title: Text(
-                      quest.title.isEmpty ? (isEnglish ? 'Untitled' : 'Без названия') : quest.title,
+                      quest.title.isEmpty ? l10n.untitled : quest.title,
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
                         decoration: quest.checklist.isNotEmpty && checklistProgress == 1.0
@@ -196,7 +191,7 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
-                                _getPriorityText(quest.priority, isEnglish),
+                                _getPriorityText(quest.priority, l10n),
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: priorityColor,
@@ -248,7 +243,7 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
                             children: [
                               const Icon(Icons.edit, size: 20),
                               const SizedBox(width: 12),
-                              Text(isEnglish ? 'Edit' : 'Редактировать'),
+                              Text(l10n.edit),
                             ],
                           ),
                         ),
@@ -259,7 +254,7 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
                               const Icon(Icons.delete, size: 20, color: Colors.red),
                               const SizedBox(width: 12),
                               Text(
-                                isEnglish ? 'Delete' : 'Удалить',
+                                l10n.delete,
                                 style: const TextStyle(color: Colors.red),
                               ),
                             ],
@@ -275,7 +270,7 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
       floatingActionButton: FloatingActionButton(
         onPressed: _addQuest,
         child: const Icon(Icons.add),
-        tooltip: isEnglish ? 'Add Quest' : 'Добавить квест',
+        tooltip: l10n.addQuest,
       ),
     );
   }

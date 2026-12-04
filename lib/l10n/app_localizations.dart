@@ -557,6 +557,540 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Сразу ставить курсор в поле новой записи, чтобы можно было писать'**
   String get keyboardOnLaunchSubtitle;
+
+  /// No description provided for @add.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить'**
+  String get add;
+
+  /// No description provided for @edit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать'**
+  String get edit;
+
+  /// No description provided for @untitled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без названия'**
+  String get untitled;
+
+  /// No description provided for @tabNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметки'**
+  String get tabNotes;
+
+  /// No description provided for @tabCalendar.
+  ///
+  /// In ru, this message translates to:
+  /// **'Календарь'**
+  String get tabCalendar;
+
+  /// No description provided for @tabQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты'**
+  String get tabQuests;
+
+  /// No description provided for @menuCommands.
+  ///
+  /// In ru, this message translates to:
+  /// **'Команды'**
+  String get menuCommands;
+
+  /// No description provided for @menuHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'История'**
+  String get menuHistory;
+
+  /// No description provided for @menuTrash.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина'**
+  String get menuTrash;
+
+  /// No description provided for @noTabsAvailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет доступных вкладок'**
+  String get noTabsAvailable;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить изменения'**
+  String get saveChanges;
+
+  /// No description provided for @tabVisible.
+  ///
+  /// In ru, this message translates to:
+  /// **'Видима'**
+  String get tabVisible;
+
+  /// No description provided for @tabHidden.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыта'**
+  String get tabHidden;
+
+  /// No description provided for @currentTabDisplay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текущее отображение вкладок'**
+  String get currentTabDisplay;
+
+  /// No description provided for @noVisibleTabs.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет видимых вкладок'**
+  String get noVisibleTabs;
+
+  /// No description provided for @defaultTab.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вкладка по умолчанию'**
+  String get defaultTab;
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина пуста'**
+  String get trashEmpty;
+
+  /// No description provided for @clearTrashTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить корзину?'**
+  String get clearTrashTitle;
+
+  /// No description provided for @clearTrashMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все заметки будут удалены навсегда. Это действие нельзя отменить.'**
+  String get clearTrashMessage;
+
+  /// No description provided for @trashCleared.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина очищена'**
+  String get trashCleared;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить всё'**
+  String get clearAll;
+
+  /// No description provided for @trashCreatedAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создано: {date}'**
+  String trashCreatedAt(String date);
+
+  /// No description provided for @trashDeletedAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалено: {date}'**
+  String trashDeletedAt(String date);
+
+  /// No description provided for @trashDeletedIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Будет удалено через: {days, plural, one{{days} день} few{{days} дня} other{{days} дней}}'**
+  String trashDeletedIn(int days);
+
+  /// No description provided for @trashDeletedSoon.
+  ///
+  /// In ru, this message translates to:
+  /// **'Будет удалено в ближайшее время'**
+  String get trashDeletedSoon;
+
+  /// No description provided for @noteRestored.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка восстановлена'**
+  String get noteRestored;
+
+  /// No description provided for @restore.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить'**
+  String get restore;
+
+  /// No description provided for @deleteForeverTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить навсегда?'**
+  String get deleteForeverTitle;
+
+  /// No description provided for @deleteForeverMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Эта заметка будет удалена навсегда и не может быть восстановлена.'**
+  String get deleteForeverMessage;
+
+  /// No description provided for @notePermanentlyDeleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка удалена навсегда'**
+  String get notePermanentlyDeleted;
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить навсегда'**
+  String get deleteForever;
+
+  /// No description provided for @actionLogsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Логи действий'**
+  String get actionLogsTitle;
+
+  /// No description provided for @noLogsYet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Логов пока нет'**
+  String get noLogsYet;
+
+  /// No description provided for @actionCreate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создание'**
+  String get actionCreate;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактирование'**
+  String get actionEdit;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удаление'**
+  String get actionDelete;
+
+  /// No description provided for @actionRestore.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановление'**
+  String get actionRestore;
+
+  /// No description provided for @actionChangeDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменение даты'**
+  String get actionChangeDate;
+
+  /// No description provided for @actionChangeTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменение времени'**
+  String get actionChangeTime;
+
+  /// No description provided for @commandsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Команды пока не добавлены'**
+  String get commandsEmpty;
+
+  /// No description provided for @commandValues.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значения:'**
+  String get commandValues;
+
+  /// No description provided for @addCommand.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить команду'**
+  String get addCommand;
+
+  /// No description provided for @editCommand.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать команду'**
+  String get editCommand;
+
+  /// No description provided for @commandNameLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя команды (без #)'**
+  String get commandNameLabel;
+
+  /// No description provided for @nameCannotBeEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя не может быть пустым'**
+  String get nameCannotBeEmpty;
+
+  /// No description provided for @addCountry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить страну'**
+  String get addCountry;
+
+  /// No description provided for @addCity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить город'**
+  String get addCity;
+
+  /// No description provided for @addLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить локацию'**
+  String get addLocation;
+
+  /// No description provided for @enterName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название'**
+  String get enterName;
+
+  /// No description provided for @calendarDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата'**
+  String get calendarDate;
+
+  /// No description provided for @calendarLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локация'**
+  String get calendarLocation;
+
+  /// No description provided for @calendarDailyLog.
+  ///
+  /// In ru, this message translates to:
+  /// **'КЖ лог'**
+  String get calendarDailyLog;
+
+  /// No description provided for @calendarNoLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет локации'**
+  String get calendarNoLocation;
+
+  /// No description provided for @calendarNoNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет записей'**
+  String get calendarNoNotes;
+
+  /// No description provided for @showAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать все'**
+  String get showAll;
+
+  /// No description provided for @collapse.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свернуть'**
+  String get collapse;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скопировано в буфер обмена'**
+  String get copiedToClipboard;
+
+  /// No description provided for @selectLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите локацию'**
+  String get selectLocation;
+
+  /// No description provided for @countryLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Страна:'**
+  String get countryLabel;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Город:'**
+  String get cityLabel;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локация:'**
+  String get locationLabel;
+
+  /// No description provided for @customLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Произвольная локация'**
+  String get customLocation;
+
+  /// No description provided for @enterLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите локацию'**
+  String get enterLocation;
+
+  /// No description provided for @monthName.
+  ///
+  /// In ru, this message translates to:
+  /// **'{month, select, 1{Январь} 2{Февраль} 3{Март} 4{Апрель} 5{Май} 6{Июнь} 7{Июль} 8{Август} 9{Сентябрь} 10{Октябрь} 11{Ноябрь} 12{Декабрь} other{{month}}}'**
+  String monthName(String month);
+
+  /// No description provided for @newFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая папка'**
+  String get newFolder;
+
+  /// No description provided for @folderName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название папки'**
+  String get folderName;
+
+  /// No description provided for @editFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать папку'**
+  String get editFolder;
+
+  /// No description provided for @deleteFolderTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить папку?'**
+  String get deleteFolderTitle;
+
+  /// No description provided for @deleteFolderMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все квесты в этой папке также будут удалены. Это действие нельзя отменить.'**
+  String get deleteFolderMessage;
+
+  /// No description provided for @noFoldersYet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет папок'**
+  String get noFoldersYet;
+
+  /// No description provided for @questCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} квест} few{{count} квеста} other{{count} квестов}}'**
+  String questCount(int count);
+
+  /// No description provided for @addFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить папку'**
+  String get addFolder;
+
+  /// No description provided for @deleteQuestTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить квест?'**
+  String get deleteQuestTitle;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Высокий'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In ru, this message translates to:
+  /// **'Средний'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Низкий'**
+  String get priorityLow;
+
+  /// No description provided for @noQuestsYet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет квестов'**
+  String get noQuestsYet;
+
+  /// No description provided for @addQuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить квест'**
+  String get addQuest;
+
+  /// No description provided for @addChecklistItem.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить элемент'**
+  String get addChecklistItem;
+
+  /// No description provided for @addItem.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить элемент'**
+  String get addItem;
+
+  /// No description provided for @itemText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текст элемента'**
+  String get itemText;
+
+  /// No description provided for @editChecklistItem.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать элемент'**
+  String get editChecklistItem;
+
+  /// No description provided for @editQuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать квест'**
+  String get editQuest;
+
+  /// No description provided for @questTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get questTitle;
+
+  /// No description provided for @priority.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приоритет'**
+  String get priority;
+
+  /// No description provided for @questNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметки'**
+  String get questNotes;
+
+  /// No description provided for @enterNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите заметки...'**
+  String get enterNotes;
+
+  /// No description provided for @checklist.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чеклист'**
+  String get checklist;
+
+  /// No description provided for @noChecklistItems.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет элементов'**
+  String get noChecklistItems;
 }
 
 class _AppLocalizationsDelegate

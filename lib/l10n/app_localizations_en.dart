@@ -241,4 +241,311 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get keyboardOnLaunchSubtitle =>
       'Put the cursor in the new note field right away so you can start typing';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get untitled => 'Untitled';
+
+  @override
+  String get tabNotes => 'Notes';
+
+  @override
+  String get tabCalendar => 'Calendar';
+
+  @override
+  String get tabQuests => 'Quests';
+
+  @override
+  String get menuCommands => 'Commands';
+
+  @override
+  String get menuHistory => 'History';
+
+  @override
+  String get menuTrash => 'Trash';
+
+  @override
+  String get noTabsAvailable => 'No tabs available';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get tabVisible => 'Visible';
+
+  @override
+  String get tabHidden => 'Hidden';
+
+  @override
+  String get currentTabDisplay => 'Current Tab Display';
+
+  @override
+  String get noVisibleTabs => 'No visible tabs';
+
+  @override
+  String get defaultTab => 'Default Tab';
+
+  @override
+  String get trashEmpty => 'Trash is empty';
+
+  @override
+  String get clearTrashTitle => 'Clear Trash?';
+
+  @override
+  String get clearTrashMessage =>
+      'All notes will be permanently deleted. This action cannot be undone.';
+
+  @override
+  String get trashCleared => 'Trash cleared';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String trashCreatedAt(String date) {
+    return 'Created: $date';
+  }
+
+  @override
+  String trashDeletedAt(String date) {
+    return 'Deleted: $date';
+  }
+
+  @override
+  String trashDeletedIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '$days day',
+    );
+    return 'Will be deleted in: $_temp0';
+  }
+
+  @override
+  String get trashDeletedSoon => 'Will be deleted soon';
+
+  @override
+  String get noteRestored => 'Note restored';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get deleteForeverTitle => 'Permanently Delete?';
+
+  @override
+  String get deleteForeverMessage =>
+      'This note will be permanently deleted and cannot be restored.';
+
+  @override
+  String get notePermanentlyDeleted => 'Note permanently deleted';
+
+  @override
+  String get deleteForever => 'Delete forever';
+
+  @override
+  String get actionLogsTitle => 'Action Logs';
+
+  @override
+  String get noLogsYet => 'No logs yet';
+
+  @override
+  String get actionCreate => 'Created';
+
+  @override
+  String get actionEdit => 'Edited';
+
+  @override
+  String get actionDelete => 'Deleted';
+
+  @override
+  String get actionRestore => 'Restored';
+
+  @override
+  String get actionChangeDate => 'Date Changed';
+
+  @override
+  String get actionChangeTime => 'Time Changed';
+
+  @override
+  String get commandsEmpty => 'No commands yet';
+
+  @override
+  String get commandValues => 'Values:';
+
+  @override
+  String get addCommand => 'Add Command';
+
+  @override
+  String get editCommand => 'Edit Command';
+
+  @override
+  String get commandNameLabel => 'Command name (without #)';
+
+  @override
+  String get nameCannotBeEmpty => 'Name cannot be empty';
+
+  @override
+  String get addCountry => 'Add country';
+
+  @override
+  String get addCity => 'Add city';
+
+  @override
+  String get addLocation => 'Add location';
+
+  @override
+  String get enterName => 'Enter name';
+
+  @override
+  String get calendarDate => 'Date';
+
+  @override
+  String get calendarLocation => 'Location';
+
+  @override
+  String get calendarDailyLog => 'Daily Log';
+
+  @override
+  String get calendarNoLocation => 'No location';
+
+  @override
+  String get calendarNoNotes => 'No notes';
+
+  @override
+  String get showAll => 'Show all';
+
+  @override
+  String get collapse => 'Collapse';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String get selectLocation => 'Select Location';
+
+  @override
+  String get countryLabel => 'Country:';
+
+  @override
+  String get cityLabel => 'City:';
+
+  @override
+  String get locationLabel => 'Location:';
+
+  @override
+  String get customLocation => 'Custom location';
+
+  @override
+  String get enterLocation => 'Enter location';
+
+  @override
+  String monthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'January',
+      '2': 'February',
+      '3': 'March',
+      '4': 'April',
+      '5': 'May',
+      '6': 'June',
+      '7': 'July',
+      '8': 'August',
+      '9': 'September',
+      '10': 'October',
+      '11': 'November',
+      '12': 'December',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newFolder => 'New Folder';
+
+  @override
+  String get folderName => 'Folder name';
+
+  @override
+  String get editFolder => 'Edit Folder';
+
+  @override
+  String get deleteFolderTitle => 'Delete Folder?';
+
+  @override
+  String get deleteFolderMessage =>
+      'All quests in this folder will also be deleted. This action cannot be undone.';
+
+  @override
+  String get noFoldersYet => 'No folders yet';
+
+  @override
+  String questCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quests',
+      one: '$count quest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addFolder => 'Add Folder';
+
+  @override
+  String get deleteQuestTitle => 'Delete Quest?';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get noQuestsYet => 'No quests yet';
+
+  @override
+  String get addQuest => 'Add Quest';
+
+  @override
+  String get addChecklistItem => 'Add Checklist Item';
+
+  @override
+  String get addItem => 'Add Item';
+
+  @override
+  String get itemText => 'Item text';
+
+  @override
+  String get editChecklistItem => 'Edit Checklist Item';
+
+  @override
+  String get editQuest => 'Edit Quest';
+
+  @override
+  String get questTitle => 'Title';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get questNotes => 'Notes';
+
+  @override
+  String get enterNotes => 'Enter notes...';
+
+  @override
+  String get checklist => 'Checklist';
+
+  @override
+  String get noChecklistItems => 'No checklist items yet';
 }

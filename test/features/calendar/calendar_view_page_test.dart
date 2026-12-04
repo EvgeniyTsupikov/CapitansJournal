@@ -8,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_view_page.dart';
 
+import '../../helpers/localized_app.dart';
+
 void main() {
   group('CalendarViewPage', () {
     // ─────────────────────────────────────────────
@@ -36,9 +38,7 @@ void main() {
     
     testWidgets('отображает календарный вид с заметками', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Проверяем, что виджет отображается
@@ -48,9 +48,7 @@ void main() {
 
     testWidgets('отображает заголовки таблицы', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Проверяем заголовки таблицы
@@ -64,9 +62,7 @@ void main() {
     
     testWidgets('группирует заметки по дням месяца', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Разворачиваем день, чтобы увидеть все заметки
@@ -84,9 +80,7 @@ void main() {
 
     testWidgets('не отображает заметки из других месяцев', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Заметка из ноября не должна отображаться
@@ -95,9 +89,7 @@ void main() {
 
     testWidgets('отображает "No notes" для дней без заметок', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // День без заметок должен показывать "No notes"
@@ -115,9 +107,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: manyNotes, initialMonth: testDate)),
       );
 
       // Кнопка разворачивания должна быть видна
@@ -131,9 +121,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: manyNotes, initialMonth: testDate)),
       );
 
       // Кнопка разворачивания должна быть видна для дней с записями
@@ -148,9 +136,7 @@ void main() {
       ];
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: oneNote, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: oneNote, initialMonth: testDate)),
       );
 
       // Кнопка разворачивания должна быть видна даже для дней с одной записью
@@ -164,9 +150,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: manyNotes, initialMonth: testDate)),
       );
 
       // Все заметки должны быть скрыты в свернутом состоянии
@@ -189,9 +173,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: manyNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: manyNotes, initialMonth: testDate)),
       );
 
       // Находим и нажимаем кнопку разворачивания
@@ -211,9 +193,7 @@ void main() {
     
     testWidgets('отображает правильный месяц в заголовке', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // По умолчанию должен отображаться текущий месяц
@@ -228,9 +208,7 @@ void main() {
     
     testWidgets('форматирует дату правильно', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Колонка даты показывает только число дня с ведущим нулём
@@ -240,9 +218,7 @@ void main() {
 
     testWidgets('форматирует время заметки правильно', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Разворачиваем день, чтобы увидеть все заметки
@@ -261,9 +237,7 @@ void main() {
     
     testWidgets('показывает меню при долгом нажатии на заметки', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Сначала разворачиваем день, чтобы увидеть заметки
@@ -286,9 +260,7 @@ void main() {
     
     testWidgets('обрабатывает пустой список заметок', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: [], initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: [], initialMonth: testDate)),
       );
 
       // Виджет должен отображаться без ошибок
@@ -309,9 +281,7 @@ void main() {
       ];
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: unsortedNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: unsortedNotes, initialMonth: testDate)),
       );
 
       // Сначала разворачиваем день, чтобы увидеть все заметки
@@ -336,13 +306,21 @@ void main() {
     
     testWidgets('применяет минимальную высоту строки', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CalendarViewPage(notes: testNotes, initialMonth: testDate),
-        ),
+        localizedApp(CalendarViewPage(notes: testNotes, initialMonth: testDate)),
       );
 
       // Проверяем, что Column отображается (заменили Table на Column)
       expect(find.byType(Column), findsWidgets);
     });
+  });
+
+  testWidgets('календарь на украинском', (tester) async {
+    await tester.pumpWidget(localizedApp(
+      CalendarViewPage(notes: const [], initialMonth: DateTime(2025, 12, 1)),
+      locale: const Locale('uk'),
+    ));
+    expect(find.text('Грудень 2025'), findsOneWidget);
+    expect(find.text('Щоденний лог'), findsOneWidget);
+    expect(find.text('Немає записів'), findsWidgets);
   });
 }

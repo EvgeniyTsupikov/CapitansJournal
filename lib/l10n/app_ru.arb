@@ -75,5 +75,129 @@
   "addWidget": "Добавить виджет на главный экран",
   "addWidgetSubtitle": "Поле «Введите заметку…»: нажатие открывает приложение сразу с клавиатурой",
   "addWidgetManual": "Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal",
-  "keyboardOnLaunchSubtitle": "Сразу ставить курсор в поле новой записи, чтобы можно было писать"
+  "keyboardOnLaunchSubtitle": "Сразу ставить курсор в поле новой записи, чтобы можно было писать",
+  "add": "Добавить",
+  "edit": "Редактировать",
+  "untitled": "Без названия",
+  "tabNotes": "Заметки",
+  "tabCalendar": "Календарь",
+  "tabQuests": "Квесты",
+  "menuCommands": "Команды",
+  "menuHistory": "История",
+  "menuTrash": "Корзина",
+  "noTabsAvailable": "Нет доступных вкладок",
+  "saveChanges": "Сохранить изменения",
+  "tabVisible": "Видима",
+  "tabHidden": "Скрыта",
+  "currentTabDisplay": "Текущее отображение вкладок",
+  "noVisibleTabs": "Нет видимых вкладок",
+  "defaultTab": "Вкладка по умолчанию",
+  "trashEmpty": "Корзина пуста",
+  "clearTrashTitle": "Очистить корзину?",
+  "clearTrashMessage": "Все заметки будут удалены навсегда. Это действие нельзя отменить.",
+  "trashCleared": "Корзина очищена",
+  "clearAll": "Очистить всё",
+  "trashCreatedAt": "Создано: {date}",
+  "@trashCreatedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedAt": "Удалено: {date}",
+  "@trashDeletedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedIn": "Будет удалено через: {days, plural, one{{days} день} few{{days} дня} other{{days} дней}}",
+  "@trashDeletedIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashDeletedSoon": "Будет удалено в ближайшее время",
+  "noteRestored": "Заметка восстановлена",
+  "restore": "Восстановить",
+  "deleteForeverTitle": "Удалить навсегда?",
+  "deleteForeverMessage": "Эта заметка будет удалена навсегда и не может быть восстановлена.",
+  "notePermanentlyDeleted": "Заметка удалена навсегда",
+  "deleteForever": "Удалить навсегда",
+  "actionLogsTitle": "Логи действий",
+  "noLogsYet": "Логов пока нет",
+  "actionCreate": "Создание",
+  "actionEdit": "Редактирование",
+  "actionDelete": "Удаление",
+  "actionRestore": "Восстановление",
+  "actionChangeDate": "Изменение даты",
+  "actionChangeTime": "Изменение времени",
+  "commandsEmpty": "Команды пока не добавлены",
+  "commandValues": "Значения:",
+  "addCommand": "Добавить команду",
+  "editCommand": "Редактировать команду",
+  "commandNameLabel": "Имя команды (без #)",
+  "nameCannotBeEmpty": "Имя не может быть пустым",
+  "addCountry": "Добавить страну",
+  "addCity": "Добавить город",
+  "addLocation": "Добавить локацию",
+  "enterName": "Введите название",
+  "calendarDate": "Дата",
+  "calendarLocation": "Локация",
+  "calendarDailyLog": "КЖ лог",
+  "calendarNoLocation": "Нет локации",
+  "calendarNoNotes": "Нет записей",
+  "showAll": "Показать все",
+  "collapse": "Свернуть",
+  "copiedToClipboard": "Скопировано в буфер обмена",
+  "selectLocation": "Выберите локацию",
+  "countryLabel": "Страна:",
+  "cityLabel": "Город:",
+  "locationLabel": "Локация:",
+  "customLocation": "Произвольная локация",
+  "enterLocation": "Введите локацию",
+  "monthName": "{month, select, 1{Январь} 2{Февраль} 3{Март} 4{Апрель} 5{Май} 6{Июнь} 7{Июль} 8{Август} 9{Сентябрь} 10{Октябрь} 11{Ноябрь} 12{Декабрь} other{{month}}}",
+  "@monthName": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "newFolder": "Новая папка",
+  "folderName": "Название папки",
+  "editFolder": "Редактировать папку",
+  "deleteFolderTitle": "Удалить папку?",
+  "deleteFolderMessage": "Все квесты в этой папке также будут удалены. Это действие нельзя отменить.",
+  "noFoldersYet": "Пока нет папок",
+  "questCount": "{count, plural, one{{count} квест} few{{count} квеста} other{{count} квестов}}",
+  "@questCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addFolder": "Добавить папку",
+  "deleteQuestTitle": "Удалить квест?",
+  "priorityHigh": "Высокий",
+  "priorityMedium": "Средний",
+  "priorityLow": "Низкий",
+  "noQuestsYet": "Пока нет квестов",
+  "addQuest": "Добавить квест",
+  "addChecklistItem": "Добавить элемент",
+  "addItem": "Добавить элемент",
+  "itemText": "Текст элемента",
+  "editChecklistItem": "Редактировать элемент",
+  "editQuest": "Редактировать квест",
+  "questTitle": "Название",
+  "priority": "Приоритет",
+  "questNotes": "Заметки",
+  "enterNotes": "Введите заметки...",
+  "checklist": "Чеклист",
+  "noChecklistItems": "Пока нет элементов"
 }
