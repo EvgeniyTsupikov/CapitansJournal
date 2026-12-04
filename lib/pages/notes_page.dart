@@ -313,7 +313,27 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         title: Text(l10n.welcomeTitle),
-        content: Text(l10n.aboutDialogContent),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.aboutDialogContent),
+            const SizedBox(height: 16),
+            Text(l10n.welcomeThemeHint),
+            // Тема меняется сразу; диалог перестраивается вместе с приложением.
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.darkTheme),
+              secondary: Icon(
+                Theme.of(context).brightness == Brightness.dark
+                    ? Icons.dark_mode
+                    : Icons.light_mode,
+              ),
+              value: Theme.of(context).brightness == Brightness.dark,
+              onChanged: (value) => widget.onThemeChanged?.call(value),
+            ),
+          ],
+        ),
         actions: [
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),

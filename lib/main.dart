@@ -9,7 +9,8 @@ import 'l10n/app_localizations.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  final isDark = prefs.getBool('isDarkTheme') ?? false;
+  // По умолчанию — тёмная тема; выбор пользователя сохраняется.
+  final isDark = prefs.getBool('isDarkTheme') ?? true;
   final languageCode = prefs.getString('languageCode') ?? 'ru';
   runApp(MyApp(
     initialDark: isDark,

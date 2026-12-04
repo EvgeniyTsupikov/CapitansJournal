@@ -37,6 +37,17 @@ void main() {
       ),
       findsOneWidget,
     );
+    // Theme switch in the welcome dialog changes the app theme right away.
+    expect(find.text('Тему можно выбрать сейчас или позже в настройках.'), findsOneWidget);
+    BuildContext appContext() => tester.element(find.byType(NotesPage));
+    expect(Theme.of(appContext()).brightness, Brightness.light);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(Theme.of(appContext()).brightness, Brightness.dark);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    final prefsAfterToggle = await SharedPreferences.getInstance();
+    expect(prefsAfterToggle.getBool('isDarkTheme'), isTrue);
+
     await tester.tap(find.text('ОК'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
