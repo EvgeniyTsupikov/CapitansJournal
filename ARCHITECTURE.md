@@ -72,7 +72,8 @@ lib/
     │   ├── models/quest.dart                   # Квест
     │   ├── models/quest_folder.dart            # Папка квестов
     │   ├── models/quest_checklist_item.dart    # Пункт чек-листа
-    │   ├── ui/quests_page.dart                 # Список папок и квестов; хранение в настройках
+    │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, изменения
+    │   ├── ui/quests_page.dart                 # Список папок
     │   ├── ui/quest_folder_page.dart           # Содержимое папки
     │   └── ui/quest_edit_page.dart             # Редактор квеста
     ├── trash/                                  # Корзина (30 дней)
@@ -140,7 +141,7 @@ test/                                           # Повторяет струк�
 | Команды, шаблоны | JSON (`commands_json`, `templates_json`) | `features/commands/data/`, `features/templates/data/` |
 | Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
-| Квесты | JSON в SharedPreferences (`quests_json`, `quest_folders_json`) | `features/quests/ui/quests_page.dart` |
+| Квесты | JSON в SharedPreferences (`quests_json`, `quest_folders_json`) | `features/quests/data/quests_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
@@ -165,5 +166,4 @@ test/                                           # Повторяет струк�
 
 - `features/notes/ui/notes_page.dart` по сути — главный экран всего приложения (вкладки и меню), а не только записей. Позже его стоит перенести в `app/home_page.dart`.
 - Flutter 3.47+ выносит Material и Cupertino в пакеты `material_ui`/`cupertino_ui`; анализатор помечает `package:flutter/material.dart` как устаревший (около 40 замечаний). Переход — отдельной задачей, когда пакеты станут стабильными.
-- Квесты хранят данные прямо в экране, хранение переедет в `features/quests/data/`.
 - Технические имена `flutter_test_logger` (Dart-пакет) и `com.example.flutter_test_logger` (namespace Android) оставлены специально: от них не зависит ID приложения, а переименование задело бы весь код.

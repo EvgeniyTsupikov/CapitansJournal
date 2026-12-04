@@ -552,4 +552,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noChecklistItems => 'Пока нет элементов';
+
+  @override
+  String get questDone => 'Выполнено';
+
+  @override
+  String questsDone(int count) {
+    return 'выполнено: $count';
+  }
+
+  @override
+  String get unsavedChangesTitle => 'Сохранить изменения?';
+
+  @override
+  String get unsavedChangesMessage => 'В квесте есть несохранённые изменения.';
+
+  @override
+  String get discard => 'Не сохранять';
 }

@@ -551,4 +551,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noChecklistItems => 'Noch keine Punkte';
+
+  @override
+  String get questDone => 'Erledigt';
+
+  @override
+  String questsDone(int count) {
+    return 'erledigt: $count';
+  }
+
+  @override
+  String get unsavedChangesTitle => 'Änderungen speichern?';
+
+  @override
+  String get unsavedChangesMessage =>
+      'Diese Quest hat ungespeicherte Änderungen.';
+
+  @override
+  String get discard => 'Verwerfen';
 }

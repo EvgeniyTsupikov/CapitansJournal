@@ -13,6 +13,9 @@ class Quest {
   QuestPriority priority;
   String notes;
   List<QuestChecklistItem> checklist;
+
+  /// Квест отмечен выполненным.
+  bool isCompleted;
   final String folderId; // ID папки, к которой принадлежит квест
   final DateTime createdAt;
   DateTime? updatedAt;
@@ -23,6 +26,7 @@ class Quest {
     this.priority = QuestPriority.medium,
     this.notes = '',
     this.checklist = const [],
+    this.isCompleted = false,
     required this.folderId,
     required this.createdAt,
     this.updatedAt,
@@ -34,6 +38,7 @@ class Quest {
         'priority': priority.name,
         'notes': notes,
         'checklist': checklist.map((e) => e.toJson()).toList(),
+        'isCompleted': isCompleted,
         'folderId': folderId,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt?.toIso8601String(),
@@ -64,6 +69,7 @@ class Quest {
               ?.map((e) => QuestChecklistItem.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
+      isCompleted: json['isCompleted'] as bool? ?? false,
       folderId: json['folderId'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: json['updatedAt'] != null
@@ -78,6 +84,7 @@ class Quest {
     QuestPriority? priority,
     String? notes,
     List<QuestChecklistItem>? checklist,
+    bool? isCompleted,
     String? folderId,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -88,6 +95,7 @@ class Quest {
       priority: priority ?? this.priority,
       notes: notes ?? this.notes,
       checklist: checklist ?? this.checklist,
+      isCompleted: isCompleted ?? this.isCompleted,
       folderId: folderId ?? this.folderId,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,

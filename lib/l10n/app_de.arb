@@ -164,5 +164,10 @@
   "questNotes": "Notizen",
   "enterNotes": "Notizen eingeben...",
   "checklist": "Checkliste",
-  "noChecklistItems": "Noch keine Punkte"
+  "noChecklistItems": "Noch keine Punkte",
+  "questDone": "Erledigt",
+  "questsDone": "erledigt: {count}",
+  "unsavedChangesTitle": "Änderungen speichern?",
+  "unsavedChangesMessage": "Diese Quest hat ungespeicherte Änderungen.",
+  "discard": "Verwerfen"
 }

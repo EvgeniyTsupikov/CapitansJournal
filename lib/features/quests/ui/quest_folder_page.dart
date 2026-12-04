@@ -1,6 +1,6 @@
 // lib/features/quests/ui/quest_folder_page.dart
 import 'package:flutter/material.dart';
-import 'dart:math';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -35,14 +35,9 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
     widget.onQuestsChanged(_quests);
   }
 
-  String _generateId() {
-    return DateTime.now().millisecondsSinceEpoch.toString() + 
-           Random().nextInt(1000).toString();
-  }
-
   void _addQuest() async {
     final newQuest = Quest(
-      id: _generateId(),
+      id: QuestsStore.generateId(),
       title: '',
       folderId: widget.folder.id,
       createdAt: DateTime.now(),
@@ -114,6 +109,19 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
     }
   }
 
+  /// Галочка «Выполнено» прямо в списке — сохраняется сразу.
+  void _toggleCompleted(Quest quest) {
+    final index = _quests.indexWhere((q) => q.id == quest.id);
+    if (index == -1) return;
+    setState(() {
+      _quests[index] = quest.copyWith(
+        isCompleted: !quest.isCompleted,
+        updatedAt: DateTime.now(),
+      );
+    });
+    _saveQuests();
+  }
+
   Color _getPriorityColor(QuestPriority priority) {
     switch (priority) {
       case QuestPriority.high:
@@ -164,18 +172,22 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
                 return Card(
                   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: ListTile(
-                    leading: Container(
-                      width: 4,
-                      height: double.infinity,
-                      color: priorityColor,
+                    leading: Checkbox(
+                      value: quest.isCompleted,
+                      activeColor: priorityColor,
+                      side: BorderSide(color: priorityColor, width: 2),
+                      onChanged: (_) => _toggleCompleted(quest),
                     ),
                     title: Text(
                       quest.title.isEmpty ? l10n.untitled : quest.title,
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
-                        decoration: quest.checklist.isNotEmpty && checklistProgress == 1.0
+                        decoration: quest.isCompleted ||
+                                (quest.checklist.isNotEmpty &&
+                                    checklistProgress == 1.0)
                             ? TextDecoration.lineThrough
                             : null,
+                        color: quest.isCompleted ? Colors.grey : null,
                       ),
                     ),
                     subtitle: Column(

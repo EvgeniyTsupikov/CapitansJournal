@@ -552,4 +552,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noChecklistItems => 'Поки немає пунктів';
+
+  @override
+  String get questDone => 'Виконано';
+
+  @override
+  String questsDone(int count) {
+    return 'виконано: $count';
+  }
+
+  @override
+  String get unsavedChangesTitle => 'Зберегти зміни?';
+
+  @override
+  String get unsavedChangesMessage => 'У квесті є незбережені зміни.';
+
+  @override
+  String get discard => 'Не зберігати';
 }
