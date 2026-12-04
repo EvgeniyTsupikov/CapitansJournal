@@ -96,6 +96,27 @@ class _LocationDialogState extends State<LocationDialog> {
     return null;
   }
 
+  /// Список вариантов одного уровня (страны, города или места).
+  Widget _options(
+    List<LocationValue> options,
+    LocationValue? selected,
+    ValueChanged<LocationValue?> onChanged,
+  ) {
+    return RadioGroup<LocationValue>(
+      groupValue: selected,
+      onChanged: onChanged,
+      child: Column(
+        children: [
+          for (final option in options)
+            RadioListTile<LocationValue>(
+              title: Text(option.name),
+              value: option,
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -113,19 +134,13 @@ class _LocationDialogState extends State<LocationDialog> {
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              ...widget.locationCommand.values.map((country) {
-                return RadioListTile<LocationValue>(
-                  title: Text(country.name),
-                  value: country,
-                  groupValue: _selectedCountry,
-                  onChanged: (value) {
-                    setState(() {
-                      _selectedCountry = value;
-                      _selectedCity = null;
-                      _selectedLocation = null;
-                    });
-                  },
-                );
+              _options(widget.locationCommand.values, _selectedCountry,
+                  (value) {
+                setState(() {
+                  _selectedCountry = value;
+                  _selectedCity = null;
+                  _selectedLocation = null;
+                });
               }),
               if (_selectedCountry != null &&
                   _selectedCountry!.children.isNotEmpty) ...[
@@ -135,18 +150,11 @@ class _LocationDialogState extends State<LocationDialog> {
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                ..._selectedCountry!.children.map((city) {
-                  return RadioListTile<LocationValue>(
-                    title: Text(city.name),
-                    value: city,
-                    groupValue: _selectedCity,
-                    onChanged: (value) {
-                      setState(() {
-                        _selectedCity = value;
-                        _selectedLocation = null;
-                      });
-                    },
-                  );
+                _options(_selectedCountry!.children, _selectedCity, (value) {
+                  setState(() {
+                    _selectedCity = value;
+                    _selectedLocation = null;
+                  });
                 }),
               ],
               if (_selectedCity != null &&
@@ -157,15 +165,8 @@ class _LocationDialogState extends State<LocationDialog> {
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                ..._selectedCity!.children.map((location) {
-                  return RadioListTile<LocationValue>(
-                    title: Text(location.name),
-                    value: location,
-                    groupValue: _selectedLocation,
-                    onChanged: (value) {
-                      setState(() => _selectedLocation = value);
-                    },
-                  );
+                _options(_selectedCity!.children, _selectedLocation, (value) {
+                  setState(() => _selectedLocation = value);
                 }),
               ],
               const Divider(),

@@ -402,8 +402,8 @@ class _EditCommandPageState extends State<_EditCommandPage> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _addCountry,
-        child: const Icon(Icons.add),
         tooltip: l10n.addCountry,
+        child: const Icon(Icons.add),
       ),
     );
   }

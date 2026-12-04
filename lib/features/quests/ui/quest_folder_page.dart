@@ -187,7 +187,7 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: priorityColor.withOpacity(0.2),
+                                color: priorityColor.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
@@ -269,8 +269,8 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: _addQuest,
-        child: const Icon(Icons.add),
         tooltip: l10n.addQuest,
+        child: const Icon(Icons.add),
       ),
     );
   }

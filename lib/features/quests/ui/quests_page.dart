@@ -242,11 +242,8 @@ class _QuestsPageState extends State<QuestsPage> {
             )
           : ReorderableListView.builder(
               itemCount: _folders.length,
-              onReorder: (oldIndex, newIndex) {
+              onReorderItem: (oldIndex, newIndex) {
                 setState(() {
-                  if (newIndex > oldIndex) {
-                    newIndex -= 1;
-                  }
                   final item = _folders.removeAt(oldIndex);
                   _folders.insert(newIndex, item);
                 });
@@ -303,7 +300,7 @@ class _QuestsPageState extends State<QuestsPage> {
                   onTap: () async {
                     // Загружаем актуальные данные перед переходом
                     await _loadQuests();
-                    if (mounted) {
+                    if (context.mounted) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -331,8 +328,8 @@ class _QuestsPageState extends State<QuestsPage> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: _addFolder,
-        child: const Icon(Icons.add),
         tooltip: l10n.addFolder,
+        child: const Icon(Icons.add),
       ),
     );
   }

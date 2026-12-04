@@ -34,7 +34,6 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
 
   void _reorder(int oldIndex, int newIndex) {
     setState(() {
-      if (newIndex > oldIndex) newIndex -= 1;
       final item = _tabs.order.removeAt(oldIndex);
       _tabs.order.insert(newIndex, item);
     });
@@ -77,7 +76,7 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
           Expanded(
             child: ReorderableListView.builder(
               itemCount: _tabs.order.length,
-              onReorder: _reorder,
+              onReorderItem: _reorder,
               itemBuilder: (context, index) {
                 final tabId = _tabs.order[index];
                 final isVisible = _tabs.visibility[tabId] ?? true;
@@ -147,7 +146,10 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
             ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            value: _tabs.defaultTab,
+            // initialValue читается только при создании поля: ключ
+            // пересоздаёт его, когда вкладка по умолчанию меняется извне.
+            key: ValueKey(_tabs.defaultTab),
+            initialValue: _tabs.defaultTab,
             decoration: InputDecoration(
               labelText: l10n.defaultTab,
               border: const OutlineInputBorder(),
