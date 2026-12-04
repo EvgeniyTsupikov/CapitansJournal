@@ -129,6 +129,21 @@ class JournalDatabase extends GeneratedDatabase {
     }
   }
 
+  /// Все активные записи, новые сверху.
+  Future<List<Note>> getAllActiveNotes() async {
+    try {
+      final rows = await customSelect(
+        'SELECT id, created_at_utc, entry_at_utc, entry_timezone, text, '
+        'updated_at_utc, deleted_at_utc FROM active_notes '
+        'WHERE deleted_at_utc IS NULL '
+        'ORDER BY entry_at_utc DESC, created_at_utc DESC, id ASC',
+      ).get();
+      return rows.map(_noteFromRow).toList(growable: false);
+    } catch (error) {
+      throw JournalStorageException('Не удалось загрузить записи', error);
+    }
+  }
+
   Note _noteFromRow(QueryRow row) {
     final updated = row.readNullable<int>('updated_at_utc');
     final deleted = row.readNullable<int>('deleted_at_utc');
@@ -249,6 +264,24 @@ class JournalDatabase extends GeneratedDatabase {
       );
     } catch (error) {
       throw JournalStorageException('Не удалось удалить запись', error);
+    }
+  }
+
+  /// Возвращает удалённую запись в активные. false — такой записи нет.
+  Future<bool> restoreActiveNote(String id, String text) async {
+    try {
+      final count = await customUpdate(
+        'UPDATE active_notes SET deleted_at_utc = NULL, text = ?, '
+        'updated_at_utc = ? WHERE id = ?',
+        variables: [
+          Variable<String>(text),
+          Variable<int>(_utcMilliseconds(DateTime.now().toUtc())),
+          Variable<String>(id),
+        ],
+      );
+      return count > 0;
+    } catch (error) {
+      throw JournalStorageException('Не удалось восстановить запись', error);
     }
   }
 

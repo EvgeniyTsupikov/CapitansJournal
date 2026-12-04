@@ -74,7 +74,8 @@
 - [ ] Импорт: восстановление из резервной копии и чтение файлов дней из хранилища Obsidian
 - [ ] Конвертер старых записей из Google Таблицы в файлы дней Obsidian (скрипт для ПК)
 - [ ] Выбор папки хранилища Obsidian на телефоне и автоматический экспорт после каждой записи
-- [ ] Перевод записей на SQLite-хранилище (`lib/data/journal_database.dart` уже написан, но экраны им пока не пользуются)
+- [x] Записи хранятся в SQLite (Drift); старые записи переносятся из JSON автоматически
+- [ ] Корзина, журнал, квесты, шаблоны и команды — тоже в SQLite
 - [ ] Итог дня, который пишет пользователь (в окне ⓘ у дня)
 - [ ] Итоги недели, месяца и года
 - [ ] Новое хранилище: неизменяемый журнал оригиналов, слой правок и слой итогов
@@ -163,7 +164,8 @@ Workflow `.github/workflows/release.yml` проверит версию: с `main
 lib/
 ├── main.dart                  # Точка входа
 ├── data/
-│   └── journal_database.dart  # Будущее SQLite-хранилище (Drift), экраны пока не используют
+│   ├── journal_database.dart  # SQLite-база записей (Drift)
+│   └── notes_repository.dart  # Хранилище записей для экранов: база + перенос из JSON
 ├── export/
 │   └── markdown_export.dart   # Экспорт в Markdown (Obsidian) и резервная копия
 ├── l10n/
@@ -197,7 +199,8 @@ tool/release_notes.sh          # Заметки к релизу из CHANGELOG.m
 
 ## Технические детали
 
-- Данные хранятся локально через `shared_preferences` в виде JSON-строк: записи, корзина, журнал, черновик, квесты, команды, настройки. Это временное решение: записи переедут в SQLite (`lib/data/journal_database.dart`, Drift).
+- Записи хранятся локально в SQLite (Drift, `lib/data/journal_database.dart`); экраны работают с ними через `lib/data/notes_repository.dart`. При первом запуске новой версии записи один раз переносятся из старого JSON (`notes_json` в `shared_preferences`); сам JSON не удаляется и остаётся копией на момент переноса. Если база не откроется, приложение продолжит работать со старым JSON.
+- Корзина, журнал, черновик, квесты, шаблоны, команды и настройки пока хранятся через `shared_preferences` в виде JSON-строк; их перенос в SQLite — следующие шаги.
 - Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`, `archive`, `share_plus`, `path_provider`, `home_widget`.
 - Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`.
 - Проверки: на каждый PR CI запускает `flutter analyze`, `flutter test` и сборку APK.
@@ -246,7 +249,7 @@ flutter test
 
 ## Лицензия
 
-Лицензия: MIT. Файла `LICENSE` в репозитории пока нет.
+Лицензия: [MIT](LICENSE).
 
 ## Автор
 

@@ -4,11 +4,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter_test_logger/debug/debug_log.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
+import 'package:flutter_test_logger/pages/debug_log_page.dart';
 import 'package:flutter_test_logger/pages/export_page.dart';
 import 'package:flutter_test_logger/pages/settings_page.dart';
 
+import 'helpers/in_memory_notes.dart';
+
 void main() {
+  useInMemoryNotes();
+
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     PackageInfo.setMockInitialValues(
@@ -51,6 +57,44 @@ void main() {
     expect(find.text('Исходный код на GitHub'), findsOneWidget);
     expect(find.text('Created by Evgeniy Tsupikov'), findsOneWidget);
     expect(find.text('https://evgeniy-tsupikov.com/'), findsOneWidget);
+  });
+
+  testWidgets('developers section expands and opens the debug log', (
+    WidgetTester tester,
+  ) async {
+    DebugLog.instance = DebugLog(openFile: () async => null)
+      ..info('Запуск: тест');
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ru'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('ru'), Locale('en')],
+        home: SettingsPage(isDarkTheme: false, onThemeChanged: (_) {}),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final section = find.text('Для разработчиков');
+    await tester.scrollUntilVisible(section, 200);
+    // Collapsed until tapped.
+    expect(find.text('Журнал отладки'), findsNothing);
+    await tester.tap(section);
+    await tester.pumpAndSettle();
+
+    final debugLog = find.text('Журнал отладки');
+    await tester.scrollUntilVisible(debugLog, 200);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await tester.tap(debugLog);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DebugLogPage), findsOneWidget);
+    expect(find.textContaining('Запуск: тест'), findsOneWidget);
   });
 
   testWidgets('export lives in its own settings menu', (

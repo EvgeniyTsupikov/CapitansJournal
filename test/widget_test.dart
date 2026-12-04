@@ -8,7 +8,11 @@ import 'package:flutter_test_logger/main.dart';
 import 'package:flutter_test_logger/pages/notes_page.dart';
 import 'package:flutter_test_logger/widgets/note_input.dart';
 
+import 'helpers/in_memory_notes.dart';
+
 void main() {
+  useInMemoryNotes();
+
   testWidgets('app starts on the notes screen', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'welcome_shown': true});
     await tester.pumpWidget(
@@ -19,6 +23,31 @@ void main() {
     expect(find.byType(NotesPage), findsOneWidget);
     expect(find.byType(AppBar), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('a new note is saved to the database and survives a restart', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'Запись в базе');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(find.text('Запись в базе'), findsOneWidget);
+
+    // Restart: the screen is rebuilt and the note is read back from SQLite.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Запись в базе'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('notes_json'), isNull);
   });
 
   testWidgets('welcome dialog is shown on first launch only', (
@@ -122,6 +151,50 @@ void main() {
       tester.testTextInput.log.where((c) => c.method == 'TextInput.show'),
       isNotEmpty,
     );
+  });
+
+  testWidgets(
+      'keyboard does not come back after the menu or settings are closed', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    FocusNode inputFocus() => tester
+        .widget<EditableText>(find.descendant(
+          of: find.byType(NoteInput),
+          matching: find.byType(EditableText),
+        ))
+        .focusNode;
+    expect(inputFocus().hasFocus, isTrue);
+
+    // "⋯" menu opened and closed without choosing anything.
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(5, 500));
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isFalse);
+
+    // Settings opened and closed.
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    expect(find.byType(NoteInput), findsNothing);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isFalse);
+    expect(tester.testTextInput.isVisible, isFalse);
+
+    // Coming back to the app from the background opens it again.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isTrue);
+    await tester.pump(const Duration(seconds: 2));
   });
 
   testWidgets('keyboard stays closed on launch by default', (

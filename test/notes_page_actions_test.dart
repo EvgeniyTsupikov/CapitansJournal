@@ -7,7 +7,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/main.dart';
 
+import 'helpers/in_memory_notes.dart';
+
 void main() {
+  useInMemoryNotes();
+
   testWidgets('long press on a note offers Copy and copies its text',
       (WidgetTester tester) async {
     final now = DateTime.now();
