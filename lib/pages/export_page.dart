@@ -3,7 +3,6 @@
 // Отдельное меню «Экспорт и резервная копия». Сейчас здесь экспорт в
 // Markdown для Obsidian; позже — импорт и восстановление из копии.
 
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -11,9 +10,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/notes_repository.dart';
 import '../export/markdown_export.dart';
 import '../l10n/app_localizations.dart';
-import '../models/note.dart';
 
 class ExportPage extends StatefulWidget {
   const ExportPage({super.key});
@@ -33,18 +32,16 @@ class _ExportPageState extends State<ExportPage> {
     setState(() => _exporting = true);
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString('notes_json');
-      final notes = raw == null
-          ? <Note>[]
-          : (jsonDecode(raw) as List)
-              .map((e) => Note.fromJson(e as Map<String, dynamic>))
-              .toList();
+      final notes = await NotesRepository.instance.loadAll();
       if (notes.isEmpty) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.exportNoNotes)));
         return;
       }
       final backup = <String, Object?>{
         for (final key in prefs.getKeys()) key: prefs.get(key),
+        // Актуальные записи из базы, в формате старого `notes_json`.
+        // (`notes_json` в настройках — копия на момент переноса в базу.)
+        'active_notes': [for (final n in notes) n.toJson()],
       };
       final now = DateTime.now();
       final bytes = MarkdownExport.buildZip(

@@ -8,7 +8,11 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 import 'package:flutter_test_logger/pages/export_page.dart';
 import 'package:flutter_test_logger/pages/settings_page.dart';
 
+import 'helpers/in_memory_notes.dart';
+
 void main() {
+  useInMemoryNotes();
+
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     PackageInfo.setMockInitialValues(

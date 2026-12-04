@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/notes_repository.dart';
 import '../models/note.dart';
 import '../models/action_log.dart';
 import '../models/deleted_note.dart';
@@ -136,7 +137,6 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
   List<Command> _commands = [];
   final Map<String, bool> _expandedMap = {};
 
-  static const String _prefsKey = 'notes_json';
   static const String _tabOrderKey = 'tab_order';
   static const String _tabVisibilityKey = 'tab_visibility';
   static const String _defaultTabKey = 'default_tab';
@@ -211,7 +211,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     super.initState();
     _loadAnimationsSetting();
     _initializeTabs();
-    _loadNotes();
+    _notesLoaded = _loadNotes();
     _loadDeletedNotes();
     _loadActionLogs();
     _loadTemplates();
@@ -224,12 +224,17 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     _loadScrollPositions();
     // Восстанавливаем состояние редактирования после загрузки заметок
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _restoreEditingNoteState();
+      // Незаконченное редактирование открываем, когда записи уже загружены.
+      _notesLoaded.then((_) {
+        if (mounted) _restoreEditingNoteState();
+      });
       _onLaunch();
     });
   }
 
   static const String _welcomeShownKey = 'welcome_shown';
+  late final Future<void> _notesLoaded;
+  NotesRepository get _repo => NotesRepository.instance;
   static const String keyboardOnLaunchKey = 'keyboard_on_launch';
 
   /// Поле ввода новой записи — для открытия клавиатуры при запуске.
@@ -422,16 +427,41 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     if (text.isEmpty) return;
 
     final createdAt = customDateTime ?? DateTime.now();
-    final newNote = Note(text: text, createdAt: createdAt);
-    setState(() {
-      _notes.add(newNote);
-      _notes.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    });
-
     _controller.clear();
     _clearDraftText();
-    _saveNotes();
-    _logAction('create', newNote.text);
+    _storeNewNote(Note(text: text, createdAt: createdAt));
+  }
+
+  Future<void> _storeNewNote(Note note) async {
+    try {
+      final saved = await _repo.add(note);
+      if (!mounted) return;
+      setState(() {
+        _notes.add(saved);
+        _notes.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      });
+      _logAction('create', saved.text);
+    } catch (e) {
+      // Текст не теряем: возвращаем его в поле ввода.
+      if (mounted && _controller.text.isEmpty) _controller.text = note.text;
+      _showStorageError(e);
+    }
+  }
+
+  void _showStorageError(Object error) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${AppLocalizations.of(context)!.storageError}: $error')),
+    );
+  }
+
+  /// Сохраняет изменение в хранилище и сообщает об ошибке, если не вышло.
+  Future<void> _persist(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (e) {
+      _showStorageError(e);
+    }
   }
 
   Future<void> _copyDay(String key) async {
@@ -515,7 +545,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
                   note.text = newText;
                   _notes.sort((a, b) => b.createdAt.compareTo(a.createdAt));
                 });
-                _saveNotes();
+                _persist(() => _repo.updateText(note));
                 _logAction('edit', newText, metadata: {'oldText': oldText});
               }
               Navigator.pop(context);
@@ -555,7 +585,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
       note.createdAt = newDateTime;
       _notes.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     });
-    _saveNotes();
+    _persist(() => _repo.updateDateTime(note));
     _logAction('change_date', note.text, metadata: {
       'newDate': newDateTime.toIso8601String(),
     });
@@ -587,7 +617,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
       note.createdAt = newDateTime;
       _notes.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     });
-    _saveNotes();
+    _persist(() => _repo.updateDateTime(note));
     _logAction('change_time', note.text, metadata: {
       'newTime': newDateTime.toIso8601String(),
     });
@@ -663,24 +693,19 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
   }
 
   Future<void> _loadNotes() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_prefsKey);
-    if (raw == null) return;
-
-    final arr = jsonDecode(raw) as List;
-    _notes
-      ..clear()
-      ..addAll(arr.map((e) => Note.fromJson(e)));
-
-    setState(() {});
-  }
-
-  Future<void> _saveNotes() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _prefsKey,
-      jsonEncode(_notes.map((e) => e.toJson()).toList()),
-    );
+    // В старом режиме (база недоступна) хранилище пишет этот список в JSON.
+    _repo.legacySnapshot = () => _notes;
+    try {
+      final notes = await _repo.loadAll();
+      if (!mounted) return;
+      setState(() {
+        _notes
+          ..clear()
+          ..addAll(notes);
+      });
+    } catch (e) {
+      _showStorageError(e);
+    }
   }
 
   // ─────────────────────────────────────────────
@@ -887,20 +912,25 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
         deletedAt: DateTime.now(),
       ));
     });
-    _saveNotes();
+    _persist(() => _repo.remove(note));
     _saveDeletedNotes();
     _logAction('delete', note.text);
   }
 
-  void _restoreNote(DeletedNote deletedNote) {
-    setState(() {
-      _deletedNotes.remove(deletedNote);
-      _notes.add(deletedNote.note);
-      _notes.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    });
-    _saveNotes();
-    _saveDeletedNotes();
-    _logAction('restore', deletedNote.note.text);
+  Future<void> _restoreNote(DeletedNote deletedNote) async {
+    try {
+      final restored = await _repo.restore(deletedNote.note);
+      if (!mounted) return;
+      setState(() {
+        _deletedNotes.remove(deletedNote);
+        _notes.add(restored);
+        _notes.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      });
+      _saveDeletedNotes();
+      _logAction('restore', restored.text);
+    } catch (e) {
+      _showStorageError(e);
+    }
   }
 
   // ─────────────────────────────────────────────

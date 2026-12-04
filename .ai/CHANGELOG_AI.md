@@ -2,6 +2,28 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 04:16 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Шаг 1 переезда на SQLite: экраны записей, экспорт и статистика работают через новый `NotesRepository` поверх `JournalDatabase` (Drift). Перенос из `notes_json` — один раз в транзакции, JSON остаётся копией. Если база не открылась — запасной режим на `notes_json`. В базе добавлены `getAllActiveNotes` и `restoreActiveNote`. Ошибки сохранения показываются снэкбаром (`storage_error`, RU/EN/UK/DE); текст новой записи при ошибке возвращается в поле.
+- **Затронутые файлы:**
+  - `lib/data/notes_repository.dart`
+  - `lib/data/journal_database.dart`
+  - `lib/pages/notes_page.dart`
+  - `lib/pages/export_page.dart`
+  - `lib/pages/settings_page.dart`
+  - `lib/l10n/app_localizations.dart`
+  - `test/helpers/in_memory_notes.dart`
+  - `test/notes_repository_test.dart`
+  - `test/widget_test.dart`, `test/notes_page_actions_test.dart`, `test/settings_about_test.dart`
+  - `README.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* в интерфейсе `Note.createdAt` изменяемый и означает время записи; в базе это `entry_at`, а `created_at` неизменяем. Виджет-тесты без подмены базы не видели записи.
+  - *Что пробовал:* —
+  - *Что сработало:* репозиторий отдаёт экрану `createdAt = entry_at` (локальное), правки даты идут в `moveActiveNote`. Тестам — база в памяти через `useInMemoryNotes()`. `flutter test`: 45 из 45.
+
+---
+
 ## 2026-12-04 04:09 CET
 
 - **AI-агент и версия:** Claude Code

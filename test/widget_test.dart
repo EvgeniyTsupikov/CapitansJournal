@@ -8,7 +8,11 @@ import 'package:flutter_test_logger/main.dart';
 import 'package:flutter_test_logger/pages/notes_page.dart';
 import 'package:flutter_test_logger/widgets/note_input.dart';
 
+import 'helpers/in_memory_notes.dart';
+
 void main() {
+  useInMemoryNotes();
+
   testWidgets('app starts on the notes screen', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'welcome_shown': true});
     await tester.pumpWidget(
@@ -19,6 +23,31 @@ void main() {
     expect(find.byType(NotesPage), findsOneWidget);
     expect(find.byType(AppBar), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('a new note is saved to the database and survives a restart', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'Запись в базе');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(find.text('Запись в базе'), findsOneWidget);
+
+    // Restart: the screen is rebuilt and the note is read back from SQLite.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Запись в базе'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('notes_json'), isNull);
   });
 
   testWidgets('welcome dialog is shown on first launch only', (

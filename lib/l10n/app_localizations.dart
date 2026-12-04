@@ -58,6 +58,7 @@ class AppLocalizations {
       'about_dialog_title': 'О приложении',
       'about_dialog_content': 'Приложение с открытым исходным кодом для ведения дневника и заметок.',
       'welcome_title': 'Привет!',
+      'storage_error': 'Не удалось сохранить запись',
       'welcome_theme_hint': 'Язык и тему можно выбрать сейчас или позже в настройках.',
       'ok': 'ОК',
       'source_code': 'Исходный код на GitHub',
@@ -126,6 +127,7 @@ class AppLocalizations {
       'about_dialog_title': 'About',
       'about_dialog_content': 'Open-source app for keeping a diary and notes.',
       'welcome_title': 'Hi!',
+      'storage_error': 'Could not save the note',
       'welcome_theme_hint': 'You can choose the language and theme now or later in Settings.',
       'ok': 'OK',
       'source_code': 'Source code on GitHub',
@@ -196,6 +198,7 @@ class AppLocalizations {
       'about_dialog_title': 'Про додаток',
       'about_dialog_content': 'Застосунок з відкритим вихідним кодом для ведення щоденника та нотаток.',
       'welcome_title': 'Привіт!',
+      'storage_error': 'Не вдалося зберегти запис',
       'welcome_theme_hint': 'Мову й тему можна вибрати зараз або пізніше в налаштуваннях.',
       'ok': 'ОК',
       'source_code': 'Вихідний код на GitHub',
@@ -266,6 +269,7 @@ class AppLocalizations {
       'about_dialog_title': 'Über',
       'about_dialog_content': 'Open-Source-App zum Führen eines Tagebuchs und von Notizen.',
       'welcome_title': 'Hallo!',
+      'storage_error': 'Eintrag konnte nicht gespeichert werden',
       'welcome_theme_hint': 'Sprache und Design kannst du jetzt oder später in den Einstellungen wählen.',
       'ok': 'OK',
       'source_code': 'Quellcode auf GitHub',
@@ -339,6 +343,7 @@ class AppLocalizations {
   String get aboutDialogTitle => translate('about_dialog_title');
   String get aboutDialogContent => translate('about_dialog_content');
   String get welcomeTitle => translate('welcome_title');
+  String get storageError => translate('storage_error');
   String get welcomeThemeHint => translate('welcome_theme_hint');
   String get ok => translate('ok');
   String get sourceCode => translate('source_code');

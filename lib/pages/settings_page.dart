@@ -7,7 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:home_widget/home_widget.dart';
 import 'export_page.dart';
-import '../models/note.dart';
+import '../data/notes_repository.dart';
 import '../l10n/app_localizations.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -174,23 +174,17 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> _loadStatistics() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString('notes_json');
-    if (raw != null) {
-      final arr = jsonDecode(raw) as List;
-      final notes = arr.map((e) => Note.fromJson(e)).toList();
-      
-      final dates = <String>{};
-      for (final note in notes) {
-        final dateKey = '${note.createdAt.year}-${note.createdAt.month.toString().padLeft(2, '0')}-${note.createdAt.day.toString().padLeft(2, '0')}';
-        dates.add(dateKey);
-      }
-      
-      setState(() {
-        _totalNotes = notes.length;
-        _totalDays = dates.length;
-      });
+    final notes = await NotesRepository.instance.loadAll();
+    final dates = <String>{};
+    for (final note in notes) {
+      final dateKey = '${note.createdAt.year}-${note.createdAt.month.toString().padLeft(2, '0')}-${note.createdAt.day.toString().padLeft(2, '0')}';
+      dates.add(dateKey);
     }
+    if (!mounted) return;
+    setState(() {
+      _totalNotes = notes.length;
+      _totalDays = dates.length;
+    });
   }
 
   @override
