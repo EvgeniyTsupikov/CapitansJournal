@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/intl.dart';
 import 'pages/notes_page.dart';
+import 'route_observer.dart';
 import 'l10n/app_localizations.dart';
 
 void main() async {
@@ -62,6 +63,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Notes Demo',
+      navigatorObservers: [routeObserver],
       theme: _isDark ? ThemeData.dark() : ThemeData.light(),
       locale: _locale,
       localizationsDelegates: const [

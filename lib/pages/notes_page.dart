@@ -8,6 +8,7 @@ import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/notes_repository.dart';
+import '../route_observer.dart';
 import '../models/note.dart';
 import '../models/action_log.dart';
 import '../models/deleted_note.dart';
@@ -124,7 +125,8 @@ class NotesPage extends StatefulWidget {
   State<NotesPage> createState() => _NotesPageState();
 }
 
-class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMixin {
+class _NotesPageState extends State<NotesPage>
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver, RouteAware {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scroll = ScrollController();
   final ScrollController _calendarScroll = ScrollController();
@@ -211,6 +213,7 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
     super.initState();
     _loadAnimationsSetting();
     _initializeTabs();
+    WidgetsBinding.instance.addObserver(this);
     _notesLoaded = _loadNotes();
     _loadDeletedNotes();
     _loadActionLogs();
@@ -242,6 +245,45 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
   bool _pendingLaunchFocus = false;
 
   StreamSubscription<Uri?>? _widgetClicks;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null) {
+      routeObserver.unsubscribe(this);
+      routeObserver.subscribe(this, route);
+    }
+  }
+
+  /// Поверх экрана открылись настройки, меню «⋯», диалог и т.п.
+  /// Снимаем фокус с поля ввода, иначе при возврате Flutter вернёт его
+  /// в поле и снова откроет клавиатуру.
+  @override
+  void didPushNext() {
+    _pendingLaunchFocus = false;
+    _inputFocus.unfocus();
+  }
+
+  /// Вернулись на экран: клавиатуру сами не открываем.
+  @override
+  void didPopNext() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _inputFocus.hasFocus) _inputFocus.unfocus();
+    });
+  }
+
+  /// Приложение снова открыто (из фона): при включённой настройке —
+  /// курсор в поле и клавиатура, если сверху нет других экранов.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    if (ModalRoute.of(context)?.isCurrent == false) return;
+    SharedPreferences.getInstance().then((prefs) {
+      if (!mounted) return;
+      if (prefs.getBool(keyboardOnLaunchKey) ?? false) _openNewNoteInput();
+    });
+  }
 
   Future<void> _onLaunch() async {
     await _showWelcomeOnFirstLaunch();
@@ -378,6 +420,8 @@ class _NotesPageState extends State<NotesPage> with SingleTickerProviderStateMix
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    routeObserver.unsubscribe(this);
     _widgetClicks?.cancel();
     _inputFocus.dispose();
     _controller.removeListener(_saveDraftText);

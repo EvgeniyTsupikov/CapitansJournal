@@ -153,6 +153,50 @@ void main() {
     );
   });
 
+  testWidgets(
+      'keyboard does not come back after the menu or settings are closed', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    FocusNode inputFocus() => tester
+        .widget<EditableText>(find.descendant(
+          of: find.byType(NoteInput),
+          matching: find.byType(EditableText),
+        ))
+        .focusNode;
+    expect(inputFocus().hasFocus, isTrue);
+
+    // "⋯" menu opened and closed without choosing anything.
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(5, 500));
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isFalse);
+
+    // Settings opened and closed.
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    expect(find.byType(NoteInput), findsNothing);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isFalse);
+    expect(tester.testTextInput.isVisible, isFalse);
+
+    // Coming back to the app from the background opens it again.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isTrue);
+    await tester.pump(const Duration(seconds: 2));
+  });
+
   testWidgets('keyboard stays closed on launch by default', (
     WidgetTester tester,
   ) async {
