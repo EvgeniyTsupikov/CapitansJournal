@@ -1,0 +1,227 @@
+// Smoke test: the app starts and opens the notes screen.
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/app/app.dart';
+import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
+import 'package:flutter_test_logger/features/notes/ui/note_input.dart';
+
+import '../helpers/in_memory_notes.dart';
+
+void main() {
+  useInMemoryNotes();
+
+  testWidgets('app starts on the notes screen', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NotesPage), findsOneWidget);
+    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('a new note is saved to the database and survives a restart', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'Запись в базе');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(find.text('Запись в базе'), findsOneWidget);
+
+    // Restart: the screen is rebuilt and the note is read back from SQLite.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Запись в базе'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('notes_json'), isNull);
+  });
+
+  testWidgets('welcome dialog is shown on first launch only', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Привет!'), findsOneWidget);
+    expect(
+      find.text(
+        'Приложение с открытым исходным кодом для ведения дневника и заметок.',
+      ),
+      findsOneWidget,
+    );
+    // Theme switch in the welcome dialog changes the app theme right away.
+    expect(
+      find.text('Язык и тему можно выбрать сейчас или позже в настройках.'),
+      findsOneWidget,
+    );
+    BuildContext appContext() => tester.element(find.byType(NotesPage));
+    expect(Theme.of(appContext()).brightness, Brightness.light);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(Theme.of(appContext()).brightness, Brightness.dark);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    final prefsAfterToggle = await SharedPreferences.getInstance();
+    expect(prefsAfterToggle.getBool('isDarkTheme'), isTrue);
+
+    await tester.tap(find.text('ОК'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('welcome_shown'), isTrue);
+
+    // Second launch: no dialog.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Привет!'), findsNothing);
+  });
+
+  testWidgets('language can be changed in the welcome dialog', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Привет!'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('welcome_language')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English').last);
+    await tester.pumpAndSettle();
+
+    // The dialog stays open and is re-localized right away.
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('Hi!'), findsOneWidget);
+    expect(find.text('Привет!'), findsNothing);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('languageCode'), 'en');
+
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('keyboard opens on launch when the setting is on', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(NoteInput),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isTrue);
+
+    // Keyboard is requested again after launch (Android ignores the first
+    // request until the window has focus).
+    tester.testTextInput.log.clear();
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      tester.testTextInput.log.where((c) => c.method == 'TextInput.show'),
+      isNotEmpty,
+    );
+  });
+
+  testWidgets(
+      'keyboard does not come back after the menu or settings are closed', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    FocusNode inputFocus() => tester
+        .widget<EditableText>(find.descendant(
+          of: find.byType(NoteInput),
+          matching: find.byType(EditableText),
+        ))
+        .focusNode;
+    expect(inputFocus().hasFocus, isTrue);
+
+    // "⋯" menu opened and closed without choosing anything.
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(5, 500));
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isFalse);
+
+    // Settings opened and closed.
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    expect(find.byType(NoteInput), findsNothing);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isFalse);
+    expect(tester.testTextInput.isVisible, isFalse);
+
+    // Coming back to the app from the background opens it again.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(inputFocus().hasFocus, isTrue);
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('keyboard stays closed on launch by default', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(NoteInput),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isFalse);
+  });
+
+  test('home screen widget link is recognised', () {
+    expect(
+      NotesPage.isNewNoteUri(Uri.parse('captainsjournal://new-note')),
+      isTrue,
+    );
+    expect(NotesPage.isNewNoteUri(Uri.parse('captainsjournal://other')), isFalse);
+    expect(NotesPage.isNewNoteUri(Uri.parse('https://new-note')), isFalse);
+    expect(NotesPage.isNewNoteUri(null), isFalse);
+  });
+}

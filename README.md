@@ -160,46 +160,11 @@ Workflow `.github/workflows/release.yml` проверит версию: с `main
 
 ## Структура проекта
 
-```
-lib/
-├── main.dart                  # Точка входа
-├── data/
-│   ├── journal_database.dart  # SQLite-база записей (Drift)
-│   └── notes_repository.dart  # Хранилище записей для экранов: база + перенос из JSON
-├── export/
-│   └── markdown_export.dart   # Экспорт в Markdown (Obsidian) и резервная копия
-├── l10n/
-│   └── app_localizations.dart # Локализация (RU/EN/UK/DE)
-├── models/
-│   ├── note.dart              # Запись
-│   ├── deleted_note.dart      # Запись в корзине
-│   ├── action_log.dart        # Журнал действий
-│   ├── command.dart           # Команды вроде #location
-│   ├── quest.dart, quest_folder.dart, quest_checklist_item.dart
-│   └── template.dart
-├── pages/
-│   ├── notes_page.dart        # Главная: вкладки, записи по дням
-│   ├── calendar_view_page.dart
-│   ├── quests_page.dart, quest_folder_page.dart, quest_edit_page.dart
-│   ├── commands_page.dart     # Настройка команд
-│   ├── logs_page.dart         # Журнал действий
-│   ├── trash_page.dart        # Корзина
-│   ├── settings_page.dart
-│   ├── export_page.dart       # Меню «Экспорт и резервная копия»
-│   └── templates_page.dart
-└── widgets/
-    ├── note_input.dart
-    ├── note_item.dart
-    └── day_section.dart
-
-test/                          # Тесты (flutter test)
-tool/release_notes.sh          # Заметки к релизу из CHANGELOG.md
-.github/workflows/             # CI и публикация релизов
-```
+Код разложен по функциям приложения: `lib/features/<функция>/` с подпапками `models/`, `data/`, `ui/`. Общий код лежит в `lib/core/`, сборка приложения — в `lib/app/`. Полное дерево с назначением каждого файла и правила зависимостей описаны в [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Технические детали
 
-- Записи хранятся локально в SQLite (Drift, `lib/data/journal_database.dart`); экраны работают с ними через `lib/data/notes_repository.dart`. При первом запуске новой версии записи один раз переносятся из старого JSON (`notes_json` в `shared_preferences`); сам JSON не удаляется и остаётся копией на момент переноса. Если база не откроется, приложение продолжит работать со старым JSON.
+- Записи хранятся локально в SQLite (Drift, `lib/features/notes/data/journal_database.dart`); экраны работают с ними через `lib/features/notes/data/notes_repository.dart`. При первом запуске новой версии записи один раз переносятся из старого JSON (`notes_json` в `shared_preferences`); сам JSON не удаляется и остаётся копией на момент переноса. Если база не откроется, приложение продолжит работать со старым JSON.
 - Корзина, журнал, черновик, квесты, шаблоны, команды и настройки пока хранятся через `shared_preferences` в виде JSON-строк; их перенос в SQLite — следующие шаги.
 - Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`, `archive`, `share_plus`, `path_provider`, `home_widget`.
 - Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`.
@@ -239,8 +204,8 @@ flutter test
 3. Добавьте язык в выбор языка в `settings_page.dart`
 
 ### Добавить тип действия
-1. Добавьте тип в `ActionLog.actionName` и `ActionLog.actionNameEn`
-2. Добавьте иконку в `LogsPage._getActionIcon()`
+1. Добавьте тип в `ActionLog.actionName` и `ActionLog.actionNameEn` (`lib/features/history/models/action_log.dart`)
+2. Добавьте иконку в `LogsPage._getActionIcon()` (`lib/features/history/ui/logs_page.dart`)
 3. Добавьте цвет в `LogsPage._getActionColor()`
 
 ## Участие в разработке
