@@ -1,10 +1,73 @@
-// lib/l10n/app_localizations.dart
-import 'package:flutter/material.dart';
+import 'dart:async';
 
-class AppLocalizations {
-  final Locale locale;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
 
-  AppLocalizations(this.locale);
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_uk.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
 
   static AppLocalizations? of(BuildContext context) {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
@@ -13,415 +76,487 @@ class AppLocalizations {
   static const LocalizationsDelegate<AppLocalizations> delegate =
       _AppLocalizationsDelegate();
 
-  static final Map<String, Map<String, String>> _localizedValues = {
-    'ru': {
-      // Notes Page
-      'app_title': 'Captain\'s Journal',
-      'hint_text': 'Введите заметку...',
-      'edit_note': 'Редактировать заметку',
-      'enter_note_text': 'Введите текст заметки...',
-      'cancel': 'Отмена',
-      'save': 'Сохранить',
-      'change_date': 'Изменить дату',
-      'change_time': 'Изменить время',
-      'select_date': 'Выберите дату',
-      'select_time': 'Выберите время',
-      'delete_note': 'Удалить заметку?',
-      'delete_confirmation': 'Вы уверены, что хотите удалить эту заметку?',
-      'cannot_undo': 'Это действие нельзя отменить.',
-      'delete': 'Удалить',
-      'note_deleted': 'Заметка удалена',
-      'edit_text': 'Редактировать текст',
-      'copy': 'Копировать',
-      'note_copied': 'Запись скопирована',
-      'day_info': 'Информация о дне',
-      'notes_count': 'Записей',
-      'export_menu': 'Экспорт и резервная копия',
-      'export_menu_subtitle': 'Obsidian, ZIP-архив со всеми данными',
-      'export_markdown': 'Экспорт в Markdown (Obsidian)',
-      'export_markdown_subtitle': 'ZIP: файл на каждый день и полная резервная копия',
-      'export_no_notes': 'Нет записей для экспорта',
-      'export_failed': 'Не удалось выполнить экспорт',
-      'export_notes_heading': 'Записи',
-      
-      // Settings Page
-      'settings': 'Настройки',
-      'appearance': 'Внешний вид',
-      'dark_theme': 'Темная тема',
-      'dark_theme_subtitle': 'Переключить между светлой и темной темой',
-      'statistics': 'Статистика',
-      'total_notes': 'Всего заметок',
-      'days_with_notes': 'Дней с заметками',
-      'data': 'Данные',
-      'about_app': 'О приложении',
-      'version': 'Версия',
-      'about_dialog_title': 'О приложении',
-      'about_dialog_content': 'Приложение с открытым исходным кодом для ведения дневника и заметок.',
-      'welcome_title': 'Привет!',
-      'developers': 'Для разработчиков',
-      'developers_subtitle': 'Журнал отладки и служебные инструменты',
-      'debug_log': 'Журнал отладки',
-      'debug_log_subtitle': 'Ошибки и технические события приложения',
-      'debug_log_empty': 'Журнал пуст',
-      'debug_log_copied': 'Журнал скопирован',
-      'debug_log_share': 'Поделиться файлом',
-      'debug_log_clear': 'Очистить журнал',
-      'debug_log_clear_confirm': 'Удалить все строки журнала?',
-      'clear': 'Очистить',
-      'storage_error': 'Не удалось сохранить запись',
-      'welcome_theme_hint': 'Язык и тему можно выбрать сейчас или позже в настройках.',
-      'ok': 'ОК',
-      'source_code': 'Исходный код на GitHub',
-      'close': 'Закрыть',
-      'language': 'Язык',
-      'language_subtitle': 'Выберите язык интерфейса',
-      'russian': 'Русский',
-      'english': 'English',
-      'ukrainian': 'Українська',
-      'german': 'Deutsch',
-      'ui': 'Интерфейс',
-      'ui_subtitle': 'Настройка отображения элементов интерфейса',
-      'tab_order': 'Порядок вкладок',
-      'tab_order_subtitle': 'Изменить порядок или скрыть вкладки',
-      'hide_tab': 'Скрыть вкладку',
-      'show_tab': 'Показать вкладку',
-      'animations': 'Анимации',
-      'animations_subtitle': 'Включить или выключить анимации в приложении',
-      'enable_animations': 'Включить анимации',
-      'on_launch': 'При запуске',
-      'keyboard_on_launch': 'Открывать клавиатуру',
-      'add_widget': 'Добавить виджет на главный экран',
-      'add_widget_subtitle': 'Поле «Введите заметку…»: нажатие открывает приложение сразу с клавиатурой',
-      'add_widget_manual': 'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal',
-      'keyboard_on_launch_subtitle': 'Сразу ставить курсор в поле новой записи, чтобы можно было писать',
-    },
-    'en': {
-      // Notes Page
-      'app_title': 'Captain\'s Journal',
-      'hint_text': 'Enter note...',
-      'edit_note': 'Edit Note',
-      'enter_note_text': 'Enter note text...',
-      'cancel': 'Cancel',
-      'save': 'Save',
-      'change_date': 'Change Date',
-      'change_time': 'Change Time',
-      'select_date': 'Select Date',
-      'select_time': 'Select Time',
-      'delete_note': 'Delete Note?',
-      'delete_confirmation': 'Are you sure you want to delete this note?',
-      'cannot_undo': 'This action cannot be undone.',
-      'delete': 'Delete',
-      'note_deleted': 'Note deleted',
-      'edit_text': 'Edit Text',
-      'copy': 'Copy',
-      'note_copied': 'Note copied',
-      'day_info': 'Day info',
-      'notes_count': 'Notes',
-      'export_menu': 'Export and backup',
-      'export_menu_subtitle': 'Obsidian, ZIP archive with all data',
-      'export_markdown': 'Export to Markdown (Obsidian)',
-      'export_markdown_subtitle': 'ZIP: one file per day plus a full backup',
-      'export_no_notes': 'No notes to export',
-      'export_failed': 'Export failed',
-      'export_notes_heading': 'Notes',
-      
-      // Settings Page
-      'settings': 'Settings',
-      'appearance': 'Appearance',
-      'dark_theme': 'Dark Theme',
-      'dark_theme_subtitle': 'Switch between light and dark theme',
-      'statistics': 'Statistics',
-      'total_notes': 'Total Notes',
-      'days_with_notes': 'Days with Notes',
-      'data': 'Data',
-      'about_app': 'About',
-      'version': 'Version',
-      'about_dialog_title': 'About',
-      'about_dialog_content': 'Open-source app for keeping a diary and notes.',
-      'welcome_title': 'Hi!',
-      'developers': 'For developers',
-      'developers_subtitle': 'Debug log and service tools',
-      'debug_log': 'Debug log',
-      'debug_log_subtitle': 'App errors and technical events',
-      'debug_log_empty': 'The log is empty',
-      'debug_log_copied': 'Log copied',
-      'debug_log_share': 'Share file',
-      'debug_log_clear': 'Clear log',
-      'debug_log_clear_confirm': 'Delete all log lines?',
-      'clear': 'Clear',
-      'storage_error': 'Could not save the note',
-      'welcome_theme_hint': 'You can choose the language and theme now or later in Settings.',
-      'ok': 'OK',
-      'source_code': 'Source code on GitHub',
-      'close': 'Close',
-      'language': 'Language',
-      'language_subtitle': 'Select interface language',
-      'russian': 'Русский',
-      'english': 'English',
-      'ukrainian': 'Українська',
-      'german': 'Deutsch',
-      'ui': 'UI',
-      'ui_subtitle': 'Interface display settings',
-      'tab_order': 'Tab Order',
-      'tab_order_subtitle': 'Change order or hide tabs',
-      'hide_tab': 'Hide Tab',
-      'show_tab': 'Show Tab',
-      'animations': 'Animations',
-      'animations_subtitle': 'Enable or disable animations in the app',
-      'enable_animations': 'Enable Animations',
-      'on_launch': 'On launch',
-      'keyboard_on_launch': 'Open keyboard',
-      'add_widget': 'Add widget to home screen',
-      'add_widget_subtitle': 'A “Enter a note…” field: a tap opens the app ready to type',
-      'add_widget_manual': 'Add the widget manually: long-press the home screen → Widgets → Captain’s Journal',
-      'keyboard_on_launch_subtitle': 'Put the cursor in the new note field right away so you can start typing',
-    },
-    'uk': {
-      // Notes Page
-      'app_title': 'Captain\'s Journal',
-      'hint_text': 'Введіть нотатку...',
-      'edit_note': 'Редагувати нотатку',
-      'enter_note_text': 'Введіть текст нотатки...',
-      'cancel': 'Скасувати',
-      'save': 'Зберегти',
-      'change_date': 'Змінити дату',
-      'change_time': 'Змінити час',
-      'select_date': 'Виберіть дату',
-      'select_time': 'Виберіть час',
-      'delete_note': 'Видалити нотатку?',
-      'delete_confirmation': 'Ви впевнені, що хочете видалити цю нотатку?',
-      'cannot_undo': 'Цю дію не можна скасувати.',
-      'delete': 'Видалити',
-      'note_deleted': 'Нотатку видалено',
-      'edit_text': 'Редагувати текст',
-      'copy': 'Копіювати',
-      'note_copied': 'Запис скопійовано',
-      'day_info': 'Інформація про день',
-      'notes_count': 'Записів',
-      'export_menu': 'Експорт і резервна копія',
-      'export_menu_subtitle': 'Obsidian, ZIP-архів з усіма даними',
-      'export_markdown': 'Експорт у Markdown (Obsidian)',
-      'export_markdown_subtitle': 'ZIP: файл на кожен день і повна резервна копія',
-      'export_no_notes': 'Немає записів для експорту',
-      'export_failed': 'Не вдалося виконати експорт',
-      'export_notes_heading': 'Записи',
-      
-      // Settings Page
-      'settings': 'Налаштування',
-      'appearance': 'Зовнішній вигляд',
-      'dark_theme': 'Темна тема',
-      'dark_theme_subtitle': 'Перемкнути між світлою та темною темою',
-      'statistics': 'Статистика',
-      'total_notes': 'Всього нотаток',
-      'days_with_notes': 'Днів з нотатками',
-      'data': 'Дані',
-      'about_app': 'Про додаток',
-      'version': 'Версія',
-      'about_dialog_title': 'Про додаток',
-      'about_dialog_content': 'Застосунок з відкритим вихідним кодом для ведення щоденника та нотаток.',
-      'welcome_title': 'Привіт!',
-      'developers': 'Для розробників',
-      'developers_subtitle': 'Журнал налагодження та службові інструменти',
-      'debug_log': 'Журнал налагодження',
-      'debug_log_subtitle': 'Помилки та технічні події застосунку',
-      'debug_log_empty': 'Журнал порожній',
-      'debug_log_copied': 'Журнал скопійовано',
-      'debug_log_share': 'Поділитися файлом',
-      'debug_log_clear': 'Очистити журнал',
-      'debug_log_clear_confirm': 'Видалити всі рядки журналу?',
-      'clear': 'Очистити',
-      'storage_error': 'Не вдалося зберегти запис',
-      'welcome_theme_hint': 'Мову й тему можна вибрати зараз або пізніше в налаштуваннях.',
-      'ok': 'ОК',
-      'source_code': 'Вихідний код на GitHub',
-      'close': 'Закрити',
-      'language': 'Мова',
-      'language_subtitle': 'Виберіть мову інтерфейсу',
-      'russian': 'Русский',
-      'english': 'English',
-      'ukrainian': 'Українська',
-      'german': 'Deutsch',
-      'ui': 'Інтерфейс',
-      'ui_subtitle': 'Налаштування відображення елементів інтерфейсу',
-      'tab_order': 'Порядок вкладок',
-      'tab_order_subtitle': 'Змінити порядок або приховати вкладки',
-      'hide_tab': 'Приховати вкладку',
-      'show_tab': 'Показати вкладку',
-      'animations': 'Анімації',
-      'animations_subtitle': 'Увімкнути або вимкнути анімації в додатку',
-      'enable_animations': 'Увімкнути анімації',
-      'on_launch': 'Під час запуску',
-      'keyboard_on_launch': 'Відкривати клавіатуру',
-      'add_widget': 'Додати віджет на головний екран',
-      'add_widget_subtitle': 'Поле «Введіть нотатку…»: натискання відкриває застосунок одразу з клавіатурою',
-      'add_widget_manual': 'Додайте віджет вручну: довге натискання на головному екрані → Віджети → Captain’s Journal',
-      'keyboard_on_launch_subtitle': 'Одразу ставити курсор у поле нового запису, щоб можна було писати',
-    },
-    'de': {
-      // Notes Page
-      'app_title': 'Captain\'s Journal',
-      'hint_text': 'Notiz eingeben...',
-      'edit_note': 'Notiz bearbeiten',
-      'enter_note_text': 'Notiztext eingeben...',
-      'cancel': 'Abbrechen',
-      'save': 'Speichern',
-      'change_date': 'Datum ändern',
-      'change_time': 'Uhrzeit ändern',
-      'select_date': 'Datum auswählen',
-      'select_time': 'Uhrzeit auswählen',
-      'delete_note': 'Notiz löschen?',
-      'delete_confirmation': 'Sind Sie sicher, dass Sie diese Notiz löschen möchten?',
-      'cannot_undo': 'Diese Aktion kann nicht rückgängig gemacht werden.',
-      'delete': 'Löschen',
-      'note_deleted': 'Notiz gelöscht',
-      'edit_text': 'Text bearbeiten',
-      'copy': 'Kopieren',
-      'note_copied': 'Eintrag kopiert',
-      'day_info': 'Tagesinfo',
-      'notes_count': 'Einträge',
-      'export_menu': 'Export und Sicherung',
-      'export_menu_subtitle': 'Obsidian, ZIP-Archiv mit allen Daten',
-      'export_markdown': 'Export nach Markdown (Obsidian)',
-      'export_markdown_subtitle': 'ZIP: eine Datei pro Tag plus vollständige Sicherung',
-      'export_no_notes': 'Keine Einträge zum Exportieren',
-      'export_failed': 'Export fehlgeschlagen',
-      'export_notes_heading': 'Einträge',
-      
-      // Settings Page
-      'settings': 'Einstellungen',
-      'appearance': 'Erscheinungsbild',
-      'dark_theme': 'Dunkles Design',
-      'dark_theme_subtitle': 'Zwischen hellem und dunklem Design wechseln',
-      'statistics': 'Statistiken',
-      'total_notes': 'Gesamt Notizen',
-      'days_with_notes': 'Tage mit Notizen',
-      'data': 'Daten',
-      'about_app': 'Über',
-      'version': 'Version',
-      'about_dialog_title': 'Über',
-      'about_dialog_content': 'Open-Source-App zum Führen eines Tagebuchs und von Notizen.',
-      'welcome_title': 'Hallo!',
-      'developers': 'Für Entwickler',
-      'developers_subtitle': 'Debug-Protokoll und Service-Werkzeuge',
-      'debug_log': 'Debug-Protokoll',
-      'debug_log_subtitle': 'App-Fehler und technische Ereignisse',
-      'debug_log_empty': 'Das Protokoll ist leer',
-      'debug_log_copied': 'Protokoll kopiert',
-      'debug_log_share': 'Datei teilen',
-      'debug_log_clear': 'Protokoll leeren',
-      'debug_log_clear_confirm': 'Alle Protokollzeilen löschen?',
-      'clear': 'Leeren',
-      'storage_error': 'Eintrag konnte nicht gespeichert werden',
-      'welcome_theme_hint': 'Sprache und Design kannst du jetzt oder später in den Einstellungen wählen.',
-      'ok': 'OK',
-      'source_code': 'Quellcode auf GitHub',
-      'close': 'Schließen',
-      'language': 'Sprache',
-      'language_subtitle': 'Interface-Sprache auswählen',
-      'russian': 'Русский',
-      'english': 'English',
-      'ukrainian': 'Українська',
-      'german': 'Deutsch',
-      'ui': 'Benutzeroberfläche',
-      'ui_subtitle': 'Einstellungen für die Anzeige der Benutzeroberfläche',
-      'tab_order': 'Tab-Reihenfolge',
-      'tab_order_subtitle': 'Reihenfolge ändern oder Tabs ausblenden',
-      'hide_tab': 'Tab ausblenden',
-      'show_tab': 'Tab anzeigen',
-      'animations': 'Animationen',
-      'animations_subtitle': 'Animationen in der App aktivieren oder deaktivieren',
-      'enable_animations': 'Animationen aktivieren',
-      'on_launch': 'Beim Start',
-      'keyboard_on_launch': 'Tastatur öffnen',
-      'add_widget': 'Widget zum Startbildschirm hinzufügen',
-      'add_widget_subtitle': 'Feld „Notiz eingeben…“: Antippen öffnet die App direkt mit Tastatur',
-      'add_widget_manual': 'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal',
-      'keyboard_on_launch_subtitle': 'Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben',
-    },
-  };
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
-  String translate(String key) {
-    return _localizedValues[locale.languageCode]?[key] ?? key;
-  }
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
+    Locale('en'),
+    Locale('ru'),
+    Locale('uk'),
+  ];
 
-  // Getters for convenience
-  String get appTitle => translate('app_title');
-  String get hintText => translate('hint_text');
-  String get editNote => translate('edit_note');
-  String get enterNoteText => translate('enter_note_text');
-  String get cancel => translate('cancel');
-  String get save => translate('save');
-  String get changeDate => translate('change_date');
-  String get changeTime => translate('change_time');
-  String get selectDate => translate('select_date');
-  String get selectTime => translate('select_time');
-  String get deleteNote => translate('delete_note');
-  String get deleteConfirmation => translate('delete_confirmation');
-  String get cannotUndo => translate('cannot_undo');
-  String get delete => translate('delete');
-  String get noteDeleted => translate('note_deleted');
-  String get editText => translate('edit_text');
-  String get copy => translate('copy');
-  String get noteCopied => translate('note_copied');
-  String get dayInfo => translate('day_info');
-  String get notesCount => translate('notes_count');
-  String get exportMenu => translate('export_menu');
-  String get exportMenuSubtitle => translate('export_menu_subtitle');
-  String get exportMarkdown => translate('export_markdown');
-  String get exportMarkdownSubtitle => translate('export_markdown_subtitle');
-  String get exportNoNotes => translate('export_no_notes');
-  String get exportFailed => translate('export_failed');
-  String get exportNotesHeading => translate('export_notes_heading');
-  String get settings => translate('settings');
-  String get appearance => translate('appearance');
-  String get darkTheme => translate('dark_theme');
-  String get darkThemeSubtitle => translate('dark_theme_subtitle');
-  String get statistics => translate('statistics');
-  String get totalNotes => translate('total_notes');
-  String get daysWithNotes => translate('days_with_notes');
-  String get data => translate('data');
-  String get aboutApp => translate('about_app');
-  String get version => translate('version');
-  String get aboutDialogTitle => translate('about_dialog_title');
-  String get aboutDialogContent => translate('about_dialog_content');
-  String get welcomeTitle => translate('welcome_title');
-  String get storageError => translate('storage_error');
-  String get developers => translate('developers');
-  String get developersSubtitle => translate('developers_subtitle');
-  String get debugLog => translate('debug_log');
-  String get debugLogSubtitle => translate('debug_log_subtitle');
-  String get debugLogEmpty => translate('debug_log_empty');
-  String get debugLogCopied => translate('debug_log_copied');
-  String get debugLogShare => translate('debug_log_share');
-  String get debugLogClear => translate('debug_log_clear');
-  String get debugLogClearConfirm => translate('debug_log_clear_confirm');
-  String get clear => translate('clear');
-  String get welcomeThemeHint => translate('welcome_theme_hint');
-  String get ok => translate('ok');
-  String get sourceCode => translate('source_code');
-  String get close => translate('close');
-  String get language => translate('language');
-  String get languageSubtitle => translate('language_subtitle');
-  String get russian => translate('russian');
-  String get english => translate('english');
-  String get ukrainian => translate('ukrainian');
-  String get german => translate('german');
-  String get ui => translate('ui');
-  String get uiSubtitle => translate('ui_subtitle');
-  String get tabOrder => translate('tab_order');
-  String get tabOrderSubtitle => translate('tab_order_subtitle');
-  String get hideTab => translate('hide_tab');
-  String get showTab => translate('show_tab');
-  String get animations => translate('animations');
-  String get animationsSubtitle => translate('animations_subtitle');
-  String get enableAnimations => translate('enable_animations');
-  String get onLaunch => translate('on_launch');
-  String get keyboardOnLaunch => translate('keyboard_on_launch');
-  String get addWidget => translate('add_widget');
-  String get addWidgetSubtitle => translate('add_widget_subtitle');
-  String get addWidgetManual => translate('add_widget_manual');
-  String get keyboardOnLaunchSubtitle =>
-      translate('keyboard_on_launch_subtitle');
+  /// No description provided for @appTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Captain\'s Journal'**
+  String get appTitle;
+
+  /// No description provided for @hintText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите заметку...'**
+  String get hintText;
+
+  /// No description provided for @editNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать заметку'**
+  String get editNote;
+
+  /// No description provided for @enterNoteText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите текст заметки...'**
+  String get enterNoteText;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отмена'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить'**
+  String get save;
+
+  /// No description provided for @changeDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить дату'**
+  String get changeDate;
+
+  /// No description provided for @changeTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить время'**
+  String get changeTime;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите дату'**
+  String get selectDate;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите время'**
+  String get selectTime;
+
+  /// No description provided for @deleteNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить заметку?'**
+  String get deleteNote;
+
+  /// No description provided for @deleteConfirmation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы уверены, что хотите удалить эту заметку?'**
+  String get deleteConfirmation;
+
+  /// No description provided for @cannotUndo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это действие нельзя отменить.'**
+  String get cannotUndo;
+
+  /// No description provided for @delete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get delete;
+
+  /// No description provided for @noteDeleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка удалена'**
+  String get noteDeleted;
+
+  /// No description provided for @editText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать текст'**
+  String get editText;
+
+  /// No description provided for @copy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать'**
+  String get copy;
+
+  /// No description provided for @noteCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись скопирована'**
+  String get noteCopied;
+
+  /// No description provided for @dayInfo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о дне'**
+  String get dayInfo;
+
+  /// No description provided for @notesCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записей'**
+  String get notesCount;
+
+  /// No description provided for @exportMenu.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт и резервная копия'**
+  String get exportMenu;
+
+  /// No description provided for @exportMenuSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Obsidian, ZIP-архив со всеми данными'**
+  String get exportMenuSubtitle;
+
+  /// No description provided for @exportMarkdown.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт в Markdown (Obsidian)'**
+  String get exportMarkdown;
+
+  /// No description provided for @exportMarkdownSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'ZIP: файл на каждый день и полная резервная копия'**
+  String get exportMarkdownSubtitle;
+
+  /// No description provided for @exportNoNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет записей для экспорта'**
+  String get exportNoNotes;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось выполнить экспорт'**
+  String get exportFailed;
+
+  /// No description provided for @exportNotesHeading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи'**
+  String get exportNotesHeading;
+
+  /// No description provided for @settings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get settings;
+
+  /// No description provided for @appearance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Внешний вид'**
+  String get appearance;
+
+  /// No description provided for @darkTheme.
+  ///
+  /// In ru, this message translates to:
+  /// **'Темная тема'**
+  String get darkTheme;
+
+  /// No description provided for @darkThemeSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переключить между светлой и темной темой'**
+  String get darkThemeSubtitle;
+
+  /// No description provided for @statistics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Статистика'**
+  String get statistics;
+
+  /// No description provided for @totalNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всего заметок'**
+  String get totalNotes;
+
+  /// No description provided for @daysWithNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дней с заметками'**
+  String get daysWithNotes;
+
+  /// No description provided for @data.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные'**
+  String get data;
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In ru, this message translates to:
+  /// **'О приложении'**
+  String get aboutApp;
+
+  /// No description provided for @version.
+  ///
+  /// In ru, this message translates to:
+  /// **'Версия'**
+  String get version;
+
+  /// No description provided for @aboutDialogTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'О приложении'**
+  String get aboutDialogTitle;
+
+  /// No description provided for @aboutDialogContent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение с открытым исходным кодом для ведения дневника и заметок.'**
+  String get aboutDialogContent;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Привет!'**
+  String get welcomeTitle;
+
+  /// No description provided for @developers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Для разработчиков'**
+  String get developers;
+
+  /// No description provided for @developersSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал отладки и служебные инструменты'**
+  String get developersSubtitle;
+
+  /// No description provided for @debugLog.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал отладки'**
+  String get debugLog;
+
+  /// No description provided for @debugLogSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибки и технические события приложения'**
+  String get debugLogSubtitle;
+
+  /// No description provided for @debugLogEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал пуст'**
+  String get debugLogEmpty;
+
+  /// No description provided for @debugLogCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал скопирован'**
+  String get debugLogCopied;
+
+  /// No description provided for @debugLogShare.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поделиться файлом'**
+  String get debugLogShare;
+
+  /// No description provided for @debugLogClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить журнал'**
+  String get debugLogClear;
+
+  /// No description provided for @debugLogClearConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить все строки журнала?'**
+  String get debugLogClearConfirm;
+
+  /// No description provided for @clear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get clear;
+
+  /// No description provided for @storageError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить запись'**
+  String get storageError;
+
+  /// No description provided for @welcomeThemeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык и тему можно выбрать сейчас или позже в настройках.'**
+  String get welcomeThemeHint;
+
+  /// No description provided for @ok.
+  ///
+  /// In ru, this message translates to:
+  /// **'ОК'**
+  String get ok;
+
+  /// No description provided for @sourceCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Исходный код на GitHub'**
+  String get sourceCode;
+
+  /// No description provided for @close.
+  ///
+  /// In ru, this message translates to:
+  /// **'Закрыть'**
+  String get close;
+
+  /// No description provided for @language.
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык'**
+  String get language;
+
+  /// No description provided for @languageSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите язык интерфейса'**
+  String get languageSubtitle;
+
+  /// No description provided for @russian.
+  ///
+  /// In ru, this message translates to:
+  /// **'Русский'**
+  String get russian;
+
+  /// No description provided for @english.
+  ///
+  /// In ru, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @ukrainian.
+  ///
+  /// In ru, this message translates to:
+  /// **'Українська'**
+  String get ukrainian;
+
+  /// No description provided for @german.
+  ///
+  /// In ru, this message translates to:
+  /// **'Deutsch'**
+  String get german;
+
+  /// No description provided for @ui.
+  ///
+  /// In ru, this message translates to:
+  /// **'Интерфейс'**
+  String get ui;
+
+  /// No description provided for @uiSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройка отображения элементов интерфейса'**
+  String get uiSubtitle;
+
+  /// No description provided for @tabOrder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Порядок вкладок'**
+  String get tabOrder;
+
+  /// No description provided for @tabOrderSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить порядок или скрыть вкладки'**
+  String get tabOrderSubtitle;
+
+  /// No description provided for @hideTab.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыть вкладку'**
+  String get hideTab;
+
+  /// No description provided for @showTab.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать вкладку'**
+  String get showTab;
+
+  /// No description provided for @animations.
+  ///
+  /// In ru, this message translates to:
+  /// **'Анимации'**
+  String get animations;
+
+  /// No description provided for @animationsSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить или выключить анимации в приложении'**
+  String get animationsSubtitle;
+
+  /// No description provided for @enableAnimations.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить анимации'**
+  String get enableAnimations;
+
+  /// No description provided for @onLaunch.
+  ///
+  /// In ru, this message translates to:
+  /// **'При запуске'**
+  String get onLaunch;
+
+  /// No description provided for @keyboardOnLaunch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открывать клавиатуру'**
+  String get keyboardOnLaunch;
+
+  /// No description provided for @addWidget.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить виджет на главный экран'**
+  String get addWidget;
+
+  /// No description provided for @addWidgetSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поле «Введите заметку…»: нажатие открывает приложение сразу с клавиатурой'**
+  String get addWidgetSubtitle;
+
+  /// No description provided for @addWidgetManual.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal'**
+  String get addWidgetManual;
+
+  /// No description provided for @keyboardOnLaunchSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сразу ставить курсор в поле новой записи, чтобы можно было писать'**
+  String get keyboardOnLaunchSubtitle;
 }
 
 class _AppLocalizationsDelegate
@@ -429,14 +564,35 @@ class _AppLocalizationsDelegate
   const _AppLocalizationsDelegate();
 
   @override
-  bool isSupported(Locale locale) => ['ru', 'en', 'uk', 'de'].contains(locale.languageCode);
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
 
   @override
-  Future<AppLocalizations> load(Locale locale) async {
-    return AppLocalizations(locale);
-  }
+  bool isSupported(Locale locale) =>
+      <String>['de', 'en', 'ru', 'uk'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'uk':
+      return AppLocalizationsUk();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

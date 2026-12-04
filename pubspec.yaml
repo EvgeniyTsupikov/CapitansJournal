@@ -37,4 +37,5 @@ flutter_icons:
   image_path: "assets/icons/img.png"
 
 flutter:
+  generate: true
   uses-material-design: true
