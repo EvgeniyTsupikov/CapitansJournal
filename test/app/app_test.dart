@@ -1,12 +1,16 @@
 // Smoke test: the app starts and opens the notes screen.
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/app.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
+import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
+import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_input.dart';
 
 import '../helpers/in_memory_notes.dart';
@@ -49,6 +53,30 @@ void main() {
     expect(find.text('Запись в базе'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('notes_json'), isNull);
+  });
+
+  testWidgets('notes deleted more than 30 days ago leave the trash on start', (
+    WidgetTester tester,
+  ) async {
+    DeletedNote deleted(String text, int daysAgo) => DeletedNote(
+          note: Note(text: text, createdAt: DateTime(2026, 1, 1)),
+          deletedAt: DateTime.now().subtract(Duration(days: daysAgo)),
+        );
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'deleted_notes_json': jsonEncode([
+        deleted('Старая', 31).toJson(),
+        deleted('Свежая', 2).toJson(),
+      ]),
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final prefs = await SharedPreferences.getInstance();
+    final left = jsonDecode(prefs.getString('deleted_notes_json')!) as List;
+    expect(left.map((e) => e['note']['text']), ['Свежая']);
   });
 
   testWidgets('welcome dialog is shown on first launch only', (

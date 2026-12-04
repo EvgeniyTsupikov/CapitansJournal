@@ -108,12 +108,12 @@ class _NotesPageState extends State<NotesPage>
     _initializeTabs();
     initLaunchKeyboard();
     _notesLoaded = _notes.load();
-    _trash.load();
+    // Корзина: после загрузки убираем записи старше 30 дней.
+    _trash.load().then((_) => _trash.removeExpired());
     _history.load();
     _templates.load();
     _commands.load();
     _loadDraftText();
-    _trash.removeExpired();
     _scroll.addListener(_saveNotesScrollPosition);
     _calendarScroll.addListener(_saveCalendarScrollPosition);
     _controller.addListener(_saveDraftText);
