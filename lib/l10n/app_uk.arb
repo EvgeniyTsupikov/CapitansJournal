@@ -164,5 +164,10 @@
   "questNotes": "Нотатки",
   "enterNotes": "Введіть нотатки...",
   "checklist": "Чекліст",
-  "noChecklistItems": "Поки немає пунктів"
+  "noChecklistItems": "Поки немає пунктів",
+  "questDone": "Виконано",
+  "questsDone": "виконано: {count}",
+  "unsavedChangesTitle": "Зберегти зміни?",
+  "unsavedChangesMessage": "У квесті є незбережені зміни.",
+  "discard": "Не зберігати"
 }

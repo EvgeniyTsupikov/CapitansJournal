@@ -2,6 +2,21 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 05:14 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Квесты. (1) Хранение вынесено из `quests_page.dart` в `features/quests/data/quests_store.dart` (`QuestsStore`, ChangeNotifier, JSON в SharedPreferences, те же ключи); общий `QuestsStore.generateId()` вместо трёх копий. (2) `Quest.isCompleted` (JSON `isCompleted`, у старых квестов — false): галочка в списке папки (сохраняется сразу) и в редакторе, зачёркивание, «выполнено: N» у папки. (3) Редактор квеста: `PopScope` + диалог «Сохранить изменения?» (сохранить / не сохранять / отмена), если что-то изменено.
+- **Затронутые файлы:**
+  - `lib/features/quests/**`, `lib/l10n/*`
+  - тесты: `test/features/quests/{quests_store_test,quests_page_test,quest_editing_test}.dart`
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* нет.
+  - *Что пробовал:* —
+  - *Что сработало:* `quest_edit_page.dart` отформатирован `dart format` (экран обёрнут в `PopScope`, отступы сдвинулись). `flutter test`: все проходят.
+
+---
+
 ## 2026-12-04 05:06 CET
 
 - **AI-агент и версия:** Claude Code

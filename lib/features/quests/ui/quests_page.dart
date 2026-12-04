@@ -158,13 +158,16 @@ class _QuestsPageState extends State<QuestsPage> {
               itemBuilder: (context, index) {
                 final folder = _store.folders[index];
                 final questCount = _store.questCount(folder.id);
+                final doneCount = _store.completedCount(folder.id);
 
                 return ListTile(
                   key: ValueKey(folder.id),
                   leading: const Icon(Icons.folder),
                   title: Text(folder.name),
                   subtitle: Text(
-                    l10n.questCount(questCount),
+                    doneCount == 0
+                        ? l10n.questCount(questCount)
+                        : '${l10n.questCount(questCount)} · ${l10n.questsDone(doneCount)}',
                   ),
                   trailing: PopupMenuButton<String>(
                     onSelected: (value) {

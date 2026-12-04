@@ -164,5 +164,10 @@
   "questNotes": "Notes",
   "enterNotes": "Enter notes...",
   "checklist": "Checklist",
-  "noChecklistItems": "No checklist items yet"
+  "noChecklistItems": "No checklist items yet",
+  "questDone": "Done",
+  "questsDone": "done: {count}",
+  "unsavedChangesTitle": "Save changes?",
+  "unsavedChangesMessage": "This quest has unsaved changes.",
+  "discard": "Discard"
 }

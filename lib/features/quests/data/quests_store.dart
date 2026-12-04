@@ -55,6 +55,9 @@ class QuestsStore extends ChangeNotifier {
   int questCount(String folderId) =>
       _quests.where((q) => q.folderId == folderId).length;
 
+  int completedCount(String folderId) =>
+      _quests.where((q) => q.folderId == folderId && q.isCompleted).length;
+
   /// Уникальный id: время в миллисекундах + случайное число.
   static String generateId() =>
       DateTime.now().millisecondsSinceEpoch.toString() +

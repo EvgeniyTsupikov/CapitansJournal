@@ -199,5 +199,17 @@
   "questNotes": "Заметки",
   "enterNotes": "Введите заметки...",
   "checklist": "Чеклист",
-  "noChecklistItems": "Пока нет элементов"
+  "noChecklistItems": "Пока нет элементов",
+  "questDone": "Выполнено",
+  "questsDone": "выполнено: {count}",
+  "@questsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unsavedChangesTitle": "Сохранить изменения?",
+  "unsavedChangesMessage": "В квесте есть несохранённые изменения.",
+  "discard": "Не сохранять"
 }

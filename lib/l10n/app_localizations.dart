@@ -1091,6 +1091,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пока нет элементов'**
   String get noChecklistItems;
+
+  /// No description provided for @questDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнено'**
+  String get questDone;
+
+  /// No description provided for @questsDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'выполнено: {count}'**
+  String questsDone(int count);
+
+  /// No description provided for @unsavedChangesTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить изменения?'**
+  String get unsavedChangesTitle;
+
+  /// No description provided for @unsavedChangesMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'В квесте есть несохранённые изменения.'**
+  String get unsavedChangesMessage;
+
+  /// No description provided for @discard.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не сохранять'**
+  String get discard;
 }
 
 class _AppLocalizationsDelegate
