@@ -19,6 +19,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../debug/debug_log.dart';
 import '../models/note.dart';
 import 'journal_database.dart';
 
@@ -46,10 +47,15 @@ class NotesRepository {
     try {
       final db = _openDatabase();
       final prefs = await SharedPreferences.getInstance();
-      await db.migrateLegacyNotes(prefs.getString(legacyNotesKey));
+      final moved = await db.migrateLegacyNotes(prefs.getString(legacyNotesKey));
       _db = db;
-    } catch (_) {
+      DebugLog.instance.info(moved > 0
+          ? 'SQLite: перенесено записей из JSON: $moved'
+          : 'SQLite: база открыта');
+    } catch (error, stack) {
       _legacyMode = true;
+      DebugLog.instance.error(
+        'SQLite недоступна, запасной режим (notes_json)', error, stack);
     }
   }
 

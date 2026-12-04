@@ -58,6 +58,16 @@ class AppLocalizations {
       'about_dialog_title': 'О приложении',
       'about_dialog_content': 'Приложение с открытым исходным кодом для ведения дневника и заметок.',
       'welcome_title': 'Привет!',
+      'developers': 'Для разработчиков',
+      'developers_subtitle': 'Журнал отладки и служебные инструменты',
+      'debug_log': 'Журнал отладки',
+      'debug_log_subtitle': 'Ошибки и технические события приложения',
+      'debug_log_empty': 'Журнал пуст',
+      'debug_log_copied': 'Журнал скопирован',
+      'debug_log_share': 'Поделиться файлом',
+      'debug_log_clear': 'Очистить журнал',
+      'debug_log_clear_confirm': 'Удалить все строки журнала?',
+      'clear': 'Очистить',
       'storage_error': 'Не удалось сохранить запись',
       'welcome_theme_hint': 'Язык и тему можно выбрать сейчас или позже в настройках.',
       'ok': 'ОК',
@@ -127,6 +137,16 @@ class AppLocalizations {
       'about_dialog_title': 'About',
       'about_dialog_content': 'Open-source app for keeping a diary and notes.',
       'welcome_title': 'Hi!',
+      'developers': 'For developers',
+      'developers_subtitle': 'Debug log and service tools',
+      'debug_log': 'Debug log',
+      'debug_log_subtitle': 'App errors and technical events',
+      'debug_log_empty': 'The log is empty',
+      'debug_log_copied': 'Log copied',
+      'debug_log_share': 'Share file',
+      'debug_log_clear': 'Clear log',
+      'debug_log_clear_confirm': 'Delete all log lines?',
+      'clear': 'Clear',
       'storage_error': 'Could not save the note',
       'welcome_theme_hint': 'You can choose the language and theme now or later in Settings.',
       'ok': 'OK',
@@ -198,6 +218,16 @@ class AppLocalizations {
       'about_dialog_title': 'Про додаток',
       'about_dialog_content': 'Застосунок з відкритим вихідним кодом для ведення щоденника та нотаток.',
       'welcome_title': 'Привіт!',
+      'developers': 'Для розробників',
+      'developers_subtitle': 'Журнал налагодження та службові інструменти',
+      'debug_log': 'Журнал налагодження',
+      'debug_log_subtitle': 'Помилки та технічні події застосунку',
+      'debug_log_empty': 'Журнал порожній',
+      'debug_log_copied': 'Журнал скопійовано',
+      'debug_log_share': 'Поділитися файлом',
+      'debug_log_clear': 'Очистити журнал',
+      'debug_log_clear_confirm': 'Видалити всі рядки журналу?',
+      'clear': 'Очистити',
       'storage_error': 'Не вдалося зберегти запис',
       'welcome_theme_hint': 'Мову й тему можна вибрати зараз або пізніше в налаштуваннях.',
       'ok': 'ОК',
@@ -269,6 +299,16 @@ class AppLocalizations {
       'about_dialog_title': 'Über',
       'about_dialog_content': 'Open-Source-App zum Führen eines Tagebuchs und von Notizen.',
       'welcome_title': 'Hallo!',
+      'developers': 'Für Entwickler',
+      'developers_subtitle': 'Debug-Protokoll und Service-Werkzeuge',
+      'debug_log': 'Debug-Protokoll',
+      'debug_log_subtitle': 'App-Fehler und technische Ereignisse',
+      'debug_log_empty': 'Das Protokoll ist leer',
+      'debug_log_copied': 'Protokoll kopiert',
+      'debug_log_share': 'Datei teilen',
+      'debug_log_clear': 'Protokoll leeren',
+      'debug_log_clear_confirm': 'Alle Protokollzeilen löschen?',
+      'clear': 'Leeren',
       'storage_error': 'Eintrag konnte nicht gespeichert werden',
       'welcome_theme_hint': 'Sprache und Design kannst du jetzt oder später in den Einstellungen wählen.',
       'ok': 'OK',
@@ -344,6 +384,16 @@ class AppLocalizations {
   String get aboutDialogContent => translate('about_dialog_content');
   String get welcomeTitle => translate('welcome_title');
   String get storageError => translate('storage_error');
+  String get developers => translate('developers');
+  String get developersSubtitle => translate('developers_subtitle');
+  String get debugLog => translate('debug_log');
+  String get debugLogSubtitle => translate('debug_log_subtitle');
+  String get debugLogEmpty => translate('debug_log_empty');
+  String get debugLogCopied => translate('debug_log_copied');
+  String get debugLogShare => translate('debug_log_share');
+  String get debugLogClear => translate('debug_log_clear');
+  String get debugLogClearConfirm => translate('debug_log_clear_confirm');
+  String get clear => translate('clear');
   String get welcomeThemeHint => translate('welcome_theme_hint');
   String get ok => translate('ok');
   String get sourceCode => translate('source_code');

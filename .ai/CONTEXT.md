@@ -49,6 +49,7 @@
 - `lib/` — основной код приложения.
 - `lib/data/journal_database.dart` — база записей на Drift (SQLite).
 - `lib/data/notes_repository.dart` — хранилище записей для экранов: база, перенос из JSON, запасной режим.
+- `lib/debug/debug_log.dart` — журнал отладки (`DebugLog.instance`): файл `debug_log.txt` в каталоге поддержки приложения, последние 500 строк; ошибки Flutter/платформы подключаются в `main.dart`. Страница — `lib/pages/debug_log_page.dart` (Настройки → «Для разработчиков»). Текст записей пользователя в журнал не писать.
 - `test/` — тесты.
 - `CHANGELOG.md` — пользовательская история версий (Keep a Changelog, SemVer).
 - `dev.notes` — заметки разработчика о реализованных функциях.

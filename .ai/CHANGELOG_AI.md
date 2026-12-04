@@ -2,6 +2,27 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 04:25 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Журнал отладки: `DebugLog` (файл, 500 строк, уровни INFO/WARN/ERROR), перехват `FlutterError.onError` и `PlatformDispatcher.onError`, строка о запуске (версия, режим сборки, ОС), итог переноса в SQLite и запасной режим, ошибки сохранения записей. В настройках — раскрывающийся раздел «Для разработчиков» → «Журнал отладки» (копировать, поделиться файлом, очистить). Строки RU/EN/UK/DE.
+- **Затронутые файлы:**
+  - `lib/debug/debug_log.dart`
+  - `lib/pages/debug_log_page.dart`
+  - `lib/pages/settings_page.dart`
+  - `lib/main.dart`
+  - `lib/data/notes_repository.dart`
+  - `lib/pages/notes_page.dart`
+  - `lib/l10n/app_localizations.dart`
+  - `test/debug_log_test.dart`, `test/settings_about_test.dart`
+  - `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* настоящего журнала отладки не было — только «История» действий и `debugPrint` в календаре (видно лишь в консоли).
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 52 из 52.
+
+---
+
 ## 2026-12-04 04:20 CET
 
 - **AI-агент и версия:** Claude Code

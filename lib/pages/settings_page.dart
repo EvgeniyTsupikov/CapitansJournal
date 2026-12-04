@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:home_widget/home_widget.dart';
+import 'debug_log_page.dart';
 import 'export_page.dart';
 import '../data/notes_repository.dart';
 import '../l10n/app_localizations.dart';
@@ -408,6 +409,32 @@ class _SettingsPageState extends State<SettingsPage> {
                   : '${l10n.version} $_appVersion',
             ),
             onTap: () => _showAboutDialog(l10n),
+          ),
+          const Divider(),
+
+          // ─────────────────────────────────────────────
+          // Для разработчиков (раскрывается по нажатию)
+          // ─────────────────────────────────────────────
+          ExpansionTile(
+            key: const Key('developers_section'),
+            leading: const Icon(Icons.developer_mode),
+            title: Text(l10n.developers),
+            subtitle: Text(l10n.developersSubtitle),
+            shape: const Border(),
+            collapsedShape: const Border(),
+            children: [
+              ListTile(
+                contentPadding: const EdgeInsets.only(left: 32, right: 16),
+                leading: const Icon(Icons.bug_report_outlined),
+                title: Text(l10n.debugLog),
+                subtitle: Text(l10n.debugLogSubtitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const DebugLogPage()),
+                ),
+              ),
+            ],
           ),
         ],
       ),

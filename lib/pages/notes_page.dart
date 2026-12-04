@@ -8,6 +8,7 @@ import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/notes_repository.dart';
+import '../debug/debug_log.dart';
 import '../route_observer.dart';
 import '../models/note.dart';
 import '../models/action_log.dart';
@@ -493,6 +494,7 @@ class _NotesPageState extends State<NotesPage>
   }
 
   void _showStorageError(Object error) {
+    DebugLog.instance.error('Хранилище записей', error);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('${AppLocalizations.of(context)!.storageError}: $error')),
