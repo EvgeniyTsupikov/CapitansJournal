@@ -1,9 +1,9 @@
 // lib/features/quests/ui/quest_edit_page.dart
 import 'package:flutter/material.dart';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
-import 'dart:math';
 
 class QuestEditPage extends StatefulWidget {
   final Quest quest;
@@ -39,11 +39,6 @@ class _QuestEditPageState extends State<QuestEditPage> {
     super.dispose();
   }
 
-  String _generateId() {
-    return DateTime.now().millisecondsSinceEpoch.toString() + 
-           Random().nextInt(1000).toString();
-  }
-
   void _addChecklistItem() {
     final l10n = AppLocalizations.of(context)!;
 
@@ -69,7 +64,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
               if (controller.text.trim().isNotEmpty) {
                 setState(() {
                   _checklist.add(QuestChecklistItem(
-                    id: _generateId(),
+                    id: QuestsStore.generateId(),
                     text: controller.text.trim(),
                   ));
                 });

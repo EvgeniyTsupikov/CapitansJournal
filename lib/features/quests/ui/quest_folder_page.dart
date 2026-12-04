@@ -1,6 +1,6 @@
 // lib/features/quests/ui/quest_folder_page.dart
 import 'package:flutter/material.dart';
-import 'dart:math';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -35,14 +35,9 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
     widget.onQuestsChanged(_quests);
   }
 
-  String _generateId() {
-    return DateTime.now().millisecondsSinceEpoch.toString() + 
-           Random().nextInt(1000).toString();
-  }
-
   void _addQuest() async {
     final newQuest = Quest(
-      id: _generateId(),
+      id: QuestsStore.generateId(),
       title: '',
       folderId: widget.folder.id,
       createdAt: DateTime.now(),

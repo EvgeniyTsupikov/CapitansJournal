@@ -1,103 +1,42 @@
 // lib/features/quests/ui/quests_page.dart
+//
+// Вкладка «Квесты»: список папок, создание, переименование, удаление,
+// перетаскивание. Данные — QuestsStore.
+
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
-import 'dart:math';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
-import 'package:flutter_test_logger/features/quests/models/quest.dart';
-import 'package:flutter_test_logger/l10n/app_localizations.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_folder_page.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class QuestsPage extends StatefulWidget {
-  const QuestsPage({super.key});
+  /// Хранилище квестов; по умолчанию экран создаёт своё.
+  final QuestsStore? store;
+
+  const QuestsPage({super.key, this.store});
 
   @override
   State<QuestsPage> createState() => _QuestsPageState();
 }
 
 class _QuestsPageState extends State<QuestsPage> {
-  List<QuestFolder> _folders = [];
-  List<Quest> _quests = [];
-
-  static const String _foldersKey = 'quest_folders_json';
-  static const String _questsKey = 'quests_json';
+  late final QuestsStore _store = widget.store ?? QuestsStore();
 
   @override
   void initState() {
     super.initState();
-    _loadFolders();
-    _loadQuests();
+    _store.addListener(_rebuild);
+    _store.load();
   }
 
-  Future<void> _loadFolders() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_foldersKey);
-    if (raw == null) {
-      // Создаем дефолтные папки
-      _folders = [
-        QuestFolder(
-          id: _generateId(),
-          name: 'Бытовуха',
-          createdAt: DateTime.now(),
-        ),
-        QuestFolder(
-          id: _generateId(),
-          name: 'Дойче квест',
-          createdAt: DateTime.now(),
-        ),
-        QuestFolder(
-          id: _generateId(),
-          name: 'Сюжетка',
-          createdAt: DateTime.now(),
-        ),
-        QuestFolder(
-          id: _generateId(),
-          name: 'Устойчивое развитие',
-          createdAt: DateTime.now(),
-        ),
-      ];
-      _saveFolders();
-      return;
-    }
-
-    final arr = jsonDecode(raw) as List;
-    _folders = arr.map((e) => QuestFolder.fromJson(e as Map<String, dynamic>)).toList();
-    setState(() {});
+  @override
+  void dispose() {
+    _store.removeListener(_rebuild);
+    super.dispose();
   }
 
-  Future<void> _saveFolders() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _foldersKey,
-      jsonEncode(_folders.map((e) => e.toJson()).toList()),
-    );
-    setState(() {});
-  }
-
-  Future<void> _loadQuests() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_questsKey);
-    if (raw == null) {
-      _quests = [];
-      return;
-    }
-
-    final arr = jsonDecode(raw) as List;
-    _quests = arr.map((e) => Quest.fromJson(e as Map<String, dynamic>)).toList();
-    setState(() {});
-  }
-
-  Future<void> _saveQuests() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _questsKey,
-      jsonEncode(_quests.map((e) => e.toJson()).toList()),
-    );
-  }
-
-  String _generateId() {
-    return DateTime.now().millisecondsSinceEpoch.toString() + 
-           Random().nextInt(1000).toString();
+  void _rebuild() {
+    if (mounted) setState(() {});
   }
 
   void _addFolder() async {
@@ -129,15 +68,7 @@ class _QuestsPageState extends State<QuestsPage> {
     );
 
     if (result != null && result.isNotEmpty) {
-      final newFolder = QuestFolder(
-        id: _generateId(),
-        name: result,
-        createdAt: DateTime.now(),
-      );
-      setState(() {
-        _folders.add(newFolder);
-      });
-      _saveFolders();
+      _store.addFolder(result);
     }
   }
 
@@ -170,16 +101,7 @@ class _QuestsPageState extends State<QuestsPage> {
     );
 
     if (result != null && result.isNotEmpty) {
-      setState(() {
-        final index = _folders.indexWhere((f) => f.id == folder.id);
-        if (index != -1) {
-          _folders[index] = folder.copyWith(
-            name: result,
-            updatedAt: DateTime.now(),
-          );
-        }
-      });
-      _saveFolders();
+      _store.renameFolder(folder.id, result);
     }
   }
 
@@ -208,18 +130,8 @@ class _QuestsPageState extends State<QuestsPage> {
     );
 
     if (confirm == true) {
-      setState(() {
-        _folders.removeWhere((f) => f.id == folder.id);
-        // Удаляем все квесты из этой папки
-        _quests.removeWhere((q) => q.folderId == folder.id);
-      });
-      _saveFolders();
-      _saveQuests();
+      _store.deleteFolder(folder.id);
     }
-  }
-
-  int _getQuestCount(String folderId) {
-    return _quests.where((q) => q.folderId == folderId).length;
   }
 
   @override
@@ -230,7 +142,7 @@ class _QuestsPageState extends State<QuestsPage> {
       appBar: AppBar(
         title: Text(l10n.tabQuests),
       ),
-      body: _folders.isEmpty
+      body: _store.folders.isEmpty
           ? Center(
               child: Text(
                 l10n.noFoldersYet,
@@ -241,17 +153,11 @@ class _QuestsPageState extends State<QuestsPage> {
               ),
             )
           : ReorderableListView.builder(
-              itemCount: _folders.length,
-              onReorderItem: (oldIndex, newIndex) {
-                setState(() {
-                  final item = _folders.removeAt(oldIndex);
-                  _folders.insert(newIndex, item);
-                });
-                _saveFolders();
-              },
+              itemCount: _store.folders.length,
+              onReorderItem: _store.moveFolder,
               itemBuilder: (context, index) {
-                final folder = _folders[index];
-                final questCount = _getQuestCount(folder.id);
+                final folder = _store.folders[index];
+                final questCount = _store.questCount(folder.id);
 
                 return ListTile(
                   key: ValueKey(folder.id),
@@ -299,28 +205,19 @@ class _QuestsPageState extends State<QuestsPage> {
                   ),
                   onTap: () async {
                     // Загружаем актуальные данные перед переходом
-                    await _loadQuests();
+                    await _store.load();
                     if (context.mounted) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => QuestFolderPage(
                             folder: folder,
-                            quests: _quests.where((q) => q.folderId == folder.id).toList(),
-                            onQuestsChanged: (updatedQuests) {
-                              setState(() {
-                                // Обновляем квесты
-                                _quests.removeWhere((q) => q.folderId == folder.id);
-                                _quests.addAll(updatedQuests);
-                              });
-                              _saveQuests();
-                            },
+                            quests: _store.questsIn(folder.id),
+                            onQuestsChanged: (updatedQuests) =>
+                                _store.replaceQuestsIn(folder.id, updatedQuests),
                           ),
                         ),
-                      ).then((_) {
-                        // Обновляем список после возврата
-                        _loadQuests();
-                      });
+                      ).then((_) => _store.load());
                     }
                   },
                 );
