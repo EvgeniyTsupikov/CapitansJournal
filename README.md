@@ -80,7 +80,7 @@
 - [ ] Итоги недели, месяца и года
 - [ ] Новое хранилище: неизменяемый журнал оригиналов, слой правок и слой итогов
 - [ ] Корректная работа с часовыми поясами при группировке по дням
-- [ ] Локализация через ARB-файлы и `flutter gen-l10n`
+- [x] Локализация через ARB-файлы и `flutter gen-l10n`
 - [ ] Блокировка приложения (PIN и биометрия), скрытие содержимого в списке недавних приложений
 - [ ] Поиск по записям
 - [x] Публикация релизов в GitHub Releases
@@ -199,12 +199,13 @@ flutter test
 ```
 
 ### Добавить язык
-1. Откройте `lib/l10n/app_localizations.dart` и добавьте переводы всех ключей в `_localizedValues`
-2. Добавьте локаль в `supportedLocales` в `main.dart`
-3. Добавьте язык в выбор языка в `settings_page.dart`
+1. Скопируйте `lib/l10n/app_ru.arb` в `lib/l10n/app_<код>.arb`, поменяйте `@@locale` и переведите значения
+2. Выполните `flutter gen-l10n` (или `flutter pub get`)
+3. Добавьте локаль в `supportedLocales` в `lib/app/app.dart`
+4. Добавьте язык в выбор языка в `settings_page.dart` и `welcome_dialog.dart`
 
 ### Добавить тип действия
-1. Добавьте тип в `ActionLog.actionName` и `ActionLog.actionNameEn` (`lib/features/history/models/action_log.dart`)
+1. Добавьте название в `LogsPage._actionName()` (`lib/features/history/ui/logs_page.dart`) и ключ `action…` во все `lib/l10n/app_*.arb`
 2. Добавьте иконку в `LogsPage._getActionIcon()` (`lib/features/history/ui/logs_page.dart`)
 3. Добавьте цвет в `LogsPage._getActionColor()`
 

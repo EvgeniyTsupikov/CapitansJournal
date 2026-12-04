@@ -102,19 +102,17 @@ class _QuestsPageState extends State<QuestsPage> {
 
   void _addFolder() async {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
 
     final controller = TextEditingController();
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(isEnglish ? 'New Folder' : 'Новая папка'),
+        title: Text(l10n.newFolder),
         content: TextField(
           controller: controller,
           autofocus: true,
           decoration: InputDecoration(
-            hintText: isEnglish ? 'Folder name' : 'Название папки',
+            hintText: l10n.folderName,
           ),
         ),
         actions: [
@@ -145,19 +143,17 @@ class _QuestsPageState extends State<QuestsPage> {
 
   void _editFolder(QuestFolder folder) async {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
 
     final controller = TextEditingController(text: folder.name);
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(isEnglish ? 'Edit Folder' : 'Редактировать папку'),
+        title: Text(l10n.editFolder),
         content: TextField(
           controller: controller,
           autofocus: true,
           decoration: InputDecoration(
-            hintText: isEnglish ? 'Folder name' : 'Название папки',
+            hintText: l10n.folderName,
           ),
         ),
         actions: [
@@ -189,17 +185,13 @@ class _QuestsPageState extends State<QuestsPage> {
 
   void _deleteFolder(QuestFolder folder) async {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
 
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(isEnglish ? 'Delete Folder?' : 'Удалить папку?'),
+        title: Text(l10n.deleteFolderTitle),
         content: Text(
-          isEnglish
-              ? 'All quests in this folder will also be deleted. This action cannot be undone.'
-              : 'Все квесты в этой папке также будут удалены. Это действие нельзя отменить.',
+          l10n.deleteFolderMessage,
         ),
         actions: [
           TextButton(
@@ -232,17 +224,16 @@ class _QuestsPageState extends State<QuestsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEnglish ? 'Quests' : 'Квесты'),
+        title: Text(l10n.tabQuests),
       ),
       body: _folders.isEmpty
           ? Center(
               child: Text(
-                isEnglish ? 'No folders yet' : 'Пока нет папок',
+                l10n.noFoldersYet,
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.grey.shade600,
@@ -251,11 +242,8 @@ class _QuestsPageState extends State<QuestsPage> {
             )
           : ReorderableListView.builder(
               itemCount: _folders.length,
-              onReorder: (oldIndex, newIndex) {
+              onReorderItem: (oldIndex, newIndex) {
                 setState(() {
-                  if (newIndex > oldIndex) {
-                    newIndex -= 1;
-                  }
                   final item = _folders.removeAt(oldIndex);
                   _folders.insert(newIndex, item);
                 });
@@ -270,9 +258,7 @@ class _QuestsPageState extends State<QuestsPage> {
                   leading: const Icon(Icons.folder),
                   title: Text(folder.name),
                   subtitle: Text(
-                    isEnglish
-                        ? '$questCount ${questCount == 1 ? 'quest' : 'quests'}'
-                        : '$questCount ${questCount == 1 ? 'квест' : questCount < 5 ? 'квеста' : 'квестов'}',
+                    l10n.questCount(questCount),
                   ),
                   trailing: PopupMenuButton<String>(
                     onSelected: (value) {
@@ -292,7 +278,7 @@ class _QuestsPageState extends State<QuestsPage> {
                           children: [
                             const Icon(Icons.edit, size: 20),
                             const SizedBox(width: 12),
-                            Text(isEnglish ? 'Edit' : 'Редактировать'),
+                            Text(l10n.edit),
                           ],
                         ),
                       ),
@@ -303,7 +289,7 @@ class _QuestsPageState extends State<QuestsPage> {
                             const Icon(Icons.delete, size: 20, color: Colors.red),
                             const SizedBox(width: 12),
                             Text(
-                              isEnglish ? 'Delete' : 'Удалить',
+                              l10n.delete,
                               style: const TextStyle(color: Colors.red),
                             ),
                           ],
@@ -314,7 +300,7 @@ class _QuestsPageState extends State<QuestsPage> {
                   onTap: () async {
                     // Загружаем актуальные данные перед переходом
                     await _loadQuests();
-                    if (mounted) {
+                    if (context.mounted) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -342,8 +328,8 @@ class _QuestsPageState extends State<QuestsPage> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: _addFolder,
+        tooltip: l10n.addFolder,
         child: const Icon(Icons.add),
-        tooltip: isEnglish ? 'Add Folder' : 'Добавить папку',
       ),
     );
   }

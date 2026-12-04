@@ -6,8 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
-import 'package:flutter_test_logger/features/calendar/ui/calendar_strings.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 /// Показывает нижнее меню для записей дня.
 void showCalendarDayMenu(
@@ -17,8 +17,7 @@ void showCalendarDayMenu(
   void Function(Note)? onDelete,
 }) {
   if (notes.isEmpty) return;
-  String t(BuildContext c, String en, String ru, String uk, String de) =>
-      calendarText(c, en: en, ru: ru, uk: uk, de: de);
+  final l10n = AppLocalizations.of(context)!;
 
   showModalBottomSheet(
     context: context,
@@ -30,7 +29,7 @@ void showCalendarDayMenu(
             ListTile(
               leading: const Icon(Icons.edit),
               title: Text(
-                  t(context, 'Edit', 'Редактировать', 'Редагувати', 'Bearbeiten')),
+                  l10n.edit),
               onTap: () {
                 Navigator.pop(context);
                 onEdit?.call(notes[0]);
@@ -38,19 +37,13 @@ void showCalendarDayMenu(
             ),
           ListTile(
             leading: const Icon(Icons.copy),
-            title: Text(t(context, 'Copy', 'Копировать', 'Копіювати', 'Kopieren')),
+            title: Text(l10n.copy),
             onTap: () {
               Navigator.pop(context);
               Clipboard.setData(ClipboardData(text: notesTextForDay(notes)));
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(t(
-                    context,
-                    'Copied to clipboard',
-                    'Скопировано в буфер обмена',
-                    'Скопійовано в буфер обміну',
-                    'In Zwischenablage kopiert',
-                  )),
+                  content: Text(l10n.copiedToClipboard),
                 ),
               );
             },
@@ -59,7 +52,7 @@ void showCalendarDayMenu(
             ListTile(
               leading: const Icon(Icons.delete, color: Colors.red),
               title: Text(
-                t(context, 'Delete', 'Удалить', 'Видалити', 'Löschen'),
+                l10n.delete,
                 style: const TextStyle(color: Colors.red),
               ),
               onTap: () {

@@ -4,7 +4,6 @@
 // о запуске. Вызывается один раз из main().
 
 import 'dart:io' show Platform;
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';

@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 /// Показывает диалог и возвращает выбранную локацию (null — отмена).
 Future<String?> showLocationDialog(
@@ -12,13 +13,11 @@ Future<String?> showLocationDialog(
   required String? currentLocation,
   required Command locationCommand,
 }) {
-  final isEnglish = Localizations.localeOf(context).languageCode == 'en';
   return showDialog<String>(
     context: context,
     builder: (context) => LocationDialog(
       currentLocation: currentLocation,
       locationCommand: locationCommand,
-      isEnglish: isEnglish,
     ),
   );
 }
@@ -27,13 +26,11 @@ Future<String?> showLocationDialog(
 class LocationDialog extends StatefulWidget {
   final String? currentLocation;
   final Command locationCommand;
-  final bool isEnglish;
 
   const LocationDialog({
     super.key,
     required this.currentLocation,
     required this.locationCommand,
-    required this.isEnglish,
   });
 
   @override
@@ -99,11 +96,32 @@ class _LocationDialogState extends State<LocationDialog> {
     return null;
   }
 
+  /// Список вариантов одного уровня (страны, города или места).
+  Widget _options(
+    List<LocationValue> options,
+    LocationValue? selected,
+    ValueChanged<LocationValue?> onChanged,
+  ) {
+    return RadioGroup<LocationValue>(
+      groupValue: selected,
+      onChanged: onChanged,
+      child: Column(
+        children: [
+          for (final option in options)
+            RadioListTile<LocationValue>(
+              title: Text(option.name),
+              value: option,
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final en = widget.isEnglish;
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      title: Text(en ? 'Select Location' : 'Выберите локацию'),
+      title: Text(l10n.selectLocation),
       content: SizedBox(
         width: double.maxFinite,
         child: SingleChildScrollView(
@@ -112,71 +130,51 @@ class _LocationDialogState extends State<LocationDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                en ? 'Country:' : 'Страна:',
+                l10n.countryLabel,
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              ...widget.locationCommand.values.map((country) {
-                return RadioListTile<LocationValue>(
-                  title: Text(country.name),
-                  value: country,
-                  groupValue: _selectedCountry,
-                  onChanged: (value) {
-                    setState(() {
-                      _selectedCountry = value;
-                      _selectedCity = null;
-                      _selectedLocation = null;
-                    });
-                  },
-                );
+              _options(widget.locationCommand.values, _selectedCountry,
+                  (value) {
+                setState(() {
+                  _selectedCountry = value;
+                  _selectedCity = null;
+                  _selectedLocation = null;
+                });
               }),
               if (_selectedCountry != null &&
                   _selectedCountry!.children.isNotEmpty) ...[
                 const Divider(),
                 Text(
-                  en ? 'City:' : 'Город:',
+                  l10n.cityLabel,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                ..._selectedCountry!.children.map((city) {
-                  return RadioListTile<LocationValue>(
-                    title: Text(city.name),
-                    value: city,
-                    groupValue: _selectedCity,
-                    onChanged: (value) {
-                      setState(() {
-                        _selectedCity = value;
-                        _selectedLocation = null;
-                      });
-                    },
-                  );
+                _options(_selectedCountry!.children, _selectedCity, (value) {
+                  setState(() {
+                    _selectedCity = value;
+                    _selectedLocation = null;
+                  });
                 }),
               ],
               if (_selectedCity != null &&
                   _selectedCity!.children.isNotEmpty) ...[
                 const Divider(),
                 Text(
-                  en ? 'Location:' : 'Локация:',
+                  l10n.locationLabel,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                ..._selectedCity!.children.map((location) {
-                  return RadioListTile<LocationValue>(
-                    title: Text(location.name),
-                    value: location,
-                    groupValue: _selectedLocation,
-                    onChanged: (value) {
-                      setState(() => _selectedLocation = value);
-                    },
-                  );
+                _options(_selectedCity!.children, _selectedLocation, (value) {
+                  setState(() => _selectedLocation = value);
                 }),
               ],
               const Divider(),
               TextField(
                 controller: _customController,
                 decoration: InputDecoration(
-                  labelText: en ? 'Custom location' : 'Произвольная локация',
-                  hintText: en ? 'Enter location' : 'Введите локацию',
+                  labelText: l10n.customLocation,
+                  hintText: l10n.enterLocation,
                 ),
                 onChanged: (value) {
                   setState(() {
@@ -195,13 +193,13 @@ class _LocationDialogState extends State<LocationDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(en ? 'Cancel' : 'Отмена'),
+          child: Text(l10n.cancel),
         ),
         TextButton(
           onPressed: _getSelectedPath() != null
               ? () => Navigator.pop(context, _getSelectedPath())
               : null,
-          child: Text(en ? 'Save' : 'Сохранить'),
+          child: Text(l10n.save),
         ),
       ],
     );

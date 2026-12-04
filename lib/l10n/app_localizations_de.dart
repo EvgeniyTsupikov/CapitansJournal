@@ -1,0 +1,554 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appTitle => 'Captain\'s Journal';
+
+  @override
+  String get hintText => 'Notiz eingeben...';
+
+  @override
+  String get editNote => 'Notiz bearbeiten';
+
+  @override
+  String get enterNoteText => 'Notiztext eingeben...';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get save => 'Speichern';
+
+  @override
+  String get changeDate => 'Datum ändern';
+
+  @override
+  String get changeTime => 'Uhrzeit ändern';
+
+  @override
+  String get selectDate => 'Datum auswählen';
+
+  @override
+  String get selectTime => 'Uhrzeit auswählen';
+
+  @override
+  String get deleteNote => 'Notiz löschen?';
+
+  @override
+  String get deleteConfirmation =>
+      'Sind Sie sicher, dass Sie diese Notiz löschen möchten?';
+
+  @override
+  String get cannotUndo => 'Diese Aktion kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get delete => 'Löschen';
+
+  @override
+  String get noteDeleted => 'Notiz gelöscht';
+
+  @override
+  String get editText => 'Text bearbeiten';
+
+  @override
+  String get copy => 'Kopieren';
+
+  @override
+  String get noteCopied => 'Eintrag kopiert';
+
+  @override
+  String get dayInfo => 'Tagesinfo';
+
+  @override
+  String get notesCount => 'Einträge';
+
+  @override
+  String get exportMenu => 'Export und Sicherung';
+
+  @override
+  String get exportMenuSubtitle => 'Obsidian, ZIP-Archiv mit allen Daten';
+
+  @override
+  String get exportMarkdown => 'Export nach Markdown (Obsidian)';
+
+  @override
+  String get exportMarkdownSubtitle =>
+      'ZIP: eine Datei pro Tag plus vollständige Sicherung';
+
+  @override
+  String get exportNoNotes => 'Keine Einträge zum Exportieren';
+
+  @override
+  String get exportFailed => 'Export fehlgeschlagen';
+
+  @override
+  String get exportNotesHeading => 'Einträge';
+
+  @override
+  String get settings => 'Einstellungen';
+
+  @override
+  String get appearance => 'Erscheinungsbild';
+
+  @override
+  String get darkTheme => 'Dunkles Design';
+
+  @override
+  String get darkThemeSubtitle => 'Zwischen hellem und dunklem Design wechseln';
+
+  @override
+  String get statistics => 'Statistiken';
+
+  @override
+  String get totalNotes => 'Gesamt Notizen';
+
+  @override
+  String get daysWithNotes => 'Tage mit Notizen';
+
+  @override
+  String get data => 'Daten';
+
+  @override
+  String get aboutApp => 'Über';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get aboutDialogTitle => 'Über';
+
+  @override
+  String get aboutDialogContent =>
+      'Open-Source-App zum Führen eines Tagebuchs und von Notizen.';
+
+  @override
+  String get welcomeTitle => 'Hallo!';
+
+  @override
+  String get developers => 'Für Entwickler';
+
+  @override
+  String get developersSubtitle => 'Debug-Protokoll und Service-Werkzeuge';
+
+  @override
+  String get debugLog => 'Debug-Protokoll';
+
+  @override
+  String get debugLogSubtitle => 'App-Fehler und technische Ereignisse';
+
+  @override
+  String get debugLogEmpty => 'Das Protokoll ist leer';
+
+  @override
+  String get debugLogCopied => 'Protokoll kopiert';
+
+  @override
+  String get debugLogShare => 'Datei teilen';
+
+  @override
+  String get debugLogClear => 'Protokoll leeren';
+
+  @override
+  String get debugLogClearConfirm => 'Alle Protokollzeilen löschen?';
+
+  @override
+  String get clear => 'Leeren';
+
+  @override
+  String get storageError => 'Eintrag konnte nicht gespeichert werden';
+
+  @override
+  String get welcomeThemeHint =>
+      'Sprache und Design kannst du jetzt oder später in den Einstellungen wählen.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get sourceCode => 'Quellcode auf GitHub';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String get language => 'Sprache';
+
+  @override
+  String get languageSubtitle => 'Interface-Sprache auswählen';
+
+  @override
+  String get russian => 'Русский';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get ukrainian => 'Українська';
+
+  @override
+  String get german => 'Deutsch';
+
+  @override
+  String get ui => 'Benutzeroberfläche';
+
+  @override
+  String get uiSubtitle =>
+      'Einstellungen für die Anzeige der Benutzeroberfläche';
+
+  @override
+  String get tabOrder => 'Tab-Reihenfolge';
+
+  @override
+  String get tabOrderSubtitle => 'Reihenfolge ändern oder Tabs ausblenden';
+
+  @override
+  String get hideTab => 'Tab ausblenden';
+
+  @override
+  String get showTab => 'Tab anzeigen';
+
+  @override
+  String get animations => 'Animationen';
+
+  @override
+  String get animationsSubtitle =>
+      'Animationen in der App aktivieren oder deaktivieren';
+
+  @override
+  String get enableAnimations => 'Animationen aktivieren';
+
+  @override
+  String get onLaunch => 'Beim Start';
+
+  @override
+  String get keyboardOnLaunch => 'Tastatur öffnen';
+
+  @override
+  String get addWidget => 'Widget zum Startbildschirm hinzufügen';
+
+  @override
+  String get addWidgetSubtitle =>
+      'Feld „Notiz eingeben…“: Antippen öffnet die App direkt mit Tastatur';
+
+  @override
+  String get addWidgetManual =>
+      'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal';
+
+  @override
+  String get keyboardOnLaunchSubtitle =>
+      'Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben';
+
+  @override
+  String get add => 'Hinzufügen';
+
+  @override
+  String get edit => 'Bearbeiten';
+
+  @override
+  String get untitled => 'Ohne Titel';
+
+  @override
+  String get tabNotes => 'Notizen';
+
+  @override
+  String get tabCalendar => 'Kalender';
+
+  @override
+  String get tabQuests => 'Quests';
+
+  @override
+  String get menuCommands => 'Befehle';
+
+  @override
+  String get menuHistory => 'Verlauf';
+
+  @override
+  String get menuTrash => 'Papierkorb';
+
+  @override
+  String get noTabsAvailable => 'Keine Tabs verfügbar';
+
+  @override
+  String get saveChanges => 'Änderungen speichern';
+
+  @override
+  String get tabVisible => 'Sichtbar';
+
+  @override
+  String get tabHidden => 'Ausgeblendet';
+
+  @override
+  String get currentTabDisplay => 'Aktuelle Tab-Anzeige';
+
+  @override
+  String get noVisibleTabs => 'Keine sichtbaren Tabs';
+
+  @override
+  String get defaultTab => 'Standard-Tab';
+
+  @override
+  String get trashEmpty => 'Papierkorb ist leer';
+
+  @override
+  String get clearTrashTitle => 'Papierkorb leeren?';
+
+  @override
+  String get clearTrashMessage =>
+      'Alle Notizen werden endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get trashCleared => 'Papierkorb geleert';
+
+  @override
+  String get clearAll => 'Alles leeren';
+
+  @override
+  String trashCreatedAt(String date) {
+    return 'Erstellt: $date';
+  }
+
+  @override
+  String trashDeletedAt(String date) {
+    return 'Gelöscht: $date';
+  }
+
+  @override
+  String trashDeletedIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tagen',
+      one: '$days Tag',
+    );
+    return 'Wird gelöscht in: $_temp0';
+  }
+
+  @override
+  String get trashDeletedSoon => 'Wird bald gelöscht';
+
+  @override
+  String get noteRestored => 'Notiz wiederhergestellt';
+
+  @override
+  String get restore => 'Wiederherstellen';
+
+  @override
+  String get deleteForeverTitle => 'Endgültig löschen?';
+
+  @override
+  String get deleteForeverMessage =>
+      'Diese Notiz wird endgültig gelöscht und kann nicht wiederhergestellt werden.';
+
+  @override
+  String get notePermanentlyDeleted => 'Notiz endgültig gelöscht';
+
+  @override
+  String get deleteForever => 'Endgültig löschen';
+
+  @override
+  String get actionLogsTitle => 'Aktionsprotokoll';
+
+  @override
+  String get noLogsYet => 'Noch keine Einträge';
+
+  @override
+  String get actionCreate => 'Erstellt';
+
+  @override
+  String get actionEdit => 'Bearbeitet';
+
+  @override
+  String get actionDelete => 'Gelöscht';
+
+  @override
+  String get actionRestore => 'Wiederhergestellt';
+
+  @override
+  String get actionChangeDate => 'Datum geändert';
+
+  @override
+  String get actionChangeTime => 'Uhrzeit geändert';
+
+  @override
+  String get commandsEmpty => 'Noch keine Befehle';
+
+  @override
+  String get commandValues => 'Werte:';
+
+  @override
+  String get addCommand => 'Befehl hinzufügen';
+
+  @override
+  String get editCommand => 'Befehl bearbeiten';
+
+  @override
+  String get commandNameLabel => 'Befehlsname (ohne #)';
+
+  @override
+  String get nameCannotBeEmpty => 'Name darf nicht leer sein';
+
+  @override
+  String get addCountry => 'Land hinzufügen';
+
+  @override
+  String get addCity => 'Stadt hinzufügen';
+
+  @override
+  String get addLocation => 'Ort hinzufügen';
+
+  @override
+  String get enterName => 'Namen eingeben';
+
+  @override
+  String get calendarDate => 'Datum';
+
+  @override
+  String get calendarLocation => 'Ort';
+
+  @override
+  String get calendarDailyLog => 'Tageslog';
+
+  @override
+  String get calendarNoLocation => 'Kein Ort';
+
+  @override
+  String get calendarNoNotes => 'Keine Notizen';
+
+  @override
+  String get showAll => 'Alle anzeigen';
+
+  @override
+  String get collapse => 'Einklappen';
+
+  @override
+  String get copiedToClipboard => 'In Zwischenablage kopiert';
+
+  @override
+  String get selectLocation => 'Ort auswählen';
+
+  @override
+  String get countryLabel => 'Land:';
+
+  @override
+  String get cityLabel => 'Stadt:';
+
+  @override
+  String get locationLabel => 'Ort:';
+
+  @override
+  String get customLocation => 'Eigener Ort';
+
+  @override
+  String get enterLocation => 'Ort eingeben';
+
+  @override
+  String monthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Januar',
+      '2': 'Februar',
+      '3': 'März',
+      '4': 'April',
+      '5': 'Mai',
+      '6': 'Juni',
+      '7': 'Juli',
+      '8': 'August',
+      '9': 'September',
+      '10': 'Oktober',
+      '11': 'November',
+      '12': 'Dezember',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newFolder => 'Neuer Ordner';
+
+  @override
+  String get folderName => 'Ordnername';
+
+  @override
+  String get editFolder => 'Ordner bearbeiten';
+
+  @override
+  String get deleteFolderTitle => 'Ordner löschen?';
+
+  @override
+  String get deleteFolderMessage =>
+      'Alle Quests in diesem Ordner werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get noFoldersYet => 'Noch keine Ordner';
+
+  @override
+  String questCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Quests',
+      one: '$count Quest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addFolder => 'Ordner hinzufügen';
+
+  @override
+  String get deleteQuestTitle => 'Quest löschen?';
+
+  @override
+  String get priorityHigh => 'Hoch';
+
+  @override
+  String get priorityMedium => 'Mittel';
+
+  @override
+  String get priorityLow => 'Niedrig';
+
+  @override
+  String get noQuestsYet => 'Noch keine Quests';
+
+  @override
+  String get addQuest => 'Quest hinzufügen';
+
+  @override
+  String get addChecklistItem => 'Checklistenpunkt hinzufügen';
+
+  @override
+  String get addItem => 'Punkt hinzufügen';
+
+  @override
+  String get itemText => 'Text des Punkts';
+
+  @override
+  String get editChecklistItem => 'Checklistenpunkt bearbeiten';
+
+  @override
+  String get editQuest => 'Quest bearbeiten';
+
+  @override
+  String get questTitle => 'Titel';
+
+  @override
+  String get priority => 'Priorität';
+
+  @override
+  String get questNotes => 'Notizen';
+
+  @override
+  String get enterNotes => 'Notizen eingeben...';
+
+  @override
+  String get checklist => 'Checkliste';
+
+  @override
+  String get noChecklistItems => 'Noch keine Punkte';
+}

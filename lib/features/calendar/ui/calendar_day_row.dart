@@ -6,8 +6,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
-import 'package:flutter_test_logger/features/calendar/ui/calendar_strings.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 /// Минимальная высота ячейки.
 const double _minRowHeight = 55.0;
@@ -29,7 +29,7 @@ class CalendarTableHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
     const bold = TextStyle(fontWeight: FontWeight.bold);
     return Container(
       decoration: BoxDecoration(
@@ -47,7 +47,7 @@ class CalendarTableHeader extends StatelessWidget {
             width: width * _dateColumnShare,
             child: Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(isEnglish ? 'Date' : 'Дата', style: bold),
+              child: Text(l10n.calendarDate, style: bold),
             ),
           ),
           SizedBox(
@@ -55,8 +55,7 @@ class CalendarTableHeader extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Text(
-                calendarText(context,
-                    en: 'Location', ru: 'Локация', uk: 'Локація', de: 'Ort'),
+                l10n.calendarLocation,
                 style: bold,
               ),
             ),
@@ -65,11 +64,7 @@ class CalendarTableHeader extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Text(
-                calendarText(context,
-                    en: 'Daily Log',
-                    ru: 'КЖ лог',
-                    uk: 'Щоденний лог',
-                    de: 'Tageslog'),
+                l10n.calendarDailyLog,
                 style: bold,
               ),
             ),
@@ -180,11 +175,7 @@ class CalendarDayRow extends StatelessWidget {
         child: location != null
             ? Text(location!, style: const TextStyle(fontSize: 12))
             : Text(
-                calendarText(context,
-                    en: 'No location',
-                    ru: 'Нет локации',
-                    uk: 'Немає локації',
-                    de: 'Kein Ort'),
+                AppLocalizations.of(context)!.calendarNoLocation,
                 style: _hintStyle(),
               ),
       ),
@@ -199,11 +190,7 @@ class CalendarDayRow extends StatelessWidget {
         child: hasNotes
             ? _notesColumn(context)
             : Text(
-                calendarText(context,
-                    en: 'No notes',
-                    ru: 'Нет записей',
-                    uk: 'Немає записів',
-                    de: 'Keine Notizen'),
+                AppLocalizations.of(context)!.calendarNoNotes,
                 style: _hintStyle(),
               ),
       ),
@@ -228,19 +215,14 @@ class CalendarDayRow extends StatelessWidget {
           _linkButton(
             context,
             icon: Icons.expand_less,
-            label: calendarText(context,
-                en: 'Collapse', ru: 'Свернуть', uk: 'Згорнути', de: 'Einklappen'),
+            label: AppLocalizations.of(context)!.collapse,
             onTap: onCollapse,
           )
         else
           _linkButton(
             context,
             icon: Icons.expand_more,
-            label: calendarText(context,
-                en: 'Show all',
-                ru: 'Показать все',
-                uk: 'Показати все',
-                de: 'Alle anzeigen'),
+            label: AppLocalizations.of(context)!.showAll,
             onTap: onShowAll,
           ),
       ],

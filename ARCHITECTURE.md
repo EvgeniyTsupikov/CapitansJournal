@@ -46,7 +46,8 @@ lib/
 │   └── utils/
 │       └── date_format.dart                    # Ключ дня ГГГГ-ММ-ДД, форматы ДД.ММ.ГГГГ и ЧЧ:ММ
 ├── l10n/
-│   └── app_localizations.dart                  # Все строки интерфейса на 4 языках + геттеры
+│   ├── app_ru.arb, app_en.arb, app_uk.arb, app_de.arb  # Строки интерфейса; шаблон — app_ru.arb
+│   └── app_localizations*.dart                 # Сгенерированы `flutter gen-l10n` (настройки в l10n.yaml), руками не править
 └── features/
     ├── notes/                                  # Записи — главный экран
     │   ├── models/note.dart                    # Запись
@@ -66,8 +67,7 @@ lib/
     │   ├── ui/calendar_view_page.dart          # Экран: месяц, развёрнутые дни, прокрутка
     │   ├── ui/calendar_day_row.dart            # Заголовок таблицы и строка дня
     │   ├── ui/calendar_day_menu.dart           # Меню долгого нажатия: правка, копирование, удаление
-    │   ├── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
-    │   └── ui/calendar_strings.dart            # Строки календаря и названия месяцев (до перехода на ARB)
+    │   └── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
     ├── quests/                                 # Вкладка «Квесты»
     │   ├── models/quest.dart                   # Квест
     │   ├── models/quest_folder.dart            # Папка квестов
@@ -103,6 +103,7 @@ lib/
     │   ├── data/notes_statistics.dart          # Сколько записей и дней — для статистики
     │   ├── ui/settings_page.dart               # Экран настроек
     │   ├── ui/tab_order_page.dart              # «Порядок вкладок»
+    │   ├── ui/tab_names.dart                   # Названия вкладок на языке интерфейса
     │   └── ui/about_app_dialog.dart            # «О приложении»
     └── developers/                             # Раздел «Для разработчиков»
         └── ui/debug_log_page.dart              # Просмотр журнала отладки
@@ -111,7 +112,8 @@ test/                                           # Повторяет струк�
 ├── app/app_test.dart                           # Запуск, приветствие, клавиатура
 ├── core/debug/debug_log_test.dart
 ├── features/<функция>/…_test.dart
-└── helpers/in_memory_notes.dart                # База записей в памяти для тестов
+├── l10n/app_localizations_test.dart            # Одинаковые ключи во всех ARB, множественное число
+└── helpers/                                    # in_memory_notes.dart — база в памяти, localized_app.dart — MaterialApp с переводами
 ```
 
 Вне `lib/`:
@@ -124,6 +126,7 @@ test/                                           # Повторяет струк�
 | `tool/release_notes.sh` | Достаёт раздел версии из `CHANGELOG.md` для текста релиза |
 | `.run/` | Конфигурация запуска для Android Studio |
 | `.ai/` | Контекст и журнал для AI-ассистентов |
+| `l10n.yaml` | Настройки генерации переводов из ARB |
 | `CHANGELOG.md` | История версий для пользователей |
 | `ARCHITECTURE.md` | Этот файл |
 
@@ -151,7 +154,7 @@ test/                                           # Повторяет струк�
 
 1. Создайте папку `lib/features/<имя>/`, внутри по необходимости `models/`, `data/`, `ui/`.
 2. Модели и хранение пишите без виджетов, экраны кладите в `ui/`.
-3. Строки интерфейса добавьте в `lib/l10n/app_localizations.dart` на всех 4 языках.
+3. Строки интерфейса добавьте во все 4 файла `lib/l10n/app_*.arb` и выполните `flutter gen-l10n`.
 4. Тесты кладите в `test/features/<имя>/`.
 5. Добавьте функцию в дерево выше и в таблицу данных, если она что-то хранит.
 6. Запишите изменение в `CHANGELOG.md` (раздел `[Unreleased]`) и `.ai/CHANGELOG_AI.md`.
@@ -161,6 +164,6 @@ test/                                           # Повторяет струк�
 Над этим идёт работа, описанная структура — целевая:
 
 - `features/notes/ui/notes_page.dart` по сути — главный экран всего приложения (вкладки и меню), а не только записей. Позже его стоит перенести в `app/home_page.dart`.
+- Flutter 3.47+ выносит Material и Cupertino в пакеты `material_ui`/`cupertino_ui`; анализатор помечает `package:flutter/material.dart` как устаревший (около 40 замечаний). Переход — отдельной задачей, когда пакеты станут стабильными.
 - Квесты хранят данные прямо в экране, хранение переедет в `features/quests/data/`.
-- Переводы будут перенесены в ARB-файлы Flutter (по файлу на язык). Пока часть строк написана прямо в экранах (`isEnglish ? … : …`, `calendar_strings.dart`).
 - Технические имена `flutter_test_logger` (Dart-пакет) и `com.example.flutter_test_logger` (namespace Android) оставлены специально: от них не зависит ID приложения, а переименование задело бы весь код.

@@ -8,10 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_day_menu.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_day_row.dart';
-import 'package:flutter_test_logger/features/calendar/ui/calendar_strings.dart';
 import 'package:flutter_test_logger/features/calendar/ui/location_dialog.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 /// Календарный вид записей: строка на каждый день месяца.
 class CalendarViewPage extends StatefulWidget {
@@ -157,7 +157,7 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
             onPressed: () => _changeMonth(-1),
           ),
           Text(
-            formatMonthYear(context, _currentMonth),
+            '${AppLocalizations.of(context)!.monthName('${_currentMonth.month}')} ${_currentMonth.year}',
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           IconButton(

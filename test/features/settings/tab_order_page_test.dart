@@ -3,25 +3,15 @@
 // Экран «Порядок вкладок» читает и сохраняет настройки через TabSettings.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
 import 'package:flutter_test_logger/features/settings/ui/tab_order_page.dart';
-import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-Widget _app() => const MaterialApp(
-      locale: Locale('en'),
-      supportedLocales: [Locale('en'), Locale('ru')],
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: TabOrderSettingsPage(),
-    );
+import '../../helpers/localized_app.dart';
+
+Widget _app() => localizedApp(const TabOrderSettingsPage());
 
 void main() {
   testWidgets('показывает сохранённый порядок', (tester) async {

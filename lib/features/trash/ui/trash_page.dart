@@ -27,13 +27,11 @@ class TrashPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context);
-    final isEnglish = locale.languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEnglish ? 'Trash' : 'Корзина'),
+        title: Text(l10n.menuTrash),
         actions: [
           if (deletedNotes.isNotEmpty)
             IconButton(
@@ -42,16 +40,12 @@ class TrashPage extends StatelessWidget {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: Text(isEnglish ? 'Clear Trash?' : 'Очистить корзину?'),
-                    content: Text(
-                      isEnglish
-                          ? 'All notes will be permanently deleted. This action cannot be undone.'
-                          : 'Все заметки будут удалены навсегда. Это действие нельзя отменить.',
-                    ),
+                    title: Text(l10n.clearTrashTitle),
+                    content: Text(l10n.clearTrashMessage),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: Text(l10n?.cancel ?? 'Отмена'),
+                        child: Text(l10n.cancel),
                       ),
                       ElevatedButton(
                         onPressed: () {
@@ -61,11 +55,7 @@ class TrashPage extends StatelessWidget {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(
-                                isEnglish
-                                    ? 'Trash cleared'
-                                    : 'Корзина очищена',
-                              ),
+                              content: Text(l10n.trashCleared),
                             ),
                           );
                         },
@@ -73,20 +63,20 @@ class TrashPage extends StatelessWidget {
                           backgroundColor: Colors.red,
                           foregroundColor: Colors.white,
                         ),
-                        child: Text(isEnglish ? 'Clear' : 'Очистить'),
+                        child: Text(l10n.clear),
                       ),
                     ],
                   ),
                 );
               },
-              tooltip: isEnglish ? 'Clear all' : 'Очистить всё',
+              tooltip: l10n.clearAll,
             ),
         ],
       ),
       body: deletedNotes.isEmpty
           ? Center(
               child: Text(
-                isEnglish ? 'Trash is empty' : 'Корзина пуста',
+                l10n.trashEmpty,
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.grey.shade600,
@@ -114,11 +104,11 @@ class TrashPage extends StatelessWidget {
                       children: [
                         const SizedBox(height: 4),
                         Text(
-                          '${isEnglish ? "Created" : "Создано"}: ${_formatDate(deletedNote.note.createdAt)}',
+                          l10n.trashCreatedAt(_formatDate(deletedNote.note.createdAt)),
                           style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                         ),
                         Text(
-                          '${isEnglish ? "Deleted" : "Удалено"}: ${_formatDeletedDate(deletedNote.deletedAt)}',
+                          l10n.trashDeletedAt(_formatDeletedDate(deletedNote.deletedAt)),
                           style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                         ),
                         const SizedBox(height: 4),
@@ -130,8 +120,8 @@ class TrashPage extends StatelessWidget {
                           ),
                           child: Text(
                             daysLeft > 0
-                                ? '${isEnglish ? "Will be deleted in" : "Будет удалено через"}: $daysLeft ${isEnglish ? "days" : daysLeft == 1 ? "день" : daysLeft < 5 ? "дня" : "дней"}'
-                                : (isEnglish ? "Will be deleted soon" : "Будет удалено в ближайшее время"),
+                                ? l10n.trashDeletedIn(daysLeft)
+                                : l10n.trashDeletedSoon,
                             style: TextStyle(
                               fontSize: 11,
                               color: daysLeft <= 7 ? Colors.red.shade700 : Colors.orange.shade700,
@@ -150,15 +140,11 @@ class TrashPage extends StatelessWidget {
                             onRestore(deletedNote);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(
-                                  isEnglish
-                                      ? 'Note restored'
-                                      : 'Заметка восстановлена',
-                                ),
+                                content: Text(l10n.noteRestored),
                               ),
                             );
                           },
-                          tooltip: isEnglish ? 'Restore' : 'Восстановить',
+                          tooltip: l10n.restore,
                         ),
                         IconButton(
                           icon: const Icon(Icons.delete_forever, color: Colors.red),
@@ -166,20 +152,12 @@ class TrashPage extends StatelessWidget {
                             showDialog(
                               context: context,
                               builder: (context) => AlertDialog(
-                                title: Text(
-                                  isEnglish
-                                      ? 'Permanently Delete?'
-                                      : 'Удалить навсегда?',
-                                ),
-                                content: Text(
-                                  isEnglish
-                                      ? 'This note will be permanently deleted and cannot be restored.'
-                                      : 'Эта заметка будет удалена навсегда и не может быть восстановлена.',
-                                ),
+                                title: Text(l10n.deleteForeverTitle),
+                                content: Text(l10n.deleteForeverMessage),
                                 actions: [
                                   TextButton(
                                     onPressed: () => Navigator.pop(context),
-                                    child: Text(l10n?.cancel ?? 'Отмена'),
+                                    child: Text(l10n.cancel),
                                   ),
                                   ElevatedButton(
                                     onPressed: () {
@@ -187,11 +165,7 @@ class TrashPage extends StatelessWidget {
                                       Navigator.pop(context);
                                       ScaffoldMessenger.of(context).showSnackBar(
                                         SnackBar(
-                                          content: Text(
-                                            isEnglish
-                                                ? 'Note permanently deleted'
-                                                : 'Заметка удалена навсегда',
-                                          ),
+                                          content: Text(l10n.notePermanentlyDeleted),
                                         ),
                                       );
                                     },
@@ -199,13 +173,13 @@ class TrashPage extends StatelessWidget {
                                       backgroundColor: Colors.red,
                                       foregroundColor: Colors.white,
                                     ),
-                                    child: Text(isEnglish ? 'Delete' : 'Удалить'),
+                                    child: Text(l10n.delete),
                                   ),
                                 ],
                               ),
                             );
                           },
-                          tooltip: isEnglish ? 'Delete forever' : 'Удалить навсегда',
+                          tooltip: l10n.deleteForever,
                         ),
                       ],
                     ),

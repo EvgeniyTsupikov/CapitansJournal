@@ -30,6 +30,7 @@ import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/settings_page.dart';
+import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
 import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/ui/trash_page.dart';
@@ -234,19 +235,6 @@ class _NotesPageState extends State<NotesPage>
     }
   }
 
-  String _tabName(String tabId, bool isEnglish) {
-    switch (tabId) {
-      case 'notes':
-        return isEnglish ? 'Notes' : 'Заметки';
-      case 'calendar':
-        return isEnglish ? 'Calendar' : 'Календарь';
-      case 'quests':
-        return isEnglish ? 'Quests' : 'Квесты';
-      default:
-        return tabId;
-    }
-  }
-
   // ─────────────────────────────────────────────
   // Действия с записями
   // ─────────────────────────────────────────────
@@ -415,7 +403,7 @@ class _NotesPageState extends State<NotesPage>
         .then((_) => _rebuild());
   }
 
-  List<PopupMenuEntry<String>> _menuItems(bool isEnglish) {
+  List<PopupMenuEntry<String>> _menuItems(AppLocalizations l10n) {
     PopupMenuItem<String> item(String value, Widget icon, String label) =>
         PopupMenuItem<String>(
           value: value,
@@ -425,12 +413,12 @@ class _NotesPageState extends State<NotesPage>
       item(
         'commands',
         const Text('#', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        isEnglish ? 'Commands' : 'Команды',
+        l10n.menuCommands,
       ),
       item('history', const Icon(Icons.history, size: 20),
-          isEnglish ? 'History' : 'История'),
+          l10n.menuHistory),
       item('trash', const Icon(Icons.delete_outline, size: 20),
-          isEnglish ? 'Trash' : 'Корзина'),
+          l10n.menuTrash),
     ];
   }
 
@@ -480,7 +468,6 @@ class _NotesPageState extends State<NotesPage>
   Widget build(BuildContext context) {
     focusInputIfPending();
     final l10n = AppLocalizations.of(context)!;
-    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     final visibleTabs = _tabs.visibleTabs;
 
     // Пока TabController не готов — индикатор загрузки.
@@ -498,13 +485,13 @@ class _NotesPageState extends State<NotesPage>
             ? null
             : TabBar(
                 controller: _tabController!,
-                tabs: [for (final id in visibleTabs) Tab(text: _tabName(id, isEnglish))],
+                tabs: [for (final id in visibleTabs) Tab(text: tabName(l10n, id))],
               ),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             onSelected: _onMenuSelected,
-            itemBuilder: (context) => _menuItems(isEnglish),
+            itemBuilder: (context) => _menuItems(l10n),
           ),
           IconButton(
             icon: const Icon(Icons.settings),
@@ -516,7 +503,7 @@ class _NotesPageState extends State<NotesPage>
       body: visibleTabs.isEmpty
           ? Center(
               child: Text(
-                isEnglish ? 'No tabs available' : 'Нет доступных вкладок',
+                l10n.noTabsAvailable,
                 style: TextStyle(color: Colors.grey.shade600),
               ),
             )

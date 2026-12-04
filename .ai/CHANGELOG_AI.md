@@ -2,6 +2,23 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 05:06 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 4 (переводы). Переводы перенесены из ручной таблицы в `lib/l10n/app_{ru,en,uk,de}.arb` (шаблон — `app_ru.arb`, `l10n.yaml`, `generate: true`, сгенерированные файлы закоммичены). Все строки `isEnglish ? … : …` и `calendarText` в экранах заменены ключами на 4 языках (~90 ключей): корзина, история, команды, квесты, календарь, вкладки, меню. `ActionLog.actionName/actionNameEn` убраны из модели — название действия теперь в `LogsPage`. `calendar_strings.dart` удалён, названия вкладок — `settings/ui/tab_names.dart`.
+- **Затронутые файлы:**
+  - `lib/l10n/*`, `l10n.yaml`, `pubspec.yaml`
+  - экраны в `lib/features/{calendar,commands,history,notes,quests,settings,trash}/ui/`, `history/models/action_log.dart`
+  - тесты: `test/l10n/app_localizations_test.dart`, `test/helpers/localized_app.dart`, календарь и порядок вкладок
+  - `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* в русской таблице не было ключей `ukrainian`/`german` (в выборе языка были видны сами ключи) — исправлено отдельным коммитом с тестом. Склонения в корзине и квестах считались вручную и ошибались на 0, 21, 22 — теперь ICU plural.
+  - *Что пробовал:* —
+  - *Что сработало:* тест сверяет ключи всех ARB-файлов. `flutter test`: 79 из 79.
+  - Анализатор: исправлены `RadioGroup` в диалоге локации (+ тест), `onReorderItem` (Flutter сам сдвигает newIndex — ручная поправка убрана), `initialValue` + ключ у выбора вкладки по умолчанию, `withValues`, `context.mounted` после await, порядок `child`, лишний импорт `dart:ui`. Остались только ~40 замечаний про переезд на `material_ui` — записано в долг.
+
+---
+
 ## 2026-12-04 04:54 CET
 
 - **AI-агент и версия:** Claude Code

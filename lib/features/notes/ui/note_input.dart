@@ -43,8 +43,8 @@ class _NoteInputState extends State<NoteInput> {
       lastDate: DateTime(2100),
     );
     
-    if (selectedDate == null) return;
-    
+    if (selectedDate == null || !context.mounted) return;
+
     TimeOfDay? selectedTime = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(now),
