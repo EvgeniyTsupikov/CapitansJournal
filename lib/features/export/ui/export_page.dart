@@ -8,9 +8,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
+import 'package:flutter_test_logger/features/export/data/backup_data.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
@@ -31,18 +31,12 @@ class _ExportPageState extends State<ExportPage> {
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _exporting = true);
     try {
-      final prefs = await SharedPreferences.getInstance();
       final notes = await NotesRepository.instance.loadAll();
       if (notes.isEmpty) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.exportNoNotes)));
         return;
       }
-      final backup = <String, Object?>{
-        for (final key in prefs.getKeys()) key: prefs.get(key),
-        // Актуальные записи из базы, в формате старого `notes_json`.
-        // (`notes_json` в настройках — копия на момент переноса в базу.)
-        'active_notes': [for (final n in notes) n.toJson()],
-      };
+      final backup = await collectBackup(notes);
       final now = DateTime.now();
       final bytes = MarkdownExport.buildZip(
         notes: notes,

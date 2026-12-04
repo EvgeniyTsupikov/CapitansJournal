@@ -11,6 +11,7 @@ void main() {
     final store = CommandsStore();
     await store.load();
     expect(store.commands.single.name, 'location');
+    await pumpEventQueue();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('commands_json'), isNotNull);
   });

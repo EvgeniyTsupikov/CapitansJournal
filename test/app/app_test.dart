@@ -10,6 +10,7 @@ import 'package:flutter_test_logger/app/app.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
+import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_input.dart';
 
@@ -74,9 +75,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // Корзина перенесена в базу и очищена там.
+    final trash = TrashStore();
+    await tester.runAsync(trash.load);
+    expect(trash.items.map((d) => d.note.text), ['Свежая']);
+    // Старый JSON не трогается — остаётся копией на момент переноса.
     final prefs = await SharedPreferences.getInstance();
-    final left = jsonDecode(prefs.getString('deleted_notes_json')!) as List;
-    expect(left.map((e) => e['note']['text']), ['Свежая']);
+    final json = jsonDecode(prefs.getString('deleted_notes_json')!) as List;
+    expect(json, hasLength(2));
   });
 
   testWidgets('welcome dialog is shown on first launch only', (

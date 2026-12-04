@@ -4,10 +4,12 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import 'package:flutter_test_logger/core/storage/records_database.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 
-/// Drift-backed persistence for active journal entries.
-class JournalDatabase extends GeneratedDatabase {
+/// База приложения (Drift/SQLite): записи (`active_notes`), служебные
+/// отметки (`app_metadata`) и списки остальных функций (`records`).
+class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
   JournalDatabase({QueryExecutor? executor, Uuid? uuid})
       : _uuid = uuid ?? const Uuid(),
         super(executor ?? driftDatabase(name: 'capitans_journal'));
@@ -18,7 +20,7 @@ class JournalDatabase extends GeneratedDatabase {
   static const String legacyMigrationMarker = 'legacy_notes_migration_completed';
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => const [];
@@ -64,9 +66,22 @@ class JournalDatabase extends GeneratedDatabase {
             await customStatement('ALTER TABLE active_notes_new RENAME TO active_notes');
           }
 
+          await _createRecordsTable();
           await _createIndexes();
         },
       );
+
+  /// Списки остальных функций: строка на объект, JSON объекта в `data`.
+  Future<void> _createRecordsTable() async {
+    await customStatement('''
+      CREATE TABLE IF NOT EXISTS records (
+        collection TEXT NOT NULL,
+        position INTEGER NOT NULL,
+        data TEXT NOT NULL,
+        PRIMARY KEY (collection, position)
+      )
+    ''');
+  }
 
   Future<void> _createSchema() async {
     await customStatement('''
@@ -86,6 +101,7 @@ class JournalDatabase extends GeneratedDatabase {
         value TEXT NOT NULL
       )
     ''');
+    await _createRecordsTable();
     await _createIndexes();
   }
 
@@ -342,6 +358,62 @@ class JournalDatabase extends GeneratedDatabase {
         );
       }
     });
+  }
+
+  // ── Таблица records (RecordsDatabase) ───────────────────────
+
+  @override
+  Future<List<String>> readCollection(String collection) async {
+    final rows = await customSelect(
+      'SELECT data FROM records WHERE collection = ? ORDER BY position',
+      variables: [Variable<String>(collection)],
+    ).get();
+    return [for (final row in rows) row.read<String>('data')];
+  }
+
+  @override
+  Future<void> writeCollection(String collection, List<String> items) {
+    return transaction(() async {
+      await customUpdate(
+        'DELETE FROM records WHERE collection = ?',
+        variables: [Variable<String>(collection)],
+      );
+      for (var i = 0; i < items.length; i++) {
+        await customInsert(
+          'INSERT INTO records (collection, position, data) VALUES (?, ?, ?)',
+          variables: [
+            Variable<String>(collection),
+            Variable<int>(i),
+            Variable<String>(items[i]),
+          ],
+        );
+      }
+    });
+  }
+
+  @override
+  Future<List<String>> collectionNames() async {
+    final rows = await customSelect(
+      'SELECT DISTINCT collection FROM records ORDER BY collection',
+    ).get();
+    return [for (final row in rows) row.read<String>('collection')];
+  }
+
+  @override
+  Future<String?> getMetadata(String key) async {
+    final row = await customSelect(
+      'SELECT value FROM app_metadata WHERE key = ?',
+      variables: [Variable<String>(key)],
+    ).getSingleOrNull();
+    return row?.read<String>('value');
+  }
+
+  @override
+  Future<void> setMetadata(String key, String value) async {
+    await customInsert(
+      'INSERT OR REPLACE INTO app_metadata (key, value) VALUES (?, ?)',
+      variables: [Variable<String>(key), Variable<String>(value)],
+    );
   }
 
   Future<void> _markMigrationCompleted() async {

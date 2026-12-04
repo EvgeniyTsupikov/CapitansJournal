@@ -2,6 +2,23 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-04 05:29 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** SQLite, шаги 2–3: корзина, журнал действий, квесты (папки и квесты), команды и шаблоны переведены в базу. Общая таблица `records` (collection, position, data JSON), схема базы 3 (миграция 2→3 добавляет таблицу). `DbListStore<T> extends JsonListStore<T>` (core): разовый перенос из JSON по отметкам в `app_metadata`, JSON не удаляется; без базы или при ошибке чтения — JSON до перезапуска (чтобы не затереть базу). `RecordsDatabase` — интерфейс в core, реализует `JournalDatabase`, подключается в `main.dart`. Резервная копия (`export/data/backup_data.dart`) кладёт актуальные списки из базы под прежними ключами.
+- **Затронутые файлы:**
+  - `lib/core/storage/{records_database,db_list_store}.dart`, `lib/features/notes/data/{journal_database,notes_repository}.dart`, `lib/main.dart`
+  - хранилища в `features/{trash,history,quests,commands,templates}/data/`
+  - `lib/features/export/{data/backup_data.dart,ui/export_page.dart}`
+  - тесты: `test/core/storage/db_list_store_test.dart`, обновление схемы в `journal_database_test`, `app_test` (корзина в базе), `commands_store_test`, `test/helpers/in_memory_notes.dart`
+  - `ARCHITECTURE.md`, `README.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* отдельные таблицы на каждую функцию потребовали бы, чтобы база (в notes) знала о квестах и командах; хранилища пишут списки целиком.
+  - *Что пробовал:* —
+  - *Что сработало:* общая таблица `records` со строкой на объект — схема не зависит от функций, интерфейсы хранилищ не изменились, поиск по `json_extract` возможен. `flutter test`: 97 из 97.
+
+---
+
 ## 2026-12-04 05:14 CET
 
 - **AI-агент и версия:** Claude Code

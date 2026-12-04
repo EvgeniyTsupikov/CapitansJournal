@@ -5,6 +5,7 @@
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/history/models/action_log.dart';
 
@@ -14,7 +15,7 @@ class ActionLogStore extends ChangeNotifier {
 
   static const int maxEntries = 1000;
 
-  static final JsonListStore<ActionLog> defaultStorage = JsonListStore(
+  static final JsonListStore<ActionLog> defaultStorage = DbListStore(
     key: 'action_logs_json',
     fromJson: ActionLog.fromJson,
     toJson: (log) => log.toJson(),

@@ -1,0 +1,30 @@
+// lib/features/export/data/backup_data.dart
+//
+// Данные для резервной копии: все настройки из SharedPreferences, а поверх
+// них — актуальные списки из базы (корзина, журнал, квесты, команды,
+// шаблоны) под теми же ключами и в том же формате (JSON-строка списка).
+// Так копия выглядит как раньше, но содержит свежие данные, а не JSON
+// на момент переноса в базу.
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/core/storage/records_database.dart';
+import 'package:flutter_test_logger/features/notes/models/note.dart';
+
+Future<Map<String, Object?>> collectBackup(List<Note> notes) async {
+  final prefs = await SharedPreferences.getInstance();
+  final backup = <String, Object?>{
+    for (final key in prefs.getKeys()) key: prefs.get(key),
+  };
+  final db = await RecordsDatabase.provider?.call();
+  if (db != null) {
+    for (final collection in await db.collectionNames()) {
+      final rows = await db.readCollection(collection);
+      backup[collection] = '[${rows.join(',')}]';
+    }
+  }
+  // Актуальные записи из базы, в формате старого `notes_json`.
+  // (`notes_json` в настройках — копия на момент переноса в базу.)
+  backup['active_notes'] = [for (final n in notes) n.toJson()];
+  return backup;
+}

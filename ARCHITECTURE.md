@@ -42,7 +42,9 @@ lib/
 │   │   ├── debug_log.dart                      # Журнал отладки: файл на телефоне, последние 500 строк
 │   │   └── error_hooks.dart                    # Подключение журнала к ошибкам Flutter/платформы, строка о запуске
 │   ├── storage/
-│   │   └── json_list_store.dart                # Список объектов одной JSON-строкой в SharedPreferences
+│   │   ├── json_list_store.dart                # Список объектов одной JSON-строкой в SharedPreferences
+│   │   ├── records_database.dart               # Интерфейс таблицы `records` и откуда взять базу
+│   │   └── db_list_store.dart                  # Список в SQLite с разовым переносом из JSON
 │   └── utils/
 │       └── date_format.dart                    # Ключ дня ГГГГ-ММ-ДД, форматы ДД.ММ.ГГГГ и ЧЧ:ММ
 ├── l10n/
@@ -51,7 +53,7 @@ lib/
 └── features/
     ├── notes/                                  # Записи — главный экран
     │   ├── models/note.dart                    # Запись
-    │   ├── data/journal_database.dart          # SQLite (Drift): таблица active_notes, перенос из JSON
+    │   ├── data/journal_database.dart          # База SQLite (Drift): active_notes, app_metadata, records; перенос записей из JSON
     │   ├── data/notes_repository.dart          # Хранилище записей для экранов; запасной режим на JSON
     │   ├── data/notes_controller.dart          # Состояние записей: добавить/править/перенести/в корзину/вернуть + «История»
     │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, позиции прокрутки
@@ -97,6 +99,7 @@ lib/
     │   └── data/home_widget_launch.dart        # Ссылка new-note, запуск/нажатия, «Добавить виджет?»
     ├── export/                                 # Экспорт и резервная копия
     │   ├── data/markdown_export.dart           # Markdown для Obsidian + ZIP с копией данных
+    │   ├── data/backup_data.dart               # Данные копии: настройки + актуальные списки из базы
     │   └── ui/export_page.dart                 # Меню «Экспорт и резервная копия»
     ├── settings/
     │   ├── data/tab_settings.dart              # Порядок, видимость и вкладка по умолчанию
@@ -136,16 +139,16 @@ test/                                           # Повторяет струк�
 | Данные | Где | Код |
 |---|---|---|
 | Записи | SQLite, таблица `active_notes` | `features/notes/data/` |
-| Корзина | JSON в SharedPreferences (`deleted_notes_json`) | `features/trash/data/trash_store.dart` |
-| Журнал действий | JSON (`action_logs_json`) | `features/history/data/action_log_store.dart` |
-| Команды, шаблоны | JSON (`commands_json`, `templates_json`) | `features/commands/data/`, `features/templates/data/` |
+| Корзина | SQLite, таблица `records`, коллекция `deleted_notes_json` | `features/trash/data/trash_store.dart` |
+| Журнал действий | `records` / `action_logs_json` | `features/history/data/action_log_store.dart` |
+| Команды, шаблоны | `records` / `commands_json`, `templates_json` | `features/commands/data/`, `features/templates/data/` |
 | Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
-| Квесты | JSON в SharedPreferences (`quests_json`, `quest_folders_json`) | `features/quests/data/quests_store.dart` |
+| Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
-Корзину, журнал, квесты, шаблоны и команды планируется перенести в SQLite.
+Таблица `records` — общая для списков функций: строка на объект (`collection`, `position`, `data` = JSON объекта). Имя коллекции совпадает со старым ключом в SharedPreferences. Хранилища работают через `core/storage/db_list_store.dart`: при первом обращении список один раз копируется из JSON в базу (отметки `records_migrated:<ключ>` и `records_saved:<ключ>` в `app_metadata`), сам JSON не удаляется. Если базы нет (запасной режим записей) или чтение из неё упало — до перезапуска используется старый JSON. База подключается в `main.dart` через `RecordsDatabase.provider`.
 
 ## Как связаны части главного экрана
 

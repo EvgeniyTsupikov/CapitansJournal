@@ -59,6 +59,12 @@ class NotesRepository {
     }
   }
 
+  /// База для списков остальных функций (`records`); null в запасном режиме.
+  Future<JournalDatabase?> recordsDatabase() async {
+    await ensureReady();
+    return _db;
+  }
+
   /// Все активные записи, новые сверху. `createdAt` — локальное время записи.
   Future<List<Note>> loadAll() async {
     await ensureReady();

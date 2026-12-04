@@ -105,4 +105,37 @@ void main() {
       throwsA(isA<JournalStorageException>()),
     );
   });
+
+  test('upgrade from schema 2 keeps notes and adds the records table', () async {
+    final old = JournalDatabase(
+      executor: NativeDatabase.memory(setup: (raw) {
+        raw.execute('''
+          CREATE TABLE active_notes (
+            id TEXT PRIMARY KEY,
+            created_at_utc INTEGER NOT NULL,
+            entry_at_utc INTEGER NOT NULL,
+            entry_timezone TEXT,
+            text TEXT NOT NULL,
+            updated_at_utc INTEGER,
+            deleted_at_utc INTEGER
+          )
+        ''');
+        raw.execute(
+            'CREATE TABLE app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+        raw.execute("INSERT INTO active_notes (id, created_at_utc, entry_at_utc, text) "
+            "VALUES ('n1', 1000, 1000, 'kept')");
+        raw.execute('PRAGMA user_version = 2');
+      }),
+    );
+    addTearDown(old.close);
+
+    final notes = await old.getAllActiveNotes();
+    expect(notes.single.text, 'kept');
+
+    await old.writeCollection('items', ['{"a":1}', '{"a":2}']);
+    expect(await old.readCollection('items'), ['{"a":1}', '{"a":2}']);
+    expect(await old.collectionNames(), ['items']);
+    await old.writeCollection('items', ['{"a":3}']);
+    expect(await old.readCollection('items'), ['{"a":3}']);
+  });
 }
