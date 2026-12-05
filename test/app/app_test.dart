@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/app.dart';
+import 'package:flutter_test_logger/features/calendar/ui/calendar_month_grid.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
@@ -279,6 +280,57 @@ void main() {
     expect(methods.lastIndexOf('TextInput.show'),
         greaterThan(methods.indexOf('TextInput.setClient')));
     expect(tester.testTextInput.isVisible, isTrue);
+  });
+
+  testWidgets('calendar view switches between list and grid from the menu',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    // На вкладке «Заметки» пунктов вида календаря нет.
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    expect(find.text('Сетка'), findsNothing);
+    await tester.tapAt(const Offset(5, 500));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Календарь'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CalendarMonthGrid), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    expect(find.text('Вид календаря'), findsOneWidget);
+    await tester.tap(find.text('Сетка'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CalendarMonthGrid), findsOneWidget);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('calendar_view_mode'), 'grid');
+
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Список'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CalendarMonthGrid), findsNothing);
+    expect(prefs.getString('calendar_view_mode'), 'list');
+  });
+
+  testWidgets('saved grid view opens on launch', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'calendar_view_mode': 'grid',
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Календарь'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CalendarMonthGrid), findsOneWidget);
   });
 
   testWidgets('keyboard stays closed on launch by default', (

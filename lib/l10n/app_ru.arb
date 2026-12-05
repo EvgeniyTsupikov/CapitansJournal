@@ -151,6 +151,12 @@
   "calendarDailyLog": "КЖ лог",
   "calendarNoLocation": "Нет локации",
   "calendarNoNotes": "Нет записей",
+  "calendarView": "Вид календаря",
+  "@calendarView": {
+    "description": "Заголовок выбора вида календаря в меню «⋮»"
+  },
+  "calendarViewList": "Список",
+  "calendarViewGrid": "Сетка",
   "showAll": "Показать все",
   "collapse": "Свернуть",
   "copiedToClipboard": "Скопировано в буфер обмена",

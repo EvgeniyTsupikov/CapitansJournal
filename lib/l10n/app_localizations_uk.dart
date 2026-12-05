@@ -422,6 +422,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get calendarNoNotes => 'Немає записів';
 
   @override
+  String get calendarView => 'Вигляд календаря';
+
+  @override
+  String get calendarViewList => 'Список';
+
+  @override
+  String get calendarViewGrid => 'Сітка';
+
+  @override
   String get showAll => 'Показати все';
 
   @override

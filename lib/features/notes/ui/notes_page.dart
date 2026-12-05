@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_view_page.dart';
 import 'package:flutter_test_logger/features/commands/data/commands_store.dart';
 import 'package:flutter_test_logger/features/commands/ui/commands_page.dart';
@@ -79,6 +80,7 @@ class _NotesPageState extends State<NotesPage>
   final Map<String, bool> _expandedDays = {};
   TabSettings _tabs = TabSettings();
   bool _animationsEnabled = true;
+  CalendarViewMode _calendarView = CalendarViewMode.list;
   late final Future<void> _notesLoaded;
   StreamSubscription<Uri?>? _widgetClicks;
 
@@ -105,6 +107,7 @@ class _NotesPageState extends State<NotesPage>
       store.addListener(_rebuild);
     }
     _loadAnimationsSetting();
+    _loadCalendarView();
     _initializeTabs();
     initLaunchKeyboard();
     _notesLoaded = _notes.load();
@@ -177,6 +180,26 @@ class _NotesPageState extends State<NotesPage>
     final enabled = await loadAnimationsEnabled();
     if (!mounted) return;
     setState(() => _animationsEnabled = enabled);
+  }
+
+  Future<void> _loadCalendarView() async {
+    final mode = await loadCalendarViewMode();
+    if (!mounted) return;
+    setState(() => _calendarView = mode);
+  }
+
+  void _setCalendarView(CalendarViewMode mode) {
+    setState(() => _calendarView = mode);
+    saveCalendarViewMode(mode);
+  }
+
+  /// Открыта ли сейчас вкладка «Календарь».
+  bool get _calendarTabShown {
+    final controller = _tabController;
+    final tabs = _tabs.visibleTabs;
+    return controller != null &&
+        controller.index < tabs.length &&
+        tabs[controller.index] == 'calendar';
   }
 
   Future<void> _loadTabSettings() async {
@@ -383,6 +406,12 @@ class _NotesPageState extends State<NotesPage>
   void _onMenuSelected(String value) {
     final Widget page;
     switch (value) {
+      case 'calendar_list':
+        _setCalendarView(CalendarViewMode.list);
+        return;
+      case 'calendar_grid':
+        _setCalendarView(CalendarViewMode.grid);
+        return;
       case 'commands':
         page = CommandsPage(
           commands: _commands.commands,
@@ -419,7 +448,34 @@ class _NotesPageState extends State<NotesPage>
           l10n.menuHistory),
       item('trash', const Icon(Icons.delete_outline, size: 20),
           l10n.menuTrash),
+      // Вид календаря — только на вкладке «Календарь».
+      if (_calendarTabShown) ...[
+        const PopupMenuDivider(),
+        PopupMenuItem<String>(
+          enabled: false,
+          height: 32,
+          child: Text(l10n.calendarView),
+        ),
+        _viewItem('calendar_list', Icons.view_list, l10n.calendarViewList,
+            CalendarViewMode.list),
+        _viewItem('calendar_grid', Icons.calendar_view_month,
+            l10n.calendarViewGrid, CalendarViewMode.grid),
+      ],
     ];
+  }
+
+  /// Пункт выбора вида календаря; выбранный отмечен галочкой.
+  PopupMenuItem<String> _viewItem(
+      String value, IconData icon, String label, CalendarViewMode mode) {
+    return PopupMenuItem<String>(
+      value: value,
+      child: Row(children: [
+        Icon(icon, size: 20),
+        const SizedBox(width: 12),
+        Expanded(child: Text(label)),
+        if (_calendarView == mode) const Icon(Icons.check, size: 20),
+      ]),
+    );
   }
 
   // ─────────────────────────────────────────────
@@ -456,6 +512,7 @@ class _NotesPageState extends State<NotesPage>
           onDeleteNote: (note) => _deleteNote(note),
           scrollController: _calendarScroll,
           commands: _commands.commands,
+          viewMode: _calendarView,
         );
       case 'quests':
         return const QuestsPage();

@@ -2,6 +2,24 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 08:41 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** календарь. (1) Исправлено: колонка даты была 15% ширины, на телефоне число со стрелкой переносилось «0 / 3»; теперь фиксированная ширина 64, заголовки колонок уменьшаются вместо переноса. (2) Исправлено: `extractCommandValue` не находил `#location` в конце записи — в регулярке было `\$` (буквальный доллар) вместо конца текста. (3) Добавлен вид «сетка месяца»: `CalendarMonthGrid` (недели с понедельника по `monthGridCells`, дни недели через `intl` `DateFormat.E`, точка у дней с записями, сегодня обведён), окно дня `showCalendarDayDialog`, долгое нажатие — прежнее меню дня. Вид (`CalendarViewMode`, ключ `calendar_view_mode`) выбирается в меню «⋮» только на вкладке «Календарь» — так попросил пользователь (набросок «view → list / grid»).
+- **Затронутые файлы:**
+  - `lib/features/calendar/data/{calendar_notes,calendar_view_mode}.dart`
+  - `lib/features/calendar/ui/{calendar_day_row,calendar_view_page,calendar_month_grid,calendar_day_dialog}.dart`
+  - `lib/features/notes/ui/notes_page.dart` (пункты меню)
+  - `lib/l10n/app_*.arb` и сгенерированные файлы (`calendarView`, `calendarViewList`, `calendarViewGrid`)
+  - тесты: `test/features/calendar/{calendar_day_row_test,calendar_month_grid_test,calendar_notes_test}.dart`, `test/app/app_test.dart`
+  - `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* ошибку с `#location` в конце записи нашёл тест окна дня.
+  - *Что пробовал:* —
+  - *Что сработало:* исправления — отдельными коммитами с тестами, которые без исправления падают. `flutter test`: 111 из 111. Вид на телефоне не проверен.
+
+---
+
 ## 2026-12-04 19:02 CET
 
 - **AI-агент и версия:** Claude Code

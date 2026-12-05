@@ -419,6 +419,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarNoNotes => 'No notes';
 
   @override
+  String get calendarView => 'Calendar view';
+
+  @override
+  String get calendarViewList => 'List';
+
+  @override
+  String get calendarViewGrid => 'Grid';
+
+  @override
   String get showAll => 'Show all';
 
   @override

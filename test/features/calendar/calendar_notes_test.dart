@@ -73,4 +73,29 @@ void main() {
       expect(applyLocation([], 'X'), isNull);
     });
   });
+
+  group('monthGridCells', () {
+    test('неделя с понедельника, пустые клетки до 1-го и после 31-го', () {
+      // 1 декабря 2026 — вторник.
+      final cells = monthGridCells(DateTime(2026, 12));
+      expect(cells.length, 35);
+      expect(cells.first, isNull);
+      expect(cells[1], 1);
+      expect(cells[31], 31);
+      expect(cells.sublist(32), [null, null, null]);
+    });
+
+    test('февраль с понедельника — ровно четыре недели без пустых клеток',
+        () {
+      final cells = monthGridCells(DateTime(2027, 2));
+      expect(cells, [for (var d = 1; d <= 28; d++) d]);
+    });
+
+    test('месяц с воскресенья — шесть пустых клеток в начале', () {
+      // 1 ноября 2026 — воскресенье.
+      final cells = monthGridCells(DateTime(2026, 11));
+      expect(cells.take(7), [null, null, null, null, null, null, 1]);
+      expect(cells.length, 42);
+    });
+  });
 }

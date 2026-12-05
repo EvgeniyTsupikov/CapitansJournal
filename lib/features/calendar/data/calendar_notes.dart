@@ -59,3 +59,19 @@ Note? applyLocation(List<Note> dayNotes, String location) {
   first.text = '#location: $location\n${first.text}';
   return first;
 }
+
+/// Клетки сетки месяца по неделям с понедельника: числа дней, а до первого
+/// числа и после последнего — null, чтобы недель было целое число.
+List<int?> monthGridCells(DateTime month) {
+  final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
+  // DateTime.weekday: понедельник = 1, воскресенье = 7.
+  final leading = DateTime(month.year, month.month, 1).weekday - 1;
+  final cells = <int?>[
+    for (var i = 0; i < leading; i++) null,
+    for (var day = 1; day <= daysInMonth; day++) day,
+  ];
+  while (cells.length % 7 != 0) {
+    cells.add(null);
+  }
+  return cells;
+}
