@@ -712,4 +712,119 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get factNoteDeleted => 'Eintrag gelöscht';
+
+  @override
+  String get importText => 'Import aus Text';
+
+  @override
+  String get importTextSubtitle =>
+      'Text eines Monats aus der alten Version → Einträge nach Tagen';
+
+  @override
+  String get importTextHint =>
+      'Füge Text aus der alten App-Version ein. Eine Datumszeile beginnt einen Tag, jeder Eintrag beginnt mit der Uhrzeit. Zeilen ohne Uhrzeit setzen den Eintrag fort. Bereits vorhandene Einträge (gleiches Datum, Uhrzeit und Text) werden übersprungen – der Import kann wiederholt werden.';
+
+  @override
+  String get importTextExample => 'Beispiel';
+
+  @override
+  String get importTextFieldHint => 'Text hier einfügen';
+
+  @override
+  String get importTextPaste => 'Einfügen';
+
+  @override
+  String get importTextClear => 'Leeren';
+
+  @override
+  String get importTextCheck => 'Prüfen';
+
+  @override
+  String importTextSummary(int days, int notes) {
+    return 'Tage: $days · Einträge: $notes';
+  }
+
+  @override
+  String importTextPeriod(String from, String to) {
+    return 'Zeitraum: $from — $to';
+  }
+
+  @override
+  String importTextNew(int count) {
+    return 'Neu: $count';
+  }
+
+  @override
+  String importTextDuplicates(int count) {
+    return 'Schon vorhanden, übersprungen: $count';
+  }
+
+  @override
+  String importTextWarnings(int count) {
+    return 'Nicht erkannte Zeilen: $count';
+  }
+
+  @override
+  String importTextIssueBeforeFirstDate(int line) {
+    return 'Zeile $line: Text ohne Datum oder Uhrzeit – übersprungen';
+  }
+
+  @override
+  String importTextIssueBadDate(int line) {
+    return 'Zeile $line: Datum existiert nicht';
+  }
+
+  @override
+  String importTextIssueBadTime(int line) {
+    return 'Zeile $line: ungültige Uhrzeit – im vorherigen Eintrag belassen';
+  }
+
+  @override
+  String importTextIssueEmptyNote(int line) {
+    return 'Zeile $line: leerer Eintrag – übersprungen';
+  }
+
+  @override
+  String importTextIssueNoDate(int line) {
+    return 'Zeile $line: Eintrag ohne gültiges Tagesdatum – übersprungen';
+  }
+
+  @override
+  String importTextRun(int count) {
+    return 'Importieren ($count)';
+  }
+
+  @override
+  String get importTextNothingNew =>
+      'Keine neuen Einträge – alles ist schon in der App';
+
+  @override
+  String get importTextNoNotes =>
+      'Keine Einträge gefunden. Vergleiche das Format mit dem Beispiel.';
+
+  @override
+  String get importTextDone => 'Import abgeschlossen';
+
+  @override
+  String importTextAdded(int count) {
+    return 'Hinzugefügte Einträge: $count';
+  }
+
+  @override
+  String importTextFailed(int count) {
+    return 'Nicht gespeichert: $count';
+  }
+
+  @override
+  String get importTextLogged =>
+      'Der Bericht ist im Systemprotokoll gespeichert: Einstellungen → Für Entwickler.';
+
+  @override
+  String get systemLog => 'Systemprotokoll';
+
+  @override
+  String get systemLogSubtitle => 'Berichte über Importe und andere Vorgänge';
+
+  @override
+  String get systemLogEmpty => 'Noch leer';
 }

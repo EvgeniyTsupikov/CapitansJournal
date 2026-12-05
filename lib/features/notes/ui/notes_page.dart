@@ -273,6 +273,7 @@ class _NotesPageState extends State<NotesPage>
           onThemeChanged: widget.onThemeChanged ?? (bool _) {},
           onLanguageChanged: widget.onLanguageChanged,
           currentLocale: widget.currentLocale,
+          notes: _notes,
         ),
       ),
     );

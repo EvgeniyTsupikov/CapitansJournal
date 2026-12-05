@@ -710,4 +710,119 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get factNoteDeleted => 'запись удалена';
+
+  @override
+  String get importText => 'Импорт текстом';
+
+  @override
+  String get importTextSubtitle =>
+      'Текст за месяц из старой версии → записи по дням';
+
+  @override
+  String get importTextHint =>
+      'Вставьте текст из старой версии приложения. Строка с датой начинает день, у каждой записи в начале время. Строки без времени — продолжение записи. Записи, которые уже есть (та же дата, время и текст), пропускаются — импорт можно повторять.';
+
+  @override
+  String get importTextExample => 'Пример';
+
+  @override
+  String get importTextFieldHint => 'Вставьте текст сюда';
+
+  @override
+  String get importTextPaste => 'Вставить';
+
+  @override
+  String get importTextClear => 'Очистить';
+
+  @override
+  String get importTextCheck => 'Разобрать';
+
+  @override
+  String importTextSummary(int days, int notes) {
+    return 'Дней: $days · записей: $notes';
+  }
+
+  @override
+  String importTextPeriod(String from, String to) {
+    return 'Период: $from — $to';
+  }
+
+  @override
+  String importTextNew(int count) {
+    return 'Новых: $count';
+  }
+
+  @override
+  String importTextDuplicates(int count) {
+    return 'Уже есть, пропустим: $count';
+  }
+
+  @override
+  String importTextWarnings(int count) {
+    return 'Не разобрано строк: $count';
+  }
+
+  @override
+  String importTextIssueBeforeFirstDate(int line) {
+    return 'Строка $line: текст без даты или времени — пропущен';
+  }
+
+  @override
+  String importTextIssueBadDate(int line) {
+    return 'Строка $line: такой даты нет';
+  }
+
+  @override
+  String importTextIssueBadTime(int line) {
+    return 'Строка $line: неверное время — строка оставлена в предыдущей записи';
+  }
+
+  @override
+  String importTextIssueEmptyNote(int line) {
+    return 'Строка $line: запись без текста — пропущена';
+  }
+
+  @override
+  String importTextIssueNoDate(int line) {
+    return 'Строка $line: запись без верной даты дня — пропущена';
+  }
+
+  @override
+  String importTextRun(int count) {
+    return 'Импортировать ($count)';
+  }
+
+  @override
+  String get importTextNothingNew =>
+      'Новых записей нет — всё уже есть в приложении';
+
+  @override
+  String get importTextNoNotes =>
+      'Записей не найдено. Сверьте формат с примером.';
+
+  @override
+  String get importTextDone => 'Импорт завершён';
+
+  @override
+  String importTextAdded(int count) {
+    return 'Добавлено записей: $count';
+  }
+
+  @override
+  String importTextFailed(int count) {
+    return 'Не удалось сохранить: $count';
+  }
+
+  @override
+  String get importTextLogged =>
+      'Отчёт сохранён в системный журнал: Настройки → Для разработчиков.';
+
+  @override
+  String get systemLog => 'Системный журнал';
+
+  @override
+  String get systemLogSubtitle => 'Отчёты об импорте и других операциях';
+
+  @override
+  String get systemLogEmpty => 'Пока пусто';
 }

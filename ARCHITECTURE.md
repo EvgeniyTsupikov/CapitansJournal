@@ -81,6 +81,13 @@ lib/
     │   ├── models/day_fact.dart                # Факт: значение, источник, уверенность, основания, статус
     │   ├── data/facts_store.dart               # Загрузка, решения, локация дня (факт или #location из текста)
     │   └── ui/fact_provenance.dart             # «Предположено правилами v1 · уверенность · по записям · ✓»
+    ├── import/                                 # «Импорт текстом»: текст из старой версии → записи
+    │   ├── data/text_import.dart               # Разбор: «ДД.ММ.ГГГГ» — день, «ЧЧ:ММ: текст» — запись
+    │   ├── data/import_plan.dart               # Повторы (дата + время + текст), отчёт без текста записей
+    │   └── ui/text_import_page.dart            # Экран: вставка, предпросмотр, импорт, отчёт
+    ├── system_log/                             # Системный журнал: отчёты служебных операций (импорт, позже — другие)
+    │   ├── data/system_log_store.dart          # События: вид, время, данные-отчёт; новые сверху, не больше 500
+    │   └── ui/system_log_page.dart             # Настройки → Для разработчиков → «Системный журнал»
     ├── places/                                 # Вкладка «Локации»: города из текста записей → локация дня
     │   ├── data/gazetteer.dart                 # Словарь городов, начальные формы слов («Мюнхена» → «Мюнхен»)
     │   ├── data/place_detector.dart            # Города в тексте: после предлога, с заглавной буквы
@@ -167,6 +174,7 @@ test/                                           # Повторяет струк�
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
+| Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
 Таблица `records` — общая для списков функций: строка на объект (`collection`, `position`, `data` = JSON объекта). Имя коллекции совпадает со старым ключом в SharedPreferences. Хранилища работают через `core/storage/db_list_store.dart`: при первом обращении список один раз копируется из JSON в базу (отметки `records_migrated:<ключ>` и `records_saved:<ключ>` в `app_metadata`), сам JSON не удаляется. Если базы нет (запасной режим записей) или чтение из неё упало — до перезапуска используется старый JSON. База подключается в `main.dart` через `RecordsDatabase.provider`.

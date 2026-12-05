@@ -312,5 +312,130 @@
       }
     }
   },
-  "factNoteDeleted": "запись удалена"
+  "factNoteDeleted": "запись удалена",
+  "importText": "Импорт текстом",
+  "importTextSubtitle": "Текст за месяц из старой версии → записи по дням",
+  "importTextHint": "Вставьте текст из старой версии приложения. Строка с датой начинает день, у каждой записи в начале время. Строки без времени — продолжение записи. Записи, которые уже есть (та же дата, время и текст), пропускаются — импорт можно повторять.",
+  "importTextExample": "Пример",
+  "importTextFieldHint": "Вставьте текст сюда",
+  "importTextPaste": "Вставить",
+  "importTextClear": "Очистить",
+  "importTextCheck": "Разобрать",
+  "importTextSummary": "Дней: {days} · записей: {notes}",
+  "@importTextSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "notes": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextPeriod": "Период: {from} — {to}",
+  "@importTextPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "importTextNew": "Новых: {count}",
+  "@importTextNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextDuplicates": "Уже есть, пропустим: {count}",
+  "@importTextDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextWarnings": "Не разобрано строк: {count}",
+  "@importTextWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextIssueBeforeFirstDate": "Строка {line}: текст без даты или времени — пропущен",
+  "@importTextIssueBeforeFirstDate": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextIssueBadDate": "Строка {line}: такой даты нет",
+  "@importTextIssueBadDate": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextIssueBadTime": "Строка {line}: неверное время — строка оставлена в предыдущей записи",
+  "@importTextIssueBadTime": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextIssueEmptyNote": "Строка {line}: запись без текста — пропущена",
+  "@importTextIssueEmptyNote": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextIssueNoDate": "Строка {line}: запись без верной даты дня — пропущена",
+  "@importTextIssueNoDate": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextRun": "Импортировать ({count})",
+  "@importTextRun": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextNothingNew": "Новых записей нет — всё уже есть в приложении",
+  "importTextNoNotes": "Записей не найдено. Сверьте формат с примером.",
+  "importTextDone": "Импорт завершён",
+  "importTextAdded": "Добавлено записей: {count}",
+  "@importTextAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextFailed": "Не удалось сохранить: {count}",
+  "@importTextFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextLogged": "Отчёт сохранён в системный журнал: Настройки → Для разработчиков.",
+  "systemLog": "Системный журнал",
+  "systemLogSubtitle": "Отчёты об импорте и других операциях",
+  "systemLogEmpty": "Пока пусто"
 }

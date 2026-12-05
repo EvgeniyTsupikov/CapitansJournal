@@ -76,6 +76,24 @@ class NotesController extends ChangeNotifier {
     }
   }
 
+  /// Добавляет записи из импорта. Возвращает, сколько сохранено; при
+  /// ошибке остальные записи всё равно пробуются. В «Историю» импорт не
+  /// пишется по записи — его итог уходит в системный журнал.
+  Future<int> importNotes(List<Note> notes) async {
+    var saved = 0;
+    for (final note in notes) {
+      try {
+        _notes.add(await _repo.add(note));
+        saved++;
+      } catch (e) {
+        onError?.call(e);
+      }
+    }
+    _sort();
+    notifyListeners();
+    return saved;
+  }
+
   void updateText(Note note, String newText) {
     final oldText = note.text;
     note.text = newText;

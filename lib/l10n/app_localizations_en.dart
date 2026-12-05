@@ -706,4 +706,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get factNoteDeleted => 'note deleted';
+
+  @override
+  String get importText => 'Import from text';
+
+  @override
+  String get importTextSubtitle =>
+      'A month of text from the old version → notes by day';
+
+  @override
+  String get importTextHint =>
+      'Paste text from the old version of the app. A date line starts a day, each note starts with its time. Lines without a time continue the note. Notes that already exist (same date, time and text) are skipped, so you can import again safely.';
+
+  @override
+  String get importTextExample => 'Example';
+
+  @override
+  String get importTextFieldHint => 'Paste text here';
+
+  @override
+  String get importTextPaste => 'Paste';
+
+  @override
+  String get importTextClear => 'Clear';
+
+  @override
+  String get importTextCheck => 'Check';
+
+  @override
+  String importTextSummary(int days, int notes) {
+    return 'Days: $days · notes: $notes';
+  }
+
+  @override
+  String importTextPeriod(String from, String to) {
+    return 'Period: $from — $to';
+  }
+
+  @override
+  String importTextNew(int count) {
+    return 'New: $count';
+  }
+
+  @override
+  String importTextDuplicates(int count) {
+    return 'Already there, skipped: $count';
+  }
+
+  @override
+  String importTextWarnings(int count) {
+    return 'Lines not recognised: $count';
+  }
+
+  @override
+  String importTextIssueBeforeFirstDate(int line) {
+    return 'Line $line: text without a date or time — skipped';
+  }
+
+  @override
+  String importTextIssueBadDate(int line) {
+    return 'Line $line: no such date';
+  }
+
+  @override
+  String importTextIssueBadTime(int line) {
+    return 'Line $line: invalid time — kept in the previous note';
+  }
+
+  @override
+  String importTextIssueEmptyNote(int line) {
+    return 'Line $line: empty note — skipped';
+  }
+
+  @override
+  String importTextIssueNoDate(int line) {
+    return 'Line $line: note without a valid day date — skipped';
+  }
+
+  @override
+  String importTextRun(int count) {
+    return 'Import ($count)';
+  }
+
+  @override
+  String get importTextNothingNew =>
+      'No new notes — everything is already in the app';
+
+  @override
+  String get importTextNoNotes =>
+      'No notes found. Compare the format with the example.';
+
+  @override
+  String get importTextDone => 'Import finished';
+
+  @override
+  String importTextAdded(int count) {
+    return 'Notes added: $count';
+  }
+
+  @override
+  String importTextFailed(int count) {
+    return 'Could not save: $count';
+  }
+
+  @override
+  String get importTextLogged =>
+      'The report is saved to the system log: Settings → Developers.';
+
+  @override
+  String get systemLog => 'System log';
+
+  @override
+  String get systemLogSubtitle => 'Reports on imports and other operations';
+
+  @override
+  String get systemLogEmpty => 'Nothing yet';
 }

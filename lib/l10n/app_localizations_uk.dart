@@ -709,4 +709,119 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get factNoteDeleted => 'запис видалено';
+
+  @override
+  String get importText => 'Імпорт текстом';
+
+  @override
+  String get importTextSubtitle =>
+      'Текст за місяць зі старої версії → записи по днях';
+
+  @override
+  String get importTextHint =>
+      'Вставте текст зі старої версії застосунку. Рядок з датою починає день, кожен запис починається з часу. Рядки без часу — продовження запису. Записи, які вже є (та сама дата, час і текст), пропускаються — імпорт можна повторювати.';
+
+  @override
+  String get importTextExample => 'Приклад';
+
+  @override
+  String get importTextFieldHint => 'Вставте текст сюди';
+
+  @override
+  String get importTextPaste => 'Вставити';
+
+  @override
+  String get importTextClear => 'Очистити';
+
+  @override
+  String get importTextCheck => 'Розібрати';
+
+  @override
+  String importTextSummary(int days, int notes) {
+    return 'Днів: $days · записів: $notes';
+  }
+
+  @override
+  String importTextPeriod(String from, String to) {
+    return 'Період: $from — $to';
+  }
+
+  @override
+  String importTextNew(int count) {
+    return 'Нових: $count';
+  }
+
+  @override
+  String importTextDuplicates(int count) {
+    return 'Вже є, пропустимо: $count';
+  }
+
+  @override
+  String importTextWarnings(int count) {
+    return 'Не розібрано рядків: $count';
+  }
+
+  @override
+  String importTextIssueBeforeFirstDate(int line) {
+    return 'Рядок $line: текст без дати чи часу — пропущено';
+  }
+
+  @override
+  String importTextIssueBadDate(int line) {
+    return 'Рядок $line: такої дати немає';
+  }
+
+  @override
+  String importTextIssueBadTime(int line) {
+    return 'Рядок $line: неправильний час — рядок залишено в попередньому записі';
+  }
+
+  @override
+  String importTextIssueEmptyNote(int line) {
+    return 'Рядок $line: запис без тексту — пропущено';
+  }
+
+  @override
+  String importTextIssueNoDate(int line) {
+    return 'Рядок $line: запис без правильної дати дня — пропущено';
+  }
+
+  @override
+  String importTextRun(int count) {
+    return 'Імпортувати ($count)';
+  }
+
+  @override
+  String get importTextNothingNew =>
+      'Нових записів немає — усе вже є в застосунку';
+
+  @override
+  String get importTextNoNotes =>
+      'Записів не знайдено. Звірте формат із прикладом.';
+
+  @override
+  String get importTextDone => 'Імпорт завершено';
+
+  @override
+  String importTextAdded(int count) {
+    return 'Додано записів: $count';
+  }
+
+  @override
+  String importTextFailed(int count) {
+    return 'Не вдалося зберегти: $count';
+  }
+
+  @override
+  String get importTextLogged =>
+      'Звіт збережено в системний журнал: Налаштування → Для розробників.';
+
+  @override
+  String get systemLog => 'Системний журнал';
+
+  @override
+  String get systemLogSubtitle => 'Звіти про імпорт та інші операції';
+
+  @override
+  String get systemLogEmpty => 'Поки порожньо';
 }

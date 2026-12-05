@@ -12,6 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/features/developers/ui/debug_log_page.dart';
 import 'package:flutter_test_logger/features/export/ui/export_page.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
+import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/places/data/place_route.dart';
 import 'package:flutter_test_logger/features/places/data/places_repository.dart';
@@ -19,6 +21,7 @@ import 'package:flutter_test_logger/features/settings/data/notes_statistics.dart
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/about_app_dialog.dart';
 import 'package:flutter_test_logger/features/settings/ui/tab_order_page.dart';
+import 'package:flutter_test_logger/features/system_log/ui/system_log_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -27,12 +30,16 @@ class SettingsPage extends StatefulWidget {
   final void Function(Locale locale)? onLanguageChanged;
   final Locale? currentLocale;
 
+  /// Записи — для «Импорта текстом». Без них пункт не показывается.
+  final NotesController? notes;
+
   const SettingsPage({
     super.key,
     required this.isDarkTheme,
     required this.onThemeChanged,
     this.onLanguageChanged,
     this.currentLocale,
+    this.notes,
   });
 
   @override
@@ -340,6 +347,20 @@ class _SettingsPageState extends State<SettingsPage> {
               MaterialPageRoute(builder: (context) => const ExportPage()),
             ),
           ),
+          if (widget.notes != null)
+            ListTile(
+              key: const Key('text_import_tile'),
+              leading: const Icon(Icons.post_add),
+              title: Text(l10n.importText),
+              subtitle: Text(l10n.importTextSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => TextImportPage(notes: widget.notes!),
+                ),
+              ),
+            ),
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(l10n.aboutApp),
@@ -372,6 +393,18 @@ class _SettingsPageState extends State<SettingsPage> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const DebugLogPage()),
+                ),
+              ),
+              ListTile(
+                key: const Key('system_log_tile'),
+                contentPadding: const EdgeInsets.only(left: 32, right: 16),
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: Text(l10n.systemLog),
+                subtitle: Text(l10n.systemLogSubtitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SystemLogPage()),
                 ),
               ),
             ],
