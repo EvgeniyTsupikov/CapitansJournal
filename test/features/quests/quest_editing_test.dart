@@ -54,6 +54,7 @@ void main() {
   testWidgets('с изменениями: «Отмена» оставляет в редакторе', (tester) async {
     final results = await _openEditor(tester);
     await tester.enterText(find.byType(TextField).first, 'Visa renewal');
+    await tester.pump();
     await _back(tester);
     expect(find.text('Save changes?'), findsOneWidget);
 
@@ -77,6 +78,7 @@ void main() {
   testWidgets('с изменениями: «Сохранить» возвращает квест', (tester) async {
     final results = await _openEditor(tester);
     await tester.enterText(find.byType(TextField).first, 'Visa renewal');
+    await tester.pump();
     await tester.tap(find.text('Done'));
     await _back(tester);
     await tester.tap(find.widgetWithText(TextButton, 'Save').last);

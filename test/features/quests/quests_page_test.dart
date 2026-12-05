@@ -24,12 +24,15 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Travel');
+    // Текст должен попасть в поле до нажатия «Сохранить».
+    await tester.pump();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('Travel'), findsOneWidget);
+    // Сохранение не ждёт экран: читаем хранилище по-настоящему асинхронно.
     final store = QuestsStore();
-    await store.load();
+    await tester.runAsync(store.load);
     expect(store.folders.last.name, 'Travel');
   });
 }
