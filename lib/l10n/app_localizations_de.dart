@@ -897,4 +897,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get archiveCountersNone => 'Nichts';
+
+  @override
+  String get exportLayout => 'Ordnerstruktur';
+
+  @override
+  String get exportLayoutFlat => 'Ein Ordner: CapitansJournal/JJJJ-MM-TT.md';
+
+  @override
+  String get exportLayoutByYearMonth =>
+      'Nach Jahr und Monat: JJJJ/JJJJ.MM/TT.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'Eine Tagesdatei beginnt mit dem Datum tt.mm.jj, dann Einträge „HH:MM: Text“';
 }

@@ -474,5 +474,9 @@
   "archiveCounterMonths": "Месяцы",
   "archiveCounterDays": "Дни",
   "archiveCounterNotes": "Записи",
-  "archiveCountersNone": "Ничего"
+  "archiveCountersNone": "Ничего",
+  "exportLayout": "Структура папок",
+  "exportLayoutFlat": "Одна папка: CapitansJournal/ГГГГ-ММ-ДД.md",
+  "exportLayoutByYearMonth": "По годам и месяцам: ГГГГ/ГГГГ.ММ/ДД.md",
+  "exportLayoutByYearMonthHint": "Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»"
 }

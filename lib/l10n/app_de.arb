@@ -252,5 +252,9 @@
   "archiveCounterMonths": "Monate",
   "archiveCounterDays": "Tage",
   "archiveCounterNotes": "Einträge",
-  "archiveCountersNone": "Nichts"
+  "archiveCountersNone": "Nichts",
+  "exportLayout": "Ordnerstruktur",
+  "exportLayoutFlat": "Ein Ordner: CapitansJournal/JJJJ-MM-TT.md",
+  "exportLayoutByYearMonth": "Nach Jahr und Monat: JJJJ/JJJJ.MM/TT.md",
+  "exportLayoutByYearMonthHint": "Eine Tagesdatei beginnt mit dem Datum tt.mm.jj, dann Einträge „HH:MM: Text“"
 }

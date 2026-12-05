@@ -4,6 +4,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
+import 'package:flutter_test_logger/features/import/data/text_import.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 
 void main() {
@@ -83,6 +84,33 @@ void main() {
     expect(
       MarkdownExport.zipFileName(DateTime(2026, 3, 7, 23)),
       'captains-journal-export-2026-03-07.zip',
+    );
+  });
+
+  test('by year and month: vault paths, dd.mm.yy, re-importable', () {
+    final notes = [
+      Note(text: 'Вечер', createdAt: DateTime(2025, 12, 1, 21, 5)),
+      Note(text: 'Утро\nвторая строка', createdAt: DateTime(2025, 12, 1, 9)),
+      Note(text: 'Новый год', createdAt: DateTime(2026, 1, 1, 0, 1)),
+    ];
+    final files =
+        MarkdownExport.buildDayFiles(notes, layout: ExportLayout.byYearMonth);
+    expect(files.keys, ['2025/2025.12/01.md', '2026/2026.01/01.md']);
+    expect(
+      files['2025/2025.12/01.md'],
+      '01.12.25\n09:00: Утро\nвторая строка\n21:05: Вечер\n',
+    );
+
+    // Файлы снова разбираются «Импортом текстом».
+    final parsed = parseTextImport(files.values.join());
+    expect(parsed.warnings, isEmpty);
+    expect(
+      [for (final n in parsed.notes) (n.at, n.text)],
+      [
+        (DateTime(2025, 12, 1, 9), 'Утро\nвторая строка'),
+        (DateTime(2025, 12, 1, 21, 5), 'Вечер'),
+        (DateTime(2026, 1, 1, 0, 1), 'Новый год'),
+      ],
     );
   });
 }

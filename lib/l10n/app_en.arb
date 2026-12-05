@@ -252,5 +252,9 @@
   "archiveCounterMonths": "Months",
   "archiveCounterDays": "Days",
   "archiveCounterNotes": "Notes",
-  "archiveCountersNone": "Nothing"
+  "archiveCountersNone": "Nothing",
+  "exportLayout": "Folder structure",
+  "exportLayoutFlat": "One folder: CapitansJournal/YYYY-MM-DD.md",
+  "exportLayoutByYearMonth": "By year and month: YYYY/YYYY.MM/DD.md",
+  "exportLayoutByYearMonthHint": "A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\""
 }

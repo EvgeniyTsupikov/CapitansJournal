@@ -890,4 +890,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveCountersNone => 'Nothing';
+
+  @override
+  String get exportLayout => 'Folder structure';
+
+  @override
+  String get exportLayoutFlat => 'One folder: CapitansJournal/YYYY-MM-DD.md';
+
+  @override
+  String get exportLayoutByYearMonth => 'By year and month: YYYY/YYYY.MM/DD.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\"';
 }

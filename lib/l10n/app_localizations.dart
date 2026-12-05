@@ -1619,6 +1619,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Ничего'**
   String get archiveCountersNone;
+
+  /// No description provided for @exportLayout.
+  ///
+  /// In ru, this message translates to:
+  /// **'Структура папок'**
+  String get exportLayout;
+
+  /// No description provided for @exportLayoutFlat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Одна папка: CapitansJournal/ГГГГ-ММ-ДД.md'**
+  String get exportLayoutFlat;
+
+  /// No description provided for @exportLayoutByYearMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'По годам и месяцам: ГГГГ/ГГГГ.ММ/ДД.md'**
+  String get exportLayoutByYearMonth;
+
+  /// No description provided for @exportLayoutByYearMonthHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»'**
+  String get exportLayoutByYearMonthHint;
 }
 
 class _AppLocalizationsDelegate

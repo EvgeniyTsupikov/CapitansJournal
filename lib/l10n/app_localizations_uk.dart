@@ -896,4 +896,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get archiveCountersNone => 'Нічого';
+
+  @override
+  String get exportLayout => 'Структура папок';
+
+  @override
+  String get exportLayoutFlat => 'Одна папка: CapitansJournal/РРРР-ММ-ДД.md';
+
+  @override
+  String get exportLayoutByYearMonth =>
+      'За роками й місяцями: РРРР/РРРР.ММ/ДД.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'Файл дня починається з дати дд.мм.рр, далі записи «ГГ:ХХ: текст»';
 }

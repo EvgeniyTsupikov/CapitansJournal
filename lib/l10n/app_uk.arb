@@ -252,5 +252,9 @@
   "archiveCounterMonths": "Місяці",
   "archiveCounterDays": "Дні",
   "archiveCounterNotes": "Записи",
-  "archiveCountersNone": "Нічого"
+  "archiveCountersNone": "Нічого",
+  "exportLayout": "Структура папок",
+  "exportLayoutFlat": "Одна папка: CapitansJournal/РРРР-ММ-ДД.md",
+  "exportLayoutByYearMonth": "За роками й місяцями: РРРР/РРРР.ММ/ДД.md",
+  "exportLayoutByYearMonthHint": "Файл дня починається з дати дд.мм.рр, далі записи «ГГ:ХХ: текст»"
 }
