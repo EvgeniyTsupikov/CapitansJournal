@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/app.dart';
+import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_month_grid.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
@@ -317,6 +318,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CalendarMonthGrid), findsNothing);
     expect(prefs.getString('calendar_view_mode'), 'list');
+  });
+
+  testWidgets('archive tab is shown, also with an old saved tab order',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      // Порядок, сохранённый до появления «Архива».
+      'tab_order': '["notes","calendar","quests"]',
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Архив'), findsOneWidget);
+    await tester.tap(find.text('Архив'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ArchivePage), findsOneWidget);
+    expect(find.text('Записей пока нет'), findsOneWidget);
   });
 
   testWidgets('saved grid view opens on launch', (WidgetTester tester) async {

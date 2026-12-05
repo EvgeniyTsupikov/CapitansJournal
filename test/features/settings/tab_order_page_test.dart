@@ -25,7 +25,7 @@ void main() {
         .widgetList<ListTile>(find.byType(ListTile))
         .map((t) => (t.title as Text).data)
         .toList();
-    expect(titles, ['Quests', 'Notes', 'Calendar']);
+    expect(titles, ['Quests', 'Notes', 'Calendar', 'Archive']);
   });
 
   testWidgets('скрытие вкладки по умолчанию переносит выбор на первую видимую',

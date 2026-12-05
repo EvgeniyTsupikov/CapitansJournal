@@ -82,6 +82,7 @@
   "tabNotes": "Notizen",
   "tabCalendar": "Kalender",
   "tabQuests": "Quests",
+  "tabArchive": "Archiv",
   "menuCommands": "Befehle",
   "menuHistory": "Verlauf",
   "menuTrash": "Papierkorb",
@@ -172,5 +173,12 @@
   "questsDone": "erledigt: {count}",
   "unsavedChangesTitle": "Änderungen speichern?",
   "unsavedChangesMessage": "Diese Quest hat ungespeicherte Änderungen.",
-  "discard": "Verwerfen"
+  "discard": "Verwerfen",
+  "archiveNotes": "Einträge",
+  "archiveQuests": "Quests",
+  "archiveSearchHint": "Einträge durchsuchen",
+  "archiveEmpty": "Noch keine Einträge",
+  "archiveNothingFound": "Nichts gefunden",
+  "archiveNoCompletedQuests": "Noch keine erledigten Quests",
+  "noteCount": "{count, plural, one{{count} Eintrag} other{{count} Einträge}}"
 }

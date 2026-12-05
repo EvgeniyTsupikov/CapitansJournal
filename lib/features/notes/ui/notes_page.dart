@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_view_page.dart';
 import 'package:flutter_test_logger/features/commands/data/commands_store.dart';
@@ -482,6 +483,15 @@ class _NotesPageState extends State<NotesPage>
   // Интерфейс
   // ─────────────────────────────────────────────
 
+  /// Действия с записью — общие для «Заметок» и «Архива».
+  NoteActions get _noteActions => NoteActions(
+        onEdit: _editNote,
+        onCopy: _copyNote,
+        onChangeDate: _changeNoteDate,
+        onChangeTime: _changeNoteTime,
+        onDelete: _deleteNote,
+      );
+
   Widget _tabWidget(String tabId) {
     switch (tabId) {
       case 'notes':
@@ -497,13 +507,7 @@ class _NotesPageState extends State<NotesPage>
           onSend: _addNote,
           onCopyDay: _copyDay,
           onDayInfo: _showDayInfo,
-          actions: NoteActions(
-            onEdit: _editNote,
-            onCopy: _copyNote,
-            onChangeDate: _changeNoteDate,
-            onChangeTime: _changeNoteTime,
-            onDelete: _deleteNote,
-          ),
+          actions: _noteActions,
         );
       case 'calendar':
         return CalendarViewPage(
@@ -516,6 +520,8 @@ class _NotesPageState extends State<NotesPage>
         );
       case 'quests':
         return const QuestsPage();
+      case 'archive':
+        return ArchivePage(notes: _notes.notes, actions: _noteActions);
       default:
         return const SizedBox();
     }

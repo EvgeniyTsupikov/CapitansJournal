@@ -82,6 +82,10 @@
   "tabNotes": "Заметки",
   "tabCalendar": "Календарь",
   "tabQuests": "Квесты",
+  "tabArchive": "Архив",
+  "@tabArchive": {
+    "description": "Название вкладки «Архив»"
+  },
   "menuCommands": "Команды",
   "menuHistory": "История",
   "menuTrash": "Корзина",
@@ -217,5 +221,26 @@
   },
   "unsavedChangesTitle": "Сохранить изменения?",
   "unsavedChangesMessage": "В квесте есть несохранённые изменения.",
-  "discard": "Не сохранять"
+  "discard": "Не сохранять",
+  "archiveNotes": "Записи",
+  "@archiveNotes": {
+    "description": "Раздел вкладки «Архив» со всеми записями"
+  },
+  "archiveQuests": "Квесты",
+  "@archiveQuests": {
+    "description": "Раздел вкладки «Архив» с выполненными квестами"
+  },
+  "archiveSearchHint": "Поиск по записям",
+  "archiveEmpty": "Записей пока нет",
+  "archiveNothingFound": "Ничего не найдено",
+  "archiveNoCompletedQuests": "Выполненных квестов пока нет",
+  "noteCount": "{count, plural, one{{count} запись} few{{count} записи} other{{count} записей}}",
+  "@noteCount": {
+    "description": "Число записей (в архиве: у года, месяца и дня)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
