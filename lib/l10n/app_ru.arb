@@ -437,5 +437,7 @@
   "importTextLogged": "Отчёт сохранён в системный журнал: Настройки → Для разработчиков.",
   "systemLog": "Системный журнал",
   "systemLogSubtitle": "Отчёты об импорте и других операциях",
-  "systemLogEmpty": "Пока пусто"
+  "systemLogEmpty": "Пока пусто",
+  "showVersionInTitle": "Версия рядом с названием",
+  "showVersionInTitleSubtitle": "Показывать номер версии справа от названия приложения"
 }

@@ -827,4 +827,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get systemLogEmpty => 'Noch leer';
+
+  @override
+  String get showVersionInTitle => 'Version neben dem Titel';
+
+  @override
+  String get showVersionInTitleSubtitle =>
+      'Versionsnummer rechts neben dem App-Namen anzeigen';
 }

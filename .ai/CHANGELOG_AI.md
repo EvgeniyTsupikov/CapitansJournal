@@ -2,6 +2,18 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 17:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя версия приложения справа от названия на главном экране, с переключателем в Настройки → Интерфейс и в приветствии. По умолчанию включено. Версия — `PackageInfo.version` (у тестовой сборки с суффиксом `-prN`). Настройка `show_version_in_title` в SharedPreferences; главный экран перечитывает её после настроек и сразу узнаёт о переключении в приветствии (колбэк).
+- **Затронутые файлы:** `lib/features/notes/ui/app_title.dart` (новое), `lib/features/notes/ui/notes_page.dart`, `lib/features/settings/{data/ui_preferences,ui/settings_page}.dart`, `lib/features/onboarding/ui/welcome_dialog.dart`, `lib/l10n/*`, тесты `test/features/notes/app_title_test.dart`, `test/app/app_test.dart`, `test/features/settings/settings_about_test.dart`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* новый переключатель сдвинул настройки — тест раздела «Для разработчиков» прокручивает список дальше; в приветствии два переключателя — тест темы берёт первый.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 172 из 172.
+
+---
+
 ## 2026-12-05 16:50 CET
 
 - **AI-агент и версия:** Claude Code

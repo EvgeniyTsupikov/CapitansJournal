@@ -824,4 +824,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get systemLogEmpty => 'Поки порожньо';
+
+  @override
+  String get showVersionInTitle => 'Версія поруч із назвою';
+
+  @override
+  String get showVersionInTitleSubtitle =>
+      'Показувати номер версії праворуч від назви застосунку';
 }

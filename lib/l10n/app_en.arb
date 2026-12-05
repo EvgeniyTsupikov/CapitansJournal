@@ -236,5 +236,7 @@
   "importTextLogged": "The report is saved to the system log: Settings → Developers.",
   "systemLog": "System log",
   "systemLogSubtitle": "Reports on imports and other operations",
-  "systemLogEmpty": "Nothing yet"
+  "systemLogEmpty": "Nothing yet",
+  "showVersionInTitle": "Version next to the title",
+  "showVersionInTitleSubtitle": "Show the version number to the right of the app name"
 }

@@ -825,4 +825,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get systemLogEmpty => 'Пока пусто';
+
+  @override
+  String get showVersionInTitle => 'Версия рядом с названием';
+
+  @override
+  String get showVersionInTitleSubtitle =>
+      'Показывать номер версии справа от названия приложения';
 }

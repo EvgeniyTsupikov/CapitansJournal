@@ -54,6 +54,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _animationsEnabled = true;
   bool _keyboardOnLaunch = false;
   bool _rememberPosition = false;
+  bool _showVersionInTitle = true;
   RouteFormat _routeFormat = RouteFormat.byCountry;
 
   @override
@@ -64,6 +65,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _loadAnimationsSetting();
     _loadKeyboardOnLaunch();
     _loadRememberPosition();
+    _loadShowVersionInTitle();
     _loadRouteFormat();
     _loadAppVersion();
   }
@@ -108,6 +110,12 @@ class _SettingsPageState extends State<SettingsPage> {
     final value = await loadRememberPosition();
     if (!mounted) return;
     setState(() => _rememberPosition = value);
+  }
+
+  Future<void> _loadShowVersionInTitle() async {
+    final value = await loadShowVersionInTitle();
+    if (!mounted) return;
+    setState(() => _showVersionInTitle = value);
   }
 
   Future<void> _loadRouteFormat() async {
@@ -216,6 +224,17 @@ class _SettingsPageState extends State<SettingsPage> {
           // UI
           // ─────────────────────────────────────────────
           _SectionHeader(l10n.ui),
+          SwitchListTile(
+            key: const Key('show_version_switch'),
+            title: Text(l10n.showVersionInTitle),
+            subtitle: Text(l10n.showVersionInTitleSubtitle),
+            value: _showVersionInTitle,
+            onChanged: (value) {
+              setState(() => _showVersionInTitle = value);
+              saveShowVersionInTitle(value);
+            },
+            secondary: const Icon(Icons.new_releases_outlined),
+          ),
           ListTile(
             leading: const Icon(Icons.tab),
             title: Text(l10n.tabOrder),

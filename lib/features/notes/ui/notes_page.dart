@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
@@ -25,6 +26,7 @@ import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_session_store.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/features/notes/ui/app_title.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
@@ -89,6 +91,10 @@ class _NotesPageState extends State<NotesPage>
   /// Настройка «Запоминать вкладку и положение».
   bool _rememberPosition = false;
 
+  /// Версия приложения и показывать ли её в заголовке.
+  String? _appVersion;
+  bool _showVersion = true;
+
   /// Сохранённые позиции прокрутки, которые ещё не удалось применить
   /// (список не на экране или записи не загружены).
   double? _pendingNotesScroll;
@@ -125,6 +131,7 @@ class _NotesPageState extends State<NotesPage>
       store.addListener(_rebuild);
     }
     _loadAnimationsSetting();
+    _loadVersionTitle();
     _loadCalendarView();
     _initializeTabs();
     initLaunchKeyboard();
@@ -185,6 +192,9 @@ class _NotesPageState extends State<NotesPage>
       context,
       onThemeChanged: widget.onThemeChanged,
       onLanguageChanged: widget.onLanguageChanged,
+      onShowVersionChanged: (value) {
+        if (mounted) setState(() => _showVersion = value);
+      },
     );
     var openInput = await keyboardOnLaunchEnabled();
     if (await launchedFromNoteWidget()) openInput = true;
@@ -196,6 +206,26 @@ class _NotesPageState extends State<NotesPage>
   // ─────────────────────────────────────────────
   // Вкладки и настройки
   // ─────────────────────────────────────────────
+
+  Future<void> _loadVersionTitle() async {
+    final show = await loadShowVersionInTitle();
+    String? version;
+    try {
+      version = (await PackageInfo.fromPlatform()).version;
+    } catch (_) {
+      // Версия только для показа; без неё заголовок — одно название.
+    }
+    if (!mounted) return;
+    setState(() {
+      _showVersion = show;
+      _appVersion = version;
+    });
+  }
+
+  Widget _title(AppLocalizations l10n) => AppTitle(
+        title: l10n.appTitle,
+        version: _showVersion ? _appVersion : null,
+      );
 
   Future<void> _loadAnimationsSetting() async {
     final enabled = await loadAnimationsEnabled();
@@ -280,6 +310,7 @@ class _NotesPageState extends State<NotesPage>
     // После настроек: анимации, вкладки и «запоминать положение»
     // могли измениться.
     _rememberPosition = await loadRememberPosition();
+    _showVersion = await loadShowVersionInTitle();
     await _loadAnimationsSetting();
     await _loadTabSettings();
     final visibleCount = _tabs.visibleTabs.length;
@@ -613,14 +644,14 @@ class _NotesPageState extends State<NotesPage>
     // Пока TabController не готов — индикатор загрузки.
     if (_tabController == null || _tabController!.length != visibleTabs.length) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.appTitle)),
+        appBar: AppBar(title: _title(l10n)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appTitle),
+        title: _title(l10n),
         bottom: visibleTabs.isEmpty
             ? null
             : TabBar(

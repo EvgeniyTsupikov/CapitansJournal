@@ -1523,6 +1523,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пока пусто'**
   String get systemLogEmpty;
+
+  /// No description provided for @showVersionInTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Версия рядом с названием'**
+  String get showVersionInTitle;
+
+  /// No description provided for @showVersionInTitleSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать номер версии справа от названия приложения'**
+  String get showVersionInTitleSubtitle;
 }
 
 class _AppLocalizationsDelegate

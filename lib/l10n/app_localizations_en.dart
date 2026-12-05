@@ -821,4 +821,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get systemLogEmpty => 'Nothing yet';
+
+  @override
+  String get showVersionInTitle => 'Version next to the title';
+
+  @override
+  String get showVersionInTitleSubtitle =>
+      'Show the version number to the right of the app name';
 }

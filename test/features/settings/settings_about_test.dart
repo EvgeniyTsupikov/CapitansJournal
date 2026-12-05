@@ -81,6 +81,8 @@ void main() {
 
     final section = find.text('Для разработчиков');
     await tester.scrollUntilVisible(section, 200);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+    await tester.pumpAndSettle();
     // Collapsed until tapped.
     expect(find.text('Журнал отладки'), findsNothing);
     await tester.tap(section);

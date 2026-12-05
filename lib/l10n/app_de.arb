@@ -236,5 +236,7 @@
   "importTextLogged": "Der Bericht ist im Systemprotokoll gespeichert: Einstellungen → Für Entwickler.",
   "systemLog": "Systemprotokoll",
   "systemLogSubtitle": "Berichte über Importe und andere Vorgänge",
-  "systemLogEmpty": "Noch leer"
+  "systemLogEmpty": "Noch leer",
+  "showVersionInTitle": "Version neben dem Titel",
+  "showVersionInTitleSubtitle": "Versionsnummer rechts neben dem App-Namen anzeigen"
 }

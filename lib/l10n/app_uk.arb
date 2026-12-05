@@ -236,5 +236,7 @@
   "importTextLogged": "Звіт збережено в системний журнал: Налаштування → Для розробників.",
   "systemLog": "Системний журнал",
   "systemLogSubtitle": "Звіти про імпорт та інші операції",
-  "systemLogEmpty": "Поки порожньо"
+  "systemLogEmpty": "Поки порожньо",
+  "showVersionInTitle": "Версія поруч із назвою",
+  "showVersionInTitleSubtitle": "Показувати номер версії праворуч від назви застосунку"
 }
