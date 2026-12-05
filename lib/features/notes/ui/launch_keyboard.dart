@@ -3,7 +3,8 @@
 // Клавиатура при запуске: курсор в поле новой записи и клавиатура —
 // при запуске (если включено в настройках или запуск с виджета) и при
 // возврате приложения из фона. После возврата из настроек, меню или
-// диалога клавиатура сама не открывается.
+// диалога клавиатура сама не открывается. Если клавиатуру закрыли кнопкой «Назад», повторные попытки её показать
+// отменяются.
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -33,6 +34,13 @@ mixin LaunchKeyboard<T extends StatefulWidget>
   void showInputTab();
 
   bool _pendingFocus = false;
+
+  /// Номер текущей серии попыток показать клавиатуру. Увеличивается, когда
+  /// пользователь закрыл клавиатуру, — старые попытки больше не срабатывают.
+  int _keyboardRequest = 0;
+
+  /// Высота клавиатуры при прошлом изменении размеров окна.
+  double _keyboardInset = 0;
 
   /// Вызывать из build(): поле могло появиться только сейчас.
   void focusInputIfPending() {
@@ -89,6 +97,17 @@ mixin LaunchKeyboard<T extends StatefulWidget>
     });
   }
 
+  /// Клавиатура закрылась (например, кнопкой «Назад»): отменяем
+  /// запланированные повторы, иначе она откроется снова.
+  @override
+  void didChangeMetrics() {
+    final view = WidgetsBinding.instance.platformDispatcher.implicitView;
+    if (view == null) return;
+    final inset = view.viewInsets.bottom;
+    if (_keyboardInset > 0 && inset == 0) _keyboardRequest++;
+    _keyboardInset = inset;
+  }
+
   /// Переходит к полю новой записи и открывает клавиатуру.
   void openNewNoteInput() {
     if (!mounted) return;
@@ -126,9 +145,11 @@ mixin LaunchKeyboard<T extends StatefulWidget>
   /// показать клавиатуру повторяем несколько раз в первые полторы секунды —
   /// если она уже открыта, повтор ничего не меняет.
   void _showKeyboardWithRetries() {
+    final request = ++_keyboardRequest;
     for (final delay in keyboardRetryDelays) {
       Future<void>.delayed(delay, () {
         if (!mounted || !inputFocus.hasFocus) return;
+        if (request != _keyboardRequest) return;
         SystemChannels.textInput.invokeMethod<void>('TextInput.show');
       });
     }
