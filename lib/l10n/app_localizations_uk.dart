@@ -263,6 +263,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tabQuests => 'Квести';
 
   @override
+  String get tabArchive => 'Архів';
+
+  @override
   String get menuCommands => 'Команди';
 
   @override
@@ -578,4 +581,34 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discard => 'Не зберігати';
+
+  @override
+  String get archiveNotes => 'Записи';
+
+  @override
+  String get archiveQuests => 'Квести';
+
+  @override
+  String get archiveSearchHint => 'Пошук у записах';
+
+  @override
+  String get archiveEmpty => 'Записів поки немає';
+
+  @override
+  String get archiveNothingFound => 'Нічого не знайдено';
+
+  @override
+  String get archiveNoCompletedQuests => 'Виконаних квестів поки немає';
+
+  @override
+  String noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count записів',
+      few: '$count записи',
+      one: '$count запис',
+    );
+    return '$_temp0';
+  }
 }

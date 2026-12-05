@@ -2,6 +2,24 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 08:54 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** новая вкладка «Архив» (`lib/features/archive/`). По ответам пользователя: архив — другой способ показать все записи и выполненные квесты, ничего не переносится и не скрывается в других вкладках; квесты в архиве — только просмотр; вкладка видна сразу. «Записи»: `archiveTree`/`archiveDays`/`searchNotes`, дерево на `ExpansionTile` (свежий год и месяц раскрыты), поиск; действия с записью — общая функция `showNoteActions` (вынесена из `_NoteTile` в `day_section.dart`, поведение «Заметок» не изменилось), `NotesPage._noteActions` общий для обеих вкладок. «Квесты»: выполненные по папкам, `showQuestPreview`. `TabSettings.load` теперь дописывает в сохранённый порядок вкладки, которых в нём не было (и выбрасывает неизвестные id) — иначе «Архив» не появился бы у тех, кто менял порядок.
+- **Затронутые файлы:**
+  - `lib/features/archive/{data/archive_notes,ui/archive_page,ui/quest_preview_dialog}.dart`
+  - `lib/features/notes/ui/{day_section,notes_page}.dart`
+  - `lib/features/settings/{data/tab_settings,ui/tab_names}.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные файлы (`tabArchive`, `archive*`, `noteCount`)
+  - тесты: `test/features/archive/*`, `test/features/settings/{tab_settings_test,tab_order_page_test}.dart`, `test/app/app_test.dart`
+  - `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* сохранённый порядок вкладок — список; новая вкладка в нём отсутствовала бы.
+  - *Что пробовал:* —
+  - *Что сработало:* дописывание отсутствующих вкладок при загрузке, тест со «старым» порядком. `flutter test`: 122 из 122. На телефоне не проверено.
+
+---
+
 ## 2026-12-05 08:41 CET
 
 - **AI-агент и версия:** Claude Code

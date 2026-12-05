@@ -121,6 +121,53 @@ class DaySection extends StatelessWidget {
   }
 }
 
+/// Меню действий с записью (долгое нажатие): правка, копирование,
+/// смена даты и времени, удаление. Им пользуются «Заметки» и «Архив».
+void showNoteActions(BuildContext context, Note note, NoteActions actions) {
+  final l10n = AppLocalizations.of(context)!;
+  void run(BuildContext sheetContext, void Function(Note) action) {
+    Navigator.pop(sheetContext);
+    action(note);
+  }
+
+  showModalBottomSheet(
+    context: context,
+    builder: (context) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.edit),
+            title: Text(l10n.editText),
+            onTap: () => run(context, actions.onEdit),
+          ),
+          ListTile(
+            leading: const Icon(Icons.copy),
+            title: Text(l10n.copy),
+            onTap: () => run(context, actions.onCopy),
+          ),
+          ListTile(
+            leading: const Icon(Icons.calendar_today),
+            title: Text(l10n.changeDate),
+            onTap: () => run(context, actions.onChangeDate),
+          ),
+          ListTile(
+            leading: const Icon(Icons.access_time),
+            title: Text(l10n.changeTime),
+            onTap: () => run(context, actions.onChangeTime),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.delete, color: Colors.red),
+            title: Text(l10n.delete, style: const TextStyle(color: Colors.red)),
+            onTap: () => run(context, actions.onDelete),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 /// Одна запись: время и текст; долгое нажатие — меню действий.
 class _NoteTile extends StatelessWidget {
   const _NoteTile({
@@ -133,56 +180,11 @@ class _NoteTile extends StatelessWidget {
   final String Function(DateTime) formatTime;
   final NoteActions actions;
 
-  void _showActions(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    void run(BuildContext sheetContext, void Function(Note) action) {
-      Navigator.pop(sheetContext);
-      action(note);
-    }
-
-    showModalBottomSheet(
-      context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.edit),
-              title: Text(l10n.editText),
-              onTap: () => run(context, actions.onEdit),
-            ),
-            ListTile(
-              leading: const Icon(Icons.copy),
-              title: Text(l10n.copy),
-              onTap: () => run(context, actions.onCopy),
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_today),
-              title: Text(l10n.changeDate),
-              onTap: () => run(context, actions.onChangeDate),
-            ),
-            ListTile(
-              leading: const Icon(Icons.access_time),
-              title: Text(l10n.changeTime),
-              onTap: () => run(context, actions.onChangeTime),
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.delete, color: Colors.red),
-              title: Text(l10n.delete, style: const TextStyle(color: Colors.red)),
-              onTap: () => run(context, actions.onDelete),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return GestureDetector(
-      onLongPress: () => _showActions(context),
+      onLongPress: () => showNoteActions(context, note, actions),
       child: Align(
         alignment: Alignment.centerLeft,
         child: Padding(

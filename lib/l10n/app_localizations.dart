@@ -594,6 +594,12 @@ abstract class AppLocalizations {
   /// **'Квесты'**
   String get tabQuests;
 
+  /// Название вкладки «Архив»
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив'**
+  String get tabArchive;
+
   /// No description provided for @menuCommands.
   ///
   /// In ru, this message translates to:
@@ -1139,6 +1145,48 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не сохранять'**
   String get discard;
+
+  /// Раздел вкладки «Архив» со всеми записями
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи'**
+  String get archiveNotes;
+
+  /// Раздел вкладки «Архив» с выполненными квестами
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты'**
+  String get archiveQuests;
+
+  /// No description provided for @archiveSearchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по записям'**
+  String get archiveSearchHint;
+
+  /// No description provided for @archiveEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записей пока нет'**
+  String get archiveEmpty;
+
+  /// No description provided for @archiveNothingFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get archiveNothingFound;
+
+  /// No description provided for @archiveNoCompletedQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполненных квестов пока нет'**
+  String get archiveNoCompletedQuests;
+
+  /// Число записей (в архиве: у года, месяца и дня)
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} запись} few{{count} записи} other{{count} записей}}'**
+  String noteCount(int count);
 }
 
 class _AppLocalizationsDelegate

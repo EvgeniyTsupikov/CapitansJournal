@@ -7,7 +7,7 @@ void main() {
   test('defaults: all tabs visible, notes first', () async {
     SharedPreferences.setMockInitialValues({});
     final tabs = await TabSettings.load();
-    expect(tabs.visibleTabs, ['notes', 'calendar', 'quests']);
+    expect(tabs.visibleTabs, ['notes', 'calendar', 'quests', 'archive']);
     expect(tabs.defaultTab, 'notes');
   });
 
@@ -20,7 +20,19 @@ void main() {
     );
     await tabs.save();
     final loaded = await TabSettings.load();
-    expect(loaded.visibleTabs, ['quests', 'notes']);
+    // «Архива» не было в сохранённом порядке — он добавлен в конец.
+    expect(loaded.visibleTabs, ['quests', 'notes', 'archive']);
     expect(loaded.defaultTab, 'quests');
+  });
+
+  test('new tabs are appended to a saved order, unknown ids are dropped',
+      () async {
+    SharedPreferences.setMockInitialValues({
+      TabSettings.orderKey: '["calendar","old_tab","notes","quests"]',
+      TabSettings.visibilityKey: '{"notes":true,"calendar":true,"quests":false}',
+    });
+    final loaded = await TabSettings.load();
+    expect(loaded.order, ['calendar', 'notes', 'quests', 'archive']);
+    expect(loaded.visibleTabs, ['calendar', 'notes', 'archive']);
   });
 }

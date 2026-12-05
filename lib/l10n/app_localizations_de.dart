@@ -264,6 +264,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tabQuests => 'Quests';
 
   @override
+  String get tabArchive => 'Archiv';
+
+  @override
   String get menuCommands => 'Befehle';
 
   @override
@@ -578,4 +581,33 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discard => 'Verwerfen';
+
+  @override
+  String get archiveNotes => 'Einträge';
+
+  @override
+  String get archiveQuests => 'Quests';
+
+  @override
+  String get archiveSearchHint => 'Einträge durchsuchen';
+
+  @override
+  String get archiveEmpty => 'Noch keine Einträge';
+
+  @override
+  String get archiveNothingFound => 'Nichts gefunden';
+
+  @override
+  String get archiveNoCompletedQuests => 'Noch keine erledigten Quests';
+
+  @override
+  String noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge',
+      one: '$count Eintrag',
+    );
+    return '$_temp0';
+  }
 }

@@ -14,7 +14,7 @@ class TabSettings {
   })  : order = order ?? List.of(allTabs),
         visibility = visibility ?? {for (final t in allTabs) t: true};
 
-  static const List<String> allTabs = ['notes', 'calendar', 'quests'];
+  static const List<String> allTabs = ['notes', 'calendar', 'quests', 'archive'];
 
   static const String orderKey = 'tab_order';
   static const String visibilityKey = 'tab_visibility';
@@ -33,7 +33,16 @@ class TabSettings {
     final settings = TabSettings();
     final orderJson = prefs.getString(orderKey);
     if (orderJson != null) {
-      settings.order = (jsonDecode(orderJson) as List).cast<String>();
+      final saved = (jsonDecode(orderJson) as List).cast<String>();
+      // Вкладки, которых не было при сохранении порядка (появились в новой
+      // версии), добавляются в конец — иначе их не видно, пока порядок
+      // не сбросишь. Неизвестные id (от удалённых вкладок) пропускаются.
+      settings.order = [
+        for (final tab in saved)
+          if (allTabs.contains(tab)) tab,
+        for (final tab in allTabs)
+          if (!saved.contains(tab)) tab,
+      ];
     }
     final visibilityJson = prefs.getString(visibilityKey);
     if (visibilityJson != null) {

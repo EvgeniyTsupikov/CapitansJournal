@@ -82,6 +82,7 @@
   "tabNotes": "Нотатки",
   "tabCalendar": "Календар",
   "tabQuests": "Квести",
+  "tabArchive": "Архів",
   "menuCommands": "Команди",
   "menuHistory": "Історія",
   "menuTrash": "Кошик",
@@ -172,5 +173,12 @@
   "questsDone": "виконано: {count}",
   "unsavedChangesTitle": "Зберегти зміни?",
   "unsavedChangesMessage": "У квесті є незбережені зміни.",
-  "discard": "Не зберігати"
+  "discard": "Не зберігати",
+  "archiveNotes": "Записи",
+  "archiveQuests": "Квести",
+  "archiveSearchHint": "Пошук у записах",
+  "archiveEmpty": "Записів поки немає",
+  "archiveNothingFound": "Нічого не знайдено",
+  "archiveNoCompletedQuests": "Виконаних квестів поки немає",
+  "noteCount": "{count, plural, one{{count} запис} few{{count} записи} other{{count} записів}}"
 }

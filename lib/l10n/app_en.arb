@@ -82,6 +82,7 @@
   "tabNotes": "Notes",
   "tabCalendar": "Calendar",
   "tabQuests": "Quests",
+  "tabArchive": "Archive",
   "menuCommands": "Commands",
   "menuHistory": "History",
   "menuTrash": "Trash",
@@ -172,5 +173,12 @@
   "questsDone": "done: {count}",
   "unsavedChangesTitle": "Save changes?",
   "unsavedChangesMessage": "This quest has unsaved changes.",
-  "discard": "Discard"
+  "discard": "Discard",
+  "archiveNotes": "Notes",
+  "archiveQuests": "Quests",
+  "archiveSearchHint": "Search notes",
+  "archiveEmpty": "No notes yet",
+  "archiveNothingFound": "Nothing found",
+  "archiveNoCompletedQuests": "No completed quests yet",
+  "noteCount": "{count, plural, one{{count} note} other{{count} notes}}"
 }
