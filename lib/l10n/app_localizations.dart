@@ -1301,6 +1301,60 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Города: GeoNames (CC BY 4.0)'**
   String get placesDataCredit;
+
+  /// No description provided for @factByUser.
+  ///
+  /// In ru, this message translates to:
+  /// **'Указано вами'**
+  String get factByUser;
+
+  /// No description provided for @factByUserInNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Указано вами в записи'**
+  String get factByUserInNote;
+
+  /// No description provided for @factByRules.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предположено правилами {version}'**
+  String factByRules(String version);
+
+  /// No description provided for @factByAi.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предположено ИИ: {model}'**
+  String factByAi(String model);
+
+  /// No description provided for @factConfidence.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уверенность: {percent}%'**
+  String factConfidence(int percent);
+
+  /// No description provided for @factEvidence.
+  ///
+  /// In ru, this message translates to:
+  /// **'По записям:'**
+  String get factEvidence;
+
+  /// No description provided for @factConfirmed.
+  ///
+  /// In ru, this message translates to:
+  /// **'✓ Подтверждено вами {date}'**
+  String factConfirmed(String date);
+
+  /// No description provided for @factEdited.
+  ///
+  /// In ru, this message translates to:
+  /// **'✎ Исправлено вами {date}'**
+  String factEdited(String date);
+
+  /// No description provided for @factNoteDeleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'запись удалена'**
+  String get factNoteDeleted;
 }
 
 class _AppLocalizationsDelegate

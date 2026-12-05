@@ -60,7 +60,9 @@ List<PlaceMatch> detectPlaces(
       length = n;
     }
     if (match != null) {
-      found.add(match);
+      found.add(match.copyWith(
+        quote: [words[i - 1], ...words.sublist(i, i + length)].join(' '),
+      ));
       country = match.city.country;
       i += length;
     } else {

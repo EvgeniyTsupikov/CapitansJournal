@@ -1,13 +1,16 @@
 // lib/features/places/ui/places_page.dart
 //
 // Вкладка «Локации»: предположения, где вы были, по тексту записей
-// («Прибыл в Мюнхен» → «Мюнхен, Германия»). У каждого дня — «Записать»
-// (в `#location:` дня), «Изменить» (поправить текст и записать) и
-// «Скрыть». Пока вы не подтвердили, локация дня не меняется.
+// («Прибыл в Мюнхен» → «Мюнхен, Германия»). У каждого дня — «Записать»,
+// «Изменить» (поправить текст и записать) и «Скрыть». Решение
+// сохраняется фактом о дне вместе с происхождением: правила, уверенность,
+// записи-основания и время подтверждения. Текст записей не меняется.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/facts/ui/fact_provenance.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/places/data/gazetteer.dart';
 import 'package:flutter_test_logger/features/places/data/place_route.dart';
@@ -19,8 +22,8 @@ class PlacesPage extends StatefulWidget {
   /// Все записи.
   final List<Note> notes;
 
-  /// Сохранить новый текст записи (локация дня).
-  final void Function(Note note, String text) onNoteTextChanged;
+  /// Факты о днях: здесь хранятся решения и текущие локации.
+  final FactsStore facts;
 
   /// Словарь и названия стран; по умолчанию — общий репозиторий.
   final PlacesRepository? repository;
@@ -28,7 +31,7 @@ class PlacesPage extends StatefulWidget {
   const PlacesPage({
     super.key,
     required this.notes,
-    required this.onNoteTextChanged,
+    required this.facts,
     this.repository,
   });
 
@@ -42,13 +45,32 @@ class _PlacesPageState extends State<PlacesPage> {
   Gazetteer? _gazetteer;
   String Function(String code)? _countryName;
   String? _countryLocale;
-  PlaceDecisions _decisions = PlaceDecisions();
   RouteFormat _format = RouteFormat.byCountry;
 
   @override
   void initState() {
     super.initState();
+    widget.facts.addListener(_rebuild);
     _load();
+  }
+
+  @override
+  void didUpdateWidget(PlacesPage old) {
+    super.didUpdateWidget(old);
+    if (old.facts != widget.facts) {
+      old.facts.removeListener(_rebuild);
+      widget.facts.addListener(_rebuild);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.facts.removeListener(_rebuild);
+    super.dispose();
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
   }
 
   @override
@@ -66,31 +88,42 @@ class _PlacesPageState extends State<PlacesPage> {
   Future<void> _load() async {
     final results = await Future.wait([
       _repo.gazetteer(),
-      PlaceDecisions.load(),
       loadRouteFormat(),
     ]);
     if (!mounted) return;
     setState(() {
       _gazetteer = results[0] as Gazetteer;
-      _decisions = results[1] as PlaceDecisions;
-      _format = results[2] as RouteFormat;
+      _format = results[1] as RouteFormat;
     });
   }
 
-  Future<void> _accept(PlaceSuggestion suggestion, String location) async {
-    final change = applyLocation(suggestion.notes, location);
-    if (change != null) widget.onNoteTextChanged(change.note, change.text);
-    await _decisions.decide(suggestion);
-    if (!mounted) return;
-    setState(() {});
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.placesSaved)),
+  Future<void> _decide(
+    PlaceSuggestion s,
+    FactStatus status, {
+    String? editedText,
+  }) {
+    return widget.facts.decide(
+      day: s.day,
+      suggested: s.value,
+      source: FactSource.rules,
+      sourceDetail: placeRulesVersion,
+      confidence: s.confidence,
+      evidence: s.evidence,
+      status: status,
+      editedText: editedText,
     );
   }
 
-  Future<void> _dismiss(PlaceSuggestion suggestion) async {
-    await _decisions.decide(suggestion);
-    if (mounted) setState(() {});
+  Future<void> _accept(PlaceSuggestion s, {String? editedText}) async {
+    await _decide(
+      s,
+      editedText == null ? FactStatus.confirmed : FactStatus.edited,
+      editedText: editedText,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.placesSaved)),
+    );
   }
 
   Future<void> _edit(PlaceSuggestion suggestion) async {
@@ -100,7 +133,10 @@ class _PlacesPageState extends State<PlacesPage> {
     );
     final location = result?.trim().replaceAll('\n', ' ');
     if (location == null || location.isEmpty) return;
-    await _accept(suggestion, location);
+    await _accept(
+      suggestion,
+      editedText: location == suggestion.text ? null : location,
+    );
   }
 
   @override
@@ -126,7 +162,7 @@ class _PlacesPageState extends State<PlacesPage> {
       gazetteer,
       format: _format,
       countryName: countryName,
-      decisions: _decisions.decided,
+      facts: widget.facts,
     );
     if (suggestions.isEmpty) {
       return Center(
@@ -158,8 +194,9 @@ class _PlacesPageState extends State<PlacesPage> {
 
   Widget _card(AppLocalizations l10n, PlaceSuggestion s) {
     final theme = Theme.of(context);
+    final grey = TextStyle(fontSize: 12, color: Colors.grey.shade600);
     return Card(
-      key: ValueKey('place_${s.date.toIso8601String()}'),
+      key: ValueKey('place_${s.day}'),
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
@@ -182,23 +219,44 @@ class _PlacesPageState extends State<PlacesPage> {
                   child: Icon(Icons.place_outlined, size: 20),
                 ),
                 Expanded(
-                  child: Text(s.text, style: theme.textTheme.titleMedium),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(s.text, style: theme.textTheme.titleMedium),
+                      Text(
+                        '${l10n.factByRules(placeRulesVersion)} · '
+                        '${l10n.factConfidence((s.confidence * 100).round())}',
+                        style: grey,
+                      ),
+                      Wrap(
+                        spacing: 4,
+                        children: [
+                          for (final p in s.route)
+                            if (p.quote != null)
+                              Text('«${p.quote}»', style: grey),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
             if (s.current != null)
               Padding(
-                padding: const EdgeInsets.only(top: 4, left: 28),
-                child: Text(
-                  l10n.placesCurrent(s.current!),
-                  style: TextStyle(color: Colors.grey.shade600),
+                padding: const EdgeInsets.only(top: 8, left: 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.placesCurrent(s.current!.text)),
+                    FactProvenance(location: s.current!, notes: widget.notes),
+                  ],
                 ),
               ),
             OverflowBar(
               alignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed: () => _dismiss(s),
+                  onPressed: () => _decide(s, FactStatus.rejected),
                   child: Text(l10n.placesDismiss),
                 ),
                 TextButton(
@@ -206,7 +264,7 @@ class _PlacesPageState extends State<PlacesPage> {
                   child: Text(l10n.placesEdit),
                 ),
                 FilledButton.tonal(
-                  onPressed: () => _accept(s, s.text),
+                  onPressed: () => _accept(s),
                   child: Text(l10n.placesAccept),
                 ),
               ],

@@ -14,6 +14,8 @@ import 'package:flutter_test_logger/features/calendar/ui/calendar_day_menu.dart'
 import 'package:flutter_test_logger/features/calendar/ui/calendar_day_row.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_month_grid.dart';
 import 'package:flutter_test_logger/features/calendar/ui/location_dialog.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/ui/fact_provenance.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -29,8 +31,12 @@ class CalendarViewPage extends StatefulWidget {
   /// Удалить запись (из меню дня).
   final void Function(Note)? onDeleteNote;
 
-  /// Сохранить новый текст записи (локация дня).
-  final void Function(Note note, String text)? onNoteTextChanged;
+  /// Локация дня и её происхождение. По умолчанию — `#location:` из
+  /// текста записей дня.
+  final DayLocation? Function(DateTime day, List<Note> dayNotes)? locationFor;
+
+  /// Сохранить локацию дня, выбранную вами.
+  final void Function(DateTime day, String location)? onSetLocation;
 
   /// Прокрутка таблицы; экран сохраняет и восстанавливает её позицию.
   final ScrollController? scrollController;
@@ -55,7 +61,8 @@ class CalendarViewPage extends StatefulWidget {
     required this.notes,
     this.onEditNote,
     this.onDeleteNote,
-    this.onNoteTextChanged,
+    this.locationFor,
+    this.onSetLocation,
     this.scrollController,
     this.commands = const [],
     this.initialMonth,
@@ -157,17 +164,29 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
     orElse: () => Command(name: 'location', values: []),
   );
 
-  Future<void> _editLocation(List<Note> dayNotes, String? current) async {
+  DayLocation? _location(DateTime day, List<Note> dayNotes) {
+    final custom = widget.locationFor;
+    if (custom != null) return custom(day, dayNotes);
+    for (final note in dayNotes) {
+      final text = extractCommandValue([note], 'location');
+      if (text != null && text.isNotEmpty) return DayLocation(text, note: note);
+    }
+    return null;
+  }
+
+  Widget? _provenance(DayLocation? location) => location == null
+      ? null
+      : FactProvenance(location: location, notes: widget.notes);
+
+  Future<void> _editLocation(DateTime day, DayLocation? current) async {
     final selected = await showLocationDialog(
       context,
-      currentLocation: current,
+      currentLocation: current?.text,
       locationCommand: _locationCommand,
+      provenance: _provenance(current),
     );
-    if (selected == null) return;
-    final changed = applyLocation(dayNotes, selected);
-    if (changed != null) {
-      widget.onNoteTextChanged?.call(changed.note, changed.text);
-    }
+    if (selected == null || selected == current?.text) return;
+    widget.onSetLocation?.call(day, selected);
   }
 
   // ─────────────────────────────────────────────
@@ -214,18 +233,19 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
             itemBuilder: (context, index) {
               final day = index + 1;
               final dayNotes = notesByDay[day] ?? const <Note>[];
-              final location = extractCommandValue(dayNotes, 'location');
+              final date = DateTime(month.year, month.month, day);
+              final location = _location(date, dayNotes);
               final expanded = _expandedDays.contains(day);
               return CalendarDayRow(
                 key: ValueKey('day_${month.year}-${month.month}-$day'),
                 day: day,
                 notes: dayNotes,
-                location: location,
+                location: location?.text,
                 isExpanded: expanded,
                 onToggle: () => _setExpandedKeepingScroll(day, !expanded),
                 onShowAll: () => _setExpandedKeepingScroll(day, true),
                 onCollapse: () => _collapse(day),
-                onLocationTap: () => _editLocation(dayNotes, location),
+                onLocationTap: () => _editLocation(date, location),
                 onLongPress: () => _showDayMenu(dayNotes),
               );
             },
@@ -245,13 +265,15 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
       today: widget.today ?? DateTime.now(),
       onDayTap: (day) {
         final dayNotes = notesByDay[day] ?? const <Note>[];
-        final location = extractCommandValue(dayNotes, 'location');
+        final date = DateTime(month.year, month.month, day);
+        final location = _location(date, dayNotes);
         showCalendarDayDialog(
           context,
-          date: DateTime(month.year, month.month, day),
+          date: date,
           notes: dayNotes,
-          location: location,
-          onLocationTap: () => _editLocation(dayNotes, location),
+          location: location?.text,
+          provenance: _provenance(location),
+          onLocationTap: () => _editLocation(date, location),
           onNotesLongPress: () => _showDayMenu(dayNotes),
         );
       },

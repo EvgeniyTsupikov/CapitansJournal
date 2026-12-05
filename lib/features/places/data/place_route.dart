@@ -41,11 +41,30 @@ List<PlaceMatch> dayRoute(
     )) {
       country = place.city.country;
       if (route.isEmpty || route.last.city.id != place.city.id) {
-        route.add(place);
+        route.add(place.copyWith(noteId: note.id));
       }
     }
   }
   return route;
+}
+
+/// Версия правил определения локации — пишется в происхождение факта.
+const String placeRulesVersion = 'v1';
+
+/// Уверенность правил в маршруте: самое слабое звено. Крупный город с
+/// единственным таким названием — 0,9; небольшой — 0,8; если городов с
+/// таким названием несколько — 0,6.
+double routeConfidence(List<PlaceMatch> route) {
+  var result = 1.0;
+  for (final place in route) {
+    final value = place.ambiguous
+        ? 0.6
+        : place.city.population >= 100000
+            ? 0.9
+            : 0.8;
+    if (value < result) result = value;
+  }
+  return result;
 }
 
 /// Подпись маршрута, не зависящая от формата и языка: id городов.

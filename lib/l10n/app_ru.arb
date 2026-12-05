@@ -268,5 +268,49 @@
   "routeFormatByCountry": "Германия: Мюнхен → Хоф; Чехия: Прага",
   "routeFormatWithCountry": "Мюнхен (Германия) → Прага (Чехия)",
   "routeFormatCitiesOnly": "Мюнхен → Хоф → Прага",
-  "placesDataCredit": "Города: GeoNames (CC BY 4.0)"
+  "placesDataCredit": "Города: GeoNames (CC BY 4.0)",
+  "factByUser": "Указано вами",
+  "factByUserInNote": "Указано вами в записи",
+  "factByRules": "Предположено правилами {version}",
+  "@factByRules": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "factByAi": "Предположено ИИ: {model}",
+  "@factByAi": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "factConfidence": "Уверенность: {percent}%",
+  "@factConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "factEvidence": "По записям:",
+  "factConfirmed": "✓ Подтверждено вами {date}",
+  "@factConfirmed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "factEdited": "✎ Исправлено вами {date}",
+  "@factEdited": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "factNoteDeleted": "запись удалена"
 }

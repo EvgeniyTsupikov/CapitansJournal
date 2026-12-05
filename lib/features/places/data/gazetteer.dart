@@ -24,10 +24,33 @@ class City {
 /// Найденный город и его название в начальной форме — так, как оно
 /// записано в словаре (на языке, которым пользовались в записи).
 class PlaceMatch {
-  const PlaceMatch(this.city, this.name);
+  const PlaceMatch(
+    this.city,
+    this.name, {
+    this.ambiguous = false,
+    this.quote,
+    this.noteId,
+  });
 
   final City city;
   final String name;
+
+  /// Городов с таким названием несколько — выбран один из них.
+  final bool ambiguous;
+
+  /// Фраза из записи, по которой найден город («из Мюнхена»).
+  final String? quote;
+
+  /// id записи, где найден город.
+  final String? noteId;
+
+  PlaceMatch copyWith({String? quote, String? noteId}) => PlaceMatch(
+        city,
+        name,
+        ambiguous: ambiguous,
+        quote: quote ?? this.quote,
+        noteId: noteId ?? this.noteId,
+      );
 }
 
 class _Entry {
@@ -85,7 +108,15 @@ class Gazetteer {
         final city = cities[index];
         if (best == null || _better(city, best, preferCountry)) best = city;
       }
-      return PlaceMatch(best!, entry.name);
+      // Неоднозначно, если есть другой одноимённый город сопоставимого
+      // размера (Франкфурт-на-Майне и на-Одере), а не крошечный тёзка
+      // (Берлин в Германии и в США).
+      final ambiguous = entry.cities.any((index) {
+        final other = cities[index];
+        return other.id != best!.id &&
+            other.population * 10 >= best.population;
+      });
+      return PlaceMatch(best!, entry.name, ambiguous: ambiguous);
     }
     return null;
   }

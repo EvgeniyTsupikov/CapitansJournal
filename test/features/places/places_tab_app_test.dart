@@ -58,9 +58,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Мюнхен, Германия'), findsNothing);
 
+    // Текст записи не меняется, решение — факт в базе.
     final saved =
         await tester.runAsync(() => NotesRepository.instance.loadAll());
-    expect(saved!.single.text, '#location: Мюнхен, Германия\nПрибыл в Мюнхен');
+    expect(saved!.single.text, 'Прибыл в Мюнхен');
+    final facts = await tester.runAsync(() async =>
+        (await NotesRepository.instance.recordsDatabase())!.readDayFacts());
+    expect(facts!.single['source'], 'rules');
+    expect(facts.single['status'], 'confirmed');
+    expect((facts.single['value'] as Map)['text'], 'Мюнхен, Германия');
+    expect((facts.single['evidence'] as List).single['quote'], 'в Мюнхен');
+
   });
 
   testWidgets('the real city list loads from the assets', (tester) async {

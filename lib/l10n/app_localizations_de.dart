@@ -675,4 +675,41 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get placesDataCredit => 'Städte: GeoNames (CC BY 4.0)';
+
+  @override
+  String get factByUser => 'Von Ihnen angegeben';
+
+  @override
+  String get factByUserInNote => 'Von Ihnen in einem Eintrag angegeben';
+
+  @override
+  String factByRules(String version) {
+    return 'Von Regeln $version vorgeschlagen';
+  }
+
+  @override
+  String factByAi(String model) {
+    return 'Von KI vorgeschlagen: $model';
+  }
+
+  @override
+  String factConfidence(int percent) {
+    return 'Sicherheit: $percent %';
+  }
+
+  @override
+  String get factEvidence => 'Anhand der Einträge:';
+
+  @override
+  String factConfirmed(String date) {
+    return '✓ Von Ihnen bestätigt $date';
+  }
+
+  @override
+  String factEdited(String date) {
+    return '✎ Von Ihnen korrigiert $date';
+  }
+
+  @override
+  String get factNoteDeleted => 'Eintrag gelöscht';
 }

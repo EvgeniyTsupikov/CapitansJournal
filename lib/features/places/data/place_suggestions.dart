@@ -3,18 +3,15 @@
 // Предположения о локации по дням для вкладки «Локации».
 //
 // День попадает в список, если в его записях найдены города, маршрут
-// отличается от уже записанной `#location:` и вы ещё не принимали
-// и не скрывали именно этот маршрут. Решения хранятся по подписи маршрута
-// (id городов), поэтому смена формата в настройках не возвращает
+// отличается от текущей локации дня, и по этому маршруту (его подписи —
+// id городов) ещё нет вашего решения в фактах: принятого или
+// отклонённого. Поэтому смена формата в настройках не возвращает
 // разобранные дни, а новые города в записях дня — возвращают.
-
-import 'dart:convert';
-
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_notes.dart';
-import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/places/data/gazetteer.dart';
 import 'package:flutter_test_logger/features/places/data/place_route.dart';
@@ -41,20 +38,35 @@ class PlaceSuggestion {
   /// Маршрут строкой в выбранном формате.
   final String text;
 
-  /// Локация, уже записанная в этот день, или null.
-  final String? current;
+  /// Локация дня сейчас, или null.
+  final DayLocation? current;
+
+  String get day => dayKey(date);
 
   String get signature => routeSignature(route);
+
+  /// Значение будущего факта: текст и города.
+  FactLocation get value => FactLocation(text, [
+        for (final p in route)
+          LocationPlace(p.city.id, p.name, p.city.country),
+      ]);
+
+  /// Основания: записи и фразы, где найдены города.
+  List<FactEvidence> get evidence => [
+        for (final p in route)
+          if (p.noteId != null) FactEvidence(p.noteId!, p.quote),
+      ];
+
+  double get confidence => routeConfidence(route);
 }
 
-/// Предположения от нового дня к старому. [decisions] — разобранные дни:
-/// ключ дня (`yyyy-MM-dd`) → подпись маршрута.
+/// Предположения от нового дня к старому.
 List<PlaceSuggestion> placeSuggestions(
   Iterable<Note> notes,
   Gazetteer gazetteer, {
   required RouteFormat format,
   required String Function(String code) countryName,
-  Map<String, String> decisions = const {},
+  required FactsStore facts,
 }) {
   final result = <PlaceSuggestion>[];
   String? country;
@@ -64,10 +76,15 @@ List<PlaceSuggestion> placeSuggestions(
     final route = dayRoute(day.notes, gazetteer, preferCountry: country);
     if (route.isEmpty) continue;
     country = route.last.city.country;
+    final key = dayKey(day.date);
     final text = formatRoute(route, format, countryName);
-    final current = extractCommandValue(day.notes, 'location');
-    if (current == text) continue;
-    if (decisions[dayKey(day.date)] == routeSignature(route)) continue;
+    final current = facts.locationFor(key, day.notes);
+    if (current?.text == text) continue;
+    final signature = routeSignature(route);
+    final decided = facts.forDay(key, FactKind.location).any((f) =>
+        f.source != FactSource.user &&
+        FactLocation.fromJson(f.value).signature == signature);
+    if (decided) continue;
     result.add(PlaceSuggestion(
       date: day.date,
       notes: day.notes,
@@ -77,34 +94,4 @@ List<PlaceSuggestion> placeSuggestions(
     ));
   }
   return result.reversed.toList();
-}
-
-/// Принятые и скрытые предположения.
-class PlaceDecisions {
-  PlaceDecisions([Map<String, String>? decided]) : decided = decided ?? {};
-
-  static const String storageKey = 'place_decisions';
-
-  /// Ключ дня → подпись маршрута.
-  final Map<String, String> decided;
-
-  static Future<PlaceDecisions> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final json = prefs.getString(storageKey);
-    if (json == null) return PlaceDecisions();
-    try {
-      return PlaceDecisions((jsonDecode(json) as Map).map(
-        (key, value) => MapEntry(key as String, value as String),
-      ));
-    } catch (_) {
-      return PlaceDecisions();
-    }
-  }
-
-  /// Запоминает решение по дню предположения.
-  Future<void> decide(PlaceSuggestion suggestion) async {
-    decided[dayKey(suggestion.date)] = suggestion.signature;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(storageKey, jsonEncode(decided));
-  }
 }

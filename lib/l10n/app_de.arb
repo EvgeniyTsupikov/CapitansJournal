@@ -199,5 +199,14 @@
   "routeFormatByCountry": "Deutschland: München → Hof; Tschechien: Prag",
   "routeFormatWithCountry": "München (Deutschland) → Prag (Tschechien)",
   "routeFormatCitiesOnly": "München → Hof → Prag",
-  "placesDataCredit": "Städte: GeoNames (CC BY 4.0)"
+  "placesDataCredit": "Städte: GeoNames (CC BY 4.0)",
+  "factByUser": "Von Ihnen angegeben",
+  "factByUserInNote": "Von Ihnen in einem Eintrag angegeben",
+  "factByRules": "Von Regeln {version} vorgeschlagen",
+  "factByAi": "Von KI vorgeschlagen: {model}",
+  "factConfidence": "Sicherheit: {percent} %",
+  "factEvidence": "Anhand der Einträge:",
+  "factConfirmed": "✓ Von Ihnen bestätigt {date}",
+  "factEdited": "✎ Von Ihnen korrigiert {date}",
+  "factNoteDeleted": "Eintrag gelöscht"
 }

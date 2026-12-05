@@ -138,4 +138,55 @@ void main() {
     await old.writeCollection('items', ['{"a":3}']);
     expect(await old.readCollection('items'), ['{"a":3}']);
   });
+
+  test('upgrade from schema 3 adds the day_facts table', () async {
+    final old = JournalDatabase(
+      executor: NativeDatabase.memory(setup: (raw) {
+        raw.execute('''
+          CREATE TABLE active_notes (
+            id TEXT PRIMARY KEY,
+            created_at_utc INTEGER NOT NULL,
+            entry_at_utc INTEGER NOT NULL,
+            entry_timezone TEXT,
+            text TEXT NOT NULL,
+            updated_at_utc INTEGER,
+            deleted_at_utc INTEGER
+          )
+        ''');
+        raw.execute(
+            'CREATE TABLE app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+        raw.execute('CREATE TABLE records (collection TEXT NOT NULL, '
+            'position INTEGER NOT NULL, data TEXT NOT NULL, '
+            'PRIMARY KEY (collection, position))');
+        raw.execute("INSERT INTO active_notes (id, created_at_utc, entry_at_utc, text) "
+            "VALUES ('n1', 1000, 1000, 'kept')");
+        raw.execute('PRAGMA user_version = 3');
+      }),
+    );
+    addTearDown(old.close);
+
+    expect((await old.getAllActiveNotes()).single.text, 'kept');
+    expect(await old.readDayFacts(), isEmpty);
+    await old.insertDayFact({
+      'id': 'f1',
+      'day': '2026-12-05',
+      'kind': 'location',
+      'value': {'text': 'Мюнхен, Германия'},
+      'source': 'ai',
+      'source_detail': 'Gemma 3n E2B',
+      'confidence': 0.75,
+      'evidence': [
+        {'note_id': 'n1', 'quote': 'в Мюнхене'},
+      ],
+      'status': 'suggested',
+      'created_at_utc': 2000,
+      'decided_at_utc': null,
+      'supersedes': null,
+    });
+    final fact = (await old.readDayFacts()).single;
+    expect(fact['confidence'], 0.75);
+    expect(fact['decided_at_utc'], isNull);
+    expect((fact['value'] as Map)['text'], 'Мюнхен, Германия');
+    expect(((fact['evidence'] as List).single as Map)['quote'], 'в Мюнхене');
+  });
 }

@@ -2,6 +2,29 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 15:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** многослойные данные по просьбе пользователя («Локация: Германия, Мюнхен (предположительно ИИ [модель; когда] на основании записей <ссылка>, подтверждено пользователем [когда])»). Решения пользователя: добавить уверенность выводов; перестать писать `#location:` в текст; сделать слой фактов до выпуска «Локаций».
+  - База v4: таблица `day_facts` (day, kind, value JSON, source user/rules/ai, source_detail, confidence 0–1, evidence JSON [{note_id, quote}], status suggested/confirmed/edited/rejected, created/decided_at_utc, supersedes). Факты только добавляются. Доступ через `RecordsDatabase.readDayFacts/insertDayFact`; без базы — JSON `day_facts_json` в SharedPreferences.
+  - `FactsStore`: локация дня = последний принятый факт, иначе `#location:` из текста (не копируется в базу — чтобы правка текста не расходилась с копией; от обещанного «переноса один раз» отказался по этой причине). Календарь пишет факт `user`; «Локации» — факт `rules` (v1) с уверенностью (0,9 крупный город / 0,8 небольшой / 0,6 есть тёзка сопоставимого размера — минимум по маршруту) и основаниями. `applyLocation` удалён.
+  - `FactProvenance`: источник · время, уверенность, чипы записей-оснований (открывают текст, удалённая — «запись удалена»), «✓ Подтверждено / ✎ Исправлено вами …». Показывается в окне выбора локации, окне дня (сетка) и на карточке «Локаций».
+  - Экспорт: локация дня из фактов (иначе из текста), факты в резервной копии (`day_facts`).
+  - Текст локации в факте сохраняется в формате на момент решения; смена формата в настройках действует на новые предположения.
+- **Затронутые файлы:**
+  - `lib/features/facts/**` (новое), `lib/features/notes/data/journal_database.dart`, `lib/core/storage/records_database.dart`
+  - `lib/features/places/**`, `lib/features/calendar/{data/calendar_notes,ui/calendar_view_page,ui/calendar_day_dialog,ui/location_dialog}.dart`, `lib/features/notes/ui/notes_page.dart`
+  - `lib/features/export/{data/markdown_export,data/backup_data,ui/export_page}.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные (`fact*`)
+  - тесты: `test/features/facts/*`, `test/features/places/*`, `test/features/calendar/*`, `test/features/notes/journal_database_test.dart`, `test/features/export/markdown_export_test.dart`, `test/core/storage/db_list_store_test.dart`
+  - `ARCHITECTURE.md` (раздел «Слои данных»), `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* имя `LocationValue` уже занято моделью команд — значение факта названо `FactLocation`. «Неоднозначность» по любому тёзке давала Берлину 0,6 из-за Берлина в США — неоднозначным считается только тёзка с населением ≥10% выбранного.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 162 из 162. На телефоне не проверено.
+
+---
+
 ## 2026-12-05 14:10 CET
 
 - **AI-агент и версия:** Claude Code

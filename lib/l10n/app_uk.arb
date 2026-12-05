@@ -199,5 +199,14 @@
   "routeFormatByCountry": "Німеччина: Мюнхен → Гоф; Чехія: Прага",
   "routeFormatWithCountry": "Мюнхен (Німеччина) → Прага (Чехія)",
   "routeFormatCitiesOnly": "Мюнхен → Гоф → Прага",
-  "placesDataCredit": "Міста: GeoNames (CC BY 4.0)"
+  "placesDataCredit": "Міста: GeoNames (CC BY 4.0)",
+  "factByUser": "Вказано вами",
+  "factByUserInNote": "Вказано вами в записі",
+  "factByRules": "Припущено правилами {version}",
+  "factByAi": "Припущено ШІ: {model}",
+  "factConfidence": "Впевненість: {percent}%",
+  "factEvidence": "За записами:",
+  "factConfirmed": "✓ Підтверджено вами {date}",
+  "factEdited": "✎ Виправлено вами {date}",
+  "factNoteDeleted": "запис видалено"
 }

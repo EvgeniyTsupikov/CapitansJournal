@@ -8,7 +8,8 @@ import 'package:flutter_test_logger/core/storage/records_database.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 
 /// База приложения (Drift/SQLite): записи (`active_notes`), служебные
-/// отметки (`app_metadata`) и списки остальных функций (`records`).
+/// отметки (`app_metadata`), списки остальных функций (`records`) и факты
+/// о днях (`day_facts`) — слой выводов над записями с их происхождением.
 class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
   JournalDatabase({QueryExecutor? executor, Uuid? uuid})
       : _uuid = uuid ?? const Uuid(),
@@ -20,7 +21,7 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
   static const String legacyMigrationMarker = 'legacy_notes_migration_completed';
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => const [];
@@ -67,6 +68,7 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
           }
 
           await _createRecordsTable();
+          await _createFactsTable();
           await _createIndexes();
         },
       );
@@ -81,6 +83,32 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
         PRIMARY KEY (collection, position)
       )
     ''');
+  }
+
+  /// Факты о днях: локация (позже — сводки и др.). Записи не меняются;
+  /// факт хранит, кто его сделал (вы, правила, ИИ), насколько уверен,
+  /// по каким записям, и подтвердили ли вы его. Факты не удаляются и не
+  /// перезаписываются: новый факт ссылается на прежний (`supersedes`).
+  Future<void> _createFactsTable() async {
+    await customStatement('''
+      CREATE TABLE IF NOT EXISTS day_facts (
+        id TEXT PRIMARY KEY,
+        day TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        value TEXT NOT NULL,
+        source TEXT NOT NULL,
+        source_detail TEXT,
+        confidence REAL,
+        evidence TEXT NOT NULL DEFAULT '[]',
+        status TEXT NOT NULL,
+        created_at_utc INTEGER NOT NULL,
+        decided_at_utc INTEGER,
+        supersedes TEXT
+      )
+    ''');
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS day_facts_day_idx ON day_facts(day, kind)',
+    );
   }
 
   Future<void> _createSchema() async {
@@ -102,6 +130,7 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
       )
     ''');
     await _createRecordsTable();
+    await _createFactsTable();
     await _createIndexes();
   }
 
@@ -398,6 +427,52 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
     ).get();
     return [for (final row in rows) row.read<String>('collection')];
   }
+
+  // ── Таблица day_facts ───────────────────────────────────────
+
+  static const List<String> _factColumns = [
+    'id', 'day', 'kind', 'value', 'source', 'source_detail', 'confidence',
+    'evidence', 'status', 'created_at_utc', 'decided_at_utc', 'supersedes',
+  ];
+
+  @override
+  Future<List<Map<String, Object?>>> readDayFacts() async {
+    final rows = await customSelect(
+      'SELECT ${_factColumns.join(', ')} FROM day_facts '
+      'ORDER BY created_at_utc, id',
+    ).get();
+    return [
+      for (final row in rows)
+        {
+          for (final column in _factColumns) column: row.data[column],
+          'value': jsonDecode(row.read<String>('value')),
+          'evidence': jsonDecode(row.read<String>('evidence')),
+        },
+    ];
+  }
+
+  @override
+  Future<void> insertDayFact(Map<String, Object?> fact) async {
+    final values = {
+      ...fact,
+      'value': jsonEncode(fact['value']),
+      'evidence': jsonEncode(fact['evidence'] ?? const []),
+    };
+    await customInsert(
+      'INSERT INTO day_facts (${_factColumns.join(', ')}) '
+      'VALUES (${List.filled(_factColumns.length, '?').join(', ')})',
+      variables: [
+        for (final column in _factColumns) _variable(values[column]),
+      ],
+    );
+  }
+
+  static Variable<Object> _variable(Object? value) => switch (value) {
+        null => const Variable(null),
+        int v => Variable<int>(v),
+        double v => Variable<double>(v),
+        _ => Variable<String>('$value'),
+      };
 
   @override
   Future<String?> getMetadata(String key) async {

@@ -53,7 +53,7 @@ lib/
 └── features/
     ├── notes/                                  # Записи — главный экран
     │   ├── models/note.dart                    # Запись
-    │   ├── data/journal_database.dart          # База SQLite (Drift): active_notes, app_metadata, records; перенос записей из JSON
+    │   ├── data/journal_database.dart          # База SQLite (Drift): active_notes, app_metadata, records, day_facts; перенос записей из JSON
     │   ├── data/notes_repository.dart          # Хранилище записей для экранов; запасной режим на JSON
     │   ├── data/notes_controller.dart          # Состояние записей: добавить/править/перенести/в корзину/вернуть + «История»
     │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, прокрутка, последняя вкладка и месяц календаря
@@ -77,6 +77,10 @@ lib/
     │   ├── data/archive_notes.dart             # Дерево год → месяц → день, поиск по записям
     │   ├── ui/archive_page.dart                # Экран: «Записи» (дерево, поиск, меню записи) и «Квесты» (выполненные)
     │   └── ui/quest_preview_dialog.dart        # Просмотр выполненного квеста (только чтение)
+    ├── facts/                                  # Факты о днях — слой выводов над записями с происхождением
+    │   ├── models/day_fact.dart                # Факт: значение, источник, уверенность, основания, статус
+    │   ├── data/facts_store.dart               # Загрузка, решения, локация дня (факт или #location из текста)
+    │   └── ui/fact_provenance.dart             # «Предположено правилами v1 · уверенность · по записям · ✓»
     ├── places/                                 # Вкладка «Локации»: города из текста записей → локация дня
     │   ├── data/gazetteer.dart                 # Словарь городов, начальные формы слов («Мюнхена» → «Мюнхен»)
     │   ├── data/place_detector.dart            # Города в тексте: после предлога, с заглавной буквы
@@ -161,10 +165,19 @@ test/                                           # Повторяет струк�
 | Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
+| Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
 Таблица `records` — общая для списков функций: строка на объект (`collection`, `position`, `data` = JSON объекта). Имя коллекции совпадает со старым ключом в SharedPreferences. Хранилища работают через `core/storage/db_list_store.dart`: при первом обращении список один раз копируется из JSON в базу (отметки `records_migrated:<ключ>` и `records_saved:<ключ>` в `app_metadata`), сам JSON не удаляется. Если базы нет (запасной режим записей) или чтение из неё упало — до перезапуска используется старый JSON. База подключается в `main.dart` через `RecordsDatabase.provider`.
+
+### Слои данных
+
+Данные лежат слоями, каждый следующий ссылается на предыдущий и не меняет его:
+
+1. **Записи** (`active_notes`) — ваш текст. Меняете только вы; автоматика их не трогает.
+2. **Факты о днях** (`day_facts`) — выводы над записями: пока локация дня, дальше — другие виды. У факта есть происхождение: кто сделал (`source`: вы, правила, ИИ; `source_detail` — версия правил или модель), уверенность (`confidence`, 0–1, у ваших фактов пусто), основания (`evidence`: id записей и найденные фразы), состояние (`status`: предложен, подтверждён, исправлен, отклонён) и время решения. Факты не изменяются и не удаляются: новое решение — новый факт со ссылкой на прежний (`supersedes`). Локация дня — последний принятый факт; если его нет, берётся `#location:`, который вы написали в тексте записи (в базу он не копируется). Приложение `#location:` в текст больше не пишет.
+3. **Сводки** (план) — сводки дня и месяца для ИИ-помощника, тоже со ссылками на факты и записи и с происхождением.
 
 ## Как связаны части главного экрана
 

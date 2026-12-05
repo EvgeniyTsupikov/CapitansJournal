@@ -199,5 +199,14 @@
   "routeFormatByCountry": "Germany: Munich → Hof; Czechia: Prague",
   "routeFormatWithCountry": "Munich (Germany) → Prague (Czechia)",
   "routeFormatCitiesOnly": "Munich → Hof → Prague",
-  "placesDataCredit": "Cities: GeoNames (CC BY 4.0)"
+  "placesDataCredit": "Cities: GeoNames (CC BY 4.0)",
+  "factByUser": "Set by you",
+  "factByUserInNote": "Written by you in a note",
+  "factByRules": "Suggested by rules {version}",
+  "factByAi": "Suggested by AI: {model}",
+  "factConfidence": "Confidence: {percent}%",
+  "factEvidence": "Based on notes:",
+  "factConfirmed": "✓ Confirmed by you {date}",
+  "factEdited": "✎ Corrected by you {date}",
+  "factNoteDeleted": "note deleted"
 }

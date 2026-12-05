@@ -45,6 +45,10 @@ class _BrokenDatabase implements RecordsDatabase {
   @override
   Future<List<String>> collectionNames() async => [];
   @override
+  Future<List<Map<String, Object?>>> readDayFacts() async => [];
+  @override
+  Future<void> insertDayFact(Map<String, Object?> fact) async {}
+  @override
   Future<String?> getMetadata(String key) async => 'true';
   @override
   Future<void> setMetadata(String key, String value) async {}

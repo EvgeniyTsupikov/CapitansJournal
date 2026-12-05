@@ -14,6 +14,7 @@ import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
 import 'package:flutter_test_logger/features/places/ui/places_page.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_view_page.dart';
 import 'package:flutter_test_logger/features/commands/data/commands_store.dart';
@@ -73,6 +74,7 @@ class _NotesPageState extends State<NotesPage>
   final CommandsStore _commands = CommandsStore();
   final TemplatesStore _templates = TemplatesStore();
   final NotesSessionStore _session = NotesSessionStore();
+  final FactsStore _facts = FactsStore();
   late final NotesController _notes = NotesController(
     history: _history,
     trash: _trash,
@@ -119,7 +121,7 @@ class _NotesPageState extends State<NotesPage>
   @override
   void initState() {
     super.initState();
-    for (final store in [_notes, _history, _trash, _commands]) {
+    for (final store in [_notes, _history, _trash, _commands, _facts]) {
       store.addListener(_rebuild);
     }
     _loadAnimationsSetting();
@@ -132,6 +134,7 @@ class _NotesPageState extends State<NotesPage>
     _history.load();
     _templates.load();
     _commands.load();
+    _facts.load();
     _loadDraftText();
     _scroll.addListener(_saveNotesScrollPosition);
     _calendarScroll.addListener(_saveCalendarScrollPosition);
@@ -158,7 +161,7 @@ class _NotesPageState extends State<NotesPage>
   void dispose() {
     disposeLaunchKeyboard();
     _widgetClicks?.cancel();
-    for (final store in [_notes, _history, _trash, _commands]) {
+    for (final store in [_notes, _history, _trash, _commands, _facts]) {
       store.removeListener(_rebuild);
     }
     _inputFocus.dispose();
@@ -579,7 +582,10 @@ class _NotesPageState extends State<NotesPage>
           notes: _notes.notes,
           onEditNote: (note) => _editNote(note),
           onDeleteNote: (note) => _deleteNote(note),
-          onNoteTextChanged: _notes.updateText,
+          locationFor: (day, dayNotes) =>
+              _facts.locationFor(dayKey(day), dayNotes),
+          onSetLocation: (day, location) =>
+              _facts.setUserLocation(dayKey(day), location),
           scrollController: _calendarScroll,
           commands: _commands.commands,
           viewMode: _calendarView,
@@ -591,10 +597,7 @@ class _NotesPageState extends State<NotesPage>
       case 'archive':
         return ArchivePage(notes: _notes.notes, actions: _noteActions);
       case 'places':
-        return PlacesPage(
-          notes: _notes.notes,
-          onNoteTextChanged: _notes.updateText,
-        );
+        return PlacesPage(notes: _notes.notes, facts: _facts);
       default:
         return const SizedBox();
     }

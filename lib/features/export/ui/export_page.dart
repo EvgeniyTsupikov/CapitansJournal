@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 import 'package:flutter_test_logger/features/export/data/backup_data.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
@@ -37,12 +39,19 @@ class _ExportPageState extends State<ExportPage> {
         return;
       }
       final backup = await collectBackup(notes);
+      final facts = FactsStore();
+      await facts.load();
       final now = DateTime.now();
       final bytes = MarkdownExport.buildZip(
         notes: notes,
         backup: backup,
         exportedAt: now,
         notesHeading: l10n.exportNotesHeading,
+        locations: {
+          for (final fact in facts.facts)
+            if (facts.acceptedLocation(fact.day) case final accepted?)
+              fact.day: FactLocation.fromJson(accepted.value).text,
+        },
       );
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/${MarkdownExport.zipFileName(now)}');

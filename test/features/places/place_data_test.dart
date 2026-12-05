@@ -6,6 +6,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter_test_logger/core/storage/records_database.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/places/data/gazetteer.dart';
 import 'package:flutter_test_logger/features/places/data/place_detector.dart';
@@ -145,12 +148,30 @@ void main() {
   });
 
   group('placeSuggestions', () {
-    List<PlaceSuggestion> suggest(List<Note> notes,
-            {Map<String, String> decisions = const {}}) =>
-        placeSuggestions(notes, g,
-            format: RouteFormat.byCountry,
-            countryName: _country,
-            decisions: decisions);
+    late FactsStore facts;
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+      RecordsDatabase.provider = null;
+      facts = FactsStore();
+    });
+
+    List<PlaceSuggestion> suggest(List<Note> notes) => placeSuggestions(
+          notes,
+          g,
+          format: RouteFormat.byCountry,
+          countryName: _country,
+          facts: facts,
+        );
+
+    Future<void> decide(PlaceSuggestion s, FactStatus status) => facts.decide(
+          day: s.day,
+          suggested: s.value,
+          source: FactSource.rules,
+          sourceDetail: placeRulesVersion,
+          confidence: s.confidence,
+          evidence: s.evidence,
+          status: status,
+        );
 
     test('дни с городами, от нового к старому', () {
       final result = suggest([
@@ -161,7 +182,18 @@ void main() {
       expect(result.map((s) => s.text), ['Берлин, Германия', 'Мюнхен, Германия']);
     });
 
-    test('уже записанная такая же локация — не предлагается', () {
+    test('основания и уверенность', () {
+      final s = suggest([
+        Note(id: 'a', text: 'Отправился из Мюнхена', createdAt: DateTime(2026, 12, 5, 8)),
+        Note(id: 'b', text: 'Прибыл в Хоф', createdAt: DateTime(2026, 12, 5, 11)),
+      ]).single;
+      expect([for (final e in s.evidence) '${e.noteId} ${e.quote}'],
+          ['a из Мюнхена', 'b в Хоф']);
+      expect(s.confidence, 0.8, reason: 'Хоф — небольшой город');
+      expect(s.value.places.map((p) => p.id), [1, 2]);
+    });
+
+    test('#location из текста с тем же значением — не предлагается', () {
       expect(
         suggest([note('#location: Мюнхен, Германия\nПрибыл в Мюнхен', 9)]),
         isEmpty,
@@ -170,19 +202,20 @@ void main() {
 
     test('другая локация — предлагается и показывает текущую', () {
       final s = suggest([note('#location: Дом\nПрибыл в Мюнхен', 9)]).single;
-      expect(s.current, 'Дом');
+      expect(s.current!.text, 'Дом');
       expect(s.text, 'Мюнхен, Германия');
     });
 
-    test('разобранный маршрут не возвращается, новый город — возвращает', () {
+    test('принятое и скрытое не возвращается, новый город — возвращает',
+        () async {
       final day = [note('Прибыл в Мюнхен', 9)];
-      final first = suggest(day).single;
-      final decided = {'2026-12-05': first.signature};
-      expect(suggest(day, decisions: decided), isEmpty);
-      expect(
-        suggest([...day, note('Прибыл в Хоф', 12)], decisions: decided),
-        hasLength(1),
-      );
+      await decide(suggest(day).single, FactStatus.rejected);
+      expect(suggest(day), isEmpty);
+      final more = [...day, note('Прибыл в Хоф', 12)];
+      await decide(suggest(more).single, FactStatus.confirmed);
+      expect(suggest(more), isEmpty);
+      expect(facts.locationFor('2026-12-05', more)!.text,
+          'Германия: Мюнхен → Хоф');
     });
 
     test('страна вчерашнего дня помогает выбрать одноимённый город', () {
@@ -194,12 +227,16 @@ void main() {
     });
   });
 
-  test('PlaceDecisions сохраняет решения', () async {
-    SharedPreferences.setMockInitialValues({});
-    final s = placeSuggestions([note('Прибыл в Мюнхен', 9)], g,
-            format: RouteFormat.byCountry, countryName: _country)
-        .single;
-    await (await PlaceDecisions.load()).decide(s);
-    expect((await PlaceDecisions.load()).decided, {'2026-12-05': '1'});
+  test('уверенность маршрута', () {
+    PlaceMatch m(int pop, {bool ambiguous = false}) =>
+        PlaceMatch(City(1, 'DE', pop), 'X', ambiguous: ambiguous);
+    expect(routeConfidence([m(500000)]), 0.9);
+    expect(routeConfidence([m(500000), m(40000)]), 0.8);
+    expect(routeConfidence([m(500000), m(500000, ambiguous: true)]), 0.6);
+  });
+
+  test('неоднозначность: только тёзки сопоставимого размера', () {
+    expect(g.find('Берлин')!.ambiguous, isFalse,
+        reason: 'Берлин в США в 170 раз меньше');
   });
 }

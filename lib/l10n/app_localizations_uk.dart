@@ -672,4 +672,41 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get placesDataCredit => 'Міста: GeoNames (CC BY 4.0)';
+
+  @override
+  String get factByUser => 'Вказано вами';
+
+  @override
+  String get factByUserInNote => 'Вказано вами в записі';
+
+  @override
+  String factByRules(String version) {
+    return 'Припущено правилами $version';
+  }
+
+  @override
+  String factByAi(String model) {
+    return 'Припущено ШІ: $model';
+  }
+
+  @override
+  String factConfidence(int percent) {
+    return 'Впевненість: $percent%';
+  }
+
+  @override
+  String get factEvidence => 'За записами:';
+
+  @override
+  String factConfirmed(String date) {
+    return '✓ Підтверджено вами $date';
+  }
+
+  @override
+  String factEdited(String date) {
+    return '✎ Виправлено вами $date';
+  }
+
+  @override
+  String get factNoteDeleted => 'запис видалено';
 }

@@ -1,7 +1,7 @@
 // lib/features/calendar/ui/calendar_day_dialog.dart
 //
 // Окно с записями одного дня (по нажатию на день в сетке месяца):
-// дата, локация и записи по времени. Нажатие на локацию — её выбор,
+// дата, локация (с происхождением) и записи по времени. Нажатие на локацию — её выбор,
 // долгое нажатие на записи — меню дня (правка, копирование, удаление).
 
 import 'package:flutter/material.dart';
@@ -15,6 +15,7 @@ Future<void> showCalendarDayDialog(
   required DateTime date,
   required List<Note> notes,
   required String? location,
+  Widget? provenance,
   required VoidCallback onLocationTap,
   required VoidCallback onNotesLongPress,
 }) {
@@ -53,6 +54,11 @@ Future<void> showCalendarDayDialog(
                 ),
               ),
             ),
+            if (provenance != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 26),
+                child: provenance,
+              ),
             const Divider(),
             if (notes.isEmpty)
               Text(l10n.calendarNoNotes, style: hint)
