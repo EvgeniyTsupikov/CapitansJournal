@@ -177,6 +177,7 @@ Workflow `.github/workflows/release.yml` проверит версию: с `main
 - Записи хранятся локально в SQLite (Drift, `lib/features/notes/data/journal_database.dart`); экраны работают с ними через `lib/features/notes/data/notes_repository.dart`. При первом запуске новой версии записи один раз переносятся из старого JSON (`notes_json` в `shared_preferences`); сам JSON не удаляется и остаётся копией на момент переноса. Если база не откроется, приложение продолжит работать со старым JSON.
 - Корзина, журнал, квесты, шаблоны и команды хранятся в той же базе, в общей таблице `records` (`lib/core/storage/db_list_store.dart`); при первом запуске они так же один раз переносятся из JSON, JSON остаётся копией. Черновик и настройки — в `shared_preferences`.
 - Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`, `archive`, `share_plus`, `path_provider`, `home_widget`.
+- Вкладка «Локации» находит города в тексте записей по встроенному словарю `assets/places/` — данные [GeoNames](https://www.geonames.org/) (CC BY 4.0), названия стран — CLDR. Словарь пересобирается скриптом `tool/build_places.py`.
 - Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`, тестовая сборка из PR — `.test`.
 - Проверки: на каждый PR CI запускает `flutter analyze`, `flutter test` и собирает тестовый APK.
 

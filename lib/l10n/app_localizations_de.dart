@@ -617,4 +617,99 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabPlaces => 'Orte';
+
+  @override
+  String get placesLoading => 'Städteliste wird geladen…';
+
+  @override
+  String get placesEmpty =>
+      'Keine neuen Vorschläge.\n\nSchreiben Sie, wo Sie sind, z. B. „Angekommen in München“ oder „Fahre nach Berlin“ — die Stadt erscheint hier und kann als Ort des Tages gespeichert werden.';
+
+  @override
+  String get placesHint =>
+      'Sieht aus, als wären Sie hier gewesen. Als Ort des Tages speichern?';
+
+  @override
+  String placesCurrent(String location) {
+    return 'Aktuell: $location';
+  }
+
+  @override
+  String get placesAccept => 'Speichern';
+
+  @override
+  String get placesEdit => 'Bearbeiten';
+
+  @override
+  String get placesDismiss => 'Ausblenden';
+
+  @override
+  String get placesEditTitle => 'Ort des Tages';
+
+  @override
+  String get placesSaved => 'Ort gespeichert';
+
+  @override
+  String get placesSettings => 'Orte';
+
+  @override
+  String get routeFormat => 'Reiseformat';
+
+  @override
+  String get routeFormatSubtitle =>
+      'Wie mehrere Städte als Ort des Tages gespeichert werden';
+
+  @override
+  String get routeFormatByCountry =>
+      'Deutschland: München → Hof; Tschechien: Prag';
+
+  @override
+  String get routeFormatWithCountry =>
+      'München (Deutschland) → Prag (Tschechien)';
+
+  @override
+  String get routeFormatCitiesOnly => 'München → Hof → Prag';
+
+  @override
+  String get placesDataCredit => 'Städte: GeoNames (CC BY 4.0)';
+
+  @override
+  String get factByUser => 'Von Ihnen angegeben';
+
+  @override
+  String get factByUserInNote => 'Von Ihnen in einem Eintrag angegeben';
+
+  @override
+  String factByRules(String version) {
+    return 'Von Regeln $version vorgeschlagen';
+  }
+
+  @override
+  String factByAi(String model) {
+    return 'Von KI vorgeschlagen: $model';
+  }
+
+  @override
+  String factConfidence(int percent) {
+    return 'Sicherheit: $percent %';
+  }
+
+  @override
+  String get factEvidence => 'Anhand der Einträge:';
+
+  @override
+  String factConfirmed(String date) {
+    return '✓ Von Ihnen bestätigt $date';
+  }
+
+  @override
+  String factEdited(String date) {
+    return '✎ Von Ihnen korrigiert $date';
+  }
+
+  @override
+  String get factNoteDeleted => 'Eintrag gelöscht';
 }

@@ -12,12 +12,14 @@ Future<String?> showLocationDialog(
   BuildContext context, {
   required String? currentLocation,
   required Command locationCommand,
+  Widget? provenance,
 }) {
   return showDialog<String>(
     context: context,
     builder: (context) => LocationDialog(
       currentLocation: currentLocation,
       locationCommand: locationCommand,
+      provenance: provenance,
     ),
   );
 }
@@ -27,10 +29,14 @@ class LocationDialog extends StatefulWidget {
   final String? currentLocation;
   final Command locationCommand;
 
+  /// Откуда взялась текущая локация (показывается сверху).
+  final Widget? provenance;
+
   const LocationDialog({
     super.key,
     required this.currentLocation,
     required this.locationCommand,
+    this.provenance,
   });
 
   @override
@@ -129,6 +135,10 @@ class _LocationDialogState extends State<LocationDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (widget.provenance != null) ...[
+                widget.provenance!,
+                const Divider(),
+              ],
               Text(
                 l10n.countryLabel,
                 style: const TextStyle(fontWeight: FontWeight.bold),

@@ -2,6 +2,65 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 15:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** многослойные данные по просьбе пользователя («Локация: Германия, Мюнхен (предположительно ИИ [модель; когда] на основании записей <ссылка>, подтверждено пользователем [когда])»). Решения пользователя: добавить уверенность выводов; перестать писать `#location:` в текст; сделать слой фактов до выпуска «Локаций».
+  - База v4: таблица `day_facts` (day, kind, value JSON, source user/rules/ai, source_detail, confidence 0–1, evidence JSON [{note_id, quote}], status suggested/confirmed/edited/rejected, created/decided_at_utc, supersedes). Факты только добавляются. Доступ через `RecordsDatabase.readDayFacts/insertDayFact`; без базы — JSON `day_facts_json` в SharedPreferences.
+  - `FactsStore`: локация дня = последний принятый факт, иначе `#location:` из текста (не копируется в базу — чтобы правка текста не расходилась с копией; от обещанного «переноса один раз» отказался по этой причине). Календарь пишет факт `user`; «Локации» — факт `rules` (v1) с уверенностью (0,9 крупный город / 0,8 небольшой / 0,6 есть тёзка сопоставимого размера — минимум по маршруту) и основаниями. `applyLocation` удалён.
+  - `FactProvenance`: источник · время, уверенность, чипы записей-оснований (открывают текст, удалённая — «запись удалена»), «✓ Подтверждено / ✎ Исправлено вами …». Показывается в окне выбора локации, окне дня (сетка) и на карточке «Локаций».
+  - Экспорт: локация дня из фактов (иначе из текста), факты в резервной копии (`day_facts`).
+  - Текст локации в факте сохраняется в формате на момент решения; смена формата в настройках действует на новые предположения.
+- **Затронутые файлы:**
+  - `lib/features/facts/**` (новое), `lib/features/notes/data/journal_database.dart`, `lib/core/storage/records_database.dart`
+  - `lib/features/places/**`, `lib/features/calendar/{data/calendar_notes,ui/calendar_view_page,ui/calendar_day_dialog,ui/location_dialog}.dart`, `lib/features/notes/ui/notes_page.dart`
+  - `lib/features/export/{data/markdown_export,data/backup_data,ui/export_page}.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные (`fact*`)
+  - тесты: `test/features/facts/*`, `test/features/places/*`, `test/features/calendar/*`, `test/features/notes/journal_database_test.dart`, `test/features/export/markdown_export_test.dart`, `test/core/storage/db_list_store_test.dart`
+  - `ARCHITECTURE.md` (раздел «Слои данных»), `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* имя `LocationValue` уже занято моделью команд — значение факта названо `FactLocation`. «Неоднозначность» по любому тёзке давала Берлину 0,6 из-за Берлина в США — неоднозначным считается только тёзка с населением ≥10% выбранного.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 162 из 162. На телефоне не проверено.
+
+---
+
+## 2026-12-05 14:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** вкладка «Локации» — автоопределение локации по тексту записей. По ответам пользователя: только по тексту (без GPS); не ставить автоматически, а предлагать в отдельной вкладке с подтверждением и правкой; маршрут по умолчанию «Германия: Мюнхен → Хоф; Чехия: Прага», формат меняется в настройках (и правкой конкретного дня); сейчас — словарь и правила, позже — ИИ.
+  - Словарь: `tool/build_places.py` (geonamescache + babel с PyPI; сам GeoNames из этой среды недоступен) → `assets/places/cities.tsv.gz` (34 006 городов ≥15 000 жителей, названия латиницей и кириллицей, 1,4 МБ) и `countries.json` (ru/uk/de/en). Разбор в `Isolate.run`, один раз за запуск.
+  - Поиск: только после предлога места и с заглавной буквы; падежи — `nominativeCandidates` (сначала -а/-я, затем основа, -ь, -ия, украинское чередование о/е→і, є→ї, слово как есть — последним, т. к. в GeoNames есть падежные формы вроде «Киеву»). Одноимённые города: страна поездки (переносится и на следующий день), затем население.
+  - Предположения: день показывается, если маршрут ≠ записанной `#location:` и решение по этой подписи (id городов) ещё не принято; решения в `place_decisions`.
+  - Известное ограничение: слово с заглавной после предлога, совпавшее с небольшим городом («в Кафе» → Кафуэ, Замбия), будет предложено — поэтому всё через подтверждение.
+- **Затронутые файлы:**
+  - `lib/features/places/**`, `assets/places/*`, `tool/build_places.py`, `pubspec.yaml` (ассеты)
+  - `lib/features/notes/ui/notes_page.dart`, `lib/features/settings/{data/tab_settings,ui/tab_names,ui/settings_page,ui/about_app_dialog}.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные файлы (`tabPlaces`, `places*`, `routeFormat*`)
+  - тесты: `test/features/places/*`, `test/features/settings/{tab_settings_test,tab_order_page_test}.dart`
+  - `ARCHITECTURE.md`, `README.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `TextEditingController` окна правки освобождался до конца анимации закрытия — вынес окно в отдельный `StatefulWidget`. В тестах закешированный `Future` словаря из другого теста не завершается — репозиторий создаётся в каждом тесте.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 155 из 155. На телефоне не проверено (скорость загрузки словаря — тоже).
+
+---
+
+## 2026-12-05 13:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** исправлена ошибка: локация из календаря не сохранялась. `applyLocation` менял `note.text` прямо в памяти, затем календарь вызывал `onEditNote` → `_editNote` открывал окно правки; при «Сохранить» `result.text == note.text`, и `updateText` не вызывался — в базу ничего не попадало, после перезапуска локация пропадала. Теперь `applyLocation` чистая функция (возвращает `LocationChange(note, text)`), календарь вызывает новый `onNoteTextChanged` → `NotesController.updateText`.
+- **Затронутые файлы:**
+  - `lib/features/calendar/{data/calendar_notes,ui/calendar_view_page}.dart`, `lib/features/notes/ui/notes_page.dart`
+  - тесты: `test/features/calendar/{calendar_notes_test,calendar_location_save_test}.dart`
+  - `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* найдено при подготовке автоопределения локаций.
+  - *Что пробовал:* тест с перезапуском приложения — падает на старом коде.
+  - *Что сработало:* сохранение нового текста напрямую; тест проходит.
+
+---
+
 ## 2026-12-05 09:50 CET
 
 - **AI-агент и версия:** Claude Code

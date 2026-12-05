@@ -2,6 +2,7 @@
 //
 // Обработка записей для календаря: группировка по дням месяца,
 // поиск команд вроде #location, текст дня для копирования.
+// Локация дня хранится фактом (features/facts), в текст записей не пишется.
 // Без виджетов — тестируется отдельно от экрана.
 
 import 'package:flutter_test_logger/core/utils/date_format.dart';
@@ -37,28 +38,6 @@ String? extractCommandValue(List<Note> dayNotes, String commandName) {
 /// Записи дня строками `ЧЧ:ММ: текст` для буфера обмена.
 String notesTextForDay(List<Note> notes) =>
     notes.map((n) => '${formatTime(n.createdAt)}: ${n.text}').join('\n');
-
-/// Записывает локацию в записи дня и возвращает изменённую запись.
-///
-/// Если `#location:` уже есть — заменяет значение в этой записи,
-/// иначе добавляет `#location: …` первой строкой первой записи дня.
-/// Возвращает null, если записей нет. Текст меняется прямо в объекте
-/// записи — сохранить его должен вызывающий код.
-Note? applyLocation(List<Note> dayNotes, String location) {
-  for (final note in dayNotes) {
-    if (note.text.contains(RegExp(r'#location:', caseSensitive: false))) {
-      note.text = note.text.replaceAll(
-        RegExp(r'#location:\s*[^\n#]+', caseSensitive: false),
-        '#location: $location',
-      );
-      return note;
-    }
-  }
-  if (dayNotes.isEmpty) return null;
-  final first = dayNotes.first;
-  first.text = '#location: $location\n${first.text}';
-  return first;
-}
 
 /// Клетки сетки месяца по неделям с понедельника: числа дней, а до первого
 /// числа и после последнего — null, чтобы недель было целое число.

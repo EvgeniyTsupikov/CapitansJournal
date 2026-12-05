@@ -8,6 +8,10 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 const String _repositoryUrl =
     'https://github.com/EvgeniyTsupikov/CapitansJournal';
+
+/// Источник словаря городов для вкладки «Локации» (CC BY 4.0).
+const String _geoNamesUrl = 'https://www.geonames.org/';
+
 const String _authorName = 'Evgeniy Tsupikov';
 const String _authorUrl = 'https://evgeniy-tsupikov.com/';
 
@@ -39,6 +43,8 @@ void showAboutAppDialog(BuildContext context, {required String appVersion}) {
               style: TextStyle(color: Colors.grey),
             ),
             const _Link(text: _authorUrl, url: _authorUrl),
+            const SizedBox(height: 12),
+            _Link(text: l10n.placesDataCredit, url: _geoNamesUrl),
           ],
         ),
       ),

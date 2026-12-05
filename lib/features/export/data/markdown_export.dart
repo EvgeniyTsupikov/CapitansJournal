@@ -29,9 +29,13 @@ class MarkdownExport {
   static String _time(DateTime d) => '${_two(d.hour)}:${_two(d.minute)}';
 
   /// Файлы дней: путь в архиве → содержимое. Дни по возрастанию.
+  ///
+  /// [locations] — локации дней из фактов (ключ дня → текст); если для
+  /// дня её нет, берётся `#location:` из текста записей.
   static Map<String, String> buildDayFiles(
     List<Note> notes, {
     String notesHeading = 'Записи',
+    Map<String, String> locations = const {},
   }) {
     final byDay = <String, List<Note>>{};
     for (final note in notes) {
@@ -41,7 +45,12 @@ class MarkdownExport {
     return {
       for (final day in days)
         '$vaultFolder/$day.md':
-            buildDayMarkdown(day, byDay[day]!, notesHeading: notesHeading),
+            buildDayMarkdown(
+              day,
+              byDay[day]!,
+              notesHeading: notesHeading,
+              location: locations[day],
+            ),
     };
   }
 
@@ -50,15 +59,17 @@ class MarkdownExport {
     String day,
     List<Note> notes, {
     String notesHeading = 'Записи',
+    String? location,
   }) {
     final sorted = [...notes]
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
 
-    String? location;
-    for (final note in sorted) {
-      for (final m in _locationPattern.allMatches(note.text)) {
-        final value = m.group(1)!.trim();
-        if (value.isNotEmpty) location = value;
+    if (location == null) {
+      for (final note in sorted) {
+        for (final m in _locationPattern.allMatches(note.text)) {
+          final value = m.group(1)!.trim();
+          if (value.isNotEmpty) location = value;
+        }
       }
     }
 
@@ -94,9 +105,11 @@ class MarkdownExport {
     required Map<String, Object?> backup,
     required DateTime exportedAt,
     String notesHeading = 'Записи',
+    Map<String, String> locations = const {},
   }) {
     final archive = Archive();
-    buildDayFiles(notes, notesHeading: notesHeading).forEach((path, content) {
+    buildDayFiles(notes, notesHeading: notesHeading, locations: locations)
+        .forEach((path, content) {
       archive.addFile(ArchiveFile.string(path, content));
     });
     final backupJson = const JsonEncoder.withIndent('  ').convert({

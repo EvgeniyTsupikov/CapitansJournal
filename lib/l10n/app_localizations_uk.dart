@@ -618,4 +618,95 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabPlaces => 'Локації';
+
+  @override
+  String get placesLoading => 'Завантажую словник міст…';
+
+  @override
+  String get placesEmpty =>
+      'Нових припущень немає.\n\nПишіть, де ви, наприклад: «Прибув до Мюнхена», «Виїхав з Берліна» — місто з’явиться тут, і його можна буде записати в локацію дня.';
+
+  @override
+  String get placesHint => 'Схоже, ви були тут. Записати в локацію дня?';
+
+  @override
+  String placesCurrent(String location) {
+    return 'Зараз: $location';
+  }
+
+  @override
+  String get placesAccept => 'Записати';
+
+  @override
+  String get placesEdit => 'Змінити';
+
+  @override
+  String get placesDismiss => 'Сховати';
+
+  @override
+  String get placesEditTitle => 'Локація дня';
+
+  @override
+  String get placesSaved => 'Локацію записано';
+
+  @override
+  String get placesSettings => 'Локації';
+
+  @override
+  String get routeFormat => 'Формат поїздки';
+
+  @override
+  String get routeFormatSubtitle => 'Як записувати в локацію дня кілька міст';
+
+  @override
+  String get routeFormatByCountry => 'Німеччина: Мюнхен → Гоф; Чехія: Прага';
+
+  @override
+  String get routeFormatWithCountry => 'Мюнхен (Німеччина) → Прага (Чехія)';
+
+  @override
+  String get routeFormatCitiesOnly => 'Мюнхен → Гоф → Прага';
+
+  @override
+  String get placesDataCredit => 'Міста: GeoNames (CC BY 4.0)';
+
+  @override
+  String get factByUser => 'Вказано вами';
+
+  @override
+  String get factByUserInNote => 'Вказано вами в записі';
+
+  @override
+  String factByRules(String version) {
+    return 'Припущено правилами $version';
+  }
+
+  @override
+  String factByAi(String model) {
+    return 'Припущено ШІ: $model';
+  }
+
+  @override
+  String factConfidence(int percent) {
+    return 'Впевненість: $percent%';
+  }
+
+  @override
+  String get factEvidence => 'За записами:';
+
+  @override
+  String factConfirmed(String date) {
+    return '✓ Підтверджено вами $date';
+  }
+
+  @override
+  String factEdited(String date) {
+    return '✎ Виправлено вами $date';
+  }
+
+  @override
+  String get factNoteDeleted => 'запис видалено';
 }

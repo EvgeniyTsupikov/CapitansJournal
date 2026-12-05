@@ -1199,6 +1199,162 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{count, plural, one{{count} запись} few{{count} записи} other{{count} записей}}'**
   String noteCount(int count);
+
+  /// No description provided for @tabPlaces.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локации'**
+  String get tabPlaces;
+
+  /// No description provided for @placesLoading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загружаю словарь городов…'**
+  String get placesLoading;
+
+  /// No description provided for @placesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новых предположений нет.\n\nПишите, где вы, например: «Прибыл в Мюнхен», «Выехал из Берлина» — город появится здесь, и его можно будет записать в локацию дня.'**
+  String get placesEmpty;
+
+  /// No description provided for @placesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Похоже, вы были здесь. Записать в локацию дня?'**
+  String get placesHint;
+
+  /// No description provided for @placesCurrent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сейчас: {location}'**
+  String placesCurrent(String location);
+
+  /// No description provided for @placesAccept.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записать'**
+  String get placesAccept;
+
+  /// No description provided for @placesEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить'**
+  String get placesEdit;
+
+  /// No description provided for @placesDismiss.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыть'**
+  String get placesDismiss;
+
+  /// No description provided for @placesEditTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локация дня'**
+  String get placesEditTitle;
+
+  /// No description provided for @placesSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локация записана'**
+  String get placesSaved;
+
+  /// No description provided for @placesSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локации'**
+  String get placesSettings;
+
+  /// No description provided for @routeFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Формат поездки'**
+  String get routeFormat;
+
+  /// No description provided for @routeFormatSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как записывать в локацию дня несколько городов'**
+  String get routeFormatSubtitle;
+
+  /// No description provided for @routeFormatByCountry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Германия: Мюнхен → Хоф; Чехия: Прага'**
+  String get routeFormatByCountry;
+
+  /// No description provided for @routeFormatWithCountry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мюнхен (Германия) → Прага (Чехия)'**
+  String get routeFormatWithCountry;
+
+  /// No description provided for @routeFormatCitiesOnly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мюнхен → Хоф → Прага'**
+  String get routeFormatCitiesOnly;
+
+  /// No description provided for @placesDataCredit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Города: GeoNames (CC BY 4.0)'**
+  String get placesDataCredit;
+
+  /// No description provided for @factByUser.
+  ///
+  /// In ru, this message translates to:
+  /// **'Указано вами'**
+  String get factByUser;
+
+  /// No description provided for @factByUserInNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Указано вами в записи'**
+  String get factByUserInNote;
+
+  /// No description provided for @factByRules.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предположено правилами {version}'**
+  String factByRules(String version);
+
+  /// No description provided for @factByAi.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предположено ИИ: {model}'**
+  String factByAi(String model);
+
+  /// No description provided for @factConfidence.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уверенность: {percent}%'**
+  String factConfidence(int percent);
+
+  /// No description provided for @factEvidence.
+  ///
+  /// In ru, this message translates to:
+  /// **'По записям:'**
+  String get factEvidence;
+
+  /// No description provided for @factConfirmed.
+  ///
+  /// In ru, this message translates to:
+  /// **'✓ Подтверждено вами {date}'**
+  String factConfirmed(String date);
+
+  /// No description provided for @factEdited.
+  ///
+  /// In ru, this message translates to:
+  /// **'✎ Исправлено вами {date}'**
+  String factEdited(String date);
+
+  /// No description provided for @factNoteDeleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'запись удалена'**
+  String get factNoteDeleted;
 }
 
 class _AppLocalizationsDelegate

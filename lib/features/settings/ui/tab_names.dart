@@ -15,6 +15,8 @@ String tabName(AppLocalizations l10n, String tabId) {
       return l10n.tabQuests;
     case 'archive':
       return l10n.tabArchive;
+    case 'places':
+      return l10n.tabPlaces;
     default:
       return tabId;
   }

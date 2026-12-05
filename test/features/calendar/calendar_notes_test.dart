@@ -50,30 +50,6 @@ void main() {
     expect(notesTextForDay([]), '');
   });
 
-  group('applyLocation', () {
-    test('заменяет существующую локацию', () {
-      final note = Note(
-          text: 'утро\n#location: Kiev\nвечер',
-          createdAt: DateTime(2025, 1, 1));
-      final changed = applyLocation([note], 'Munich');
-      expect(changed, same(note));
-      expect(note.text, 'утро\n#location: Munich\nвечер');
-    });
-
-    test('без локации добавляет её в первую запись дня', () {
-      final first = Note(text: 'первая', createdAt: DateTime(2025, 1, 1, 8));
-      final second = Note(text: 'вторая', createdAt: DateTime(2025, 1, 1, 9));
-      final changed = applyLocation([first, second], 'Airport');
-      expect(changed, same(first));
-      expect(first.text, '#location: Airport\nпервая');
-      expect(second.text, 'вторая');
-    });
-
-    test('пустой день — ничего не меняет', () {
-      expect(applyLocation([], 'X'), isNull);
-    });
-  });
-
   group('monthGridCells', () {
     test('неделя с понедельника, пустые клетки до 1-го и после 31-го', () {
       // 1 декабря 2026 — вторник.
