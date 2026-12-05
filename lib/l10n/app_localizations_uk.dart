@@ -245,6 +245,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Одразу ставити курсор у поле нового запису, щоб можна було писати';
 
   @override
+  String get rememberPosition => 'Запам\'ятовувати вкладку й положення';
+
+  @override
+  String get rememberPositionSubtitle =>
+      'Відкривати вкладку, місяць календаря й місце в списку, де ви зупинилися';
+
+  @override
   String get add => 'Додати';
 
   @override

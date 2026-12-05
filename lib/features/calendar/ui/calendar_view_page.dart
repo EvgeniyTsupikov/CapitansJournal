@@ -38,6 +38,9 @@ class CalendarViewPage extends StatefulWidget {
   /// Месяц, открываемый при запуске; по умолчанию — текущий.
   final DateTime? initialMonth;
 
+  /// Показан другой месяц (стрелками).
+  final void Function(DateTime month)? onMonthChanged;
+
   /// Список дней или сетка месяца.
   final CalendarViewMode viewMode;
 
@@ -52,6 +55,7 @@ class CalendarViewPage extends StatefulWidget {
     this.scrollController,
     this.commands = const [],
     this.initialMonth,
+    this.onMonthChanged,
     this.viewMode = CalendarViewMode.list,
     this.today,
   });
@@ -90,6 +94,7 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
       );
       _expandedDays.clear();
     });
+    widget.onMonthChanged?.call(_currentMonth);
   }
 
   ScrollController? get _scroll {

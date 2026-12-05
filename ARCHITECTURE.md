@@ -56,7 +56,7 @@ lib/
     │   ├── data/journal_database.dart          # База SQLite (Drift): active_notes, app_metadata, records; перенос записей из JSON
     │   ├── data/notes_repository.dart          # Хранилище записей для экранов; запасной режим на JSON
     │   ├── data/notes_controller.dart          # Состояние записей: добавить/править/перенести/в корзину/вернуть + «История»
-    │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, позиции прокрутки
+    │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, прокрутка, последняя вкладка и месяц календаря
     │   ├── ui/notes_page.dart                  # Главный экран: собирает вкладки, меню «⋯», настройки
     │   ├── ui/notes_tab.dart                   # Вкладка «Заметки»: поле ввода + дни
     │   ├── ui/day_section.dart                 # День: заголовок, записи, меню долгого нажатия

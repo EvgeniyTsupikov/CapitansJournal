@@ -246,6 +246,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben';
 
   @override
+  String get rememberPosition => 'Tab und Position merken';
+
+  @override
+  String get rememberPositionSubtitle =>
+      'Den Tab, den Kalendermonat und die Listenposition öffnen, wo Sie aufgehört haben';
+
+  @override
   String get add => 'Hinzufügen';
 
   @override

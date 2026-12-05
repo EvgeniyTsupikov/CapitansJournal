@@ -82,6 +82,20 @@ class _NotesPageState extends State<NotesPage>
   TabSettings _tabs = TabSettings();
   bool _animationsEnabled = true;
   CalendarViewMode _calendarView = CalendarViewMode.list;
+
+  /// Настройка «Запоминать вкладку и положение».
+  bool _rememberPosition = false;
+
+  /// Сохранённые позиции прокрутки, которые ещё не удалось применить
+  /// (список не на экране или записи не загружены).
+  double? _pendingNotesScroll;
+  double? _pendingCalendarScroll;
+
+  /// Месяц календаря: сохранённый при прошлом запуске или выбранный стрелками.
+  DateTime? _calendarMonth;
+
+  /// Записи загружены — списки имеют настоящую длину.
+  bool _notesReady = false;
   late final Future<void> _notesLoaded;
   StreamSubscription<Uri?>? _widgetClicks;
 
@@ -121,11 +135,13 @@ class _NotesPageState extends State<NotesPage>
     _scroll.addListener(_saveNotesScrollPosition);
     _calendarScroll.addListener(_saveCalendarScrollPosition);
     _controller.addListener(_saveDraftText);
-    _loadScrollPositions();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // Незаконченное редактирование открываем, когда записи уже загружены.
       _notesLoaded.then((_) {
-        if (mounted) _restoreEditingNoteState();
+        if (!mounted) return;
+        _notesReady = true;
+        _restoreScrollsSoon();
+        _restoreEditingNoteState();
       });
       _onLaunch();
     });
@@ -211,14 +227,21 @@ class _NotesPageState extends State<NotesPage>
 
   Future<void> _initializeTabs() async {
     await _loadTabSettings();
+    // При запуске (а не после настроек) — сохранённое положение.
+    final lastTab = _tabController == null ? await _loadSavedPosition() : null;
     final visibleTabs = _tabs.visibleTabs;
     if (visibleTabs.isEmpty || !mounted) return;
     final oldIndex = _tabController?.index ?? 0;
     _tabController?.dispose();
-    _tabController = TabController(length: visibleTabs.length, vsync: this);
+    _tabController = TabController(length: visibleTabs.length, vsync: this)
+      ..addListener(_onTabChanged);
 
-    // Вкладка по умолчанию выбирается после построения.
-    final defaultTabIndex = visibleTabs.indexOf(_tabs.defaultTab);
+    // Вкладка выбирается после построения: последняя открытая (если
+    // включено «Запоминать вкладку и положение»), иначе — по умолчанию.
+    final rememberedIndex = lastTab == null ? -1 : visibleTabs.indexOf(lastTab);
+    final defaultTabIndex = rememberedIndex >= 0
+        ? rememberedIndex
+        : visibleTabs.indexOf(_tabs.defaultTab);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final controller = _tabController;
       if (controller == null || !mounted) return;
@@ -233,6 +256,7 @@ class _NotesPageState extends State<NotesPage>
         }
       }
       setState(() {});
+      _restoreScrollsSoon();
     });
   }
 
@@ -248,7 +272,9 @@ class _NotesPageState extends State<NotesPage>
         ),
       ),
     );
-    // После настроек: анимации и вкладки могли измениться.
+    // После настроек: анимации, вкладки и «запоминать положение»
+    // могли измениться.
+    _rememberPosition = await loadRememberPosition();
     await _loadAnimationsSetting();
     await _loadTabSettings();
     final visibleCount = _tabs.visibleTabs.length;
@@ -368,25 +394,63 @@ class _NotesPageState extends State<NotesPage>
   // Черновик и позиции прокрутки
   // ─────────────────────────────────────────────
 
+  /// Читает настройку и сохранённое положение. Возвращает последнюю
+  /// открытую вкладку или null, если запоминать не нужно.
+  Future<String?> _loadSavedPosition() async {
+    _rememberPosition = await loadRememberPosition();
+    if (!_rememberPosition) return null;
+    _pendingNotesScroll =
+        await _session.loadScroll(NotesSessionStore.notesScrollKey);
+    _pendingCalendarScroll =
+        await _session.loadScroll(NotesSessionStore.calendarScrollKey);
+    _calendarMonth = await _session.loadCalendarMonth();
+    return _session.loadLastTab();
+  }
+
+  /// Вкладка сменилась (после анимации): запоминаем её и, если её список
+  /// только что появился на экране, прокручиваем к сохранённому месту.
+  void _onTabChanged() {
+    final controller = _tabController;
+    if (controller == null || controller.indexIsChanging) return;
+    final tabs = _tabs.visibleTabs;
+    if (controller.index < tabs.length) {
+      _session.saveLastTab(tabs[controller.index]);
+    }
+    _restoreScrollsSoon();
+  }
+
+  void _onCalendarMonthChanged(DateTime month) {
+    if (!_rememberPosition) return;
+    _calendarMonth = month;
+    _session.saveCalendarMonth(month);
+  }
+
+  void _restoreScrollsSoon() {
+    if (_pendingNotesScroll == null && _pendingCalendarScroll == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _pendingNotesScroll = _restoreScroll(_scroll, _pendingNotesScroll);
+      _pendingCalendarScroll =
+          _restoreScroll(_calendarScroll, _pendingCalendarScroll);
+    });
+  }
+
+  /// Прокручивает список к [offset], если он на экране и записи загружены.
+  /// Возвращает то, что ещё осталось применить (null — готово).
+  double? _restoreScroll(ScrollController controller, double? offset) {
+    if (offset == null) return null;
+    if (!_notesReady || !controller.hasClients) return offset;
+    final max = controller.position.maxScrollExtent;
+    controller.jumpTo(offset.clamp(0.0, max));
+    return null;
+  }
+
   Future<void> _loadDraftText() async {
     final draft = await _session.loadDraft();
     if (draft != null && draft.isNotEmpty) _controller.text = draft;
   }
 
   void _saveDraftText() => _session.saveDraft(_controller.text);
-
-  Future<void> _loadScrollPositions() async {
-    final notesPosition = await _session.loadScroll(NotesSessionStore.notesScrollKey);
-    final calendarPosition =
-        await _session.loadScroll(NotesSessionStore.calendarScrollKey);
-    if (notesPosition != null && _scroll.hasClients) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _scroll.jumpTo(notesPosition));
-    }
-    if (calendarPosition != null && _calendarScroll.hasClients) {
-      WidgetsBinding.instance
-          .addPostFrameCallback((_) => _calendarScroll.jumpTo(calendarPosition));
-    }
-  }
 
   void _saveNotesScrollPosition() {
     if (_scroll.hasClients) {
@@ -517,6 +581,8 @@ class _NotesPageState extends State<NotesPage>
           scrollController: _calendarScroll,
           commands: _commands.commands,
           viewMode: _calendarView,
+          initialMonth: _calendarMonth,
+          onMonthChanged: _onCalendarMonthChanged,
         );
       case 'quests':
         return const QuestsPage();

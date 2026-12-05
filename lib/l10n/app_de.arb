@@ -76,6 +76,8 @@
   "addWidgetSubtitle": "Feld „Notiz eingeben…“: Antippen öffnet die App direkt mit Tastatur",
   "addWidgetManual": "Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal",
   "keyboardOnLaunchSubtitle": "Cursor sofort in das Feld für einen neuen Eintrag setzen, um gleich zu schreiben",
+  "rememberPosition": "Tab und Position merken",
+  "rememberPositionSubtitle": "Den Tab, den Kalendermonat und die Listenposition öffnen, wo Sie aufgehört haben",
   "add": "Hinzufügen",
   "edit": "Bearbeiten",
   "untitled": "Ohne Titel",

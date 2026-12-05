@@ -12,6 +12,7 @@ import 'package:flutter_test_logger/features/calendar/ui/calendar_month_grid.dar
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
+import 'package:flutter_test_logger/features/notes/ui/notes_tab.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_input.dart';
@@ -336,6 +337,89 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ArchivePage), findsOneWidget);
     expect(find.text('Записей пока нет'), findsOneWidget);
+  });
+
+  group('remember tab and position', () {
+    Future<void> launch(WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MyApp(initialDark: false, initialLocale: Locale('ru')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    /// Много записей на разные дни — список длиннее экрана. Записи лежат
+    /// в старом JSON и переносятся в базу при запуске.
+    String manyNotes() => jsonEncode([
+          for (var i = 0; i < 40; i++)
+            {
+              'text': 'Запись номер $i',
+              'createdAt': DateTime(2026, 1, 1 + i, 12).toIso8601String(),
+            },
+        ]);
+
+    double notesOffset(WidgetTester tester) => tester
+        .widget<ListView>(find.descendant(
+          of: find.byType(NotesTab),
+          matching: find.byType(ListView),
+        ))
+        .controller!
+        .offset;
+
+    testWidgets('off by default: default tab and top of the list',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'welcome_shown': true,
+        'last_tab': 'calendar',
+        'notes_scroll_position': 600.0,
+        'notes_json': manyNotes(),
+      });
+      await launch(tester);
+      expect(find.byType(NotesTab), findsOneWidget);
+      expect(notesOffset(tester), 0);
+    });
+
+    testWidgets('on: notes list scrolls back to the saved place',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'welcome_shown': true,
+        'remember_position': true,
+        'last_tab': 'notes',
+        'notes_scroll_position': 600.0,
+        'notes_json': manyNotes(),
+      });
+      await launch(tester);
+      expect(notesOffset(tester), 600);
+    });
+
+    testWidgets('on: last tab and calendar month are restored',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'welcome_shown': true,
+        'remember_position': true,
+        'last_tab': 'calendar',
+        'calendar_month': '2025-03',
+      });
+      await launch(tester);
+      expect(find.text('Март 2025'), findsOneWidget);
+    });
+
+    testWidgets('on: switching tab and month is saved', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'welcome_shown': true,
+        'remember_position': true,
+        'calendar_month': '2025-03',
+      });
+      await launch(tester);
+      await tester.tap(find.text('Календарь'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.chevron_right));
+      await tester.pumpAndSettle();
+      expect(find.text('Апрель 2025'), findsOneWidget);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('last_tab'), 'calendar');
+      expect(prefs.getString('calendar_month'), '2025-04');
+    });
   });
 
   testWidgets('saved grid view opens on launch', (WidgetTester tester) async {
