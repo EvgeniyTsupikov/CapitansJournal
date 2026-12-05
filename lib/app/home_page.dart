@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
@@ -154,6 +155,7 @@ class _HomePageState extends State<HomePage>
     _templates.load();
     _commands.load();
     _facts.load();
+    dataRestored.addListener(_reloadRestored);
     _loadDraftText();
     _scroll.addListener(_saveNotesScrollPosition);
     _calendarScroll.addListener(_saveCalendarScrollPosition);
@@ -176,8 +178,21 @@ class _HomePageState extends State<HomePage>
     subscribeLaunchKeyboardRoute();
   }
 
+  /// После восстановления из копии: перечитать списки из базы.
+  Future<void> _reloadRestored() async {
+    await Future.wait([
+      _history.load(),
+      _trash.load(),
+      _commands.load(),
+      _templates.load(),
+      _facts.load(),
+    ]);
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    dataRestored.removeListener(_reloadRestored);
     disposeLaunchKeyboard();
     _widgetClicks?.cancel();
     for (final store in [_notes, _history, _trash, _commands, _facts]) {

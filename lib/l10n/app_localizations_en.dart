@@ -953,10 +953,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importZipBad => 'Could not read the archive';
 
   @override
-  String get importZipBackupNote =>
-      'The full backup in the archive (backup/) is not restored — only notes from day files are imported.';
-
-  @override
   String importZipFiles(int read, int skipped) {
     return 'Files with notes: $read · other files skipped: $skipped';
   }
@@ -964,5 +960,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String importTextIssueUnrecognized(int line) {
     return 'Line $line: not recognised — skipped';
+  }
+
+  @override
+  String get restoreBackup => 'Restore from backup';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'The full backup in an export ZIP: notes, trash, quests, templates, commands, history, locations';
+
+  @override
+  String get restoreBackupHint =>
+      'Only what is missing in the app is added from the backup. Nothing is deleted or replaced, and what is already there is skipped — you can restore again.';
+
+  @override
+  String get restoreNoBackup =>
+      'The archive has no full backup. It is in a ZIP saved with the period “All notes”.';
+
+  @override
+  String get restoreBadBackup => 'The full backup in the archive is damaged';
+
+  @override
+  String get restoreSectionNotes => 'Notes';
+
+  @override
+  String get restoreSectionTrash => 'Trash';
+
+  @override
+  String get restoreSectionQuestFolders => 'Quest folders';
+
+  @override
+  String get restoreSectionQuests => 'Quests';
+
+  @override
+  String get restoreSectionTemplates => 'Templates';
+
+  @override
+  String get restoreSectionCommands => 'Commands';
+
+  @override
+  String get restoreSectionHistory => 'Action history';
+
+  @override
+  String get restoreSectionFacts => 'Day locations';
+
+  @override
+  String get restoreSectionSettings => 'Settings';
+
+  @override
+  String get restoreSettings => 'Settings too';
+
+  @override
+  String get restoreSettingsHint =>
+      'Theme, language, tabs and more replace the current ones. They fully apply after the app restarts.';
+
+  @override
+  String get restoreRun => 'Restore';
+
+  @override
+  String get restoreNothing =>
+      'Everything from the backup is already in the app';
+
+  @override
+  String get restoreDone => 'Restore complete';
+
+  @override
+  String get restoreRestart => 'Restart the app so the settings fully apply.';
+
+  @override
+  String get restoreFromArchive => 'Restore from the full backup';
+
+  @override
+  String get restoreArchiveHasBackup =>
+      'The archive has a full backup: besides notes, it brings back trash, quests, templates, commands, history and locations.';
+
+  @override
+  String restoreFrom(String date) {
+    return 'Backup from $date';
+  }
+
+  @override
+  String restoreCounts(int all, int added) {
+    return 'in backup $all · new $added';
   }
 }

@@ -8,6 +8,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_notes.dart';
@@ -54,6 +55,7 @@ class _ArchivePageState extends State<ArchivePage> {
     // Вкладка строится заново при каждом переходе на неё, поэтому
     // выполненные квесты всегда свежие.
     _quests.load();
+    dataRestored.addListener(_reloadQuests);
     _search.addListener(_rebuild);
     // Настройка читается при каждом переходе на вкладку.
     ArchiveCounterSettings.load().then((value) {
@@ -61,8 +63,11 @@ class _ArchivePageState extends State<ArchivePage> {
     });
   }
 
+  void _reloadQuests() => _quests.load();
+
   @override
   void dispose() {
+    dataRestored.removeListener(_reloadQuests);
     _quests.removeListener(_rebuild);
     _search.dispose();
     super.dispose();

@@ -494,7 +494,6 @@
   "importZip": "Импорт из ZIP",
   "importZipSubtitle": "Архив экспорта: файлы дней в любой структуре папок",
   "importZipBad": "Не удалось прочитать архив",
-  "importZipBackupNote": "Полная копия из архива (backup/) не восстанавливается — импортируются только записи из файлов дней.",
   "importZipFiles": "Файлов с записями: {read} · других файлов пропущено: {skipped}",
   "@importZipFiles": {
     "placeholders": {
@@ -510,6 +509,47 @@
   "@importTextIssueUnrecognized": {
     "placeholders": {
       "line": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreBackup": "Восстановить из копии",
+  "restoreBackupSubtitle": "Полная копия из ZIP экспорта: записи, корзина, квесты, шаблоны, команды, история, локации",
+  "restoreBackupHint": "Из копии добавляется то, чего нет в приложении. Ничего не удаляется и не заменяется, а то, что уже есть, пропускается — восстановление можно повторять.",
+  "restoreNoBackup": "В архиве нет полной копии. Она есть в ZIP, сохранённом с периодом «Все записи».",
+  "restoreBadBackup": "Полная копия в архиве повреждена",
+  "restoreSectionNotes": "Записи",
+  "restoreSectionTrash": "Корзина",
+  "restoreSectionQuestFolders": "Папки квестов",
+  "restoreSectionQuests": "Квесты",
+  "restoreSectionTemplates": "Шаблоны",
+  "restoreSectionCommands": "Команды",
+  "restoreSectionHistory": "История действий",
+  "restoreSectionFacts": "Локации дней",
+  "restoreSectionSettings": "Настройки",
+  "restoreSettings": "Также настройки",
+  "restoreSettingsHint": "Тема, язык, вкладки и другие — заменят текущие. Полностью применятся после перезапуска приложения.",
+  "restoreRun": "Восстановить",
+  "restoreNothing": "Всё из копии уже есть в приложении",
+  "restoreDone": "Восстановление завершено",
+  "restoreRestart": "Перезапустите приложение, чтобы настройки применились полностью.",
+  "restoreFromArchive": "Восстановить из полной копии",
+  "restoreArchiveHasBackup": "В архиве есть полная копия: она вернёт не только записи, но и корзину, квесты, шаблоны, команды, историю и локации.",
+  "restoreFrom": "Копия от {date}",
+  "@restoreFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreCounts": "в копии {all} · новых {added}",
+  "@restoreCounts": {
+    "placeholders": {
+      "all": {
+        "type": "int"
+      },
+      "added": {
         "type": "int"
       }
     }

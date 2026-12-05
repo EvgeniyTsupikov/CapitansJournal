@@ -960,10 +960,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importZipBad => 'Не вдалося прочитати архів';
 
   @override
-  String get importZipBackupNote =>
-      'Повна копія з архіву (backup/) не відновлюється — імпортуються лише записи з файлів днів.';
-
-  @override
   String importZipFiles(int read, int skipped) {
     return 'Файлів із записами: $read · інших файлів пропущено: $skipped';
   }
@@ -971,5 +967,87 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String importTextIssueUnrecognized(int line) {
     return 'Рядок $line: не розпізнано — пропущено';
+  }
+
+  @override
+  String get restoreBackup => 'Відновити з копії';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'Повна копія з ZIP експорту: записи, кошик, квести, шаблони, команди, історія, локації';
+
+  @override
+  String get restoreBackupHint =>
+      'З копії додається те, чого немає в застосунку. Нічого не видаляється й не замінюється, а те, що вже є, пропускається — відновлення можна повторювати.';
+
+  @override
+  String get restoreNoBackup =>
+      'В архіві немає повної копії. Вона є в ZIP, збереженому з періодом «Усі записи».';
+
+  @override
+  String get restoreBadBackup => 'Повна копія в архіві пошкоджена';
+
+  @override
+  String get restoreSectionNotes => 'Записи';
+
+  @override
+  String get restoreSectionTrash => 'Кошик';
+
+  @override
+  String get restoreSectionQuestFolders => 'Теки квестів';
+
+  @override
+  String get restoreSectionQuests => 'Квести';
+
+  @override
+  String get restoreSectionTemplates => 'Шаблони';
+
+  @override
+  String get restoreSectionCommands => 'Команди';
+
+  @override
+  String get restoreSectionHistory => 'Історія дій';
+
+  @override
+  String get restoreSectionFacts => 'Локації днів';
+
+  @override
+  String get restoreSectionSettings => 'Налаштування';
+
+  @override
+  String get restoreSettings => 'Також налаштування';
+
+  @override
+  String get restoreSettingsHint =>
+      'Тема, мова, вкладки та інші — замінять поточні. Повністю застосуються після перезапуску застосунку.';
+
+  @override
+  String get restoreRun => 'Відновити';
+
+  @override
+  String get restoreNothing => 'Усе з копії вже є в застосунку';
+
+  @override
+  String get restoreDone => 'Відновлення завершено';
+
+  @override
+  String get restoreRestart =>
+      'Перезапустіть застосунок, щоб налаштування застосувалися повністю.';
+
+  @override
+  String get restoreFromArchive => 'Відновити з повної копії';
+
+  @override
+  String get restoreArchiveHasBackup =>
+      'В архіві є повна копія: вона поверне не лише записи, а й кошик, квести, шаблони, команди, історію та локації.';
+
+  @override
+  String restoreFrom(String date) {
+    return 'Копія від $date';
+  }
+
+  @override
+  String restoreCounts(int all, int added) {
+    return 'у копії $all · нових $added';
   }
 }

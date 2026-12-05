@@ -5,6 +5,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_test_logger/features/export/ui/restore_page.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/import/ui/import_plan_view.dart';
 import 'package:flutter_test_logger/features/system_log/data/system_log_store.dart';
@@ -50,6 +51,7 @@ class _SystemLogPageState extends State<SystemLogPage> {
                 final title = switch (e.kind) {
                   SystemEventKind.textImport => l10n.importText,
                   SystemEventKind.zipImport => l10n.importZip,
+                  SystemEventKind.backupRestore => l10n.restoreBackup,
                   _ => e.kind,
                 };
                 return Column(
@@ -63,6 +65,8 @@ class _SystemLogPageState extends State<SystemLogPage> {
                     if (e.kind == SystemEventKind.textImport ||
                         e.kind == SystemEventKind.zipImport)
                       ImportReportView(report: e.data)
+                    else if (e.kind == SystemEventKind.backupRestore)
+                      RestoreReportView(report: e.data)
                     else
                       Text('${e.data}'),
                   ],

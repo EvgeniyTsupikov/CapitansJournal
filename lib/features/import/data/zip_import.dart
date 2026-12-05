@@ -11,6 +11,7 @@
 import 'package:archive/archive.dart';
 import 'dart:convert';
 
+import 'package:flutter_test_logger/features/export/data/backup_restore.dart';
 import 'package:flutter_test_logger/features/import/data/text_import.dart';
 
 class ZipImportResult {
@@ -18,6 +19,8 @@ class ZipImportResult {
     required this.parsed,
     required this.filesRead,
     required this.filesSkipped,
+    this.backup,
+    this.backupDamaged = false,
   });
 
   final TextImportResult parsed;
@@ -27,6 +30,12 @@ class ZipImportResult {
 
   /// Остальные файлы: копия, не `.md`, `.md` без записей.
   final int filesSkipped;
+
+  /// Полная копия из архива (`backup/`), если есть.
+  final BackupContents? backup;
+
+  /// Копия в архиве есть, но не читается.
+  final bool backupDamaged;
 }
 
 final RegExp _flatDayPath = RegExp(r'(?:^|/)(\d{4})-(\d{2})-(\d{2})\.md$');
@@ -91,10 +100,19 @@ ZipImportResult parseZipImport(List<int> bytes) {
       warnings.add(ImportWarning(w.line, w.issue, file: name));
     }
   }
+  BackupContents? backup;
+  var damaged = false;
+  try {
+    backup = BackupContents.fromZip(archive);
+  } on FormatException {
+    damaged = true;
+  }
   return ZipImportResult(
     parsed: TextImportResult(notes, warnings),
     filesRead: read,
     filesSkipped: skipped,
+    backup: backup,
+    backupDamaged: damaged,
   );
 }
 
