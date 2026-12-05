@@ -291,6 +291,32 @@ void main() {
     expect(tester.testTextInput.isVisible, isTrue);
   });
 
+  testWidgets('keyboard closed with Back does not open again by itself',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    // Клавиатура открылась, затем пользователь закрыл её кнопкой «Назад»:
+    // поле осталось в фокусе, а высота клавиатуры стала нулевой.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pump();
+    tester.view.viewInsets = FakeViewPadding.zero;
+    await tester.pump();
+    tester.testTextInput.log.clear();
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      tester.testTextInput.log.where((c) => c.method == 'TextInput.show'),
+      isEmpty,
+    );
+  });
+
   testWidgets('calendar view switches between list and grid from the menu',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'welcome_shown': true});
@@ -408,6 +434,46 @@ void main() {
       });
       await launch(tester);
       expect(find.text('Март 2025'), findsOneWidget);
+    });
+
+    testWidgets('on: keyboard setting does not switch away from the tab',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'welcome_shown': true,
+        'remember_position': true,
+        'keyboard_on_launch': true,
+        'last_tab': 'calendar',
+        'calendar_month': '2025-03',
+      });
+      await launch(tester);
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('Март 2025'), findsOneWidget);
+      expect(find.byType(NoteInput), findsNothing);
+
+      // Возврат из фона тоже оставляет календарь.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('Март 2025'), findsOneWidget);
+      expect(find.byType(NoteInput), findsNothing);
+    });
+
+    testWidgets('on: keyboard opens when the notes tab was remembered',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'welcome_shown': true,
+        'remember_position': true,
+        'keyboard_on_launch': true,
+        'last_tab': 'notes',
+      });
+      await launch(tester);
+      await tester.pump(const Duration(seconds: 2));
+      final field = tester.widget<EditableText>(find.descendant(
+        of: find.byType(NoteInput),
+        matching: find.byType(EditableText),
+      ));
+      expect(field.focusNode.hasFocus, isTrue);
     });
 
     testWidgets('on: switching tab and month is saved', (tester) async {

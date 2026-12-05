@@ -112,6 +112,18 @@ class _HomePageState extends State<HomePage>
   FocusNode get inputFocus => _inputFocus;
 
   @override
+  bool get inputTabShown {
+    final controller = _tabController;
+    final tabs = _tabs.visibleTabs;
+    return controller != null &&
+        controller.index < tabs.length &&
+        tabs[controller.index] == 'notes';
+  }
+
+  /// Вкладки построены и выбрана стартовая (запомненная или по умолчанию).
+  final Completer<void> _tabsReady = Completer<void>();
+
+  @override
   void showInputTab() {
     final notesIndex = _tabs.visibleTabs.indexOf('notes');
     final controller = _tabController;
@@ -187,6 +199,9 @@ class _HomePageState extends State<HomePage>
   }
 
   /// Приветствие, затем — клавиатура (по настройке или при запуске с виджета).
+  /// Запуск с виджета всегда открывает поле новой записи. По настройке
+  /// клавиатуры при «Запоминать вкладку и положение» вкладка не меняется:
+  /// клавиатура открывается, только если запомнена вкладка с полем.
   Future<void> _onLaunch() async {
     await showWelcomeOnFirstLaunch(
       context,
@@ -196,11 +211,14 @@ class _HomePageState extends State<HomePage>
         if (mounted) setState(() => _showVersion = value);
       },
     );
-    var openInput = await keyboardOnLaunchEnabled();
-    if (await launchedFromNoteWidget()) openInput = true;
+    final keyboardOnLaunch = await keyboardOnLaunchEnabled();
+    final fromWidget = await launchedFromNoteWidget();
     _widgetClicks = listenNoteWidgetClicks(openNewNoteInput);
-    if (!mounted || !openInput) return;
-    openNewNoteInput();
+    if (!keyboardOnLaunch && !fromWidget) return;
+    // Иначе клавиатура откроется раньше, чем выбрана запомненная вкладка.
+    await _tabsReady.future;
+    if (!mounted) return;
+    openNewNoteInput(switchTab: fromWidget || !_rememberPosition);
   }
 
   // ─────────────────────────────────────────────
@@ -264,7 +282,10 @@ class _HomePageState extends State<HomePage>
     // При запуске (а не после настроек) — сохранённое положение.
     final lastTab = _tabController == null ? await _loadSavedPosition() : null;
     final visibleTabs = _tabs.visibleTabs;
-    if (visibleTabs.isEmpty || !mounted) return;
+    if (visibleTabs.isEmpty || !mounted) {
+      if (!_tabsReady.isCompleted) _tabsReady.complete();
+      return;
+    }
     final oldIndex = _tabController?.index ?? 0;
     _tabController?.dispose();
     _tabController = TabController(length: visibleTabs.length, vsync: this)
@@ -278,7 +299,10 @@ class _HomePageState extends State<HomePage>
         : visibleTabs.indexOf(_tabs.defaultTab);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final controller = _tabController;
-      if (controller == null || !mounted) return;
+      if (controller == null || !mounted) {
+        if (!_tabsReady.isCompleted) _tabsReady.complete();
+        return;
+      }
       final target = defaultTabIndex >= 0
           ? defaultTabIndex
           : (oldIndex < visibleTabs.length ? oldIndex : null);
@@ -291,6 +315,7 @@ class _HomePageState extends State<HomePage>
       }
       setState(() {});
       _restoreScrollsSoon();
+      if (!_tabsReady.isCompleted) _tabsReady.complete();
     });
   }
 
