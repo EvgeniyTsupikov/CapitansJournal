@@ -141,61 +141,56 @@ class _TextImportPageState extends State<TextImportPage> {
     final plan = _plan;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.importText)),
-      // SafeArea: кнопка «Импортировать» внизу не уходит под системную
-      // панель навигации.
-      body: SafeArea(
-        top: false,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(l10n.importTextHint),
-            const SizedBox(height: 8),
-            ExpansionTile(
-              key: const Key('import_example'),
-              title: Text(l10n.importTextExample),
-              tilePadding: EdgeInsets.zero,
-              childrenPadding: const EdgeInsets.only(bottom: 8),
-              expandedAlignment: Alignment.centerLeft,
-              children: [Text(textImportExample, style: mono)],
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(l10n.importTextHint),
+          const SizedBox(height: 8),
+          ExpansionTile(
+            key: const Key('import_example'),
+            title: Text(l10n.importTextExample),
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: const EdgeInsets.only(bottom: 8),
+            expandedAlignment: Alignment.centerLeft,
+            children: [Text(textImportExample, style: mono)],
+          ),
+          TextField(
+            key: const Key('import_text_field'),
+            controller: _text,
+            minLines: 6,
+            maxLines: 14,
+            onChanged: (_) {
+              if (_plan != null) setState(() => _plan = null);
+            },
+            decoration: InputDecoration(
+              hintText: l10n.importTextFieldHint,
+              border: const OutlineInputBorder(),
             ),
-            TextField(
-              key: const Key('import_text_field'),
-              controller: _text,
-              minLines: 6,
-              maxLines: 14,
-              onChanged: (_) {
-                if (_plan != null) setState(() => _plan = null);
-              },
-              decoration: InputDecoration(
-                hintText: l10n.importTextFieldHint,
-                border: const OutlineInputBorder(),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            alignment: WrapAlignment.end,
+            children: [
+              TextButton.icon(
+                onPressed: _clear,
+                icon: const Icon(Icons.clear),
+                label: Text(l10n.importTextClear),
               ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              alignment: WrapAlignment.end,
-              children: [
-                TextButton.icon(
-                  onPressed: _clear,
-                  icon: const Icon(Icons.clear),
-                  label: Text(l10n.importTextClear),
-                ),
-                TextButton.icon(
-                  onPressed: _paste,
-                  icon: const Icon(Icons.content_paste),
-                  label: Text(l10n.importTextPaste),
-                ),
-                FilledButton.tonal(
-                  key: const Key('import_check'),
-                  onPressed: _check,
-                  child: Text(l10n.importTextCheck),
-                ),
-              ],
-            ),
-            if (plan != null) ..._preview(l10n, plan),
-          ],
-        ),
+              TextButton.icon(
+                onPressed: _paste,
+                icon: const Icon(Icons.content_paste),
+                label: Text(l10n.importTextPaste),
+              ),
+              FilledButton.tonal(
+                key: const Key('import_check'),
+                onPressed: _check,
+                child: Text(l10n.importTextCheck),
+              ),
+            ],
+          ),
+          if (plan != null) ..._preview(l10n, plan),
+        ],
       ),
     );
   }
