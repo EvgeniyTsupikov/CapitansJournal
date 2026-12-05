@@ -243,6 +243,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Put the cursor in the new note field right away so you can start typing';
 
   @override
+  String get rememberPosition => 'Remember tab and position';
+
+  @override
+  String get rememberPositionSubtitle =>
+      'Open the tab, calendar month and list position where you left off';
+
+  @override
   String get add => 'Add';
 
   @override

@@ -44,6 +44,7 @@ class _SettingsPageState extends State<SettingsPage> {
   int _totalDays = 0;
   bool _animationsEnabled = true;
   bool _keyboardOnLaunch = false;
+  bool _rememberPosition = false;
 
   @override
   void initState() {
@@ -52,6 +53,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _loadStatistics();
     _loadAnimationsSetting();
     _loadKeyboardOnLaunch();
+    _loadRememberPosition();
     _loadAppVersion();
   }
 
@@ -89,6 +91,12 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _saveKeyboardOnLaunch(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(keyboardOnLaunchKey, value);
+  }
+
+  Future<void> _loadRememberPosition() async {
+    final value = await loadRememberPosition();
+    if (!mounted) return;
+    setState(() => _rememberPosition = value);
   }
 
   Future<void> _loadStatistics() async {
@@ -187,6 +195,16 @@ class _SettingsPageState extends State<SettingsPage> {
               _saveKeyboardOnLaunch(value);
             },
             secondary: const Icon(Icons.keyboard),
+          ),
+          SwitchListTile(
+            title: Text(l10n.rememberPosition),
+            subtitle: Text(l10n.rememberPositionSubtitle),
+            value: _rememberPosition,
+            onChanged: (value) {
+              setState(() => _rememberPosition = value);
+              saveRememberPosition(value);
+            },
+            secondary: const Icon(Icons.bookmark_border),
           ),
           if (Platform.isAndroid)
             ListTile(

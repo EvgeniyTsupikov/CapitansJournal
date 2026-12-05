@@ -558,6 +558,18 @@ abstract class AppLocalizations {
   /// **'Сразу ставить курсор в поле новой записи, чтобы можно было писать'**
   String get keyboardOnLaunchSubtitle;
 
+  /// No description provided for @rememberPosition.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запоминать вкладку и положение'**
+  String get rememberPosition;
+
+  /// No description provided for @rememberPositionSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открывать вкладку, месяц календаря и место в списке, где вы остановились'**
+  String get rememberPositionSubtitle;
+
   /// No description provided for @add.
   ///
   /// In ru, this message translates to:

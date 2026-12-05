@@ -1,7 +1,8 @@
 // lib/features/notes/data/notes_session_store.dart
 //
 // Мелкое состояние экрана записей, которое переживает перезапуск:
-// черновик в поле ввода, незаконченная правка записи, позиции прокрутки.
+// черновик в поле ввода, незаконченная правка записи, позиции прокрутки,
+// последняя открытая вкладка и месяц календаря.
 
 import 'dart:convert';
 
@@ -20,6 +21,8 @@ class NotesSessionStore {
   static const String editingNoteStateKey = 'editing_note_state';
   static const String notesScrollKey = 'notes_scroll_position';
   static const String calendarScrollKey = 'calendar_scroll_position';
+  static const String lastTabKey = 'last_tab';
+  static const String calendarMonthKey = 'calendar_month';
 
   Future<String?> loadDraft() async {
     final prefs = await SharedPreferences.getInstance();
@@ -77,5 +80,34 @@ class NotesSessionStore {
   Future<void> saveScroll(String key, double offset) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setDouble(key, offset);
+  }
+
+  Future<String?> loadLastTab() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(lastTabKey);
+  }
+
+  Future<void> saveLastTab(String tabId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(lastTabKey, tabId);
+  }
+
+  /// Месяц календаря (`ГГГГ-ММ`) или null, если не сохранён или испорчен.
+  Future<DateTime?> loadCalendarMonth() async {
+    final prefs = await SharedPreferences.getInstance();
+    final parts = prefs.getString(calendarMonthKey)?.split('-');
+    if (parts == null || parts.length != 2) return null;
+    final year = int.tryParse(parts[0]);
+    final month = int.tryParse(parts[1]);
+    if (year == null || month == null || month < 1 || month > 12) return null;
+    return DateTime(year, month);
+  }
+
+  Future<void> saveCalendarMonth(DateTime month) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      calendarMonthKey,
+      '${month.year}-${month.month.toString().padLeft(2, '0')}',
+    );
   }
 }
