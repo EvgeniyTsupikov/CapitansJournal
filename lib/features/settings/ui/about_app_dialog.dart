@@ -28,7 +28,7 @@ void showAboutAppDialog(BuildContext context, {required String appVersion}) {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              "Captain's Journal",
+              "CapitansJournal",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),

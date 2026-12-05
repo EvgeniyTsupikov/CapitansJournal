@@ -105,7 +105,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Captain\'s Journal'**
+  /// **'CapitansJournal'**
   String get appTitle;
 
   /// No description provided for @hintText.
@@ -549,7 +549,7 @@ abstract class AppLocalizations {
   /// No description provided for @addWidgetManual.
   ///
   /// In ru, this message translates to:
-  /// **'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal'**
+  /// **'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → CapitansJournal'**
   String get addWidgetManual;
 
   /// No description provided for @keyboardOnLaunchSubtitle.

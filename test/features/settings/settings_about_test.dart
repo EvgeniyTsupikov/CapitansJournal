@@ -18,7 +18,7 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     PackageInfo.setMockInitialValues(
-      appName: "Captain's Journal",
+      appName: "CapitansJournal",
       packageName: 'io.github.evgeniytsupikov.captainsjournal',
       version: '1.2.3',
       buildNumber: '7',

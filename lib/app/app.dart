@@ -55,7 +55,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Notes Demo',
+      title: 'CapitansJournal',
       navigatorObservers: [routeObserver],
       theme: _isDark ? ThemeData.dark() : ThemeData.light(),
       locale: _locale,

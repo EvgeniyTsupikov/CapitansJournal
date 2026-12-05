@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get appTitle => 'Captain\'s Journal';
+  String get appTitle => 'CapitansJournal';
 
   @override
   String get hintText => 'Notiz eingeben...';
@@ -239,7 +239,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get addWidgetManual =>
-      'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal';
+      'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → CapitansJournal';
 
   @override
   String get keyboardOnLaunchSubtitle =>

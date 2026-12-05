@@ -12,7 +12,7 @@ import 'package:flutter_test_logger/features/notes/models/note.dart';
 
 class MarkdownExport {
   /// Папка с файлами дней внутри архива — её можно целиком положить в хранилище.
-  static const String vaultFolder = "Captain's Journal";
+  static const String vaultFolder = "CapitansJournal";
 
   /// Полная копия SharedPreferences (записи, корзина, журнал, квесты, настройки).
   static const String backupPath = 'backup/shared_preferences.json';

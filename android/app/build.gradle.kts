@@ -25,9 +25,9 @@ val isTest = System.getenv("CJ_TEST") == "true"
 val testKeystoreFile = rootProject.file("test-signing/test.keystore")
 
 val appLabel = when {
-    isTest -> "Test Captain’s Journal"
-    isBeta -> "β Captain’s Journal"
-    else -> "Captain’s Journal"
+    isTest -> "Test CapitansJournal"
+    isBeta -> "β CapitansJournal"
+    else -> "CapitansJournal"
 }
 
 android {

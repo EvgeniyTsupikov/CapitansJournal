@@ -1,6 +1,6 @@
 {
   "@@locale": "uk",
-  "appTitle": "Captain's Journal",
+  "appTitle": "CapitansJournal",
   "hintText": "Введіть нотатку...",
   "editNote": "Редагувати нотатку",
   "enterNoteText": "Введіть текст нотатки...",
@@ -74,7 +74,7 @@
   "keyboardOnLaunch": "Відкривати клавіатуру",
   "addWidget": "Додати віджет на головний екран",
   "addWidgetSubtitle": "Поле «Введіть нотатку…»: натискання відкриває застосунок одразу з клавіатурою",
-  "addWidgetManual": "Додайте віджет вручну: довге натискання на головному екрані → Віджети → Captain’s Journal",
+  "addWidgetManual": "Додайте віджет вручну: довге натискання на головному екрані → Віджети → CapitansJournal",
   "keyboardOnLaunchSubtitle": "Одразу ставити курсор у поле нового запису, щоб можна було писати",
   "rememberPosition": "Запам'ятовувати вкладку й положення",
   "rememberPositionSubtitle": "Відкривати вкладку, місяць календаря й місце в списку, де ви зупинилися",

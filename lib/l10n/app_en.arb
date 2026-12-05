@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Captain's Journal",
+  "appTitle": "CapitansJournal",
   "hintText": "Enter note...",
   "editNote": "Edit Note",
   "enterNoteText": "Enter note text...",
@@ -74,7 +74,7 @@
   "keyboardOnLaunch": "Open keyboard",
   "addWidget": "Add widget to home screen",
   "addWidgetSubtitle": "A “Enter a note…” field: a tap opens the app ready to type",
-  "addWidgetManual": "Add the widget manually: long-press the home screen → Widgets → Captain’s Journal",
+  "addWidgetManual": "Add the widget manually: long-press the home screen → Widgets → CapitansJournal",
   "keyboardOnLaunchSubtitle": "Put the cursor in the new note field right away so you can start typing",
   "rememberPosition": "Remember tab and position",
   "rememberPositionSubtitle": "Open the tab, calendar month and list position where you left off",

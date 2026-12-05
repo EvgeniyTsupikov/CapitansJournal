@@ -2,6 +2,18 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 16:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя правильное название приложения — CapitansJournal вместо «Captain's Journal» везде, версия прежняя. Заменено отображаемое имя (метки Android для стабильной/беты/теста/dev, `appTitle`, виджет в подсказке, «О приложении», заголовок `MaterialApp` — был «Notes Demo»), папка экспорта Obsidian, документы, CI-тексты, конфигурация запуска `.run/`. Не менялись технические идентификаторы: `captains-journal-*.apk` (постоянная ссылка на тестовую сборку), имя архива экспорта, формат резервной копии, applicationId. Старые записи CHANGELOG о выпущенных версиях не переписывались.
+- **Затронутые файлы:** `android/app/build.gradle.kts`, `lib/l10n/*`, `lib/app/app.dart`, `lib/features/export/data/markdown_export.dart`, `lib/features/settings/ui/about_app_dialog.dart`, `pubspec.yaml`, `.github/workflows/*`, `.run/`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `android/test-signing/README.md`, тесты экспорта и «О приложении»
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test` — все тесты проходят.
+
+---
+
 ## 2026-12-05 16:30 CET
 
 - **AI-агент и версия:** Claude Code

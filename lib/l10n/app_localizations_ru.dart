@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Captain\'s Journal';
+  String get appTitle => 'CapitansJournal';
 
   @override
   String get hintText => 'Введите заметку...';
@@ -238,7 +238,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get addWidgetManual =>
-      'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal';
+      'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → CapitansJournal';
 
   @override
   String get keyboardOnLaunchSubtitle =>
