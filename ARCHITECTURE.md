@@ -24,7 +24,7 @@ lib/
 ## Правила зависимостей
 
 1. **`core/` не импортирует `features/` и `app/`.** Это общий фундамент, он ничего не знает о функциях.
-2. **`models/` и `data/` не импортируют `ui/` и Flutter-виджеты** (`package:flutter/material.dart`). Логику и хранение можно тестировать без экранов.
+2. **`models/` и `data/` не импортируют `ui/` и Flutter-виджеты** (`package:material_ui/material_ui.dart`). Логику и хранение можно тестировать без экранов.
 3. **Функции зависят друг от друга только по необходимости и только «вниз»**: через модели и `data/` другой функции. Пример: корзина хранит `Note` из `features/notes/models/`. Экран одной функции может открыть экран другой. Это допустимо, но такие связи стоит держать на виду.
 4. **`app/` собирает всё вместе** и может импортировать что угодно.
 5. **Импорты только абсолютные**: `package:flutter_test_logger/...`, без `../`. Тогда при переносе файла не надо пересчитывать относительные пути.
@@ -194,6 +194,10 @@ test/                                           # Повторяет струк�
 
 `NotesPage` создаёт хранилища (`ActionLogStore`, `TrashStore`, `CommandsStore`, `TemplatesStore`, `NotesSessionStore`) и `NotesController`, подписывается на их изменения и передаёт данные вкладкам и экранам меню. Логика записей живёт в `NotesController`, диалоги возвращают ответ, а экран решает, что с ним делать. Хранилища — `ChangeNotifier` из Flutter, без сторонних библиотек.
 
+## Material и Cupertino
+
+С Flutter 3.47 виджеты Material и Cupertino — отдельные пакеты. Импортируйте `package:material_ui/material_ui.dart` (не `package:flutter/material.dart`); `GlobalCupertinoLocalizations` — из `package:cupertino_ui/cupertino_ui.dart`. Сгенерированные `lib/l10n/app_localizations*.dart` исключены из анализа: их список делегатов устаревший, но приложение берёт делегаты из `app/app.dart`. `flutter analyze` должен проходить без замечаний.
+
 ## Как добавить новую функцию
 
 1. Создайте папку `lib/features/<имя>/`, внутри по необходимости `models/`, `data/`, `ui/`.
@@ -212,5 +216,4 @@ test/                                           # Повторяет струк�
 Над этим идёт работа, описанная структура — целевая:
 
 - `features/notes/ui/notes_page.dart` по сути — главный экран всего приложения (вкладки и меню), а не только записей. Позже его стоит перенести в `app/home_page.dart`.
-- Flutter 3.47+ выносит Material и Cupertino в пакеты `material_ui`/`cupertino_ui`; анализатор помечает `package:flutter/material.dart` как устаревший (около 40 замечаний). Переход — отдельной задачей, когда пакеты станут стабильными.
 - Технические имена `flutter_test_logger` (Dart-пакет) и `com.example.flutter_test_logger` (namespace Android) оставлены специально: от них не зависит ID приложения, а переименование задело бы весь код.

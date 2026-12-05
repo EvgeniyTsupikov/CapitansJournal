@@ -3,7 +3,7 @@
 // Юнит-тесты для CalendarViewPage.
 // Тестирует логику работы с датами, группировку заметок, форматирование и состояние развернутости.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_view_page.dart';

@@ -6,7 +6,7 @@
 //    Долгое нажатие на запись — то же меню, что во вкладке «Заметки».
 //  - «Квесты»: выполненные квесты по папкам, только просмотр.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';

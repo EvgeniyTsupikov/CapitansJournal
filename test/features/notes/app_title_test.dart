@@ -3,7 +3,7 @@
 // Версия справа от названия: видна по умолчанию, выключается в
 // Настройки → Интерфейс, и заголовок сразу это учитывает.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';

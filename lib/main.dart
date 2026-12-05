@@ -2,7 +2,7 @@
 //
 // Точка входа: журнал ошибок, начальные тема и язык, запуск приложения.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/app.dart';

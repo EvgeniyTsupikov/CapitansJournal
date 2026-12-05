@@ -4,7 +4,7 @@
 // года и месяца (месяцы, дни, записи) и в каком порядке. Каждое изменение
 // сразу сохраняется.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';

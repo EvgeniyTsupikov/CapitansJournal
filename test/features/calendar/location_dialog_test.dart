@@ -2,7 +2,7 @@
 //
 // Диалог локации: выбор страна → город → место возвращает путь.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_logger/features/calendar/ui/location_dialog.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';

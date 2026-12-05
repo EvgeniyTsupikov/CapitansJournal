@@ -3,8 +3,10 @@
 // Корневой виджет: MaterialApp, тема, язык, переводы, наблюдатель навигации.
 // Выбор темы и языка сохраняется в настройках.
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

@@ -3,7 +3,7 @@
 // Просмотр выполненного квеста из архива: приоритет, заметки и чеклист.
 // Только чтение — изменить квест можно во вкладке «Квесты».
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 

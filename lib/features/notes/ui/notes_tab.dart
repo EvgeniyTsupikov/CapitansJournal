@@ -3,7 +3,7 @@
 // Вкладка «Заметки»: поле ввода сверху и записи по дням (новые сверху).
 // Сегодняшний день раскрыт по умолчанию.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';

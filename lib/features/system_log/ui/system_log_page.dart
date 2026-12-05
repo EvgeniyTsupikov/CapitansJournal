@@ -3,7 +3,7 @@
 // Системный журнал (Настройки → Для разработчиков): отчёты служебных
 // операций, новые сверху.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';

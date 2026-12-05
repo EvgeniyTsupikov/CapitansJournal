@@ -3,7 +3,7 @@
 // Вкладка «Квесты»: список папок, создание, переименование, удаление,
 // перетаскивание. Данные — QuestsStore.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_folder_page.dart';

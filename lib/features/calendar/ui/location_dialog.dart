@@ -3,7 +3,7 @@
 // Диалог выбора локации дня: страна → город → место из команды
 // #location или произвольный текст. Возвращает строку или null.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 

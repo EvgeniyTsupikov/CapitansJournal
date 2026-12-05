@@ -14,6 +14,9 @@ analyzer:
     - web/**
     - windows/**
     - linux/**
+    # Сгенерировано `flutter gen-l10n`; список делегатов в нём устаревший,
+    # но приложение его не использует (делегаты — в app/app.dart).
+    - lib/l10n/app_localizations*.dart
 include: package:flutter_lints/flutter.yaml
 
 linter:

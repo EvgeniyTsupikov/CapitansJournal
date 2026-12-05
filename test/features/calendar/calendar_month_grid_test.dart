@@ -3,7 +3,7 @@
 // Календарь в виде сетки: дни недели, метки записей, выделение сегодняшнего
 // дня и окно с записями дня по нажатию.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_month_grid.dart';

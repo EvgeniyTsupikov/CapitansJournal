@@ -7,7 +7,7 @@
 //   ✓ Подтверждено вами 05.12.2026 14:20
 // Нажатие на запись показывает её текст.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';

@@ -3,7 +3,7 @@
 // День на вкладке «Заметки»: заголовок (дата, ⓘ, копировать, свернуть)
 // и записи дня. Долгое нажатие на запись открывает меню действий.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';

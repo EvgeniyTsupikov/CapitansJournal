@@ -2,7 +2,7 @@
 //
 // Галочка «Выполнено» и вопрос «Сохранить?» при выходе из редактора.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
