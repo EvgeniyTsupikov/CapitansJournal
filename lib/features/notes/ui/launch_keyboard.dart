@@ -3,7 +3,9 @@
 // Клавиатура при запуске: курсор в поле новой записи и клавиатура —
 // при запуске (если включено в настройках или запуск с виджета) и при
 // возврате приложения из фона. После возврата из настроек, меню или
-// диалога клавиатура сама не открывается. Если клавиатуру закрыли кнопкой «Назад», повторные попытки её показать
+// диалога клавиатура сама не открывается. Возврат из фона вкладку не
+// меняет: клавиатура открывается, только если открыта вкладка с полем.
+// Если клавиатуру закрыли кнопкой «Назад», повторные попытки её показать
 // отменяются.
 
 import 'package:flutter/services.dart';
@@ -32,6 +34,9 @@ mixin LaunchKeyboard<T extends StatefulWidget>
 
   /// Показать вкладку с полем ввода (если оно на другой вкладке).
   void showInputTab();
+
+  /// Открыта ли сейчас вкладка с полем ввода.
+  bool get inputTabShown;
 
   bool _pendingFocus = false;
 
@@ -87,13 +92,15 @@ mixin LaunchKeyboard<T extends StatefulWidget>
   }
 
   /// Приложение снова открыто (из фона): при включённой настройке —
-  /// курсор в поле и клавиатура, если сверху нет других экранов.
+  /// курсор в поле и клавиатура, если сверху нет других экранов и открыта
+  /// вкладка с полем. Вкладку не переключаем — пользователь вернулся туда,
+  /// где был.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
     if (ModalRoute.of(context)?.isCurrent == false) return;
     keyboardOnLaunchEnabled().then((enabled) {
-      if (mounted && enabled) openNewNoteInput();
+      if (mounted && enabled) openNewNoteInput(switchTab: false);
     });
   }
 
@@ -109,9 +116,14 @@ mixin LaunchKeyboard<T extends StatefulWidget>
   }
 
   /// Переходит к полю новой записи и открывает клавиатуру.
-  void openNewNoteInput() {
+  /// [switchTab] = false — только если вкладка с полем уже открыта.
+  void openNewNoteInput({bool switchTab = true}) {
     if (!mounted) return;
-    showInputTab();
+    if (switchTab) {
+      showInputTab();
+    } else if (!inputTabShown) {
+      return;
+    }
     if (inputFocus.hasFocus) {
       // На Android Flutter не снимает фокус, когда приложение уходит в фон,
       // а система при этом закрывает связь поля с клавиатурой. Поэтому после
