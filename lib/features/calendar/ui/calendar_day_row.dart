@@ -12,15 +12,25 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 /// Минимальная высота ячейки.
 const double _minRowHeight = 55.0;
 
-/// Доли ширины экрана для колонок «Дата» и «Локация».
-const double _dateColumnShare = 0.15;
+/// Ширина колонки «Дата»: двузначное число и стрелка в одну строку.
+const double _dateColumnWidth = 64.0;
+
+/// Доля ширины экрана для колонки «Локация».
 const double _locationColumnShare = 0.2;
 
+/// Заголовок колонки в одну строку: длинное слово уменьшается,
+/// а не переносится по буквам («Locatio / n»).
+Widget _headerText(String text, TextStyle style) => FittedBox(
+  fit: BoxFit.scaleDown,
+  alignment: Alignment.centerLeft,
+  child: Text(text, style: style, maxLines: 1, softWrap: false),
+);
+
 TextStyle _hintStyle() => TextStyle(
-      fontSize: 12,
-      color: Colors.grey.shade600,
-      fontStyle: FontStyle.italic,
-    );
+  fontSize: 12,
+  color: Colors.grey.shade600,
+  fontStyle: FontStyle.italic,
+);
 
 /// Заголовок таблицы: «Дата», «Локация», «КЖ лог».
 class CalendarTableHeader extends StatelessWidget {
@@ -33,10 +43,9 @@ class CalendarTableHeader extends StatelessWidget {
     const bold = TextStyle(fontWeight: FontWeight.bold);
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context)
-            .colorScheme
-            .surfaceContainerHighest
-            .withValues(alpha: 0.3),
+        color: Theme.of(
+          context,
+        ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
         border: Border(
           bottom: BorderSide(color: Theme.of(context).dividerColor, width: 0.5),
         ),
@@ -44,29 +53,23 @@ class CalendarTableHeader extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: width * _dateColumnShare,
+            width: _dateColumnWidth,
             child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(l10n.calendarDate, style: bold),
+              padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
+              child: _headerText(l10n.calendarDate, bold),
             ),
           ),
           SizedBox(
             width: width * _locationColumnShare,
             child: Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(
-                l10n.calendarLocation,
-                style: bold,
-              ),
+              child: _headerText(l10n.calendarLocation, bold),
             ),
           ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(
-                l10n.calendarDailyLog,
-                style: bold,
-              ),
+              child: Text(l10n.calendarDailyLog, style: bold),
             ),
           ),
         ],
@@ -128,7 +131,7 @@ class CalendarDayRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(width: width * _dateColumnShare, child: _dateCell(context)),
+          SizedBox(width: _dateColumnWidth, child: _dateCell(context)),
           SizedBox(
             width: width * _locationColumnShare,
             child: _locationCell(context),
@@ -140,31 +143,42 @@ class CalendarDayRow extends StatelessWidget {
   }
 
   Widget _cell({required Widget child}) => ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: _minRowHeight),
-        child: Padding(padding: const EdgeInsets.all(12), child: child),
-      );
+    constraints: const BoxConstraints(minHeight: _minRowHeight),
+    child: Padding(padding: const EdgeInsets.all(12), child: child),
+  );
 
   Widget _dateCell(BuildContext context) {
-    return _cell(
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              day.toString().padLeft(2, '0'),
-              style: const TextStyle(fontWeight: FontWeight.w500),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _minRowHeight),
+      child: Padding(
+        // Справа меньше отступ, чтобы число и стрелка уместились в строку.
+        padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
+        child: _dateContent(context),
+      ),
+    );
+  }
+
+  Widget _dateContent(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            day.toString().padLeft(2, '0'),
+            style: const TextStyle(fontWeight: FontWeight.w500),
+            maxLines: 1,
+            softWrap: false,
+          ),
+        ),
+        if (notes.isNotEmpty)
+          GestureDetector(
+            onTap: onToggle,
+            child: Icon(
+              isExpanded ? Icons.expand_less : Icons.expand_more,
+              size: 20,
+              color: Theme.of(context).colorScheme.primary,
             ),
           ),
-          if (notes.isNotEmpty)
-            GestureDetector(
-              onTap: onToggle,
-              child: Icon(
-                isExpanded ? Icons.expand_less : Icons.expand_more,
-                size: 20,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
-        ],
-      ),
+      ],
     );
   }
 

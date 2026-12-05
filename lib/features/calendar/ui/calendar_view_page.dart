@@ -1,13 +1,18 @@
 // lib/features/calendar/ui/calendar_view_page.dart
 //
-// Вкладка «Календарь»: таблица дней месяца (дата, локация, записи),
-// переход между месяцами, разворачивание дня, выбор локации, меню дня.
-// Строки таблицы — calendar_day_row.dart, обработка записей — data/calendar_notes.dart.
+// Вкладка «Календарь»: месяц списком (таблица: дата, локация, записи)
+// или сеткой (недели с понедельника), переход между месяцами,
+// разворачивание дня, выбор локации, меню дня.
+// Строки таблицы — calendar_day_row.dart, сетка — calendar_month_grid.dart,
+// обработка записей — data/calendar_notes.dart.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
+import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
+import 'package:flutter_test_logger/features/calendar/ui/calendar_day_dialog.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_day_menu.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_day_row.dart';
+import 'package:flutter_test_logger/features/calendar/ui/calendar_month_grid.dart';
 import 'package:flutter_test_logger/features/calendar/ui/location_dialog.dart';
 import 'package:flutter_test_logger/features/commands/models/command.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
@@ -33,6 +38,12 @@ class CalendarViewPage extends StatefulWidget {
   /// Месяц, открываемый при запуске; по умолчанию — текущий.
   final DateTime? initialMonth;
 
+  /// Список дней или сетка месяца.
+  final CalendarViewMode viewMode;
+
+  /// «Сегодня» для выделения в сетке; по умолчанию — текущая дата.
+  final DateTime? today;
+
   const CalendarViewPage({
     super.key,
     required this.notes,
@@ -41,6 +52,8 @@ class CalendarViewPage extends StatefulWidget {
     this.scrollController,
     this.commands = const [],
     this.initialMonth,
+    this.viewMode = CalendarViewMode.list,
+    this.today,
   });
 
   @override
@@ -70,7 +83,11 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
 
   void _changeMonth(int delta) {
     setState(() {
-      _currentMonth = DateTime(_currentMonth.year, _currentMonth.month + delta, 1);
+      _currentMonth = DateTime(
+        _currentMonth.year,
+        _currentMonth.month + delta,
+        1,
+      );
       _expandedDays.clear();
     });
   }
@@ -127,9 +144,9 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
   // ─────────────────────────────────────────────
 
   Command get _locationCommand => widget.commands.firstWhere(
-        (cmd) => cmd.name.toLowerCase() == 'location',
-        orElse: () => Command(name: 'location', values: []),
-      );
+    (cmd) => cmd.name.toLowerCase() == 'location',
+    orElse: () => Command(name: 'location', values: []),
+  );
 
   Future<void> _editLocation(List<Note> dayNotes, String? current) async {
     final selected = await showLocationDialog(
@@ -179,7 +196,8 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
         Expanded(
           child: ListView.builder(
             key: ValueKey(
-                'calendar_list_${month.year}_${month.month}_$_stateChangeCounter'),
+              'calendar_list_${month.year}_${month.month}_$_stateChangeCounter',
+            ),
             controller: widget.scrollController,
             itemCount: daysInMonth,
             itemBuilder: (context, index) {
@@ -197,12 +215,7 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
                 onShowAll: () => _setExpandedKeepingScroll(day, true),
                 onCollapse: () => _collapse(day),
                 onLocationTap: () => _editLocation(dayNotes, location),
-                onLongPress: () => showCalendarDayMenu(
-                  context,
-                  dayNotes,
-                  onEdit: widget.onEditNote,
-                  onDelete: widget.onDeleteNote,
-                ),
+                onLongPress: () => _showDayMenu(dayNotes),
               );
             },
           ),
@@ -211,6 +224,37 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
     );
   }
 
+  Widget _grid() {
+    final month = _currentMonth;
+    final notesByDay = notesByDayOfMonth(widget.notes, month);
+    return CalendarMonthGrid(
+      key: ValueKey('calendar_grid_${month.year}_${month.month}'),
+      month: month,
+      notesByDay: notesByDay,
+      today: widget.today ?? DateTime.now(),
+      onDayTap: (day) {
+        final dayNotes = notesByDay[day] ?? const <Note>[];
+        final location = extractCommandValue(dayNotes, 'location');
+        showCalendarDayDialog(
+          context,
+          date: DateTime(month.year, month.month, day),
+          notes: dayNotes,
+          location: location,
+          onLocationTap: () => _editLocation(dayNotes, location),
+          onNotesLongPress: () => _showDayMenu(dayNotes),
+        );
+      },
+      onDayLongPress: (day) => _showDayMenu(notesByDay[day] ?? const <Note>[]),
+    );
+  }
+
+  void _showDayMenu(List<Note> dayNotes) => showCalendarDayMenu(
+    context,
+    dayNotes,
+    onEdit: widget.onEditNote,
+    onDelete: widget.onDeleteNote,
+  );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -218,7 +262,11 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
         children: [
           _monthBar(),
           const Divider(height: 1),
-          Expanded(child: _table()),
+          Expanded(
+            child: widget.viewMode == CalendarViewMode.grid
+                ? _grid()
+                : _table(),
+          ),
         ],
       ),
     );

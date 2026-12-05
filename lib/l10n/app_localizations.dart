@@ -882,6 +882,24 @@ abstract class AppLocalizations {
   /// **'Нет записей'**
   String get calendarNoNotes;
 
+  /// Заголовок выбора вида календаря в меню «⋮»
+  ///
+  /// In ru, this message translates to:
+  /// **'Вид календаря'**
+  String get calendarView;
+
+  /// No description provided for @calendarViewList.
+  ///
+  /// In ru, this message translates to:
+  /// **'Список'**
+  String get calendarViewList;
+
+  /// No description provided for @calendarViewGrid.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сетка'**
+  String get calendarViewGrid;
+
   /// No description provided for @showAll.
   ///
   /// In ru, this message translates to:

@@ -65,9 +65,12 @@ lib/
     │   ├── ui/capitalize_new_line_formatter.dart # Заглавная буква в начале каждой строки
     │   └── ui/launch_keyboard.dart             # Клавиатура при запуске и возврате из фона (mixin)
     ├── calendar/                               # Вкладка «Календарь»
-    │   ├── data/calendar_notes.dart            # Записи по дням месяца, #команды, текст дня, запись локации
-    │   ├── ui/calendar_view_page.dart          # Экран: месяц, развёрнутые дни, прокрутка
+    │   ├── data/calendar_notes.dart            # Записи по дням месяца, #команды, текст дня, запись локации, клетки сетки
+    │   ├── data/calendar_view_mode.dart        # Вид: список или сетка (запоминается)
+    │   ├── ui/calendar_view_page.dart          # Экран: месяц списком или сеткой, развёрнутые дни, прокрутка
     │   ├── ui/calendar_day_row.dart            # Заголовок таблицы и строка дня
+    │   ├── ui/calendar_month_grid.dart         # Сетка месяца: недели с понедельника, метки записей, сегодня
+    │   ├── ui/calendar_day_dialog.dart         # Окно дня из сетки: локация и записи
     │   ├── ui/calendar_day_menu.dart           # Меню долгого нажатия: правка, копирование, удаление
     │   └── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
     ├── quests/                                 # Вкладка «Квесты»

@@ -422,6 +422,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get calendarNoNotes => 'Нет записей';
 
   @override
+  String get calendarView => 'Вид календаря';
+
+  @override
+  String get calendarViewList => 'Список';
+
+  @override
+  String get calendarViewGrid => 'Сетка';
+
+  @override
   String get showAll => 'Показать все';
 
   @override
