@@ -23,9 +23,10 @@ Map<int, List<Note>> notesByDayOfMonth(Iterable<Note> notes, DateTime month) {
 }
 
 /// Первое значение `#имя: значение` среди записей дня или null.
+/// Значение заканчивается переводом строки, следующей `#` или концом текста.
 String? extractCommandValue(List<Note> dayNotes, String commandName) {
   final pattern =
-      RegExp('#$commandName:\\s*(.+?)(?:\\n|#|\\\$)', caseSensitive: false);
+      RegExp('#$commandName:\\s*(.+?)(?:\\n|#|\$)', caseSensitive: false);
   for (final note in dayNotes) {
     final match = pattern.firstMatch(note.text);
     if (match != null) return match.group(1)?.trim();

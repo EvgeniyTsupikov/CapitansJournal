@@ -30,6 +30,17 @@ void main() {
     expect(extractCommandValue(notes, 'mood'), isNull);
   });
 
+  test('extractCommandValue — команда в конце записи без перевода строки', () {
+    Note note(String text) => Note(text: text, createdAt: DateTime(2025, 1, 1));
+    expect(extractCommandValue([note('#location: Munich')], 'location'),
+        'Munich');
+    expect(extractCommandValue([note('утро #location: Kiev')], 'location'),
+        'Kiev');
+    expect(
+        extractCommandValue([note('#location: Lviv #mood: ok')], 'location'),
+        'Lviv');
+  });
+
   test('notesTextForDay — строки ЧЧ:ММ: текст', () {
     final notes = [
       Note(text: 'one', createdAt: DateTime(2025, 1, 1, 9, 5)),
