@@ -936,4 +936,41 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exportNoNotesInPeriod => 'Нет записей за выбранный период';
+
+  @override
+  String get exportText => 'Экспорт текстом';
+
+  @override
+  String get exportTextSubtitle =>
+      'Посмотреть и скопировать — в формате «Импорта текстом»';
+
+  @override
+  String get exportTextCopy => 'Копировать';
+
+  @override
+  String get exportTextCopied => 'Текст скопирован';
+
+  @override
+  String get importZip => 'Импорт из ZIP';
+
+  @override
+  String get importZipSubtitle =>
+      'Архив экспорта: файлы дней в любой структуре папок';
+
+  @override
+  String get importZipBad => 'Не удалось прочитать архив';
+
+  @override
+  String get importZipBackupNote =>
+      'Полная копия из архива (backup/) не восстанавливается — импортируются только записи из файлов дней.';
+
+  @override
+  String importZipFiles(int read, int skipped) {
+    return 'Файлов с записями: $read · других файлов пропущено: $skipped';
+  }
+
+  @override
+  String importTextIssueUnrecognized(int line) {
+    return 'Строка $line: не распознана — пропущена';
+  }
 }

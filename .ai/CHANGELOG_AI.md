@@ -2,6 +2,22 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 22:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя:
+  - «Экспорт текстом»: `buildExportText` (формат «Импорта текстом», дни через пустую строку) и экран `TextExportPage` — выделяемый текст и кнопка «Копировать» в нижней панели; учитывает выбранный «Период»;
+  - «Импорт из ZIP»: `parseZipImport` — `…/ГГГГ-ММ-ДД.md` с frontmatter разбирается `parseObsidianDayFile` (записи `- ЧЧ:ММ текст`, продолжение с отступом 2 пробела), остальные `.md` — `parseTextImport`; `backup/`, не-`.md`, `__MACOSX`, скрытые файлы пропускаются; не-ZIP (нет «PK») — `FormatException`. У `ImportWarning` появилось `file`, у `ImportIssue` — `unrecognized`, у `ImportSource` — `zip`, системный журнал — вид `zip_import`;
+  - предпросмотр, кнопка импорта и отчёт вынесены из `TextImportPage` в общий `ImportPlanView`.
+  - Версия 1.5.0-beta.1+15 (1.4.0 выпущена).
+- **Затронутые файлы:** `lib/features/export/{data/text_export,ui/text_export_page,ui/export_page}.dart`, `lib/features/import/{data/zip_import,data/text_import,data/import_plan,ui/import_plan_view,ui/text_import_page,ui/zip_import_page}.dart`, `lib/features/system_log/**`, `lib/l10n/*`, тесты `test/features/import/zip_import_test.dart`, `test/features/export/text_and_zip_page_test.dart`, `test/features/import/text_import_page_test.dart`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`, `pubspec.yaml`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `ZipDecoder` на произвольных байтах не бросает ошибку, а возвращает пустой архив; после переноса предпросмотра в один блок `scrollUntilVisible` находил кнопку построенной, но за экраном.
+  - *Что пробовал:* —
+  - *Что сработало:* проверка сигнатуры «PK»; в тесте — `ensureVisible` после `scrollUntilVisible`. Полный круг «экспорт → импорт» проверен для обеих структур папок и для текста.
+
+---
+
 ## 2026-12-05 21:45 CET
 
 - **AI-агент и версия:** Claude Code

@@ -1691,6 +1691,66 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Нет записей за выбранный период'**
   String get exportNoNotesInPeriod;
+
+  /// No description provided for @exportText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт текстом'**
+  String get exportText;
+
+  /// No description provided for @exportTextSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Посмотреть и скопировать — в формате «Импорта текстом»'**
+  String get exportTextSubtitle;
+
+  /// No description provided for @exportTextCopy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать'**
+  String get exportTextCopy;
+
+  /// No description provided for @exportTextCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текст скопирован'**
+  String get exportTextCopied;
+
+  /// No description provided for @importZip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт из ZIP'**
+  String get importZip;
+
+  /// No description provided for @importZipSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив экспорта: файлы дней в любой структуре папок'**
+  String get importZipSubtitle;
+
+  /// No description provided for @importZipBad.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось прочитать архив'**
+  String get importZipBad;
+
+  /// No description provided for @importZipBackupNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полная копия из архива (backup/) не восстанавливается — импортируются только записи из файлов дней.'**
+  String get importZipBackupNote;
+
+  /// No description provided for @importZipFiles.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файлов с записями: {read} · других файлов пропущено: {skipped}'**
+  String importZipFiles(int read, int skipped);
+
+  /// No description provided for @importTextIssueUnrecognized.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строка {line}: не распознана — пропущена'**
+  String importTextIssueUnrecognized(int line);
 }
 
 class _AppLocalizationsDelegate

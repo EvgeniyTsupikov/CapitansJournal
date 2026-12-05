@@ -264,5 +264,15 @@
   "exportPeriodYear": "Рік",
   "exportPeriodRange": "Проміжок дат",
   "exportPeriodPartialHint": "Лише записи за період, без повної копії",
-  "exportNoNotesInPeriod": "Немає записів за вибраний період"
+  "exportNoNotesInPeriod": "Немає записів за вибраний період",
+  "exportText": "Експорт текстом",
+  "exportTextSubtitle": "Переглянути й скопіювати — у форматі «Імпорту текстом»",
+  "exportTextCopy": "Копіювати",
+  "exportTextCopied": "Текст скопійовано",
+  "importZip": "Імпорт із ZIP",
+  "importZipSubtitle": "Архів експорту: файли днів у будь-якій структурі тек",
+  "importZipBad": "Не вдалося прочитати архів",
+  "importZipBackupNote": "Повна копія з архіву (backup/) не відновлюється — імпортуються лише записи з файлів днів.",
+  "importZipFiles": "Файлів із записами: {read} · інших файлів пропущено: {skipped}",
+  "importTextIssueUnrecognized": "Рядок {line}: не розпізнано — пропущено"
 }

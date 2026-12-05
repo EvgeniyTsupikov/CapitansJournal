@@ -264,5 +264,15 @@
   "exportPeriodYear": "Jahr",
   "exportPeriodRange": "Datumsbereich",
   "exportPeriodPartialHint": "Nur Einträge aus dem Zeitraum, ohne vollständige Sicherung",
-  "exportNoNotesInPeriod": "Keine Einträge im gewählten Zeitraum"
+  "exportNoNotesInPeriod": "Keine Einträge im gewählten Zeitraum",
+  "exportText": "Als Text exportieren",
+  "exportTextSubtitle": "Ansehen und kopieren – im Format von „Import aus Text“",
+  "exportTextCopy": "Kopieren",
+  "exportTextCopied": "Text kopiert",
+  "importZip": "Import aus ZIP",
+  "importZipSubtitle": "Ein Export-Archiv: Tagesdateien in beiden Ordnerstrukturen",
+  "importZipBad": "Archiv konnte nicht gelesen werden",
+  "importZipBackupNote": "Die vollständige Sicherung im Archiv (backup/) wird nicht wiederhergestellt – nur Einträge aus Tagesdateien werden importiert.",
+  "importZipFiles": "Dateien mit Einträgen: {read} · andere Dateien übersprungen: {skipped}",
+  "importTextIssueUnrecognized": "Zeile {line}: nicht erkannt – übersprungen"
 }

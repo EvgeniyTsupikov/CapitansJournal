@@ -936,4 +936,41 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportNoNotesInPeriod => 'Keine Einträge im gewählten Zeitraum';
+
+  @override
+  String get exportText => 'Als Text exportieren';
+
+  @override
+  String get exportTextSubtitle =>
+      'Ansehen und kopieren – im Format von „Import aus Text“';
+
+  @override
+  String get exportTextCopy => 'Kopieren';
+
+  @override
+  String get exportTextCopied => 'Text kopiert';
+
+  @override
+  String get importZip => 'Import aus ZIP';
+
+  @override
+  String get importZipSubtitle =>
+      'Ein Export-Archiv: Tagesdateien in beiden Ordnerstrukturen';
+
+  @override
+  String get importZipBad => 'Archiv konnte nicht gelesen werden';
+
+  @override
+  String get importZipBackupNote =>
+      'Die vollständige Sicherung im Archiv (backup/) wird nicht wiederhergestellt – nur Einträge aus Tagesdateien werden importiert.';
+
+  @override
+  String importZipFiles(int read, int skipped) {
+    return 'Dateien mit Einträgen: $read · andere Dateien übersprungen: $skipped';
+  }
+
+  @override
+  String importTextIssueUnrecognized(int line) {
+    return 'Zeile $line: nicht erkannt – übersprungen';
+  }
 }

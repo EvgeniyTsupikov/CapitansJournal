@@ -3,9 +3,10 @@
 // Меню «Импорт и экспорт» (Настройки → Данные): экспорт в Markdown для
 // Obsidian с полной резервной копией — сохранить ZIP на устройстве (в
 // выбранную папку) или отправить через «Поделиться», — и импорт текстом
-// из старой версии. Период экспорта — все записи (с полной копией) или
-// день, месяц, год, промежуток дат (только файлы дней за период).
-// Позже — восстановление из копии и импорт из файла.
+// из старой версии и из ZIP экспорта. Период экспорта — все записи (с
+// полной копией) или день, месяц, год, промежуток дат (только файлы дней
+// за период). «Экспорт текстом» показывает текст за период и копирует его.
+// Позже — восстановление из полной копии.
 
 import 'dart:io';
 import 'dart:typed_data';
@@ -17,7 +18,11 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/export/data/text_export.dart';
+import 'package:flutter_test_logger/features/export/ui/text_export_page.dart';
+import 'package:flutter_test_logger/features/import/data/zip_import.dart';
 import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
+import 'package:flutter_test_logger/features/import/ui/zip_import_page.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 import 'package:flutter_test_logger/features/export/data/backup_data.dart';
@@ -27,7 +32,11 @@ import 'package:flutter_test_logger/features/export/ui/export_period_picker.dart
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class ExportPage extends StatefulWidget {
-  const ExportPage({super.key, this.notes, this.saveFile});
+  const ExportPage({super.key, this.notes, this.saveFile, this.pickZip});
+
+  /// Выбор ZIP для импорта: имя и содержимое, null — отменено.
+  /// По умолчанию — системный выбор файла (тесты подменяют).
+  final Future<(String, Uint8List)?> Function()? pickZip;
 
   /// Сохранение файла в выбранное место; true — сохранён, false — отменено.
   /// По умолчанию — системный диалог «Сохранить как» (тесты подменяют).
@@ -127,6 +136,72 @@ class _ExportPageState extends State<ExportPage> {
     final name =
         MarkdownExport.zipFileName(now, periodSuffix: period.fileSuffix);
     return (name, Uint8List.fromList(bytes));
+  }
+
+  static Future<(String, Uint8List)?> _pickZipWithDialog() async {
+    final file = await FilePicker.pickFile(
+      type: FileType.custom,
+      allowedExtensions: ['zip'],
+    );
+    if (file == null) return null;
+    return (file.name, await file.readAsBytes());
+  }
+
+  /// Экспорт текстом: записи за период — на экран с кнопкой «Копировать».
+  Future<void> _exportText(AppLocalizations l10n) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final period = _period;
+    final notes = period.filter(await NotesRepository.instance.loadAll());
+    if (!mounted) return;
+    if (notes.isEmpty) {
+      messenger.showSnackBar(SnackBar(
+        content: Text(
+          period.isAll ? l10n.exportNoNotes : l10n.exportNoNotesInPeriod,
+        ),
+      ));
+      return;
+    }
+    final days = {for (final n in notes) MarkdownExport.dayKey(n.createdAt)};
+    await navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => TextExportPage(
+          text: buildExportText(notes),
+          summary: '${exportPeriodLabel(l10n, period)} · '
+              '${l10n.importTextSummary(days.length, notes.length)}',
+        ),
+      ),
+    );
+  }
+
+  /// Импорт из ZIP: выбрать архив, разобрать и показать, что найдено.
+  Future<void> _importZip(AppLocalizations l10n, NotesController notes) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final (String, Uint8List)? picked;
+    try {
+      picked = await (widget.pickZip ?? _pickZipWithDialog)();
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('${l10n.importZipBad}: $e')));
+      return;
+    }
+    if (picked == null || !mounted) return;
+    final ZipImportResult result;
+    try {
+      result = parseZipImport(picked.$2);
+    } on FormatException {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.importZipBad)));
+      return;
+    }
+    await navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => ZipImportPage(
+          notes: notes,
+          fileName: picked!.$1,
+          result: result,
+        ),
+      ),
+    );
   }
 
   static Future<bool> _saveWithDialog(String name, Uint8List bytes) async {
@@ -246,6 +321,14 @@ class _ExportPageState extends State<ExportPage> {
             subtitle: Text(l10n.exportMarkdownSubtitle),
             onTap: _exporting ? null : () => _share(l10n),
           ),
+          ListTile(
+            key: const Key('export_text'),
+            leading: const Icon(Icons.notes),
+            title: Text(l10n.exportText),
+            subtitle: Text(l10n.exportTextSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _exporting ? null : () => _exportText(l10n),
+          ),
           if (widget.notes case final notes?) ...[
             _SectionHeader(l10n.importExportSectionImport),
             ListTile(
@@ -260,6 +343,14 @@ class _ExportPageState extends State<ExportPage> {
                   builder: (context) => TextImportPage(notes: notes),
                 ),
               ),
+            ),
+            ListTile(
+              key: const Key('zip_import_tile'),
+              leading: const Icon(Icons.folder_zip_outlined),
+              title: Text(l10n.importZip),
+              subtitle: Text(l10n.importZipSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _importZip(l10n, notes),
             ),
           ],
         ],

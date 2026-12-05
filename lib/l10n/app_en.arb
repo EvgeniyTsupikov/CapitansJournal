@@ -264,5 +264,15 @@
   "exportPeriodYear": "Year",
   "exportPeriodRange": "Date range",
   "exportPeriodPartialHint": "Only notes from this period, without the full backup",
-  "exportNoNotesInPeriod": "No notes in the selected period"
+  "exportNoNotesInPeriod": "No notes in the selected period",
+  "exportText": "Export as text",
+  "exportTextSubtitle": "Preview and copy, in the “Import from text” format",
+  "exportTextCopy": "Copy",
+  "exportTextCopied": "Text copied",
+  "importZip": "Import from ZIP",
+  "importZipSubtitle": "An export archive: day files in either folder structure",
+  "importZipBad": "Could not read the archive",
+  "importZipBackupNote": "The full backup in the archive (backup/) is not restored — only notes from day files are imported.",
+  "importZipFiles": "Files with notes: {read} · other files skipped: {skipped}",
+  "importTextIssueUnrecognized": "Line {line}: not recognised — skipped"
 }

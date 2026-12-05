@@ -486,5 +486,32 @@
   "exportPeriodYear": "Год",
   "exportPeriodRange": "Промежуток дат",
   "exportPeriodPartialHint": "Только записи за период, без полной копии",
-  "exportNoNotesInPeriod": "Нет записей за выбранный период"
+  "exportNoNotesInPeriod": "Нет записей за выбранный период",
+  "exportText": "Экспорт текстом",
+  "exportTextSubtitle": "Посмотреть и скопировать — в формате «Импорта текстом»",
+  "exportTextCopy": "Копировать",
+  "exportTextCopied": "Текст скопирован",
+  "importZip": "Импорт из ZIP",
+  "importZipSubtitle": "Архив экспорта: файлы дней в любой структуре папок",
+  "importZipBad": "Не удалось прочитать архив",
+  "importZipBackupNote": "Полная копия из архива (backup/) не восстанавливается — импортируются только записи из файлов дней.",
+  "importZipFiles": "Файлов с записями: {read} · других файлов пропущено: {skipped}",
+  "@importZipFiles": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextIssueUnrecognized": "Строка {line}: не распознана — пропущена",
+  "@importTextIssueUnrecognized": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  }
 }
