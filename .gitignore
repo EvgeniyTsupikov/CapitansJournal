@@ -56,3 +56,6 @@ id_ecdsa*
 key.properties
 .env
 .env.*
+
+# Тестовый ключ для сборок из PR — не секрет, см. android/test-signing/README.md
+!android/test-signing/test.keystore

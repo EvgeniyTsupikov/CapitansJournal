@@ -29,8 +29,34 @@ jobs:
       # Без секретов сборка подписывается debug-ключом — это только проверка, что APK собирается.
       # PR в beta и коммиты в beta собираются как бета-приложение.
       - name: Собрать APK
+        if: github.event_name != 'pull_request'
         env:
-          CJ_BETA: ${{ github.base_ref == 'beta' || github.ref_name == 'beta' }}
+          CJ_BETA: ${{ github.ref_name == 'beta' }}
         run: flutter build apk --release
+
+      # В PR — тестовое приложение «Test Captain's Journal» (своё applicationId и данные,
+      # не секретный ключ из android/test-signing), его можно поставить на телефон до слияния.
+      # Номер сборки — номер запуска CI, чтобы каждая новая ставилась поверх предыдущей.
+      - name: Собрать тестовый APK
+        if: github.event_name == 'pull_request'
+        env:
+          CJ_TEST: "true"
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+          flutter build apk --release --target-platform android-arm64 \
+            --build-name "$version-pr$PR_NUMBER" --build-number "$RUN_NUMBER"
+          mv build/app/outputs/flutter-apk/app-release.apk \
+            "build/app/outputs/flutter-apk/captains-journal-test-pr$PR_NUMBER.apk"
+
+      - name: Сохранить тестовый APK
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: captains-journal-test-pr${{ github.event.pull_request.number }}
+          path: build/app/outputs/flutter-apk/captains-journal-test-pr${{ github.event.pull_request.number }}.apk
+          retention-days: 14
+
       # Debug-сборка — отдельное приложение «Dev …» для запуска из IDE; проверяем, что собирается.
       - run: flutter build apk --debug

@@ -17,7 +17,18 @@ if (keystorePropertiesFile.exists()) {
 // Beta builds (CJ_BETA=true, set by CI for the beta branch and -beta versions)
 // install as a separate app with its own data next to the stable one.
 val isBeta = System.getenv("CJ_BETA") == "true"
-val appLabel = if (isBeta) "β Captain’s Journal" else "Captain’s Journal"
+
+// Test builds from PRs (CJ_TEST=true, set by CI) install as one more separate
+// app, "Test …", signed with the non-secret key in android/test-signing so each
+// new test build installs over the previous one.
+val isTest = System.getenv("CJ_TEST") == "true"
+val testKeystoreFile = rootProject.file("test-signing/test.keystore")
+
+val appLabel = when {
+    isTest -> "Test Captain’s Journal"
+    isBeta -> "β Captain’s Journal"
+    else -> "Captain’s Journal"
+}
 
 android {
     namespace = "com.example.flutter_test_logger"
@@ -38,13 +49,21 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        if (isBeta) {
+        if (isTest) {
+            applicationIdSuffix = ".test"
+        } else if (isBeta) {
             applicationIdSuffix = ".beta"
         }
         manifestPlaceholders["appLabel"] = appLabel
     }
 
     signingConfigs {
+        create("test") {
+            keyAlias = "test"
+            keyPassword = "captainsjournal-test"
+            storeFile = testKeystoreFile
+            storePassword = "captainsjournal-test"
+        }
         if (keystorePropertiesFile.exists()) {
             create("release") {
                 keyAlias = keystoreProperties.getProperty("keyAlias")
@@ -63,7 +82,9 @@ android {
             manifestPlaceholders["appLabel"] = "Dev $appLabel"
         }
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
+            signingConfig = if (isTest) {
+                signingConfigs.getByName("test")
+            } else if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")

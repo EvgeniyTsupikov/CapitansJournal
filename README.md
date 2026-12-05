@@ -135,6 +135,15 @@ flutter build apk --release
 
 Бета-сборка ставится **отдельным приложением** «β Captain's Journal» (`io.github.evgeniytsupikov.captainsjournal.beta`) со своими данными, рядом со стабильной. Если бета что-то сломает, основной дневник не пострадает. Отдельное приложение включается переменной окружения `CJ_BETA=true` при сборке. CI сам задаёт её для ветки `beta` и для версий с суффиксом.
 
+### Тестовая сборка из PR
+
+Каждый PR CI собирает **тестовое приложение** «Test Captain's Journal» (`io.github.evgeniytsupikov.captainsjournal.test`). Его можно поставить на телефон и проверить изменения до слияния и релиза. Оно стоит рядом со стабильной и бетой и хранит свои данные, поэтому настоящие записи не трогает.
+
+1. В PR → вкладка **Checks** → **CI** → внизу страницы запуска раздел **Artifacts** → `captains-journal-test-prN`. Скачивается zip (нужно войти в GitHub).
+2. Распаковать zip (например, в «Мои файлы») и открыть `captains-journal-test-prN.apk`.
+
+Тестовые сборки подписаны не секретным ключом из [`android/test-signing/`](android/test-signing/README.md), поэтому каждая новая ставится поверх предыдущей. Версия в «О приложении» — `X.Y.Z-prN`. APK хранится 14 дней, собирается только для arm64 (все современные телефоны).
+
 ### Бета-релиз `X.Y.Z-beta.N`
 
 1. В ветке `beta` поднять `version: X.Y.Z-beta.N+B` в `pubspec.yaml` (`B` — номер сборки, всегда растёт).
@@ -167,8 +176,8 @@ Workflow `.github/workflows/release.yml` проверит версию: с `main
 - Записи хранятся локально в SQLite (Drift, `lib/features/notes/data/journal_database.dart`); экраны работают с ними через `lib/features/notes/data/notes_repository.dart`. При первом запуске новой версии записи один раз переносятся из старого JSON (`notes_json` в `shared_preferences`); сам JSON не удаляется и остаётся копией на момент переноса. Если база не откроется, приложение продолжит работать со старым JSON.
 - Корзина, журнал, квесты, шаблоны и команды хранятся в той же базе, в общей таблице `records` (`lib/core/storage/db_list_store.dart`); при первом запуске они так же один раз переносятся из JSON, JSON остаётся копией. Черновик и настройки — в `shared_preferences`.
 - Основные зависимости: `shared_preferences`, `drift` и `drift_flutter`, `intl`, `uuid`, `package_info_plus`, `url_launcher`, `archive`, `share_plus`, `path_provider`, `home_widget`.
-- Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`.
-- Проверки: на каждый PR CI запускает `flutter analyze`, `flutter test` и сборку APK.
+- Android: `applicationId` `io.github.evgeniytsupikov.captainsjournal`, бета — с суффиксом `.beta`, тестовая сборка из PR — `.test`.
+- Проверки: на каждый PR CI запускает `flutter analyze`, `flutter test` и собирает тестовый APK.
 
 ### Формат данных (текущий)
 
