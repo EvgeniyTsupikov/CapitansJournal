@@ -28,6 +28,7 @@ void main() {
     final years = archiveTree(notes);
     expect(years.map((y) => y.year), [2026, 2025]);
     expect(years.first.noteCount, 3);
+    expect(years.first.dayCount, 2);
     expect(years.first.months.map((m) => m.month), [12, 11]);
     expect(years.first.months.first.noteCount, 2);
     expect(

@@ -76,6 +76,7 @@ lib/
     │   └── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
     ├── archive/                                # Вкладка «Архив»: другой взгляд на те же данные
     │   ├── data/archive_notes.dart             # Дерево год → месяц → день, поиск по записям
+    │   ├── data/archive_counters.dart          # Счётчики года и месяца: какие показывать и в каком порядке
     │   ├── ui/archive_page.dart                # Экран: «Записи» (дерево, поиск, меню записи) и «Квесты» (выполненные)
     │   └── ui/quest_preview_dialog.dart        # Просмотр выполненного квеста (только чтение)
     ├── facts/                                  # Факты о днях — слой выводов над записями с происхождением
@@ -133,6 +134,7 @@ lib/
     │   ├── data/notes_statistics.dart          # Сколько записей и дней — для статистики
     │   ├── ui/settings_page.dart               # Экран настроек
     │   ├── ui/tab_order_page.dart              # «Порядок вкладок»
+    │   ├── ui/archive_counters_page.dart       # «Счётчики в архиве»: скрытие и порядок
     │   ├── ui/tab_names.dart                   # Названия вкладок на языке интерфейса
     │   └── ui/about_app_dialog.dart            # «О приложении»
     └── developers/                             # Раздел «Для разработчиков»
@@ -174,7 +176,7 @@ test/                                           # Повторяет струк�
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
-| Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
+| Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 

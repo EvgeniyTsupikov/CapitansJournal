@@ -10,6 +10,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/developers/ui/debug_log_page.dart';
+import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';
 import 'package:flutter_test_logger/features/export/ui/export_page.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
@@ -19,6 +20,7 @@ import 'package:flutter_test_logger/features/places/data/places_repository.dart'
 import 'package:flutter_test_logger/features/settings/data/notes_statistics.dart';
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/about_app_dialog.dart';
+import 'package:flutter_test_logger/features/settings/ui/archive_counters_page.dart';
 import 'package:flutter_test_logger/features/settings/ui/tab_order_page.dart';
 import 'package:flutter_test_logger/features/system_log/ui/system_log_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -54,6 +56,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _keyboardOnLaunch = false;
   bool _rememberPosition = false;
   bool _showVersionInTitle = true;
+  ArchiveCounterSettings _archiveCounters = ArchiveCounterSettings();
   RouteFormat _routeFormat = RouteFormat.byCountry;
 
   @override
@@ -65,6 +68,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _loadKeyboardOnLaunch();
     _loadRememberPosition();
     _loadShowVersionInTitle();
+    _loadArchiveCounters();
     _loadRouteFormat();
     _loadAppVersion();
   }
@@ -115,6 +119,12 @@ class _SettingsPageState extends State<SettingsPage> {
     final value = await loadShowVersionInTitle();
     if (!mounted) return;
     setState(() => _showVersionInTitle = value);
+  }
+
+  Future<void> _loadArchiveCounters() async {
+    final value = await ArchiveCounterSettings.load();
+    if (!mounted) return;
+    setState(() => _archiveCounters = value);
   }
 
   Future<void> _loadRouteFormat() async {
@@ -245,6 +255,22 @@ class _SettingsPageState extends State<SettingsPage> {
                   builder: (context) => const TabOrderSettingsPage(),
                 ),
               );
+            },
+          ),
+          ListTile(
+            key: const Key('archive_counters_tile'),
+            leading: const Icon(Icons.format_list_numbered),
+            title: Text(l10n.archiveCounters),
+            subtitle: Text(archiveCountersSummary(l10n, _archiveCounters)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ArchiveCountersPage(),
+                ),
+              );
+              _loadArchiveCounters();
             },
           ),
           Padding(
