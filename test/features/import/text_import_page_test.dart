@@ -62,6 +62,10 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // Предпросмотр — один блок: кнопка может быть уже построена, но
+    // ещё за краем экрана.
+    await tester.ensureVisible(find.byKey(const Key('import_run')));
+    await tester.pumpAndSettle();
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const Key('import_run')));
       // Сохранение в базу идёт по-настоящему асинхронно.

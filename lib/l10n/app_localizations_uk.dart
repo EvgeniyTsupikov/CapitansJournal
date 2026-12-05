@@ -935,4 +935,41 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get exportNoNotesInPeriod => 'Немає записів за вибраний період';
+
+  @override
+  String get exportText => 'Експорт текстом';
+
+  @override
+  String get exportTextSubtitle =>
+      'Переглянути й скопіювати — у форматі «Імпорту текстом»';
+
+  @override
+  String get exportTextCopy => 'Копіювати';
+
+  @override
+  String get exportTextCopied => 'Текст скопійовано';
+
+  @override
+  String get importZip => 'Імпорт із ZIP';
+
+  @override
+  String get importZipSubtitle =>
+      'Архів експорту: файли днів у будь-якій структурі тек';
+
+  @override
+  String get importZipBad => 'Не вдалося прочитати архів';
+
+  @override
+  String get importZipBackupNote =>
+      'Повна копія з архіву (backup/) не відновлюється — імпортуються лише записи з файлів днів.';
+
+  @override
+  String importZipFiles(int read, int skipped) {
+    return 'Файлів із записами: $read · інших файлів пропущено: $skipped';
+  }
+
+  @override
+  String importTextIssueUnrecognized(int line) {
+    return 'Рядок $line: не розпізнано — пропущено';
+  }
 }

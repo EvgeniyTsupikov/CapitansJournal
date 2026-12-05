@@ -928,4 +928,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportNoNotesInPeriod => 'No notes in the selected period';
+
+  @override
+  String get exportText => 'Export as text';
+
+  @override
+  String get exportTextSubtitle =>
+      'Preview and copy, in the “Import from text” format';
+
+  @override
+  String get exportTextCopy => 'Copy';
+
+  @override
+  String get exportTextCopied => 'Text copied';
+
+  @override
+  String get importZip => 'Import from ZIP';
+
+  @override
+  String get importZipSubtitle =>
+      'An export archive: day files in either folder structure';
+
+  @override
+  String get importZipBad => 'Could not read the archive';
+
+  @override
+  String get importZipBackupNote =>
+      'The full backup in the archive (backup/) is not restored — only notes from day files are imported.';
+
+  @override
+  String importZipFiles(int read, int skipped) {
+    return 'Files with notes: $read · other files skipped: $skipped';
+  }
+
+  @override
+  String importTextIssueUnrecognized(int line) {
+    return 'Line $line: not recognised — skipped';
+  }
 }

@@ -6,7 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
-import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
+import 'package:flutter_test_logger/features/import/ui/import_plan_view.dart';
 import 'package:flutter_test_logger/features/system_log/data/system_log_store.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
@@ -50,6 +50,7 @@ class _SystemLogPageState extends State<SystemLogPage> {
                 final e = events[i];
                 final title = switch (e.kind) {
                   SystemEventKind.textImport => l10n.importText,
+                  SystemEventKind.zipImport => l10n.importZip,
                   _ => e.kind,
                 };
                 return Column(
@@ -60,7 +61,8 @@ class _SystemLogPageState extends State<SystemLogPage> {
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                     const SizedBox(height: 4),
-                    if (e.kind == SystemEventKind.textImport)
+                    if (e.kind == SystemEventKind.textImport ||
+                        e.kind == SystemEventKind.zipImport)
                       ImportReportView(report: e.data)
                     else
                       Text('${e.data}'),
