@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # contents: write — чтобы выложить тестовый APK в пре-релиз test-build.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -57,6 +60,26 @@ jobs:
           name: captains-journal-test-pr${{ github.event.pull_request.number }}
           path: build/app/outputs/flutter-apk/captains-journal-test-pr${{ github.event.pull_request.number }}.apk
           retention-days: 14
+
+      # Тот же APK — в постоянный пре-релиз test-build: ссылка не меняется и ведёт
+      # прямо на .apk, без zip и без входа в GitHub. Каждый PR заменяет его своим.
+      # PR из форков сюда не пишут (у них нет прав на релизы).
+      - name: Выложить тестовый APK в пре-релиз test-build
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          cp "build/app/outputs/flutter-apk/captains-journal-test-pr$PR_NUMBER.apk" \
+            build/app/outputs/flutter-apk/captains-journal-test.apk
+          gh release delete test-build --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          printf 'Тестовая сборка из PR #%s: %s\n\nОтдельное приложение «Test Captain’s Journal» со своими данными. Заменяется сборкой следующего PR.\n' \
+            "$PR_NUMBER" "$PR_TITLE" > "$RUNNER_TEMP/notes.md"
+          gh release create test-build build/app/outputs/flutter-apk/captains-journal-test.apk \
+            --repo "$GITHUB_REPOSITORY" --prerelease --target "$HEAD_SHA" \
+            --title "Тестовая сборка (PR #$PR_NUMBER)" --notes-file "$RUNNER_TEMP/notes.md"
 
       # Debug-сборка — отдельное приложение «Dev …» для запуска из IDE; проверяем, что собирается.
       - run: flutter build apk --debug

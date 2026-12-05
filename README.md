@@ -139,10 +139,11 @@ flutter build apk --release
 
 Каждый PR CI собирает **тестовое приложение** «Test Captain's Journal» (`io.github.evgeniytsupikov.captainsjournal.test`). Его можно поставить на телефон и проверить изменения до слияния и релиза. Оно стоит рядом со стабильной и бетой и хранит свои данные, поэтому настоящие записи не трогает.
 
-1. В PR → вкладка **Checks** → **CI** → внизу страницы запуска раздел **Artifacts** → `captains-journal-test-prN`. Скачивается zip (нужно войти в GitHub).
-2. Распаковать zip (например, в «Мои файлы») и открыть `captains-journal-test-prN.apk`.
+**Скачать последнюю тестовую сборку:** <https://github.com/EvgeniyTsupikov/CapitansJournal/releases/download/test-build/captains-journal-test.apk> — сразу `.apk`, без архива и без входа в GitHub. Ссылка постоянная: каждый новый PR заменяет файл своей сборкой (пре-релиз `test-build`), так что её можно сохранить в закладки на телефоне.
 
-Тестовые сборки подписаны не секретным ключом из [`android/test-signing/`](android/test-signing/README.md), поэтому каждая новая ставится поверх предыдущей. Версия в «О приложении» — `X.Y.Z-prN`. APK хранится 14 дней, собирается только для arm64 (все современные телефоны).
+Сборка конкретного PR также лежит в самом PR: **Checks** → **CI** → внизу раздел **Artifacts** → `captains-journal-test-prN` (zip, нужен вход в GitHub, хранится 14 дней).
+
+Тестовые сборки подписаны не секретным ключом из [`android/test-signing/`](android/test-signing/README.md), поэтому каждая новая ставится поверх предыдущей. Версия в «О приложении» — `X.Y.Z-prN`. APK собирается только для arm64 (все современные телефоны).
 
 ### Бета-релиз `X.Y.Z-beta.N`
 
