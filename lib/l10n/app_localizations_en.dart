@@ -1,0 +1,931 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'CapitansJournal';
+
+  @override
+  String get hintText => 'Enter note...';
+
+  @override
+  String get editNote => 'Edit Note';
+
+  @override
+  String get enterNoteText => 'Enter note text...';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get changeDate => 'Change Date';
+
+  @override
+  String get changeTime => 'Change Time';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get selectTime => 'Select Time';
+
+  @override
+  String get deleteNote => 'Delete Note?';
+
+  @override
+  String get deleteConfirmation => 'Are you sure you want to delete this note?';
+
+  @override
+  String get cannotUndo => 'This action cannot be undone.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get noteDeleted => 'Note deleted';
+
+  @override
+  String get editText => 'Edit Text';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get noteCopied => 'Note copied';
+
+  @override
+  String get dayInfo => 'Day info';
+
+  @override
+  String get notesCount => 'Notes';
+
+  @override
+  String get exportMenu => 'Import & export';
+
+  @override
+  String get exportMenuSubtitle => 'Obsidian, backup, import from text';
+
+  @override
+  String get exportMarkdown => 'Send ZIP';
+
+  @override
+  String get exportMarkdownSubtitle => 'The same — to a messenger, email or PC';
+
+  @override
+  String get exportNoNotes => 'No notes to export';
+
+  @override
+  String get exportFailed => 'Export failed';
+
+  @override
+  String get exportNotesHeading => 'Notes';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get darkTheme => 'Dark Theme';
+
+  @override
+  String get darkThemeSubtitle => 'Switch between light and dark theme';
+
+  @override
+  String get statistics => 'Statistics';
+
+  @override
+  String get totalNotes => 'Total Notes';
+
+  @override
+  String get daysWithNotes => 'Days with Notes';
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get aboutApp => 'About';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get aboutDialogTitle => 'About';
+
+  @override
+  String get aboutDialogContent =>
+      'Open-source app for keeping a diary and notes.';
+
+  @override
+  String get welcomeTitle => 'Hi!';
+
+  @override
+  String get developers => 'For developers';
+
+  @override
+  String get developersSubtitle => 'Debug log and service tools';
+
+  @override
+  String get debugLog => 'Debug log';
+
+  @override
+  String get debugLogSubtitle => 'App errors and technical events';
+
+  @override
+  String get debugLogEmpty => 'The log is empty';
+
+  @override
+  String get debugLogCopied => 'Log copied';
+
+  @override
+  String get debugLogShare => 'Share file';
+
+  @override
+  String get debugLogClear => 'Clear log';
+
+  @override
+  String get debugLogClearConfirm => 'Delete all log lines?';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get storageError => 'Could not save the note';
+
+  @override
+  String get welcomeThemeHint =>
+      'You can choose the language and theme now or later in Settings.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get sourceCode => 'Source code on GitHub';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSubtitle => 'Select interface language';
+
+  @override
+  String get russian => 'Русский';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get ukrainian => 'Українська';
+
+  @override
+  String get german => 'Deutsch';
+
+  @override
+  String get ui => 'UI';
+
+  @override
+  String get uiSubtitle => 'Interface display settings';
+
+  @override
+  String get tabOrder => 'Tab Order';
+
+  @override
+  String get tabOrderSubtitle => 'Change order or hide tabs';
+
+  @override
+  String get hideTab => 'Hide Tab';
+
+  @override
+  String get showTab => 'Show Tab';
+
+  @override
+  String get animations => 'Animations';
+
+  @override
+  String get animationsSubtitle => 'Enable or disable animations in the app';
+
+  @override
+  String get enableAnimations => 'Enable Animations';
+
+  @override
+  String get onLaunch => 'On launch';
+
+  @override
+  String get keyboardOnLaunch => 'Open keyboard';
+
+  @override
+  String get addWidget => 'Add widget to home screen';
+
+  @override
+  String get addWidgetSubtitle =>
+      'A “Enter a note…” field: a tap opens the app ready to type';
+
+  @override
+  String get addWidgetManual =>
+      'Add the widget manually: long-press the home screen → Widgets → CapitansJournal';
+
+  @override
+  String get keyboardOnLaunchSubtitle =>
+      'Put the cursor in the new note field right away so you can start typing';
+
+  @override
+  String get rememberPosition => 'Remember tab and position';
+
+  @override
+  String get rememberPositionSubtitle =>
+      'Open the tab, calendar month and list position where you left off';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get untitled => 'Untitled';
+
+  @override
+  String get tabNotes => 'Notes';
+
+  @override
+  String get tabCalendar => 'Calendar';
+
+  @override
+  String get tabQuests => 'Quests';
+
+  @override
+  String get tabArchive => 'Archive';
+
+  @override
+  String get menuCommands => 'Commands';
+
+  @override
+  String get menuHistory => 'History';
+
+  @override
+  String get menuTrash => 'Trash';
+
+  @override
+  String get noTabsAvailable => 'No tabs available';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get tabVisible => 'Visible';
+
+  @override
+  String get tabHidden => 'Hidden';
+
+  @override
+  String get currentTabDisplay => 'Current Tab Display';
+
+  @override
+  String get noVisibleTabs => 'No visible tabs';
+
+  @override
+  String get defaultTab => 'Default Tab';
+
+  @override
+  String get trashEmpty => 'Trash is empty';
+
+  @override
+  String get clearTrashTitle => 'Clear Trash?';
+
+  @override
+  String get clearTrashMessage =>
+      'All notes will be permanently deleted. This action cannot be undone.';
+
+  @override
+  String get trashCleared => 'Trash cleared';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String trashCreatedAt(String date) {
+    return 'Created: $date';
+  }
+
+  @override
+  String trashDeletedAt(String date) {
+    return 'Deleted: $date';
+  }
+
+  @override
+  String trashDeletedIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '$days day',
+    );
+    return 'Will be deleted in: $_temp0';
+  }
+
+  @override
+  String get trashDeletedSoon => 'Will be deleted soon';
+
+  @override
+  String get noteRestored => 'Note restored';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get deleteForeverTitle => 'Permanently Delete?';
+
+  @override
+  String get deleteForeverMessage =>
+      'This note will be permanently deleted and cannot be restored.';
+
+  @override
+  String get notePermanentlyDeleted => 'Note permanently deleted';
+
+  @override
+  String get deleteForever => 'Delete forever';
+
+  @override
+  String get actionLogsTitle => 'Action Logs';
+
+  @override
+  String get noLogsYet => 'No logs yet';
+
+  @override
+  String get actionCreate => 'Created';
+
+  @override
+  String get actionEdit => 'Edited';
+
+  @override
+  String get actionDelete => 'Deleted';
+
+  @override
+  String get actionRestore => 'Restored';
+
+  @override
+  String get actionChangeDate => 'Date Changed';
+
+  @override
+  String get actionChangeTime => 'Time Changed';
+
+  @override
+  String get commandsEmpty => 'No commands yet';
+
+  @override
+  String get commandValues => 'Values:';
+
+  @override
+  String get addCommand => 'Add Command';
+
+  @override
+  String get editCommand => 'Edit Command';
+
+  @override
+  String get commandNameLabel => 'Command name (without #)';
+
+  @override
+  String get nameCannotBeEmpty => 'Name cannot be empty';
+
+  @override
+  String get addCountry => 'Add country';
+
+  @override
+  String get addCity => 'Add city';
+
+  @override
+  String get addLocation => 'Add location';
+
+  @override
+  String get enterName => 'Enter name';
+
+  @override
+  String get calendarDate => 'Date';
+
+  @override
+  String get calendarLocation => 'Location';
+
+  @override
+  String get calendarDailyLog => 'Daily Log';
+
+  @override
+  String get calendarNoLocation => 'No location';
+
+  @override
+  String get calendarNoNotes => 'No notes';
+
+  @override
+  String get calendarView => 'Calendar view';
+
+  @override
+  String get calendarViewList => 'List';
+
+  @override
+  String get calendarViewGrid => 'Grid';
+
+  @override
+  String get showAll => 'Show all';
+
+  @override
+  String get collapse => 'Collapse';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String get selectLocation => 'Select Location';
+
+  @override
+  String get countryLabel => 'Country:';
+
+  @override
+  String get cityLabel => 'City:';
+
+  @override
+  String get locationLabel => 'Location:';
+
+  @override
+  String get customLocation => 'Custom location';
+
+  @override
+  String get enterLocation => 'Enter location';
+
+  @override
+  String monthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'January',
+      '2': 'February',
+      '3': 'March',
+      '4': 'April',
+      '5': 'May',
+      '6': 'June',
+      '7': 'July',
+      '8': 'August',
+      '9': 'September',
+      '10': 'October',
+      '11': 'November',
+      '12': 'December',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newFolder => 'New Folder';
+
+  @override
+  String get folderName => 'Folder name';
+
+  @override
+  String get editFolder => 'Edit Folder';
+
+  @override
+  String get deleteFolderTitle => 'Delete Folder?';
+
+  @override
+  String get deleteFolderMessage =>
+      'All quests in this folder will also be deleted. This action cannot be undone.';
+
+  @override
+  String get noFoldersYet => 'No folders yet';
+
+  @override
+  String questCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quests',
+      one: '$count quest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addFolder => 'Add Folder';
+
+  @override
+  String get deleteQuestTitle => 'Delete Quest?';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get noQuestsYet => 'No quests yet';
+
+  @override
+  String get addQuest => 'Add Quest';
+
+  @override
+  String get addChecklistItem => 'Add Checklist Item';
+
+  @override
+  String get addItem => 'Add Item';
+
+  @override
+  String get itemText => 'Item text';
+
+  @override
+  String get editChecklistItem => 'Edit Checklist Item';
+
+  @override
+  String get editQuest => 'Edit Quest';
+
+  @override
+  String get questTitle => 'Title';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get questNotes => 'Notes';
+
+  @override
+  String get enterNotes => 'Enter notes...';
+
+  @override
+  String get checklist => 'Checklist';
+
+  @override
+  String get noChecklistItems => 'No checklist items yet';
+
+  @override
+  String get questDone => 'Done';
+
+  @override
+  String questsDone(int count) {
+    return 'done: $count';
+  }
+
+  @override
+  String get unsavedChangesTitle => 'Save changes?';
+
+  @override
+  String get unsavedChangesMessage => 'This quest has unsaved changes.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get archiveNotes => 'Notes';
+
+  @override
+  String get archiveQuests => 'Quests';
+
+  @override
+  String get archiveSearchHint => 'Search notes';
+
+  @override
+  String get archiveEmpty => 'No notes yet';
+
+  @override
+  String get archiveNothingFound => 'Nothing found';
+
+  @override
+  String get archiveNoCompletedQuests => 'No completed quests yet';
+
+  @override
+  String noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '$count note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tabPlaces => 'Places';
+
+  @override
+  String get placesLoading => 'Loading the city list…';
+
+  @override
+  String get placesEmpty =>
+      'No new suggestions.\n\nWrite where you are, for example “Arrived in Munich” or “Left Berlin” — the city shows up here and can be saved as the day’s location.';
+
+  @override
+  String get placesHint =>
+      'Looks like you were here. Save as the day’s location?';
+
+  @override
+  String placesCurrent(String location) {
+    return 'Now: $location';
+  }
+
+  @override
+  String get placesAccept => 'Save';
+
+  @override
+  String get placesEdit => 'Edit';
+
+  @override
+  String get placesDismiss => 'Hide';
+
+  @override
+  String get placesEditTitle => 'Location of the day';
+
+  @override
+  String get placesSaved => 'Location saved';
+
+  @override
+  String get placesSettings => 'Places';
+
+  @override
+  String get routeFormat => 'Trip format';
+
+  @override
+  String get routeFormatSubtitle =>
+      'How several cities are written to the day’s location';
+
+  @override
+  String get routeFormatByCountry => 'Germany: Munich → Hof; Czechia: Prague';
+
+  @override
+  String get routeFormatWithCountry => 'Munich (Germany) → Prague (Czechia)';
+
+  @override
+  String get routeFormatCitiesOnly => 'Munich → Hof → Prague';
+
+  @override
+  String get placesDataCredit => 'Cities: GeoNames (CC BY 4.0)';
+
+  @override
+  String get factByUser => 'Set by you';
+
+  @override
+  String get factByUserInNote => 'Written by you in a note';
+
+  @override
+  String factByRules(String version) {
+    return 'Suggested by rules $version';
+  }
+
+  @override
+  String factByAi(String model) {
+    return 'Suggested by AI: $model';
+  }
+
+  @override
+  String factConfidence(int percent) {
+    return 'Confidence: $percent%';
+  }
+
+  @override
+  String get factEvidence => 'Based on notes:';
+
+  @override
+  String factConfirmed(String date) {
+    return '✓ Confirmed by you $date';
+  }
+
+  @override
+  String factEdited(String date) {
+    return '✎ Corrected by you $date';
+  }
+
+  @override
+  String get factNoteDeleted => 'note deleted';
+
+  @override
+  String get importText => 'Import from text';
+
+  @override
+  String get importTextSubtitle =>
+      'A month of text from the old version → notes by day';
+
+  @override
+  String get importTextHint =>
+      'Paste text from the old version of the app. A date line starts a day, each note starts with its time. Lines without a time continue the note. Notes that already exist (same date, time and text) are skipped, so you can import again safely.';
+
+  @override
+  String get importTextExample => 'Example';
+
+  @override
+  String get importTextFieldHint => 'Paste text here';
+
+  @override
+  String get importTextPaste => 'Paste';
+
+  @override
+  String get importTextClear => 'Clear';
+
+  @override
+  String get importTextCheck => 'Check';
+
+  @override
+  String importTextSummary(int days, int notes) {
+    return 'Days: $days · notes: $notes';
+  }
+
+  @override
+  String importTextPeriod(String from, String to) {
+    return 'Period: $from — $to';
+  }
+
+  @override
+  String importTextNew(int count) {
+    return 'New: $count';
+  }
+
+  @override
+  String importTextDuplicates(int count) {
+    return 'Already there, skipped: $count';
+  }
+
+  @override
+  String importTextWarnings(int count) {
+    return 'Lines not recognised: $count';
+  }
+
+  @override
+  String importTextIssueBeforeFirstDate(int line) {
+    return 'Line $line: text without a date or time — skipped';
+  }
+
+  @override
+  String importTextIssueBadDate(int line) {
+    return 'Line $line: no such date';
+  }
+
+  @override
+  String importTextIssueBadTime(int line) {
+    return 'Line $line: invalid time — kept in the previous note';
+  }
+
+  @override
+  String importTextIssueEmptyNote(int line) {
+    return 'Line $line: empty note — skipped';
+  }
+
+  @override
+  String importTextIssueNoDate(int line) {
+    return 'Line $line: note without a valid day date — skipped';
+  }
+
+  @override
+  String importTextRun(int count) {
+    return 'Import ($count)';
+  }
+
+  @override
+  String get importTextNothingNew =>
+      'No new notes — everything is already in the app';
+
+  @override
+  String get importTextNoNotes =>
+      'No notes found. Compare the format with the example.';
+
+  @override
+  String get importTextDone => 'Import finished';
+
+  @override
+  String importTextAdded(int count) {
+    return 'Notes added: $count';
+  }
+
+  @override
+  String importTextFailed(int count) {
+    return 'Could not save: $count';
+  }
+
+  @override
+  String get importTextLogged =>
+      'The report is saved to the system log: Settings → Developers.';
+
+  @override
+  String get systemLog => 'System log';
+
+  @override
+  String get systemLogSubtitle => 'Reports on imports and other operations';
+
+  @override
+  String get systemLogEmpty => 'Nothing yet';
+
+  @override
+  String get showVersionInTitle => 'Version next to the title';
+
+  @override
+  String get showVersionInTitleSubtitle =>
+      'Show the version number to the right of the app name';
+
+  @override
+  String get importExportSectionExport => 'Export';
+
+  @override
+  String get importExportSectionImport => 'Import';
+
+  @override
+  String get exportSaveToDevice => 'Save ZIP to device';
+
+  @override
+  String get exportSaveToDeviceSubtitle =>
+      'Markdown for Obsidian plus a full backup — to a folder you choose, without sending';
+
+  @override
+  String exportSaved(String name) {
+    return 'Saved: $name';
+  }
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveCounters => 'Archive counters';
+
+  @override
+  String get archiveCountersSubtitle =>
+      'What to show for years and months, and in what order';
+
+  @override
+  String get archiveCountersHint =>
+      'Drag to reorder. Months are not counted for a month.';
+
+  @override
+  String get archiveCounterMonths => 'Months';
+
+  @override
+  String get archiveCounterDays => 'Days';
+
+  @override
+  String get archiveCounterNotes => 'Notes';
+
+  @override
+  String get archiveCountersNone => 'Nothing';
+
+  @override
+  String get exportLayout => 'Folder structure';
+
+  @override
+  String get exportLayoutFlat => 'One folder: CapitansJournal/YYYY-MM-DD.md';
+
+  @override
+  String get exportLayoutByYearMonth => 'By year and month: YYYY/YYYY.MM/DD.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\"';
+
+  @override
+  String get exportPeriod => 'Period';
+
+  @override
+  String get exportPeriodAll => 'All notes';
+
+  @override
+  String get exportPeriodDay => 'Day';
+
+  @override
+  String get exportPeriodMonth => 'Month';
+
+  @override
+  String get exportPeriodYear => 'Year';
+
+  @override
+  String get exportPeriodRange => 'Date range';
+
+  @override
+  String get exportPeriodPartialHint =>
+      'Only notes from this period, without the full backup';
+
+  @override
+  String get exportNoNotesInPeriod => 'No notes in the selected period';
+}

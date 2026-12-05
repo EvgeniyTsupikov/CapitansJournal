@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # contents: write — чтобы выложить тестовый APK в пре-релиз test-build.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -29,8 +32,54 @@ jobs:
       # Без секретов сборка подписывается debug-ключом — это только проверка, что APK собирается.
       # PR в beta и коммиты в beta собираются как бета-приложение.
       - name: Собрать APK
+        if: github.event_name != 'pull_request'
         env:
-          CJ_BETA: ${{ github.base_ref == 'beta' || github.ref_name == 'beta' }}
+          CJ_BETA: ${{ github.ref_name == 'beta' }}
         run: flutter build apk --release
+
+      # В PR — тестовое приложение «Test CapitansJournal» (своё applicationId и данные,
+      # не секретный ключ из android/test-signing), его можно поставить на телефон до слияния.
+      # Номер сборки — номер запуска CI, чтобы каждая новая ставилась поверх предыдущей.
+      - name: Собрать тестовый APK
+        if: github.event_name == 'pull_request'
+        env:
+          CJ_TEST: "true"
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+          flutter build apk --release --target-platform android-arm64 \
+            --build-name "$version-pr$PR_NUMBER" --build-number "$RUN_NUMBER"
+          mv build/app/outputs/flutter-apk/app-release.apk \
+            "build/app/outputs/flutter-apk/captains-journal-test-pr$PR_NUMBER.apk"
+
+      - name: Сохранить тестовый APK
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: captains-journal-test-pr${{ github.event.pull_request.number }}
+          path: build/app/outputs/flutter-apk/captains-journal-test-pr${{ github.event.pull_request.number }}.apk
+          retention-days: 14
+
+      # Тот же APK — в постоянный пре-релиз test-build: ссылка не меняется и ведёт
+      # прямо на .apk, без zip и без входа в GitHub. Каждый PR заменяет его своим.
+      # PR из форков сюда не пишут (у них нет прав на релизы).
+      - name: Выложить тестовый APK в пре-релиз test-build
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          cp "build/app/outputs/flutter-apk/captains-journal-test-pr$PR_NUMBER.apk" \
+            build/app/outputs/flutter-apk/captains-journal-test.apk
+          gh release delete test-build --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          printf 'Тестовая сборка из PR #%s: %s\n\nОтдельное приложение «Test CapitansJournal» со своими данными. Заменяется сборкой следующего PR.\n' \
+            "$PR_NUMBER" "$PR_TITLE" > "$RUNNER_TEMP/notes.md"
+          gh release create test-build build/app/outputs/flutter-apk/captains-journal-test.apk \
+            --repo "$GITHUB_REPOSITORY" --prerelease --target "$HEAD_SHA" \
+            --title "Тестовая сборка (PR #$PR_NUMBER)" --notes-file "$RUNNER_TEMP/notes.md"
+
       # Debug-сборка — отдельное приложение «Dev …» для запуска из IDE; проверяем, что собирается.
       - run: flutter build apk --debug

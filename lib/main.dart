@@ -1,13 +1,21 @@
-// main.dart
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+// lib/main.dart
+//
+// Точка входа: журнал ошибок, начальные тема и язык, запуск приложения.
+
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:intl/intl.dart';
-import 'pages/notes_page.dart';
-import 'l10n/app_localizations.dart';
+
+import 'package:flutter_test_logger/app/app.dart';
+import 'package:flutter_test_logger/core/debug/error_hooks.dart';
+import 'package:flutter_test_logger/core/storage/records_database.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  setUpDebugLog();
+  // Корзина, журнал, квесты, команды и шаблоны хранятся в той же базе,
+  // что и записи.
+  RecordsDatabase.provider = () => NotesRepository.instance.recordsDatabase();
   final prefs = await SharedPreferences.getInstance();
   // По умолчанию — тёмная тема; выбор пользователя сохраняется.
   final isDark = prefs.getBool('isDarkTheme') ?? true;
@@ -16,71 +24,4 @@ void main() async {
     initialDark: isDark,
     initialLocale: Locale(languageCode),
   ));
-}
-
-class MyApp extends StatefulWidget {
-  final bool initialDark;
-  final Locale initialLocale;
-  const MyApp({
-    super.key,
-    required this.initialDark,
-    required this.initialLocale,
-  });
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  late bool _isDark;
-  late Locale _locale;
-
-  @override
-  void initState() {
-    super.initState();
-    _isDark = widget.initialDark;
-    _locale = widget.initialLocale;
-    Intl.defaultLocale = _locale.languageCode;
-  }
-
-  void _toggleTheme(bool dark) async {
-    setState(() => _isDark = dark);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('isDarkTheme', dark);
-  }
-
-  void _changeLanguage(Locale locale) async {
-    setState(() {
-      _locale = locale;
-      Intl.defaultLocale = locale.languageCode;
-    });
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('languageCode', locale.languageCode);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Notes Demo',
-      theme: _isDark ? ThemeData.dark() : ThemeData.light(),
-      locale: _locale,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: const [
-        Locale('ru', ''),
-        Locale('en', ''),
-        Locale('uk', ''),
-        Locale('de', ''),
-      ],
-      home: NotesPage(
-        onThemeChanged: _toggleTheme,
-        onLanguageChanged: _changeLanguage,
-        currentLocale: _locale,
-      ),
-    );
-  }
 }
