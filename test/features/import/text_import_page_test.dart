@@ -89,6 +89,8 @@ void main() {
 
     expect(find.byKey(const Key('import_preview')), findsOneWidget);
     expect(find.text('Days: 2 · notes: 3'), findsWidgets);
+    // Даты цифрами — год, месяц, день, на любом языке.
+    expect(find.text('Period: 2025-12-01 — 2025-12-02'), findsOneWidget);
     expect(find.text('New: 3'), findsOneWidget);
     expect(find.text('Already there, skipped: 0'), findsOneWidget);
 

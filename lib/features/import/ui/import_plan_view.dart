@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
+import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/import/data/import_plan.dart';
 import 'package:flutter_test_logger/features/import/data/text_import.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
@@ -131,7 +132,6 @@ class _ImportPlanViewState extends State<ImportPlanView> {
       perDay[d] = (perDay[d] ?? 0) + 1;
     }
     final sorted = [...days]..sort();
-    final short = DateFormat.yMd(l10n.localeName);
     return [
       const SizedBox(height: 16),
       Card(
@@ -147,8 +147,8 @@ class _ImportPlanViewState extends State<ImportPlanView> {
               ),
               Text(
                 l10n.importTextPeriod(
-                  short.format(sorted.first),
-                  short.format(sorted.last),
+                  formatDate(sorted.first),
+                  formatDate(sorted.last),
                 ),
               ),
               const SizedBox(height: 8),
@@ -239,7 +239,7 @@ class ImportReportView extends StatelessWidget {
     String day(Object? key) {
       if (key is! String) return '—';
       final d = DateTime.tryParse(key);
-      return d == null ? key : DateFormat.yMd(l10n.localeName).format(d);
+      return d == null ? key : formatDate(d);
     }
 
     final lines = [

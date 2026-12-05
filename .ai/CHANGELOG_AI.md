@@ -2,6 +2,18 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 22:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** баг от пользователя: в «Импорте текстом» период показывался как `12/3/2026` (английский `yMd` — месяц/день/год). Добавлены `formatDate` (`ГГГГ-ММ-ДД`) и `formatDateTime` (`ГГГГ-ММ-ДД ЧЧ:ММ`) в `core/utils/date_format.dart`; ими заменены все `DateFormat.yMd`: предпросмотр и отчёт импорта, системный журнал, история фактов о днях.
+- **Затронутые файлы:** `lib/core/utils/date_format.dart`, `lib/features/import/ui/import_plan_view.dart`, `lib/features/system_log/ui/system_log_page.dart`, `lib/features/facts/ui/fact_provenance.dart`, `test/features/import/text_import_page_test.dart`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* проверка периода в тесте падает на старом коде; `flutter test`: 203 из 203.
+
+---
+
 ## 2026-12-05 22:00 CET
 
 - **AI-агент и версия:** Claude Code
