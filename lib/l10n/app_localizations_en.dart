@@ -903,4 +903,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exportLayoutByYearMonthHint =>
       'A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\"';
+
+  @override
+  String get exportPeriod => 'Period';
+
+  @override
+  String get exportPeriodAll => 'All notes';
+
+  @override
+  String get exportPeriodDay => 'Day';
+
+  @override
+  String get exportPeriodMonth => 'Month';
+
+  @override
+  String get exportPeriodYear => 'Year';
+
+  @override
+  String get exportPeriodRange => 'Date range';
+
+  @override
+  String get exportPeriodPartialHint =>
+      'Only notes from this period, without the full backup';
+
+  @override
+  String get exportNoNotesInPeriod => 'No notes in the selected period';
 }

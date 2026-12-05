@@ -256,5 +256,13 @@
   "exportLayout": "Ordnerstruktur",
   "exportLayoutFlat": "Ein Ordner: CapitansJournal/JJJJ-MM-TT.md",
   "exportLayoutByYearMonth": "Nach Jahr und Monat: JJJJ/JJJJ.MM/TT.md",
-  "exportLayoutByYearMonthHint": "Eine Tagesdatei beginnt mit dem Datum tt.mm.jj, dann Einträge „HH:MM: Text“"
+  "exportLayoutByYearMonthHint": "Eine Tagesdatei beginnt mit dem Datum tt.mm.jj, dann Einträge „HH:MM: Text“",
+  "exportPeriod": "Zeitraum",
+  "exportPeriodAll": "Alle Einträge",
+  "exportPeriodDay": "Tag",
+  "exportPeriodMonth": "Monat",
+  "exportPeriodYear": "Jahr",
+  "exportPeriodRange": "Datumsbereich",
+  "exportPeriodPartialHint": "Nur Einträge aus dem Zeitraum, ohne vollständige Sicherung",
+  "exportNoNotesInPeriod": "Keine Einträge im gewählten Zeitraum"
 }

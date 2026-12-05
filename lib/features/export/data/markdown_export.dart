@@ -146,9 +146,10 @@ class MarkdownExport {
   }
 
   /// ZIP: файлы дней + резервная копия всех данных приложения.
+  /// Без [backup] (экспорт за период) — только файлы дней.
   static Uint8List buildZip({
     required List<Note> notes,
-    required Map<String, Object?> backup,
+    required Map<String, Object?>? backup,
     required DateTime exportedAt,
     String notesHeading = 'Записи',
     Map<String, String> locations = const {},
@@ -163,19 +164,22 @@ class MarkdownExport {
     ).forEach((path, content) {
       archive.addFile(ArchiveFile.string(path, content));
     });
-    final backupJson = const JsonEncoder.withIndent('  ').convert({
-      'format': 'captains-journal-shared-preferences',
-      'version': 1,
-      'exportedAt': exportedAt.toUtc().toIso8601String(),
-      'data': backup,
-    });
-    archive.addFile(ArchiveFile.string(backupPath, backupJson));
+    if (backup != null) {
+      final backupJson = const JsonEncoder.withIndent('  ').convert({
+        'format': 'captains-journal-shared-preferences',
+        'version': 1,
+        'exportedAt': exportedAt.toUtc().toIso8601String(),
+        'data': backup,
+      });
+      archive.addFile(ArchiveFile.string(backupPath, backupJson));
+    }
     return ZipEncoder().encodeBytes(archive);
   }
 
-  /// Имя файла архива: captains-journal-export-ГГГГ-ММ-ДД.zip
-  static String zipFileName(DateTime now) =>
-      'captains-journal-export-${dayKey(now)}.zip';
+  /// Имя файла архива: captains-journal-export-ГГГГ-ММ-ДД.zip (дата
+  /// экспорта); за период — его обозначение: `…-2025-03.zip`.
+  static String zipFileName(DateTime now, {String? periodSuffix}) =>
+      'captains-journal-export-${periodSuffix ?? dayKey(now)}.zip';
 }
 
 /// Выбранная структура папок (`export_layout`), по умолчанию — одна папка.

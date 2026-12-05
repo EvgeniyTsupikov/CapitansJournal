@@ -911,4 +911,29 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get exportLayoutByYearMonthHint =>
       'Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»';
+
+  @override
+  String get exportPeriod => 'Период';
+
+  @override
+  String get exportPeriodAll => 'Все записи';
+
+  @override
+  String get exportPeriodDay => 'День';
+
+  @override
+  String get exportPeriodMonth => 'Месяц';
+
+  @override
+  String get exportPeriodYear => 'Год';
+
+  @override
+  String get exportPeriodRange => 'Промежуток дат';
+
+  @override
+  String get exportPeriodPartialHint =>
+      'Только записи за период, без полной копии';
+
+  @override
+  String get exportNoNotesInPeriod => 'Нет записей за выбранный период';
 }

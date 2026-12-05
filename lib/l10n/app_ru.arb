@@ -478,5 +478,13 @@
   "exportLayout": "Структура папок",
   "exportLayoutFlat": "Одна папка: CapitansJournal/ГГГГ-ММ-ДД.md",
   "exportLayoutByYearMonth": "По годам и месяцам: ГГГГ/ГГГГ.ММ/ДД.md",
-  "exportLayoutByYearMonthHint": "Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»"
+  "exportLayoutByYearMonthHint": "Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»",
+  "exportPeriod": "Период",
+  "exportPeriodAll": "Все записи",
+  "exportPeriodDay": "День",
+  "exportPeriodMonth": "Месяц",
+  "exportPeriodYear": "Год",
+  "exportPeriodRange": "Промежуток дат",
+  "exportPeriodPartialHint": "Только записи за период, без полной копии",
+  "exportNoNotesInPeriod": "Нет записей за выбранный период"
 }

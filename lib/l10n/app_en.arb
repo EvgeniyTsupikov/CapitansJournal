@@ -256,5 +256,13 @@
   "exportLayout": "Folder structure",
   "exportLayoutFlat": "One folder: CapitansJournal/YYYY-MM-DD.md",
   "exportLayoutByYearMonth": "By year and month: YYYY/YYYY.MM/DD.md",
-  "exportLayoutByYearMonthHint": "A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\""
+  "exportLayoutByYearMonthHint": "A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\"",
+  "exportPeriod": "Period",
+  "exportPeriodAll": "All notes",
+  "exportPeriodDay": "Day",
+  "exportPeriodMonth": "Month",
+  "exportPeriodYear": "Year",
+  "exportPeriodRange": "Date range",
+  "exportPeriodPartialHint": "Only notes from this period, without the full backup",
+  "exportNoNotesInPeriod": "No notes in the selected period"
 }

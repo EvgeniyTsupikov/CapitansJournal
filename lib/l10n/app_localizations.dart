@@ -1643,6 +1643,54 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»'**
   String get exportLayoutByYearMonthHint;
+
+  /// No description provided for @exportPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Период'**
+  String get exportPeriod;
+
+  /// No description provided for @exportPeriodAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все записи'**
+  String get exportPeriodAll;
+
+  /// No description provided for @exportPeriodDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'День'**
+  String get exportPeriodDay;
+
+  /// No description provided for @exportPeriodMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Месяц'**
+  String get exportPeriodMonth;
+
+  /// No description provided for @exportPeriodYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Год'**
+  String get exportPeriodYear;
+
+  /// No description provided for @exportPeriodRange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Промежуток дат'**
+  String get exportPeriodRange;
+
+  /// No description provided for @exportPeriodPartialHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Только записи за период, без полной копии'**
+  String get exportPeriodPartialHint;
+
+  /// No description provided for @exportNoNotesInPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет записей за выбранный период'**
+  String get exportNoNotesInPeriod;
 }
 
 class _AppLocalizationsDelegate
