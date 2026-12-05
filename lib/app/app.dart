@@ -8,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter_test_logger/app/system_bars_inset.dart';
 import 'package:flutter_test_logger/app/route_observer.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -55,8 +56,11 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Notes Demo',
+      title: 'CapitansJournal',
       navigatorObservers: [routeObserver],
+      // Ни один экран не уходит под системную панель навигации.
+      builder: (context, child) =>
+          SystemBarsInset(child: child ?? const SizedBox.shrink()),
       theme: _isDark ? ThemeData.dark() : ThemeData.light(),
       locale: _locale,
       localizationsDelegates: const [

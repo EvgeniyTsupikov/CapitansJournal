@@ -105,7 +105,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Captain\'s Journal'**
+  /// **'CapitansJournal'**
   String get appTitle;
 
   /// No description provided for @hintText.
@@ -225,25 +225,25 @@ abstract class AppLocalizations {
   /// No description provided for @exportMenu.
   ///
   /// In ru, this message translates to:
-  /// **'Экспорт и резервная копия'**
+  /// **'Импорт и экспорт'**
   String get exportMenu;
 
   /// No description provided for @exportMenuSubtitle.
   ///
   /// In ru, this message translates to:
-  /// **'Obsidian, ZIP-архив со всеми данными'**
+  /// **'Obsidian, резервная копия, импорт текстом'**
   String get exportMenuSubtitle;
 
   /// No description provided for @exportMarkdown.
   ///
   /// In ru, this message translates to:
-  /// **'Экспорт в Markdown (Obsidian)'**
+  /// **'Отправить ZIP'**
   String get exportMarkdown;
 
   /// No description provided for @exportMarkdownSubtitle.
   ///
   /// In ru, this message translates to:
-  /// **'ZIP: файл на каждый день и полная резервная копия'**
+  /// **'То же самое — в мессенджер, на почту или на ПК'**
   String get exportMarkdownSubtitle;
 
   /// No description provided for @exportNoNotes.
@@ -549,7 +549,7 @@ abstract class AppLocalizations {
   /// No description provided for @addWidgetManual.
   ///
   /// In ru, this message translates to:
-  /// **'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → Captain’s Journal'**
+  /// **'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → CapitansJournal'**
   String get addWidgetManual;
 
   /// No description provided for @keyboardOnLaunchSubtitle.
@@ -1355,6 +1355,216 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'запись удалена'**
   String get factNoteDeleted;
+
+  /// No description provided for @importText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт текстом'**
+  String get importText;
+
+  /// No description provided for @importTextSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текст за месяц из старой версии → записи по дням'**
+  String get importTextSubtitle;
+
+  /// No description provided for @importTextHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставьте текст из старой версии приложения. Строка с датой начинает день, у каждой записи в начале время. Строки без времени — продолжение записи. Записи, которые уже есть (та же дата, время и текст), пропускаются — импорт можно повторять.'**
+  String get importTextHint;
+
+  /// No description provided for @importTextExample.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пример'**
+  String get importTextExample;
+
+  /// No description provided for @importTextFieldHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставьте текст сюда'**
+  String get importTextFieldHint;
+
+  /// No description provided for @importTextPaste.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставить'**
+  String get importTextPaste;
+
+  /// No description provided for @importTextClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get importTextClear;
+
+  /// No description provided for @importTextCheck.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разобрать'**
+  String get importTextCheck;
+
+  /// No description provided for @importTextSummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дней: {days} · записей: {notes}'**
+  String importTextSummary(int days, int notes);
+
+  /// No description provided for @importTextPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Период: {from} — {to}'**
+  String importTextPeriod(String from, String to);
+
+  /// No description provided for @importTextNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новых: {count}'**
+  String importTextNew(int count);
+
+  /// No description provided for @importTextDuplicates.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже есть, пропустим: {count}'**
+  String importTextDuplicates(int count);
+
+  /// No description provided for @importTextWarnings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не разобрано строк: {count}'**
+  String importTextWarnings(int count);
+
+  /// No description provided for @importTextIssueBeforeFirstDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строка {line}: текст без даты или времени — пропущен'**
+  String importTextIssueBeforeFirstDate(int line);
+
+  /// No description provided for @importTextIssueBadDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строка {line}: такой даты нет'**
+  String importTextIssueBadDate(int line);
+
+  /// No description provided for @importTextIssueBadTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строка {line}: неверное время — строка оставлена в предыдущей записи'**
+  String importTextIssueBadTime(int line);
+
+  /// No description provided for @importTextIssueEmptyNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строка {line}: запись без текста — пропущена'**
+  String importTextIssueEmptyNote(int line);
+
+  /// No description provided for @importTextIssueNoDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строка {line}: запись без верной даты дня — пропущена'**
+  String importTextIssueNoDate(int line);
+
+  /// No description provided for @importTextRun.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импортировать ({count})'**
+  String importTextRun(int count);
+
+  /// No description provided for @importTextNothingNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новых записей нет — всё уже есть в приложении'**
+  String get importTextNothingNew;
+
+  /// No description provided for @importTextNoNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записей не найдено. Сверьте формат с примером.'**
+  String get importTextNoNotes;
+
+  /// No description provided for @importTextDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт завершён'**
+  String get importTextDone;
+
+  /// No description provided for @importTextAdded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавлено записей: {count}'**
+  String importTextAdded(int count);
+
+  /// No description provided for @importTextFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить: {count}'**
+  String importTextFailed(int count);
+
+  /// No description provided for @importTextLogged.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отчёт сохранён в системный журнал: Настройки → Для разработчиков.'**
+  String get importTextLogged;
+
+  /// No description provided for @systemLog.
+  ///
+  /// In ru, this message translates to:
+  /// **'Системный журнал'**
+  String get systemLog;
+
+  /// No description provided for @systemLogSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отчёты об импорте и других операциях'**
+  String get systemLogSubtitle;
+
+  /// No description provided for @systemLogEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока пусто'**
+  String get systemLogEmpty;
+
+  /// No description provided for @showVersionInTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Версия рядом с названием'**
+  String get showVersionInTitle;
+
+  /// No description provided for @showVersionInTitleSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать номер версии справа от названия приложения'**
+  String get showVersionInTitleSubtitle;
+
+  /// No description provided for @importExportSectionExport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт'**
+  String get importExportSectionExport;
+
+  /// No description provided for @importExportSectionImport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт'**
+  String get importExportSectionImport;
+
+  /// No description provided for @exportSaveToDevice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить ZIP на устройстве'**
+  String get exportSaveToDevice;
+
+  /// No description provided for @exportSaveToDeviceSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Markdown для Obsidian и полная копия — в выбранную папку, без отправки'**
+  String get exportSaveToDeviceSubtitle;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранено: {name}'**
+  String exportSaved(String name);
 }
 
 class _AppLocalizationsDelegate

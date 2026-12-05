@@ -54,10 +54,10 @@ void main() {
       note('c', DateTime(2026, 12, 3, 10)),
     ]);
     expect(files.keys, [
-      "Captain's Journal/2026-12-02.md",
-      "Captain's Journal/2026-12-03.md",
+      "CapitansJournal/2026-12-02.md",
+      "CapitansJournal/2026-12-03.md",
     ]);
-    expect(files["Captain's Journal/2026-12-03.md"], contains('notes: 2'));
+    expect(files["CapitansJournal/2026-12-03.md"], contains('notes: 2'));
   });
 
   test('buildZip contains day files and full backup', () {
@@ -68,7 +68,7 @@ void main() {
     );
     final archive = ZipDecoder().decodeBytes(bytes);
     final names = archive.files.map((f) => f.name).toList();
-    expect(names, contains("Captain's Journal/2026-12-03.md"));
+    expect(names, contains("CapitansJournal/2026-12-03.md"));
     expect(names, contains(MarkdownExport.backupPath));
 
     final backupFile = archive.findFile(MarkdownExport.backupPath)!;

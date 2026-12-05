@@ -111,9 +111,16 @@ void main() {
     );
     BuildContext appContext() => tester.element(find.byType(NotesPage));
     expect(Theme.of(appContext()).brightness, Brightness.light);
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
     expect(Theme.of(appContext()).brightness, Brightness.dark);
+    // Версию в заголовке можно выключить прямо в приветствии.
+    await tester.tap(find.byKey(const Key('welcome_show_version')));
+    await tester.pumpAndSettle();
+    expect(
+      (await SharedPreferences.getInstance()).getBool('show_version_in_title'),
+      isFalse,
+    );
     expect(find.byType(AlertDialog), findsOneWidget);
     final prefsAfterToggle = await SharedPreferences.getInstance();
     expect(prefsAfterToggle.getBool('isDarkTheme'), isTrue);

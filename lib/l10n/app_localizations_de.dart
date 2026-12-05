@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get appTitle => 'Captain\'s Journal';
+  String get appTitle => 'CapitansJournal';
 
   @override
   String get hintText => 'Notiz eingeben...';
@@ -70,17 +70,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notesCount => 'Einträge';
 
   @override
-  String get exportMenu => 'Export und Sicherung';
+  String get exportMenu => 'Import & Export';
 
   @override
-  String get exportMenuSubtitle => 'Obsidian, ZIP-Archiv mit allen Daten';
+  String get exportMenuSubtitle => 'Obsidian, Sicherung, Import aus Text';
 
   @override
-  String get exportMarkdown => 'Export nach Markdown (Obsidian)';
+  String get exportMarkdown => 'ZIP senden';
 
   @override
   String get exportMarkdownSubtitle =>
-      'ZIP: eine Datei pro Tag plus vollständige Sicherung';
+      'Dasselbe – an Messenger, E-Mail oder PC';
 
   @override
   String get exportNoNotes => 'Keine Einträge zum Exportieren';
@@ -239,7 +239,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get addWidgetManual =>
-      'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → Captain’s Journal';
+      'Widget manuell hinzufügen: Startbildschirm lange drücken → Widgets → CapitansJournal';
 
   @override
   String get keyboardOnLaunchSubtitle =>
@@ -712,4 +712,144 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get factNoteDeleted => 'Eintrag gelöscht';
+
+  @override
+  String get importText => 'Import aus Text';
+
+  @override
+  String get importTextSubtitle =>
+      'Text eines Monats aus der alten Version → Einträge nach Tagen';
+
+  @override
+  String get importTextHint =>
+      'Füge Text aus der alten App-Version ein. Eine Datumszeile beginnt einen Tag, jeder Eintrag beginnt mit der Uhrzeit. Zeilen ohne Uhrzeit setzen den Eintrag fort. Bereits vorhandene Einträge (gleiches Datum, Uhrzeit und Text) werden übersprungen – der Import kann wiederholt werden.';
+
+  @override
+  String get importTextExample => 'Beispiel';
+
+  @override
+  String get importTextFieldHint => 'Text hier einfügen';
+
+  @override
+  String get importTextPaste => 'Einfügen';
+
+  @override
+  String get importTextClear => 'Leeren';
+
+  @override
+  String get importTextCheck => 'Prüfen';
+
+  @override
+  String importTextSummary(int days, int notes) {
+    return 'Tage: $days · Einträge: $notes';
+  }
+
+  @override
+  String importTextPeriod(String from, String to) {
+    return 'Zeitraum: $from — $to';
+  }
+
+  @override
+  String importTextNew(int count) {
+    return 'Neu: $count';
+  }
+
+  @override
+  String importTextDuplicates(int count) {
+    return 'Schon vorhanden, übersprungen: $count';
+  }
+
+  @override
+  String importTextWarnings(int count) {
+    return 'Nicht erkannte Zeilen: $count';
+  }
+
+  @override
+  String importTextIssueBeforeFirstDate(int line) {
+    return 'Zeile $line: Text ohne Datum oder Uhrzeit – übersprungen';
+  }
+
+  @override
+  String importTextIssueBadDate(int line) {
+    return 'Zeile $line: Datum existiert nicht';
+  }
+
+  @override
+  String importTextIssueBadTime(int line) {
+    return 'Zeile $line: ungültige Uhrzeit – im vorherigen Eintrag belassen';
+  }
+
+  @override
+  String importTextIssueEmptyNote(int line) {
+    return 'Zeile $line: leerer Eintrag – übersprungen';
+  }
+
+  @override
+  String importTextIssueNoDate(int line) {
+    return 'Zeile $line: Eintrag ohne gültiges Tagesdatum – übersprungen';
+  }
+
+  @override
+  String importTextRun(int count) {
+    return 'Importieren ($count)';
+  }
+
+  @override
+  String get importTextNothingNew =>
+      'Keine neuen Einträge – alles ist schon in der App';
+
+  @override
+  String get importTextNoNotes =>
+      'Keine Einträge gefunden. Vergleiche das Format mit dem Beispiel.';
+
+  @override
+  String get importTextDone => 'Import abgeschlossen';
+
+  @override
+  String importTextAdded(int count) {
+    return 'Hinzugefügte Einträge: $count';
+  }
+
+  @override
+  String importTextFailed(int count) {
+    return 'Nicht gespeichert: $count';
+  }
+
+  @override
+  String get importTextLogged =>
+      'Der Bericht ist im Systemprotokoll gespeichert: Einstellungen → Für Entwickler.';
+
+  @override
+  String get systemLog => 'Systemprotokoll';
+
+  @override
+  String get systemLogSubtitle => 'Berichte über Importe und andere Vorgänge';
+
+  @override
+  String get systemLogEmpty => 'Noch leer';
+
+  @override
+  String get showVersionInTitle => 'Version neben dem Titel';
+
+  @override
+  String get showVersionInTitleSubtitle =>
+      'Versionsnummer rechts neben dem App-Namen anzeigen';
+
+  @override
+  String get importExportSectionExport => 'Export';
+
+  @override
+  String get importExportSectionImport => 'Import';
+
+  @override
+  String get exportSaveToDevice => 'ZIP auf dem Gerät speichern';
+
+  @override
+  String get exportSaveToDeviceSubtitle =>
+      'Markdown für Obsidian und vollständige Sicherung – in einen gewählten Ordner, ohne Senden';
+
+  @override
+  String exportSaved(String name) {
+    return 'Gespeichert: $name';
+  }
 }

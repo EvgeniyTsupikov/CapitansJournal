@@ -1,5 +1,5 @@
 name: flutter_test_logger
-description: "Captain's Journal - A simple app for keeping a diary and notes."
+description: "CapitansJournal - A simple app for keeping a diary and notes."
 publish_to: 'none'
 
 version: 1.4.0-beta.2+10
@@ -30,6 +30,7 @@ dependencies:
   share_plus: ^13.3.1
   path_provider: ^2.1.6
   home_widget: ^0.10.0
+  file_picker: ^13.4.1
 
 flutter_icons:
   android: true

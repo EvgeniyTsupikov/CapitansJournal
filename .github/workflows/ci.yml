@@ -37,7 +37,7 @@ jobs:
           CJ_BETA: ${{ github.ref_name == 'beta' }}
         run: flutter build apk --release
 
-      # В PR — тестовое приложение «Test Captain's Journal» (своё applicationId и данные,
+      # В PR — тестовое приложение «Test CapitansJournal» (своё applicationId и данные,
       # не секретный ключ из android/test-signing), его можно поставить на телефон до слияния.
       # Номер сборки — номер запуска CI, чтобы каждая новая ставилась поверх предыдущей.
       - name: Собрать тестовый APK
@@ -75,7 +75,7 @@ jobs:
           cp "build/app/outputs/flutter-apk/captains-journal-test-pr$PR_NUMBER.apk" \
             build/app/outputs/flutter-apk/captains-journal-test.apk
           gh release delete test-build --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
-          printf 'Тестовая сборка из PR #%s: %s\n\nОтдельное приложение «Test Captain’s Journal» со своими данными. Заменяется сборкой следующего PR.\n' \
+          printf 'Тестовая сборка из PR #%s: %s\n\nОтдельное приложение «Test CapitansJournal» со своими данными. Заменяется сборкой следующего PR.\n' \
             "$PR_NUMBER" "$PR_TITLE" > "$RUNNER_TEMP/notes.md"
           gh release create test-build build/app/outputs/flutter-apk/captains-journal-test.apk \
             --repo "$GITHUB_REPOSITORY" --prerelease --target "$HEAD_SHA" \

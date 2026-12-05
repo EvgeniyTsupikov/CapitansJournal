@@ -1,7 +1,7 @@
 # Тестовый ключ подписи
 
 `test.keystore` подписывает **тестовые сборки из PR** — отдельное приложение
-«Test Captain's Journal» (`io.github.evgeniytsupikov.captainsjournal.test`).
+«Test CapitansJournal» (`io.github.evgeniytsupikov.captainsjournal.test`).
 
 Ключ **не секретный**, как стандартный debug-ключ Android: пароль ниже открыт.
 Он нужен только для того, чтобы каждая новая тестовая сборка ставилась поверх

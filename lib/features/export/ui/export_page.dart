@@ -1,23 +1,37 @@
 // lib/features/export/ui/export_page.dart
 //
-// Отдельное меню «Экспорт и резервная копия». Сейчас здесь экспорт в
-// Markdown для Obsidian; позже — импорт и восстановление из копии.
+// Меню «Импорт и экспорт» (Настройки → Данные): экспорт в Markdown для
+// Obsidian с полной резервной копией — сохранить ZIP на устройстве (в
+// выбранную папку) или отправить через «Поделиться», — и импорт текстом
+// из старой версии.
+// Позже — восстановление из копии и импорт из файла.
 
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 import 'package:flutter_test_logger/features/export/data/backup_data.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class ExportPage extends StatefulWidget {
-  const ExportPage({super.key});
+  const ExportPage({super.key, this.notes, this.saveFile});
+
+  /// Сохранение файла в выбранное место; true — сохранён, false — отменено.
+  /// По умолчанию — системный диалог «Сохранить как» (тесты подменяют).
+  final Future<bool> Function(String name, Uint8List bytes)? saveFile;
+
+  /// Записи — для «Импорта текстом». Без них пункт не показывается.
+  final NotesController? notes;
 
   @override
   State<ExportPage> createState() => _ExportPageState();
@@ -26,42 +40,53 @@ class ExportPage extends StatefulWidget {
 class _ExportPageState extends State<ExportPage> {
   bool _exporting = false;
 
-  /// Экспорт: ZIP с файлами дней для Obsidian и копией всех данных,
-  /// затем системное меню «Поделиться» (сохранить на диск, отправить на ПК).
-  Future<void> _exportMarkdown(AppLocalizations l10n) async {
+  /// ZIP с файлами дней для Obsidian и копией всех данных; null — записей нет.
+  Future<(String, Uint8List)?> _buildZip(AppLocalizations l10n) async {
+    final notes = await NotesRepository.instance.loadAll();
+    if (notes.isEmpty) return null;
+    final backup = await collectBackup(notes);
+    final facts = FactsStore();
+    await facts.load();
+    final now = DateTime.now();
+    final bytes = MarkdownExport.buildZip(
+      notes: notes,
+      backup: backup,
+      exportedAt: now,
+      notesHeading: l10n.exportNotesHeading,
+      locations: {
+        for (final fact in facts.facts)
+          if (facts.acceptedLocation(fact.day) case final accepted?)
+            fact.day: FactLocation.fromJson(accepted.value).text,
+      },
+    );
+    return (MarkdownExport.zipFileName(now), Uint8List.fromList(bytes));
+  }
+
+  static Future<bool> _saveWithDialog(String name, Uint8List bytes) async {
+    final uri = await FilePicker.saveFile(
+      fileName: name,
+      bytes: bytes,
+      mimeType: 'application/zip',
+    );
+    return uri != null;
+  }
+
+  /// Собирает ZIP и передаёт его [deliver]; ошибки и «нет записей» —
+  /// сообщением внизу экрана.
+  Future<void> _export(
+    AppLocalizations l10n,
+    Future<void> Function(String name, Uint8List bytes) deliver,
+  ) async {
     if (_exporting) return;
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _exporting = true);
     try {
-      final notes = await NotesRepository.instance.loadAll();
-      if (notes.isEmpty) {
+      final zip = await _buildZip(l10n);
+      if (zip == null) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.exportNoNotes)));
         return;
       }
-      final backup = await collectBackup(notes);
-      final facts = FactsStore();
-      await facts.load();
-      final now = DateTime.now();
-      final bytes = MarkdownExport.buildZip(
-        notes: notes,
-        backup: backup,
-        exportedAt: now,
-        notesHeading: l10n.exportNotesHeading,
-        locations: {
-          for (final fact in facts.facts)
-            if (facts.acceptedLocation(fact.day) case final accepted?)
-              fact.day: FactLocation.fromJson(accepted.value).text,
-        },
-      );
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/${MarkdownExport.zipFileName(now)}');
-      await file.writeAsBytes(bytes, flush: true);
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path, mimeType: 'application/zip')],
-          subject: MarkdownExport.zipFileName(now),
-        ),
-      );
+      await deliver(zip.$1, zip.$2);
     } catch (e) {
       messenger.showSnackBar(
         SnackBar(content: Text('${l10n.exportFailed}: $e')),
@@ -71,6 +96,33 @@ class _ExportPageState extends State<ExportPage> {
     }
   }
 
+  /// Сохранить на устройстве: системный диалог «Сохранить как» — можно
+  /// выбрать «Загрузки», «Документы» или папку хранилища Obsidian.
+  Future<void> _saveToDevice(AppLocalizations l10n) {
+    final messenger = ScaffoldMessenger.of(context);
+    return _export(l10n, (name, bytes) async {
+      final saved = await (widget.saveFile ?? _saveWithDialog)(name, bytes);
+      if (saved) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.exportSaved(name))));
+      }
+    });
+  }
+
+  /// Отправить: системное меню «Поделиться» (мессенджер, почта, ПК).
+  Future<void> _share(AppLocalizations l10n) {
+    return _export(l10n, (name, bytes) async {
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/$name');
+      await file.writeAsBytes(bytes, flush: true);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'application/zip')],
+          subject: name,
+        ),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -78,19 +130,66 @@ class _ExportPageState extends State<ExportPage> {
       appBar: AppBar(title: Text(l10n.exportMenu)),
       body: ListView(
         children: [
+          _SectionHeader(l10n.importExportSectionExport),
           ListTile(
+            key: const Key('export_save'),
             leading: _exporting
                 ? const SizedBox(
                     width: 24,
                     height: 24,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Icon(Icons.ios_share),
+                : const Icon(Icons.save_alt),
+            title: Text(l10n.exportSaveToDevice),
+            subtitle: Text(l10n.exportSaveToDeviceSubtitle),
+            onTap: _exporting ? null : () => _saveToDevice(l10n),
+          ),
+          ListTile(
+            key: const Key('export_share'),
+            leading: const Icon(Icons.ios_share),
             title: Text(l10n.exportMarkdown),
             subtitle: Text(l10n.exportMarkdownSubtitle),
-            onTap: _exporting ? null : () => _exportMarkdown(l10n),
+            onTap: _exporting ? null : () => _share(l10n),
           ),
+          if (widget.notes case final notes?) ...[
+            _SectionHeader(l10n.importExportSectionImport),
+            ListTile(
+              key: const Key('text_import_tile'),
+              leading: const Icon(Icons.post_add),
+              title: Text(l10n.importText),
+              subtitle: Text(l10n.importTextSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => TextImportPage(notes: notes),
+                ),
+              ),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+/// Серый заголовок раздела.
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: Colors.grey,
+        ),
       ),
     );
   }
