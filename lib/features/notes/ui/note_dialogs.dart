@@ -3,7 +3,7 @@
 // Диалоги над записью: правка текста, удаление, новая дата/время,
 // сведения о дне. Только интерфейс — что делать с ответом, решает экран.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/capitalize_new_line_formatter.dart';

@@ -10,7 +10,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -39,6 +39,51 @@ class ExportPage extends StatefulWidget {
 
 class _ExportPageState extends State<ExportPage> {
   bool _exporting = false;
+  ExportLayout _layout = ExportLayout.flat;
+
+  @override
+  void initState() {
+    super.initState();
+    loadExportLayout().then((value) {
+      if (mounted) setState(() => _layout = value);
+    });
+  }
+
+  String _layoutName(AppLocalizations l10n, ExportLayout layout) =>
+      switch (layout) {
+        ExportLayout.flat => l10n.exportLayoutFlat,
+        ExportLayout.byYearMonth => l10n.exportLayoutByYearMonth,
+      };
+
+  Future<void> _chooseLayout(AppLocalizations l10n) async {
+    final chosen = await showDialog<ExportLayout>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(l10n.exportLayout),
+        children: [
+          for (final layout in ExportLayout.values)
+            SimpleDialogOption(
+              key: ValueKey('export_layout_${layout.name}'),
+              onPressed: () => Navigator.pop(dialogContext, layout),
+              child: Row(
+                children: [
+                  Icon(
+                    layout == _layout
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(_layoutName(l10n, layout))),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (chosen == null || !mounted) return;
+    setState(() => _layout = chosen);
+    await saveExportLayout(chosen);
+  }
 
   /// ZIP с файлами дней для Obsidian и копией всех данных; null — записей нет.
   Future<(String, Uint8List)?> _buildZip(AppLocalizations l10n) async {
@@ -53,6 +98,7 @@ class _ExportPageState extends State<ExportPage> {
       backup: backup,
       exportedAt: now,
       notesHeading: l10n.exportNotesHeading,
+      layout: _layout,
       locations: {
         for (final fact in facts.facts)
           if (facts.acceptedLocation(fact.day) case final accepted?)
@@ -131,6 +177,18 @@ class _ExportPageState extends State<ExportPage> {
       body: ListView(
         children: [
           _SectionHeader(l10n.importExportSectionExport),
+          ListTile(
+            key: const Key('export_layout'),
+            leading: const Icon(Icons.account_tree_outlined),
+            title: Text(l10n.exportLayout),
+            subtitle: Text(
+              _layout == ExportLayout.byYearMonth
+                  ? '${_layoutName(l10n, _layout)}\n'
+                        '${l10n.exportLayoutByYearMonthHint}'
+                  : _layoutName(l10n, _layout),
+            ),
+            onTap: () => _chooseLayout(l10n),
+          ),
           ListTile(
             key: const Key('export_save'),
             leading: _exporting

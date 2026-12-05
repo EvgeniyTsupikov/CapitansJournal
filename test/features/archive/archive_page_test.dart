@@ -2,7 +2,7 @@
 //
 // Вкладка «Архив»: дерево записей, поиск, меню записи и выполненные квесты.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
@@ -90,7 +90,10 @@ void main() {
     expect(find.text('2026'), findsOneWidget);
     expect(find.text('2025'), findsOneWidget);
     expect(find.text('December'), findsOneWidget);
-    expect(find.text('2 notes'), findsNWidgets(3)); // год, месяц и день
+    // Год: месяцы, дни, записи; месяц: дни, записи; день: записи.
+    expect(find.text('1 month, 1 day, 2 notes'), findsOneWidget);
+    expect(find.text('1 day, 2 notes'), findsOneWidget);
+    expect(find.text('2 notes'), findsOneWidget);
     expect(find.text('Saturday, December 5'), findsOneWidget);
 
     // День раскрывается по нажатию.
@@ -163,5 +166,15 @@ void main() {
       findsNothing,
     );
     expect(find.text('Save'), findsNothing);
+  });
+
+  testWidgets('счётчики: порядок и скрытые — из настроек', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'archive_counters_order': ['notes', 'days', 'months'],
+      'archive_counters_hidden': ['days'],
+    });
+    await pump(tester);
+    expect(find.text('2 notes, 1 month'), findsOneWidget); // год
+    expect(find.text('1 month, 1 day, 2 notes'), findsNothing);
   });
 }

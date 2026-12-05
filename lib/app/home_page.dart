@@ -1,13 +1,13 @@
-// lib/features/notes/ui/notes_page.dart
+// lib/app/home_page.dart
 //
-// Главный экран: вкладки (Заметки, Календарь, Квесты), меню «⋯»
+// Главный экран: вкладки (Заметки, Календарь, Архив, Локации, Квесты), меню «⋯»
 // (Команды, История, Корзина) и настройки. Сам экран только собирает
 // модули: данные — в контроллерах и хранилищах, части интерфейса —
 // в отдельных виджетах и диалогах.
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -42,12 +42,12 @@ import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/ui/trash_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-class NotesPage extends StatefulWidget {
+class HomePage extends StatefulWidget {
   final void Function(bool isDark)? onThemeChanged;
   final void Function(Locale locale)? onLanguageChanged;
   final Locale? currentLocale;
 
-  const NotesPage({
+  const HomePage({
     super.key,
     this.onThemeChanged,
     this.onLanguageChanged,
@@ -55,15 +55,15 @@ class NotesPage extends StatefulWidget {
   });
 
   @override
-  State<NotesPage> createState() => _NotesPageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _NotesPageState extends State<NotesPage>
+class _HomePageState extends State<HomePage>
     with
         SingleTickerProviderStateMixin,
         WidgetsBindingObserver,
         RouteAware,
-        LaunchKeyboard<NotesPage> {
+        LaunchKeyboard<HomePage> {
 
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scroll = ScrollController();

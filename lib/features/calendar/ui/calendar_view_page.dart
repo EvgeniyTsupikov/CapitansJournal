@@ -6,7 +6,7 @@
 // Строки таблицы — calendar_day_row.dart, сетка — calendar_month_grid.dart,
 // обработка записей — data/calendar_notes.dart.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_day_dialog.dart';

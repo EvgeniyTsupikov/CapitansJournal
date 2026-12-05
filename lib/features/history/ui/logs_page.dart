@@ -1,5 +1,5 @@
 // lib/features/history/ui/logs_page.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/history/models/action_log.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 

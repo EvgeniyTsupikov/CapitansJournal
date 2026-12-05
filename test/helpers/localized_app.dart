@@ -2,8 +2,10 @@
 //
 // MaterialApp с переводами приложения — для тестов отдельных экранов.
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 Widget localizedApp(Widget home, {Locale locale = const Locale('en')}) =>

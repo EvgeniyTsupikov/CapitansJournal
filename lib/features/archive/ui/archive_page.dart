@@ -6,9 +6,10 @@
 //    Долгое нажатие на запись — то же меню, что во вкладке «Заметки».
 //  - «Квесты»: выполненные квесты по папкам, только просмотр.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_notes.dart';
 import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
@@ -44,6 +45,7 @@ class _ArchivePageState extends State<ArchivePage> {
   late final QuestsStore _quests = widget.questsStore ?? QuestsStore();
   final TextEditingController _search = TextEditingController();
   _Section _section = _Section.notes;
+  ArchiveCounterSettings _counters = ArchiveCounterSettings();
 
   @override
   void initState() {
@@ -53,6 +55,10 @@ class _ArchivePageState extends State<ArchivePage> {
     // выполненные квесты всегда свежие.
     _quests.load();
     _search.addListener(_rebuild);
+    // Настройка читается при каждом переходе на вкладку.
+    ArchiveCounterSettings.load().then((value) {
+      if (mounted) setState(() => _counters = value);
+    });
   }
 
   @override
@@ -158,7 +164,11 @@ class _ArchivePageState extends State<ArchivePage> {
               '${years[y].year}',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            trailing: _count(l10n.noteCount(years[y].noteCount)),
+            trailing: _counts(l10n, {
+              ArchiveCounter.months: years[y].months.length,
+              ArchiveCounter.days: years[y].dayCount,
+              ArchiveCounter.notes: years[y].noteCount,
+            }),
             children: [
               for (var m = 0; m < years[y].months.length; m++)
                 _monthTile(
@@ -182,7 +192,10 @@ class _ArchivePageState extends State<ArchivePage> {
       initiallyExpanded: expanded,
       tilePadding: const EdgeInsets.only(left: 32, right: 16),
       title: Text(l10n.monthName('${month.month}')),
-      trailing: _count(l10n.noteCount(month.noteCount)),
+      trailing: _counts(l10n, {
+        ArchiveCounter.days: month.days.length,
+        ArchiveCounter.notes: month.noteCount,
+      }),
       children: [
         for (final day in month.days)
           ExpansionTile(
@@ -216,6 +229,21 @@ class _ArchivePageState extends State<ArchivePage> {
         ],
       ],
     );
+  }
+
+  /// Видимые счётчики по порядку из настроек: «4 месяца, 87 дней, 807
+  /// записей». Если все скрыты — стрелка раскрытия, как обычно.
+  Widget? _counts(AppLocalizations l10n, Map<ArchiveCounter, int> values) {
+    final parts = [
+      for (final c in _counters.visible)
+        if (values[c] case final n?)
+          switch (c) {
+            ArchiveCounter.months => l10n.monthCount(n),
+            ArchiveCounter.days => l10n.dayCount(n),
+            ArchiveCounter.notes => l10n.noteCount(n),
+          },
+    ];
+    return parts.isEmpty ? null : _count(parts.join(', '));
   }
 
   String _dayTitle(AppLocalizations l10n, DateTime date) =>

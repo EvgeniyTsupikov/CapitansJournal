@@ -845,4 +845,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportSaved(String name) {
     return 'Saved: $name';
   }
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveCounters => 'Archive counters';
+
+  @override
+  String get archiveCountersSubtitle =>
+      'What to show for years and months, and in what order';
+
+  @override
+  String get archiveCountersHint =>
+      'Drag to reorder. Months are not counted for a month.';
+
+  @override
+  String get archiveCounterMonths => 'Months';
+
+  @override
+  String get archiveCounterDays => 'Days';
+
+  @override
+  String get archiveCounterNotes => 'Notes';
+
+  @override
+  String get archiveCountersNone => 'Nothing';
+
+  @override
+  String get exportLayout => 'Folder structure';
+
+  @override
+  String get exportLayoutFlat => 'One folder: CapitansJournal/YYYY-MM-DD.md';
+
+  @override
+  String get exportLayoutByYearMonth => 'By year and month: YYYY/YYYY.MM/DD.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\"';
 }

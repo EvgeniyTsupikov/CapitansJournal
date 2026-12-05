@@ -34,6 +34,8 @@ class ArchiveYear {
   final List<ArchiveMonth> months;
 
   int get noteCount => months.fold(0, (sum, m) => sum + m.noteCount);
+
+  int get dayCount => months.fold(0, (sum, m) => sum + m.days.length);
 }
 
 /// Записи по дням, от нового дня к старому; внутри дня — по времени.

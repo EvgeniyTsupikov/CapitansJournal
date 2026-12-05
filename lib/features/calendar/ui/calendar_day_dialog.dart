@@ -4,7 +4,7 @@
 // дата, локация (с происхождением) и записи по времени. Нажатие на локацию — её выбор,
 // долгое нажатие на записи — меню дня (правка, копирование, удаление).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';

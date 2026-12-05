@@ -849,4 +849,65 @@ class AppLocalizationsUk extends AppLocalizations {
   String exportSaved(String name) {
     return 'Збережено: $name';
   }
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count місяців',
+      few: '$count місяці',
+      one: '$count місяць',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count днів',
+      few: '$count дні',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveCounters => 'Лічильники в архіві';
+
+  @override
+  String get archiveCountersSubtitle =>
+      'Що показувати в року й місяця і в якому порядку';
+
+  @override
+  String get archiveCountersHint =>
+      'Перетягніть, щоб змінити порядок. У місяця лічильника місяців немає.';
+
+  @override
+  String get archiveCounterMonths => 'Місяці';
+
+  @override
+  String get archiveCounterDays => 'Дні';
+
+  @override
+  String get archiveCounterNotes => 'Записи';
+
+  @override
+  String get archiveCountersNone => 'Нічого';
+
+  @override
+  String get exportLayout => 'Структура папок';
+
+  @override
+  String get exportLayoutFlat => 'Одна папка: CapitansJournal/РРРР-ММ-ДД.md';
+
+  @override
+  String get exportLayoutByYearMonth =>
+      'За роками й місяцями: РРРР/РРРР.ММ/ДД.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'Файл дня починається з дати дд.мм.рр, далі записи «ГГ:ХХ: текст»';
 }

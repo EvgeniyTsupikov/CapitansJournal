@@ -38,6 +38,12 @@ void main() {
       expect(r.days, [DateTime(2025, 12, 1), DateTime(2025, 12, 2)]);
     });
 
+    test('accepts two-digit years: dd.mm.yy', () {
+      final r = parseTextImport('01.12.25\n09:41: Привет\n');
+      expect(r.warnings, isEmpty);
+      expect(r.notes.single.at, DateTime(2025, 12, 1, 9, 41));
+    });
+
     test('handles CRLF, BOM and non-breaking spaces', () {
       final r = parseTextImport('﻿01.12.2025\r\n09:41: Привет\r\n');
       expect(r.notes.single.text, 'Привет');

@@ -243,5 +243,18 @@
   "importExportSectionImport": "Import",
   "exportSaveToDevice": "ZIP auf dem Gerät speichern",
   "exportSaveToDeviceSubtitle": "Markdown für Obsidian und vollständige Sicherung – in einen gewählten Ordner, ohne Senden",
-  "exportSaved": "Gespeichert: {name}"
+  "exportSaved": "Gespeichert: {name}",
+  "monthCount": "{count, plural, one{{count} Monat} other{{count} Monate}}",
+  "dayCount": "{count, plural, one{{count} Tag} other{{count} Tage}}",
+  "archiveCounters": "Zähler im Archiv",
+  "archiveCountersSubtitle": "Was bei Jahr und Monat angezeigt wird und in welcher Reihenfolge",
+  "archiveCountersHint": "Zum Umordnen ziehen. Bei einem Monat werden keine Monate gezählt.",
+  "archiveCounterMonths": "Monate",
+  "archiveCounterDays": "Tage",
+  "archiveCounterNotes": "Einträge",
+  "archiveCountersNone": "Nichts",
+  "exportLayout": "Ordnerstruktur",
+  "exportLayoutFlat": "Ein Ordner: CapitansJournal/JJJJ-MM-TT.md",
+  "exportLayoutByYearMonth": "Nach Jahr und Monat: JJJJ/JJJJ.MM/TT.md",
+  "exportLayoutByYearMonthHint": "Eine Tagesdatei beginnt mit dem Datum tt.mm.jj, dann Einträge „HH:MM: Text“"
 }

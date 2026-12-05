@@ -6,7 +6,7 @@
 // В конце — отчёт; он же сохраняется в системный журнал (без текста
 // записей). Весь разбор — на телефоне, текст никуда не отправляется.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 

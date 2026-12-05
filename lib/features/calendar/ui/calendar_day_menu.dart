@@ -3,7 +3,7 @@
 // Меню долгого нажатия на записи дня в календаре:
 // правка и удаление (если запись одна), копирование всего дня.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';

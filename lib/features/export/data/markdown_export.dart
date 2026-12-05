@@ -2,13 +2,31 @@
 //
 // Экспорт записей в Markdown для хранилища Obsidian и полная резервная копия.
 // Только читает данные; сам архив сохраняет/отправляет вызывающий код.
+//
+// Две структуры папок ([ExportLayout]):
+//   - одна папка: `CapitansJournal/ГГГГ-ММ-ДД.md` — свойства дня (date,
+//     notes, location) и записи списком;
+//   - по годам и месяцам: `ГГГГ/ГГГГ.ММ/ДД.md` — как в хранилище, которое
+//     вели вручную: первая строка — дата `дд.мм.гг`, дальше записи
+//     `ЧЧ:ММ: текст`, как «Копировать день». Такой файл снова читается
+//     «Импортом текстом».
 
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+
+/// Структура папок в архиве.
+enum ExportLayout {
+  /// `CapitansJournal/ГГГГ-ММ-ДД.md`.
+  flat,
+
+  /// `ГГГГ/ГГГГ.ММ/ДД.md`, текст начинается с `дд.мм.гг`.
+  byYearMonth,
+}
 
 class MarkdownExport {
   /// Папка с файлами дней внутри архива — её можно целиком положить в хранилище.
@@ -36,12 +54,19 @@ class MarkdownExport {
     List<Note> notes, {
     String notesHeading = 'Записи',
     Map<String, String> locations = const {},
+    ExportLayout layout = ExportLayout.flat,
   }) {
     final byDay = <String, List<Note>>{};
     for (final note in notes) {
       byDay.putIfAbsent(dayKey(note.createdAt), () => []).add(note);
     }
     final days = byDay.keys.toList()..sort();
+    if (layout == ExportLayout.byYearMonth) {
+      return {
+        for (final day in days)
+          vaultDayPath(day): buildVaultDayText(day, byDay[day]!),
+      };
+    }
     return {
       for (final day in days)
         '$vaultFolder/$day.md':
@@ -52,6 +77,27 @@ class MarkdownExport {
               location: locations[day],
             ),
     };
+  }
+
+  /// Путь дня в структуре «по годам и месяцам»: `2025/2025.12/01.md`.
+  static String vaultDayPath(String day) {
+    final year = day.substring(0, 4);
+    final month = day.substring(5, 7);
+    return '$year/$year.$month/${day.substring(8, 10)}.md';
+  }
+
+  /// Файл дня как в хранилище, которое вели вручную: `дд.мм.гг`, затем
+  /// записи `ЧЧ:ММ: текст` по времени (как «Копировать день»).
+  static String buildVaultDayText(String day, List<Note> notes) {
+    final sorted = [...notes]
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    final out = StringBuffer()
+      ..writeln('${day.substring(8, 10)}.${day.substring(5, 7)}.'
+          '${day.substring(2, 4)}');
+    for (final note in sorted) {
+      out.writeln('${_time(note.createdAt)}: ${note.text.trimRight()}');
+    }
+    return out.toString();
   }
 
   /// Один файл дня: свойства (frontmatter) и список записей по времени.
@@ -106,10 +152,15 @@ class MarkdownExport {
     required DateTime exportedAt,
     String notesHeading = 'Записи',
     Map<String, String> locations = const {},
+    ExportLayout layout = ExportLayout.flat,
   }) {
     final archive = Archive();
-    buildDayFiles(notes, notesHeading: notesHeading, locations: locations)
-        .forEach((path, content) {
+    buildDayFiles(
+      notes,
+      notesHeading: notesHeading,
+      locations: locations,
+      layout: layout,
+    ).forEach((path, content) {
       archive.addFile(ArchiveFile.string(path, content));
     });
     final backupJson = const JsonEncoder.withIndent('  ').convert({
@@ -125,4 +176,21 @@ class MarkdownExport {
   /// Имя файла архива: captains-journal-export-ГГГГ-ММ-ДД.zip
   static String zipFileName(DateTime now) =>
       'captains-journal-export-${dayKey(now)}.zip';
+}
+
+/// Выбранная структура папок (`export_layout`), по умолчанию — одна папка.
+const String exportLayoutKey = 'export_layout';
+
+Future<ExportLayout> loadExportLayout() async {
+  final prefs = await SharedPreferences.getInstance();
+  final name = prefs.getString(exportLayoutKey);
+  for (final l in ExportLayout.values) {
+    if (l.name == name) return l;
+  }
+  return ExportLayout.flat;
+}
+
+Future<void> saveExportLayout(ExportLayout layout) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(exportLayoutKey, layout.name);
 }

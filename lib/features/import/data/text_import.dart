@@ -9,7 +9,8 @@
 //   02.12.2025
 //   08:10: Утро
 //
-// Строка `ДД.ММ.ГГГГ` начинает день, строка `ЧЧ:ММ: текст` — запись,
+// Строка `ДД.ММ.ГГГГ` или `ДД.ММ.ГГ` (так начинаются файлы дней в
+// хранилище Obsidian, `01.12.25` — 2025 год) начинает день, строка `ЧЧ:ММ: текст` — запись,
 // остальные строки — продолжение предыдущей записи. Пустые строки внутри
 // записи сохраняются, по краям записи — убираются.
 // Всё, что не удалось разобрать, попадает в предупреждения с номером
@@ -78,7 +79,7 @@ class TextImportResult {
   }
 }
 
-final RegExp _datePattern = RegExp(r'^(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$');
+final RegExp _datePattern = RegExp(r'^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})\s*$');
 final RegExp _notePattern = RegExp(r'^(\d{1,2}):(\d{2})\s*:\s?(.*)$');
 
 /// Разбирает текст на записи по дням.
@@ -119,7 +120,9 @@ TextImportResult parseTextImport(String input) {
       finish();
       final d = int.parse(date.group(1)!);
       final m = int.parse(date.group(2)!);
-      final y = int.parse(date.group(3)!);
+      final yearText = date.group(3)!;
+      // Две цифры года — 2000-е: «25» → 2025.
+      final y = int.parse(yearText) + (yearText.length == 2 ? 2000 : 0);
       final parsed = DateTime(y, m, d);
       if (parsed.year != y || parsed.month != m || parsed.day != d) {
         warnings.add(ImportWarning(number, ImportIssue.badDate));

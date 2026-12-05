@@ -11,7 +11,7 @@
 // Клавиатура на это не влияет: когда она открыта, нижний отступ равен 0,
 // а место под неё освобождает Scaffold.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SystemBarsInset extends StatelessWidget {
   const SystemBarsInset({super.key, required this.child});

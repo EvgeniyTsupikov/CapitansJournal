@@ -451,5 +451,32 @@
         "type": "String"
       }
     }
-  }
+  },
+  "monthCount": "{count, plural, one{{count} месяц} few{{count} месяца} other{{count} месяцев}}",
+  "dayCount": "{count, plural, one{{count} день} few{{count} дня} other{{count} дней}}",
+  "@monthCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archiveCounters": "Счётчики в архиве",
+  "archiveCountersSubtitle": "Что показывать у года и месяца и в каком порядке",
+  "archiveCountersHint": "Перетащите, чтобы изменить порядок. У месяца счётчика месяцев нет.",
+  "archiveCounterMonths": "Месяцы",
+  "archiveCounterDays": "Дни",
+  "archiveCounterNotes": "Записи",
+  "archiveCountersNone": "Ничего",
+  "exportLayout": "Структура папок",
+  "exportLayoutFlat": "Одна папка: CapitansJournal/ГГГГ-ММ-ДД.md",
+  "exportLayoutByYearMonth": "По годам и месяцам: ГГГГ/ГГГГ.ММ/ДД.md",
+  "exportLayoutByYearMonthHint": "Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»"
 }

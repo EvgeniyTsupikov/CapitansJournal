@@ -3,7 +3,7 @@
 // Строка дня календаря: число с стрелкой и заголовок «Локация»
 // помещаются в одну строку на узком экране телефона.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_day_row.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';

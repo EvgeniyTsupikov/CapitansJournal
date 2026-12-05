@@ -2,6 +2,36 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 19:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** технический долг, по просьбе пользователя закрыть:
+  - переход на `material_ui` 1.12.0 и `cupertino_ui` 1.1.7: импорты `package:material_ui/material_ui.dart`, `GlobalCupertinoLocalizations` из `cupertino_ui`, у `flutter_localizations` — только `GlobalWidgetsLocalizations`; сгенерированные `lib/l10n/app_localizations*.dart` исключены из анализа (их `localizationsDelegates` устаревший и не используется). `flutter analyze`: «No issues found»;
+  - тесты квестов: `pump()` после `enterText` перед нажатием кнопки, чтение хранилища в `runAsync`. Полный набор прошёл 4 раза подряд; конкретный сбой не воспроизвёлся, исправлены возможные причины;
+  - главный экран `NotesPage` → `HomePage` в `lib/app/home_page.dart` (ARCHITECTURE: правило «app/ собирает всё вместе»).
+- **Затронутые файлы:** почти все `lib/**/ui/*.dart` и `test/**` (строка импорта), `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml`, `lib/app/{app,home_page}.dart`, `test/features/quests/*`, `test/app/app_test.dart`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `flutter_localizations` и `material_ui` оба экспортируют `GlobalMaterialLocalizations` — импорт `flutter_localizations` ограничен через `show`.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 181 из 181.
+
+---
+
+## 2026-12-05 19:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:**
+  - Счётчики «Архива» по просьбе пользователя: год — месяцы, дни, записи; месяц — дни, записи (плюральные `monthCount`/`dayCount`). Порядок и видимость — Настройки → Интерфейс → «Счётчики в архиве» (`archive_counters_order`, `archive_counters_hidden`).
+  - Пользователь уточнил своё хранилище Obsidian: файл дня `01` в `ГГГГ/ГГГГ.ММ/`, текст начинается с даты `дд.мм.гг`, «хочу, чтобы система понимала оба формата». Сделано: выбор структуры экспорта (`export_layout`: одна папка / по годам и месяцам с текстом в формате «Копировать день» и датой `дд.мм.гг`); «Импорт текстом» понимает `ДД.ММ.ГГ` (год 20ГГ). Экспорт по годам и месяцам снова читается импортом — проверено тестом.
+  - Версия 1.4.0-beta.3+11: ручной релиз беты упал, потому что тег v1.4.0-beta.2 уже был.
+- **Затронутые файлы:** `lib/features/archive/{data/archive_counters,data/archive_notes,ui/archive_page}.dart`, `lib/features/settings/ui/{archive_counters_page,settings_page}.dart`, `lib/features/export/{data/markdown_export,ui/export_page}.dart`, `lib/features/import/data/text_import.dart`, `lib/l10n/*`, `pubspec.yaml`, тесты архива, настроек, экспорта и импорта, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* в тесте перетаскивания на телефоне нужен долгий тап и движение по шагам.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test` — все тесты проходят.
+
+---
+
 ## 2026-12-05 18:20 CET
 
 - **AI-агент и версия:** Claude Code

@@ -243,5 +243,18 @@
   "importExportSectionImport": "Import",
   "exportSaveToDevice": "Save ZIP to device",
   "exportSaveToDeviceSubtitle": "Markdown for Obsidian plus a full backup — to a folder you choose, without sending",
-  "exportSaved": "Saved: {name}"
+  "exportSaved": "Saved: {name}",
+  "monthCount": "{count, plural, one{{count} month} other{{count} months}}",
+  "dayCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "archiveCounters": "Archive counters",
+  "archiveCountersSubtitle": "What to show for years and months, and in what order",
+  "archiveCountersHint": "Drag to reorder. Months are not counted for a month.",
+  "archiveCounterMonths": "Months",
+  "archiveCounterDays": "Days",
+  "archiveCounterNotes": "Notes",
+  "archiveCountersNone": "Nothing",
+  "exportLayout": "Folder structure",
+  "exportLayoutFlat": "One folder: CapitansJournal/YYYY-MM-DD.md",
+  "exportLayoutByYearMonth": "By year and month: YYYY/YYYY.MM/DD.md",
+  "exportLayoutByYearMonthHint": "A day file starts with the date dd.mm.yy, then notes \"HH:MM: text\""
 }

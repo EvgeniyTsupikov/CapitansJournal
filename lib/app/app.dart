@@ -3,14 +3,16 @@
 // Корневой виджет: MaterialApp, тема, язык, переводы, наблюдатель навигации.
 // Выбор темы и языка сохраняется в настройках.
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/system_bars_inset.dart';
 import 'package:flutter_test_logger/app/route_observer.dart';
-import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
+import 'package:flutter_test_logger/app/home_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class MyApp extends StatefulWidget {
@@ -75,7 +77,7 @@ class _MyAppState extends State<MyApp> {
         Locale('uk', ''),
         Locale('de', ''),
       ],
-      home: NotesPage(
+      home: HomePage(
         onThemeChanged: _toggleTheme,
         onLanguageChanged: _changeLanguage,
         currentLocale: _locale,

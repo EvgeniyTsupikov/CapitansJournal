@@ -850,4 +850,65 @@ class AppLocalizationsRu extends AppLocalizations {
   String exportSaved(String name) {
     return 'Сохранено: $name';
   }
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count месяцев',
+      few: '$count месяца',
+      one: '$count месяц',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveCounters => 'Счётчики в архиве';
+
+  @override
+  String get archiveCountersSubtitle =>
+      'Что показывать у года и месяца и в каком порядке';
+
+  @override
+  String get archiveCountersHint =>
+      'Перетащите, чтобы изменить порядок. У месяца счётчика месяцев нет.';
+
+  @override
+  String get archiveCounterMonths => 'Месяцы';
+
+  @override
+  String get archiveCounterDays => 'Дни';
+
+  @override
+  String get archiveCounterNotes => 'Записи';
+
+  @override
+  String get archiveCountersNone => 'Ничего';
+
+  @override
+  String get exportLayout => 'Структура папок';
+
+  @override
+  String get exportLayoutFlat => 'Одна папка: CapitansJournal/ГГГГ-ММ-ДД.md';
+
+  @override
+  String get exportLayoutByYearMonth =>
+      'По годам и месяцам: ГГГГ/ГГГГ.ММ/ДД.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»';
 }

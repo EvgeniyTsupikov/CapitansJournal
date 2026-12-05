@@ -4,7 +4,7 @@
 // (число и стрелка, локация, записи с кнопками «Показать все»/«Свернуть»).
 // Состояние «развёрнут ли день» хранит экран, строка только сообщает о нажатиях.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';

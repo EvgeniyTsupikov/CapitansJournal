@@ -2,7 +2,7 @@
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,7 +11,7 @@ import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_month_grid.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
-import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
+import 'package:flutter_test_logger/app/home_page.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_tab.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
@@ -29,7 +29,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byType(NotesPage), findsOneWidget);
+    expect(find.byType(HomePage), findsOneWidget);
     expect(find.byType(AppBar), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
   });
@@ -109,7 +109,7 @@ void main() {
       find.text('Язык и тему можно выбрать сейчас или позже в настройках.'),
       findsOneWidget,
     );
-    BuildContext appContext() => tester.element(find.byType(NotesPage));
+    BuildContext appContext() => tester.element(find.byType(HomePage));
     expect(Theme.of(appContext()).brightness, Brightness.light);
     await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();

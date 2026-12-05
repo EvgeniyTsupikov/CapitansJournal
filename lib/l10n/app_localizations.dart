@@ -1565,6 +1565,84 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Сохранено: {name}'**
   String exportSaved(String name);
+
+  /// No description provided for @monthCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} месяц} few{{count} месяца} other{{count} месяцев}}'**
+  String monthCount(int count);
+
+  /// No description provided for @dayCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} день} few{{count} дня} other{{count} дней}}'**
+  String dayCount(int count);
+
+  /// No description provided for @archiveCounters.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счётчики в архиве'**
+  String get archiveCounters;
+
+  /// No description provided for @archiveCountersSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что показывать у года и месяца и в каком порядке'**
+  String get archiveCountersSubtitle;
+
+  /// No description provided for @archiveCountersHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перетащите, чтобы изменить порядок. У месяца счётчика месяцев нет.'**
+  String get archiveCountersHint;
+
+  /// No description provided for @archiveCounterMonths.
+  ///
+  /// In ru, this message translates to:
+  /// **'Месяцы'**
+  String get archiveCounterMonths;
+
+  /// No description provided for @archiveCounterDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дни'**
+  String get archiveCounterDays;
+
+  /// No description provided for @archiveCounterNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи'**
+  String get archiveCounterNotes;
+
+  /// No description provided for @archiveCountersNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего'**
+  String get archiveCountersNone;
+
+  /// No description provided for @exportLayout.
+  ///
+  /// In ru, this message translates to:
+  /// **'Структура папок'**
+  String get exportLayout;
+
+  /// No description provided for @exportLayoutFlat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Одна папка: CapitansJournal/ГГГГ-ММ-ДД.md'**
+  String get exportLayoutFlat;
+
+  /// No description provided for @exportLayoutByYearMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'По годам и месяцам: ГГГГ/ГГГГ.ММ/ДД.md'**
+  String get exportLayoutByYearMonth;
+
+  /// No description provided for @exportLayoutByYearMonthHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»'**
+  String get exportLayoutByYearMonthHint;
 }
 
 class _AppLocalizationsDelegate

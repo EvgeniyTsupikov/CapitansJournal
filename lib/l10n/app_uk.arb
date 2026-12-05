@@ -243,5 +243,18 @@
   "importExportSectionImport": "Імпорт",
   "exportSaveToDevice": "Зберегти ZIP на пристрої",
   "exportSaveToDeviceSubtitle": "Markdown для Obsidian і повна копія — у вибрану папку, без надсилання",
-  "exportSaved": "Збережено: {name}"
+  "exportSaved": "Збережено: {name}",
+  "monthCount": "{count, plural, one{{count} місяць} few{{count} місяці} other{{count} місяців}}",
+  "dayCount": "{count, plural, one{{count} день} few{{count} дні} other{{count} днів}}",
+  "archiveCounters": "Лічильники в архіві",
+  "archiveCountersSubtitle": "Що показувати в року й місяця і в якому порядку",
+  "archiveCountersHint": "Перетягніть, щоб змінити порядок. У місяця лічильника місяців немає.",
+  "archiveCounterMonths": "Місяці",
+  "archiveCounterDays": "Дні",
+  "archiveCounterNotes": "Записи",
+  "archiveCountersNone": "Нічого",
+  "exportLayout": "Структура папок",
+  "exportLayoutFlat": "Одна папка: CapitansJournal/РРРР-ММ-ДД.md",
+  "exportLayoutByYearMonth": "За роками й місяцями: РРРР/РРРР.ММ/ДД.md",
+  "exportLayoutByYearMonthHint": "Файл дня починається з дати дд.мм.рр, далі записи «ГГ:ХХ: текст»"
 }

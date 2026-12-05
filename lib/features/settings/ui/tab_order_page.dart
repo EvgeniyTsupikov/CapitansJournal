@@ -3,7 +3,7 @@
 // Экран «Порядок вкладок»: перетаскивание, скрытие и вкладка по умолчанию.
 // Каждое изменение сразу сохраняется через TabSettings.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
 import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';

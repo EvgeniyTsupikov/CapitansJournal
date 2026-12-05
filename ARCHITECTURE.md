@@ -24,7 +24,7 @@ lib/
 ## Правила зависимостей
 
 1. **`core/` не импортирует `features/` и `app/`.** Это общий фундамент, он ничего не знает о функциях.
-2. **`models/` и `data/` не импортируют `ui/` и Flutter-виджеты** (`package:flutter/material.dart`). Логику и хранение можно тестировать без экранов.
+2. **`models/` и `data/` не импортируют `ui/` и Flutter-виджеты** (`package:material_ui/material_ui.dart`). Логику и хранение можно тестировать без экранов.
 3. **Функции зависят друг от друга только по необходимости и только «вниз»**: через модели и `data/` другой функции. Пример: корзина хранит `Note` из `features/notes/models/`. Экран одной функции может открыть экран другой. Это допустимо, но такие связи стоит держать на виду.
 4. **`app/` собирает всё вместе** и может импортировать что угодно.
 5. **Импорты только абсолютные**: `package:flutter_test_logger/...`, без `../`. Тогда при переносе файла не надо пересчитывать относительные пути.
@@ -36,6 +36,7 @@ lib/
 ├── main.dart                                   # Точка входа
 ├── app/
 │   ├── app.dart                                # MyApp: MaterialApp, тема, язык, сохранение выбора
+│   ├── home_page.dart                          # Главный экран: собирает вкладки, меню «⋯», настройки
 │   ├── route_observer.dart                     # Наблюдатель навигации (экраны узнают, что поверх них открылось/закрылось)
 │   └── system_bars_inset.dart                  # Отступ от системной панели навигации для всех экранов сразу
 ├── core/
@@ -58,7 +59,6 @@ lib/
     │   ├── data/notes_repository.dart          # Хранилище записей для экранов; запасной режим на JSON
     │   ├── data/notes_controller.dart          # Состояние записей: добавить/править/перенести/в корзину/вернуть + «История»
     │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, прокрутка, последняя вкладка и месяц календаря
-    │   ├── ui/notes_page.dart                  # Главный экран: собирает вкладки, меню «⋯», настройки
     │   ├── ui/notes_tab.dart                   # Вкладка «Заметки»: поле ввода + дни
     │   ├── ui/day_section.dart                 # День: заголовок, записи, меню долгого нажатия
     │   ├── ui/note_dialogs.dart                # Диалоги: правка, удаление, дата, время, сведения о дне
@@ -76,6 +76,7 @@ lib/
     │   └── ui/location_dialog.dart             # Выбор локации: страна → город → место или свой текст
     ├── archive/                                # Вкладка «Архив»: другой взгляд на те же данные
     │   ├── data/archive_notes.dart             # Дерево год → месяц → день, поиск по записям
+    │   ├── data/archive_counters.dart          # Счётчики года и месяца: какие показывать и в каком порядке
     │   ├── ui/archive_page.dart                # Экран: «Записи» (дерево, поиск, меню записи) и «Квесты» (выполненные)
     │   └── ui/quest_preview_dialog.dart        # Просмотр выполненного квеста (только чтение)
     ├── facts/                                  # Факты о днях — слой выводов над записями с происхождением
@@ -126,13 +127,14 @@ lib/
     ├── export/                                 # Импорт и экспорт: экспорт для Obsidian, резервная копия
     │   ├── data/markdown_export.dart           # Markdown для Obsidian + ZIP с копией данных
     │   ├── data/backup_data.dart               # Данные копии: настройки + актуальные списки из базы
-    │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: сохранить/отправить ZIP, вход в «Импорт текстом»
+    │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: структура папок, сохранить/отправить ZIP, вход в «Импорт текстом»
     ├── settings/
     │   ├── data/tab_settings.dart              # Порядок, видимость и вкладка по умолчанию
     │   ├── data/ui_preferences.dart            # Анимации вкл/выкл
     │   ├── data/notes_statistics.dart          # Сколько записей и дней — для статистики
     │   ├── ui/settings_page.dart               # Экран настроек
     │   ├── ui/tab_order_page.dart              # «Порядок вкладок»
+    │   ├── ui/archive_counters_page.dart       # «Счётчики в архиве»: скрытие и порядок
     │   ├── ui/tab_names.dart                   # Названия вкладок на языке интерфейса
     │   └── ui/about_app_dialog.dart            # «О приложении»
     └── developers/                             # Раздел «Для разработчиков»
@@ -174,7 +176,7 @@ test/                                           # Повторяет струк�
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
-| Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
+| Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
@@ -190,7 +192,11 @@ test/                                           # Повторяет струк�
 
 ## Как связаны части главного экрана
 
-`NotesPage` создаёт хранилища (`ActionLogStore`, `TrashStore`, `CommandsStore`, `TemplatesStore`, `NotesSessionStore`) и `NotesController`, подписывается на их изменения и передаёт данные вкладкам и экранам меню. Логика записей живёт в `NotesController`, диалоги возвращают ответ, а экран решает, что с ним делать. Хранилища — `ChangeNotifier` из Flutter, без сторонних библиотек.
+`HomePage` (`app/home_page.dart`) создаёт хранилища (`ActionLogStore`, `TrashStore`, `CommandsStore`, `TemplatesStore`, `NotesSessionStore`) и `NotesController`, подписывается на их изменения и передаёт данные вкладкам и экранам меню. Логика записей живёт в `NotesController`, диалоги возвращают ответ, а экран решает, что с ним делать. Хранилища — `ChangeNotifier` из Flutter, без сторонних библиотек.
+
+## Material и Cupertino
+
+С Flutter 3.47 виджеты Material и Cupertino — отдельные пакеты. Импортируйте `package:material_ui/material_ui.dart` (не `package:flutter/material.dart`); `GlobalCupertinoLocalizations` — из `package:cupertino_ui/cupertino_ui.dart`. Сгенерированные `lib/l10n/app_localizations*.dart` исключены из анализа: их список делегатов устаревший, но приложение берёт делегаты из `app/app.dart`. `flutter analyze` должен проходить без замечаний.
 
 ## Как добавить новую функцию
 
@@ -209,6 +215,4 @@ test/                                           # Повторяет струк�
 
 Над этим идёт работа, описанная структура — целевая:
 
-- `features/notes/ui/notes_page.dart` по сути — главный экран всего приложения (вкладки и меню), а не только записей. Позже его стоит перенести в `app/home_page.dart`.
-- Flutter 3.47+ выносит Material и Cupertino в пакеты `material_ui`/`cupertino_ui`; анализатор помечает `package:flutter/material.dart` как устаревший (около 40 замечаний). Переход — отдельной задачей, когда пакеты станут стабильными.
 - Технические имена `flutter_test_logger` (Dart-пакет) и `com.example.flutter_test_logger` (namespace Android) оставлены специально: от них не зависит ID приложения, а переименование задело бы весь код.

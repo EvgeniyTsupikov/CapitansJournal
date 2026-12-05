@@ -4,7 +4,7 @@
 // В клетке — число и точка, если в этот день есть записи; сегодняшний
 // день обведён. Нажатие и долгое нажатие обрабатывает экран календаря.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_notes.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';

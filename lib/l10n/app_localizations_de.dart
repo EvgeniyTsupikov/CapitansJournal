@@ -852,4 +852,63 @@ class AppLocalizationsDe extends AppLocalizations {
   String exportSaved(String name) {
     return 'Gespeichert: $name';
   }
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '$count Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveCounters => 'Zähler im Archiv';
+
+  @override
+  String get archiveCountersSubtitle =>
+      'Was bei Jahr und Monat angezeigt wird und in welcher Reihenfolge';
+
+  @override
+  String get archiveCountersHint =>
+      'Zum Umordnen ziehen. Bei einem Monat werden keine Monate gezählt.';
+
+  @override
+  String get archiveCounterMonths => 'Monate';
+
+  @override
+  String get archiveCounterDays => 'Tage';
+
+  @override
+  String get archiveCounterNotes => 'Einträge';
+
+  @override
+  String get archiveCountersNone => 'Nichts';
+
+  @override
+  String get exportLayout => 'Ordnerstruktur';
+
+  @override
+  String get exportLayoutFlat => 'Ein Ordner: CapitansJournal/JJJJ-MM-TT.md';
+
+  @override
+  String get exportLayoutByYearMonth =>
+      'Nach Jahr und Monat: JJJJ/JJJJ.MM/TT.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'Eine Tagesdatei beginnt mit dem Datum tt.mm.jj, dann Einträge „HH:MM: Text“';
 }

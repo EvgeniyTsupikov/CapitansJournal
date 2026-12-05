@@ -6,7 +6,7 @@
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -89,5 +89,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(asked, isTrue);
     expect(find.byType(SnackBar), findsNothing);
+  });
+
+  testWidgets('folder structure choice is saved and used in the ZIP', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => NotesRepository.instance.add(
+        Note(text: 'Утро', createdAt: DateTime(2025, 12, 1, 8)),
+      ),
+    );
+    Uint8List? savedBytes;
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          saveFile: (name, bytes) async {
+            savedBytes = bytes;
+            return true;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('export_layout')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('export_layout_byYearMonth')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('By year and month'), findsOneWidget);
+    expect(
+      (await SharedPreferences.getInstance()).getString('export_layout'),
+      'byYearMonth',
+    );
+
+    await tapSave(tester);
+    final files = ZipDecoder().decodeBytes(savedBytes!).map((f) => f.name);
+    expect(files, contains('2025/2025.12/01.md'));
+    expect(files, contains('backup/shared_preferences.json'));
   });
 }

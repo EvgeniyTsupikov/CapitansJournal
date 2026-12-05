@@ -1,6 +1,6 @@
 // test/features/quests/quests_page_test.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,12 +24,15 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Travel');
+    // Текст должен попасть в поле до нажатия «Сохранить».
+    await tester.pump();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('Travel'), findsOneWidget);
+    // Сохранение не ждёт экран: читаем хранилище по-настоящему асинхронно.
     final store = QuestsStore();
-    await store.load();
+    await tester.runAsync(store.load);
     expect(store.folders.last.name, 'Travel');
   });
 }

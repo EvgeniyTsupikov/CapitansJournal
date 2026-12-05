@@ -3,7 +3,7 @@
 // Заголовок главного экрана: название приложения и, если включено
 // (Настройки → Интерфейс), справа от него мелким серым — версия.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppTitle extends StatelessWidget {
   const AppTitle({super.key, required this.title, this.version});

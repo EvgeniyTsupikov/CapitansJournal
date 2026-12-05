@@ -1,5 +1,5 @@
 // lib/features/trash/ui/trash_page.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 

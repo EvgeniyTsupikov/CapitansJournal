@@ -6,7 +6,7 @@
 // сохраняется фактом о дне вместе с происхождением: правила, уверенность,
 // записи-основания и время подтверждения. Текст записей не меняется.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
