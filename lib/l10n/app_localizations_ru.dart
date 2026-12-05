@@ -618,4 +618,59 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabPlaces => 'Локации';
+
+  @override
+  String get placesLoading => 'Загружаю словарь городов…';
+
+  @override
+  String get placesEmpty =>
+      'Новых предположений нет.\n\nПишите, где вы, например: «Прибыл в Мюнхен», «Выехал из Берлина» — город появится здесь, и его можно будет записать в локацию дня.';
+
+  @override
+  String get placesHint => 'Похоже, вы были здесь. Записать в локацию дня?';
+
+  @override
+  String placesCurrent(String location) {
+    return 'Сейчас: $location';
+  }
+
+  @override
+  String get placesAccept => 'Записать';
+
+  @override
+  String get placesEdit => 'Изменить';
+
+  @override
+  String get placesDismiss => 'Скрыть';
+
+  @override
+  String get placesEditTitle => 'Локация дня';
+
+  @override
+  String get placesSaved => 'Локация записана';
+
+  @override
+  String get placesSettings => 'Локации';
+
+  @override
+  String get routeFormat => 'Формат поездки';
+
+  @override
+  String get routeFormatSubtitle =>
+      'Как записывать в локацию дня несколько городов';
+
+  @override
+  String get routeFormatByCountry => 'Германия: Мюнхен → Хоф; Чехия: Прага';
+
+  @override
+  String get routeFormatWithCountry => 'Мюнхен (Германия) → Прага (Чехия)';
+
+  @override
+  String get routeFormatCitiesOnly => 'Мюнхен → Хоф → Прага';
+
+  @override
+  String get placesDataCredit => 'Города: GeoNames (CC BY 4.0)';
 }

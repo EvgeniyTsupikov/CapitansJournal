@@ -13,6 +13,8 @@ import 'package:flutter_test_logger/features/developers/ui/debug_log_page.dart';
 import 'package:flutter_test_logger/features/export/ui/export_page.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
+import 'package:flutter_test_logger/features/places/data/place_route.dart';
+import 'package:flutter_test_logger/features/places/data/places_repository.dart';
 import 'package:flutter_test_logger/features/settings/data/notes_statistics.dart';
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/about_app_dialog.dart';
@@ -45,6 +47,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _animationsEnabled = true;
   bool _keyboardOnLaunch = false;
   bool _rememberPosition = false;
+  RouteFormat _routeFormat = RouteFormat.byCountry;
 
   @override
   void initState() {
@@ -54,6 +57,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _loadAnimationsSetting();
     _loadKeyboardOnLaunch();
     _loadRememberPosition();
+    _loadRouteFormat();
     _loadAppVersion();
   }
 
@@ -97,6 +101,45 @@ class _SettingsPageState extends State<SettingsPage> {
     final value = await loadRememberPosition();
     if (!mounted) return;
     setState(() => _rememberPosition = value);
+  }
+
+  Future<void> _loadRouteFormat() async {
+    final format = await loadRouteFormat();
+    if (!mounted) return;
+    setState(() => _routeFormat = format);
+  }
+
+  String _routeFormatExample(AppLocalizations l10n, RouteFormat format) =>
+      switch (format) {
+        RouteFormat.byCountry => l10n.routeFormatByCountry,
+        RouteFormat.withCountry => l10n.routeFormatWithCountry,
+        RouteFormat.citiesOnly => l10n.routeFormatCitiesOnly,
+      };
+
+  /// Выбор формата поездки: пример каждого формата, текущий отмечен.
+  Future<void> _pickRouteFormat(AppLocalizations l10n) async {
+    final selected = await showDialog<RouteFormat>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(l10n.routeFormat),
+        children: [
+          for (final format in RouteFormat.values)
+            ListTile(
+              key: ValueKey('route_format_${format.name}'),
+              leading: Icon(
+                format == _routeFormat
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+              ),
+              title: Text(_routeFormatExample(l10n, format)),
+              onTap: () => Navigator.pop(dialogContext, format),
+            ),
+        ],
+      ),
+    );
+    if (selected == null || !mounted) return;
+    setState(() => _routeFormat = selected);
+    await saveRouteFormat(selected);
   }
 
   Future<void> _loadStatistics() async {
@@ -213,6 +256,23 @@ class _SettingsPageState extends State<SettingsPage> {
               subtitle: Text(l10n.addWidgetSubtitle),
               onTap: () => _addHomeWidget(l10n),
             ),
+
+          const Divider(),
+
+          // ─────────────────────────────────────────────
+          // Локации
+          // ─────────────────────────────────────────────
+          _SectionHeader(l10n.placesSettings),
+          ListTile(
+            leading: const Icon(Icons.route),
+            title: Text(l10n.routeFormat),
+            subtitle: Text(
+              '${l10n.routeFormatSubtitle}\n'
+              '${_routeFormatExample(l10n, _routeFormat)}',
+            ),
+            isThreeLine: true,
+            onTap: () => _pickRouteFormat(l10n),
+          ),
 
           const Divider(),
 

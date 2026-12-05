@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
+import 'package:flutter_test_logger/features/places/ui/places_page.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
 import 'package:flutter_test_logger/features/calendar/ui/calendar_view_page.dart';
 import 'package:flutter_test_logger/features/commands/data/commands_store.dart';
@@ -589,6 +590,11 @@ class _NotesPageState extends State<NotesPage>
         return const QuestsPage();
       case 'archive':
         return ArchivePage(notes: _notes.notes, actions: _noteActions);
+      case 'places':
+        return PlacesPage(
+          notes: _notes.notes,
+          onNoteTextChanged: _notes.updateText,
+        );
       default:
         return const SizedBox();
     }

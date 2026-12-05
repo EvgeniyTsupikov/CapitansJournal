@@ -182,5 +182,22 @@
   "archiveEmpty": "Записів поки немає",
   "archiveNothingFound": "Нічого не знайдено",
   "archiveNoCompletedQuests": "Виконаних квестів поки немає",
-  "noteCount": "{count, plural, one{{count} запис} few{{count} записи} other{{count} записів}}"
+  "noteCount": "{count, plural, one{{count} запис} few{{count} записи} other{{count} записів}}",
+  "tabPlaces": "Локації",
+  "placesLoading": "Завантажую словник міст…",
+  "placesEmpty": "Нових припущень немає.\n\nПишіть, де ви, наприклад: «Прибув до Мюнхена», «Виїхав з Берліна» — місто з’явиться тут, і його можна буде записати в локацію дня.",
+  "placesHint": "Схоже, ви були тут. Записати в локацію дня?",
+  "placesCurrent": "Зараз: {location}",
+  "placesAccept": "Записати",
+  "placesEdit": "Змінити",
+  "placesDismiss": "Сховати",
+  "placesEditTitle": "Локація дня",
+  "placesSaved": "Локацію записано",
+  "placesSettings": "Локації",
+  "routeFormat": "Формат поїздки",
+  "routeFormatSubtitle": "Як записувати в локацію дня кілька міст",
+  "routeFormatByCountry": "Німеччина: Мюнхен → Гоф; Чехія: Прага",
+  "routeFormatWithCountry": "Мюнхен (Німеччина) → Прага (Чехія)",
+  "routeFormatCitiesOnly": "Мюнхен → Гоф → Прага",
+  "placesDataCredit": "Міста: GeoNames (CC BY 4.0)"
 }

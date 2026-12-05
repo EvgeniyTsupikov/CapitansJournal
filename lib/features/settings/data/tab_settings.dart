@@ -14,7 +14,13 @@ class TabSettings {
   })  : order = order ?? List.of(allTabs),
         visibility = visibility ?? {for (final t in allTabs) t: true};
 
-  static const List<String> allTabs = ['notes', 'calendar', 'quests', 'archive'];
+  static const List<String> allTabs = [
+    'notes',
+    'calendar',
+    'quests',
+    'archive',
+    'places',
+  ];
 
   static const String orderKey = 'tab_order';
   static const String visibilityKey = 'tab_visibility';

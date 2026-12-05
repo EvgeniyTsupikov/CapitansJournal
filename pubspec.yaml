@@ -39,3 +39,6 @@ flutter_icons:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    # Словарь городов для вкладки «Локации» (tool/build_places.py).
+    - assets/places/

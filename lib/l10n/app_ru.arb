@@ -244,5 +244,29 @@
         "type": "int"
       }
     }
-  }
+  },
+  "tabPlaces": "Локации",
+  "placesLoading": "Загружаю словарь городов…",
+  "placesEmpty": "Новых предположений нет.\n\nПишите, где вы, например: «Прибыл в Мюнхен», «Выехал из Берлина» — город появится здесь, и его можно будет записать в локацию дня.",
+  "placesHint": "Похоже, вы были здесь. Записать в локацию дня?",
+  "placesCurrent": "Сейчас: {location}",
+  "@placesCurrent": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAccept": "Записать",
+  "placesEdit": "Изменить",
+  "placesDismiss": "Скрыть",
+  "placesEditTitle": "Локация дня",
+  "placesSaved": "Локация записана",
+  "placesSettings": "Локации",
+  "routeFormat": "Формат поездки",
+  "routeFormatSubtitle": "Как записывать в локацию дня несколько городов",
+  "routeFormatByCountry": "Германия: Мюнхен → Хоф; Чехия: Прага",
+  "routeFormatWithCountry": "Мюнхен (Германия) → Прага (Чехия)",
+  "routeFormatCitiesOnly": "Мюнхен → Хоф → Прага",
+  "placesDataCredit": "Города: GeoNames (CC BY 4.0)"
 }

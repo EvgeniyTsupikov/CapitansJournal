@@ -613,4 +613,60 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabPlaces => 'Places';
+
+  @override
+  String get placesLoading => 'Loading the city list…';
+
+  @override
+  String get placesEmpty =>
+      'No new suggestions.\n\nWrite where you are, for example “Arrived in Munich” or “Left Berlin” — the city shows up here and can be saved as the day’s location.';
+
+  @override
+  String get placesHint =>
+      'Looks like you were here. Save as the day’s location?';
+
+  @override
+  String placesCurrent(String location) {
+    return 'Now: $location';
+  }
+
+  @override
+  String get placesAccept => 'Save';
+
+  @override
+  String get placesEdit => 'Edit';
+
+  @override
+  String get placesDismiss => 'Hide';
+
+  @override
+  String get placesEditTitle => 'Location of the day';
+
+  @override
+  String get placesSaved => 'Location saved';
+
+  @override
+  String get placesSettings => 'Places';
+
+  @override
+  String get routeFormat => 'Trip format';
+
+  @override
+  String get routeFormatSubtitle =>
+      'How several cities are written to the day’s location';
+
+  @override
+  String get routeFormatByCountry => 'Germany: Munich → Hof; Czechia: Prague';
+
+  @override
+  String get routeFormatWithCountry => 'Munich (Germany) → Prague (Czechia)';
+
+  @override
+  String get routeFormatCitiesOnly => 'Munich → Hof → Prague';
+
+  @override
+  String get placesDataCredit => 'Cities: GeoNames (CC BY 4.0)';
 }
