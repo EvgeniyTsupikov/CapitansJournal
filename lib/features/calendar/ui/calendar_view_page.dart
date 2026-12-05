@@ -23,11 +23,14 @@ class CalendarViewPage extends StatefulWidget {
   /// Все записи; показываются только записи выбранного месяца.
   final List<Note> notes;
 
-  /// Сохранить изменённую запись (после правки локации или из меню).
+  /// Открыть правку записи (из меню дня).
   final void Function(Note)? onEditNote;
 
   /// Удалить запись (из меню дня).
   final void Function(Note)? onDeleteNote;
+
+  /// Сохранить новый текст записи (локация дня).
+  final void Function(Note note, String text)? onNoteTextChanged;
 
   /// Прокрутка таблицы; экран сохраняет и восстанавливает её позицию.
   final ScrollController? scrollController;
@@ -52,6 +55,7 @@ class CalendarViewPage extends StatefulWidget {
     required this.notes,
     this.onEditNote,
     this.onDeleteNote,
+    this.onNoteTextChanged,
     this.scrollController,
     this.commands = const [],
     this.initialMonth,
@@ -161,7 +165,9 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
     );
     if (selected == null) return;
     final changed = applyLocation(dayNotes, selected);
-    if (changed != null) widget.onEditNote?.call(changed);
+    if (changed != null) {
+      widget.onNoteTextChanged?.call(changed.note, changed.text);
+    }
   }
 
   // ─────────────────────────────────────────────

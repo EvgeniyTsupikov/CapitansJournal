@@ -578,6 +578,7 @@ class _NotesPageState extends State<NotesPage>
           notes: _notes.notes,
           onEditNote: (note) => _editNote(note),
           onDeleteNote: (note) => _deleteNote(note),
+          onNoteTextChanged: _notes.updateText,
           scrollController: _calendarScroll,
           commands: _commands.commands,
           viewMode: _calendarView,

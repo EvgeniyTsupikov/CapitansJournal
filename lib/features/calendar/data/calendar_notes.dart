@@ -38,26 +38,38 @@ String? extractCommandValue(List<Note> dayNotes, String commandName) {
 String notesTextForDay(List<Note> notes) =>
     notes.map((n) => '${formatTime(n.createdAt)}: ${n.text}').join('\n');
 
-/// Записывает локацию в записи дня и возвращает изменённую запись.
+/// Новый текст записи с локацией дня.
+class LocationChange {
+  const LocationChange(this.note, this.text);
+
+  /// Запись, в которую записывается локация.
+  final Note note;
+
+  /// Её новый текст.
+  final String text;
+}
+
+/// Как записать локацию в записи дня. Сами записи не меняются —
+/// сохранить новый текст должен вызывающий код.
 ///
 /// Если `#location:` уже есть — заменяет значение в этой записи,
 /// иначе добавляет `#location: …` первой строкой первой записи дня.
-/// Возвращает null, если записей нет. Текст меняется прямо в объекте
-/// записи — сохранить его должен вызывающий код.
-Note? applyLocation(List<Note> dayNotes, String location) {
+/// Возвращает null, если записей нет.
+LocationChange? applyLocation(List<Note> dayNotes, String location) {
   for (final note in dayNotes) {
     if (note.text.contains(RegExp(r'#location:', caseSensitive: false))) {
-      note.text = note.text.replaceAll(
-        RegExp(r'#location:\s*[^\n#]+', caseSensitive: false),
-        '#location: $location',
+      return LocationChange(
+        note,
+        note.text.replaceAll(
+          RegExp(r'#location:\s*[^\n#]+', caseSensitive: false),
+          '#location: $location',
+        ),
       );
-      return note;
     }
   }
   if (dayNotes.isEmpty) return null;
   final first = dayNotes.first;
-  first.text = '#location: $location\n${first.text}';
-  return first;
+  return LocationChange(first, '#location: $location\n${first.text}');
 }
 
 /// Клетки сетки месяца по неделям с понедельника: числа дней, а до первого

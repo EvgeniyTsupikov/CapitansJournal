@@ -2,6 +2,21 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 13:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** исправлена ошибка: локация из календаря не сохранялась. `applyLocation` менял `note.text` прямо в памяти, затем календарь вызывал `onEditNote` → `_editNote` открывал окно правки; при «Сохранить» `result.text == note.text`, и `updateText` не вызывался — в базу ничего не попадало, после перезапуска локация пропадала. Теперь `applyLocation` чистая функция (возвращает `LocationChange(note, text)`), календарь вызывает новый `onNoteTextChanged` → `NotesController.updateText`.
+- **Затронутые файлы:**
+  - `lib/features/calendar/{data/calendar_notes,ui/calendar_view_page}.dart`, `lib/features/notes/ui/notes_page.dart`
+  - тесты: `test/features/calendar/{calendar_notes_test,calendar_location_save_test}.dart`
+  - `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* найдено при подготовке автоопределения локаций.
+  - *Что пробовал:* тест с перезапуском приложения — падает на старом коде.
+  - *Что сработало:* сохранение нового текста напрямую; тест проходит.
+
+---
+
 ## 2026-12-05 09:50 CET
 
 - **AI-агент и версия:** Claude Code
