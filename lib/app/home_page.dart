@@ -1,0 +1,712 @@
+// lib/app/home_page.dart
+//
+// Главный экран: вкладки (Заметки, Календарь, Архив, Локации, Квесты), меню «⋯»
+// (Команды, История, Корзина) и настройки. Сам экран только собирает
+// модули: данные — в контроллерах и хранилищах, части интерфейса —
+// в отдельных виджетах и диалогах.
+
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import 'package:flutter_test_logger/core/debug/debug_log.dart';
+import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
+import 'package:flutter_test_logger/features/places/ui/places_page.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
+import 'package:flutter_test_logger/features/calendar/ui/calendar_view_page.dart';
+import 'package:flutter_test_logger/features/commands/data/commands_store.dart';
+import 'package:flutter_test_logger/features/commands/ui/commands_page.dart';
+import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
+import 'package:flutter_test_logger/features/history/ui/logs_page.dart';
+import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_session_store.dart';
+import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/features/notes/ui/app_title.dart';
+import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
+import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
+import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
+import 'package:flutter_test_logger/features/notes/ui/notes_tab.dart';
+import 'package:flutter_test_logger/features/onboarding/ui/welcome_dialog.dart';
+import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
+import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
+import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
+import 'package:flutter_test_logger/features/settings/ui/settings_page.dart';
+import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
+import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
+import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
+import 'package:flutter_test_logger/features/trash/ui/trash_page.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
+
+class HomePage extends StatefulWidget {
+  final void Function(bool isDark)? onThemeChanged;
+  final void Function(Locale locale)? onLanguageChanged;
+  final Locale? currentLocale;
+
+  const HomePage({
+    super.key,
+    this.onThemeChanged,
+    this.onLanguageChanged,
+    this.currentLocale,
+  });
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage>
+    with
+        SingleTickerProviderStateMixin,
+        WidgetsBindingObserver,
+        RouteAware,
+        LaunchKeyboard<HomePage> {
+
+  final TextEditingController _controller = TextEditingController();
+  final ScrollController _scroll = ScrollController();
+  final ScrollController _calendarScroll = ScrollController();
+  final FocusNode _inputFocus = FocusNode();
+  TabController? _tabController;
+
+  final ActionLogStore _history = ActionLogStore();
+  final TrashStore _trash = TrashStore();
+  final CommandsStore _commands = CommandsStore();
+  final TemplatesStore _templates = TemplatesStore();
+  final NotesSessionStore _session = NotesSessionStore();
+  final FactsStore _facts = FactsStore();
+  late final NotesController _notes = NotesController(
+    history: _history,
+    trash: _trash,
+    onError: _showStorageError,
+  );
+
+  final Map<String, bool> _expandedDays = {};
+  TabSettings _tabs = TabSettings();
+  bool _animationsEnabled = true;
+  CalendarViewMode _calendarView = CalendarViewMode.list;
+
+  /// Настройка «Запоминать вкладку и положение».
+  bool _rememberPosition = false;
+
+  /// Версия приложения и показывать ли её в заголовке.
+  String? _appVersion;
+  bool _showVersion = true;
+
+  /// Сохранённые позиции прокрутки, которые ещё не удалось применить
+  /// (список не на экране или записи не загружены).
+  double? _pendingNotesScroll;
+  double? _pendingCalendarScroll;
+
+  /// Месяц календаря: сохранённый при прошлом запуске или выбранный стрелками.
+  DateTime? _calendarMonth;
+
+  /// Записи загружены — списки имеют настоящую длину.
+  bool _notesReady = false;
+  late final Future<void> _notesLoaded;
+  StreamSubscription<Uri?>? _widgetClicks;
+
+  @override
+  FocusNode get inputFocus => _inputFocus;
+
+  @override
+  bool get inputTabShown {
+    final controller = _tabController;
+    final tabs = _tabs.visibleTabs;
+    return controller != null &&
+        controller.index < tabs.length &&
+        tabs[controller.index] == 'notes';
+  }
+
+  /// Вкладки построены и выбрана стартовая (запомненная или по умолчанию).
+  final Completer<void> _tabsReady = Completer<void>();
+
+  @override
+  void showInputTab() {
+    final notesIndex = _tabs.visibleTabs.indexOf('notes');
+    final controller = _tabController;
+    if (notesIndex >= 0 && controller != null && controller.index != notesIndex) {
+      controller.index = notesIndex;
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // Жизненный цикл
+  // ─────────────────────────────────────────────
+
+  @override
+  void initState() {
+    super.initState();
+    for (final store in [_notes, _history, _trash, _commands, _facts]) {
+      store.addListener(_rebuild);
+    }
+    _loadAnimationsSetting();
+    _loadVersionTitle();
+    _loadCalendarView();
+    _initializeTabs();
+    initLaunchKeyboard();
+    _notesLoaded = _notes.load();
+    // Корзина: после загрузки убираем записи старше 30 дней.
+    _trash.load().then((_) => _trash.removeExpired());
+    _history.load();
+    _templates.load();
+    _commands.load();
+    _facts.load();
+    _loadDraftText();
+    _scroll.addListener(_saveNotesScrollPosition);
+    _calendarScroll.addListener(_saveCalendarScrollPosition);
+    _controller.addListener(_saveDraftText);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Незаконченное редактирование открываем, когда записи уже загружены.
+      _notesLoaded.then((_) {
+        if (!mounted) return;
+        _notesReady = true;
+        _restoreScrollsSoon();
+        _restoreEditingNoteState();
+      });
+      _onLaunch();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    subscribeLaunchKeyboardRoute();
+  }
+
+  @override
+  void dispose() {
+    disposeLaunchKeyboard();
+    _widgetClicks?.cancel();
+    for (final store in [_notes, _history, _trash, _commands, _facts]) {
+      store.removeListener(_rebuild);
+    }
+    _inputFocus.dispose();
+    _controller.removeListener(_saveDraftText);
+    _scroll.removeListener(_saveNotesScrollPosition);
+    _calendarScroll.removeListener(_saveCalendarScrollPosition);
+    _controller.dispose();
+    _scroll.dispose();
+    _calendarScroll.dispose();
+    _tabController?.dispose();
+    super.dispose();
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
+  /// Приветствие, затем — клавиатура (по настройке или при запуске с виджета).
+  /// Запуск с виджета всегда открывает поле новой записи. По настройке
+  /// клавиатуры при «Запоминать вкладку и положение» вкладка не меняется:
+  /// клавиатура открывается, только если запомнена вкладка с полем.
+  Future<void> _onLaunch() async {
+    await showWelcomeOnFirstLaunch(
+      context,
+      onThemeChanged: widget.onThemeChanged,
+      onLanguageChanged: widget.onLanguageChanged,
+      onShowVersionChanged: (value) {
+        if (mounted) setState(() => _showVersion = value);
+      },
+    );
+    final keyboardOnLaunch = await keyboardOnLaunchEnabled();
+    final fromWidget = await launchedFromNoteWidget();
+    _widgetClicks = listenNoteWidgetClicks(openNewNoteInput);
+    if (!keyboardOnLaunch && !fromWidget) return;
+    // Иначе клавиатура откроется раньше, чем выбрана запомненная вкладка.
+    await _tabsReady.future;
+    if (!mounted) return;
+    openNewNoteInput(switchTab: fromWidget || !_rememberPosition);
+  }
+
+  // ─────────────────────────────────────────────
+  // Вкладки и настройки
+  // ─────────────────────────────────────────────
+
+  Future<void> _loadVersionTitle() async {
+    final show = await loadShowVersionInTitle();
+    String? version;
+    try {
+      version = (await PackageInfo.fromPlatform()).version;
+    } catch (_) {
+      // Версия только для показа; без неё заголовок — одно название.
+    }
+    if (!mounted) return;
+    setState(() {
+      _showVersion = show;
+      _appVersion = version;
+    });
+  }
+
+  Widget _title(AppLocalizations l10n) => AppTitle(
+        title: l10n.appTitle,
+        version: _showVersion ? _appVersion : null,
+      );
+
+  Future<void> _loadAnimationsSetting() async {
+    final enabled = await loadAnimationsEnabled();
+    if (!mounted) return;
+    setState(() => _animationsEnabled = enabled);
+  }
+
+  Future<void> _loadCalendarView() async {
+    final mode = await loadCalendarViewMode();
+    if (!mounted) return;
+    setState(() => _calendarView = mode);
+  }
+
+  void _setCalendarView(CalendarViewMode mode) {
+    setState(() => _calendarView = mode);
+    saveCalendarViewMode(mode);
+  }
+
+  /// Открыта ли сейчас вкладка «Календарь».
+  bool get _calendarTabShown {
+    final controller = _tabController;
+    final tabs = _tabs.visibleTabs;
+    return controller != null &&
+        controller.index < tabs.length &&
+        tabs[controller.index] == 'calendar';
+  }
+
+  Future<void> _loadTabSettings() async {
+    final tabs = await TabSettings.load();
+    if (!mounted) return;
+    setState(() => _tabs = tabs);
+  }
+
+  Future<void> _initializeTabs() async {
+    await _loadTabSettings();
+    // При запуске (а не после настроек) — сохранённое положение.
+    final lastTab = _tabController == null ? await _loadSavedPosition() : null;
+    final visibleTabs = _tabs.visibleTabs;
+    if (visibleTabs.isEmpty || !mounted) {
+      if (!_tabsReady.isCompleted) _tabsReady.complete();
+      return;
+    }
+    final oldIndex = _tabController?.index ?? 0;
+    _tabController?.dispose();
+    _tabController = TabController(length: visibleTabs.length, vsync: this)
+      ..addListener(_onTabChanged);
+
+    // Вкладка выбирается после построения: последняя открытая (если
+    // включено «Запоминать вкладку и положение»), иначе — по умолчанию.
+    final rememberedIndex = lastTab == null ? -1 : visibleTabs.indexOf(lastTab);
+    final defaultTabIndex = rememberedIndex >= 0
+        ? rememberedIndex
+        : visibleTabs.indexOf(_tabs.defaultTab);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final controller = _tabController;
+      if (controller == null || !mounted) {
+        if (!_tabsReady.isCompleted) _tabsReady.complete();
+        return;
+      }
+      final target = defaultTabIndex >= 0
+          ? defaultTabIndex
+          : (oldIndex < visibleTabs.length ? oldIndex : null);
+      if (target != null) {
+        if (_animationsEnabled) {
+          controller.animateTo(target);
+        } else {
+          controller.index = target;
+        }
+      }
+      setState(() {});
+      _restoreScrollsSoon();
+      if (!_tabsReady.isCompleted) _tabsReady.complete();
+    });
+  }
+
+  Future<void> _openSettings() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SettingsPage(
+          isDarkTheme: Theme.of(context).brightness == Brightness.dark,
+          onThemeChanged: widget.onThemeChanged ?? (bool _) {},
+          onLanguageChanged: widget.onLanguageChanged,
+          currentLocale: widget.currentLocale,
+          notes: _notes,
+        ),
+      ),
+    );
+    // После настроек: анимации, вкладки и «запоминать положение»
+    // могли измениться.
+    _rememberPosition = await loadRememberPosition();
+    _showVersion = await loadShowVersionInTitle();
+    await _loadAnimationsSetting();
+    await _loadTabSettings();
+    final visibleCount = _tabs.visibleTabs.length;
+    if (_tabController == null || _tabController!.length != visibleCount) {
+      await _initializeTabs();
+    } else if (mounted) {
+      setState(() {});
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // Действия с записями
+  // ─────────────────────────────────────────────
+
+  void _addNote(DateTime? at) {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return;
+    _controller.clear();
+    _session.clearDraft();
+    final note = Note(text: text, createdAt: at ?? DateTime.now());
+    _notes.add(note).then((saved) {
+      // Текст не теряем: при ошибке возвращаем его в поле ввода.
+      if (!saved && mounted && _controller.text.isEmpty) {
+        _controller.text = note.text;
+      }
+    });
+  }
+
+  void _showStorageError(Object error) {
+    DebugLog.instance.error('Хранилище записей', error);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${AppLocalizations.of(context)!.storageError}: $error')),
+    );
+  }
+
+  Future<void> _copyDay(String key) async {
+    final items = _notes.groupedByDay()[key];
+    if (items == null) return;
+    final buf = StringBuffer()..writeln(formatDayKey(key));
+    for (final n in items.reversed) {
+      buf.writeln('${formatTime(n.createdAt)}: ${n.text}');
+    }
+    await Clipboard.setData(ClipboardData(text: buf.toString()));
+  }
+
+  void _showDayInfo(String key) {
+    showDayInfoDialog(
+      context,
+      title: formatDayKey(key),
+      notesCount: _notes.groupedByDay()[key]?.length ?? 0,
+    );
+  }
+
+  Future<void> _copyNote(Note note) async {
+    await Clipboard.setData(ClipboardData(text: note.text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.noteCopied)),
+    );
+  }
+
+  /// Правка текста. Введённое сохраняется на случай закрытия приложения
+  /// и восстанавливается при следующем запуске.
+  Future<void> _editNote(Note note, {String? savedText}) async {
+    final noteKey = note.createdAt.toIso8601String();
+    final initialText = savedText ?? note.text;
+    _session.saveEditing(noteKey, initialText);
+    final result = await showEditNoteDialog(
+      context,
+      initialText: initialText,
+      onChanged: (text) => _session.saveEditing(noteKey, text),
+    );
+    if (result == null) return; // закрыт касанием вне диалога
+    _session.clearEditing();
+    if (result.saved && result.text.isNotEmpty && result.text != note.text) {
+      _notes.updateText(note, result.text);
+    }
+  }
+
+  Future<void> _restoreEditingNoteState() async {
+    final draft = await _session.loadEditing();
+    if (draft == null || !mounted) return;
+    final matches = _notes.notes
+        .where((n) => n.createdAt.toIso8601String() == draft.noteCreatedAt);
+    if (matches.isEmpty) {
+      await _session.clearEditing();
+      return;
+    }
+    _editNote(matches.first, savedText: draft.text);
+  }
+
+  Future<void> _changeNoteDate(Note note) async {
+    final picked = await pickNoteDate(context, note.createdAt);
+    if (picked != null) _notes.changeDate(note, picked);
+  }
+
+  Future<void> _changeNoteTime(Note note) async {
+    final picked = await pickNoteTime(context, note.createdAt);
+    if (picked != null) _notes.changeTime(note, picked);
+  }
+
+  Future<void> _deleteNote(Note note) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    if (!await confirmDeleteNote(context, note)) return;
+    _notes.moveToTrash(note);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.noteDeleted),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // Черновик и позиции прокрутки
+  // ─────────────────────────────────────────────
+
+  /// Читает настройку и сохранённое положение. Возвращает последнюю
+  /// открытую вкладку или null, если запоминать не нужно.
+  Future<String?> _loadSavedPosition() async {
+    _rememberPosition = await loadRememberPosition();
+    if (!_rememberPosition) return null;
+    _pendingNotesScroll =
+        await _session.loadScroll(NotesSessionStore.notesScrollKey);
+    _pendingCalendarScroll =
+        await _session.loadScroll(NotesSessionStore.calendarScrollKey);
+    _calendarMonth = await _session.loadCalendarMonth();
+    return _session.loadLastTab();
+  }
+
+  /// Вкладка сменилась (после анимации): запоминаем её и, если её список
+  /// только что появился на экране, прокручиваем к сохранённому месту.
+  void _onTabChanged() {
+    final controller = _tabController;
+    if (controller == null || controller.indexIsChanging) return;
+    final tabs = _tabs.visibleTabs;
+    if (controller.index < tabs.length) {
+      _session.saveLastTab(tabs[controller.index]);
+    }
+    _restoreScrollsSoon();
+  }
+
+  void _onCalendarMonthChanged(DateTime month) {
+    if (!_rememberPosition) return;
+    _calendarMonth = month;
+    _session.saveCalendarMonth(month);
+  }
+
+  void _restoreScrollsSoon() {
+    if (_pendingNotesScroll == null && _pendingCalendarScroll == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _pendingNotesScroll = _restoreScroll(_scroll, _pendingNotesScroll);
+      _pendingCalendarScroll =
+          _restoreScroll(_calendarScroll, _pendingCalendarScroll);
+    });
+  }
+
+  /// Прокручивает список к [offset], если он на экране и записи загружены.
+  /// Возвращает то, что ещё осталось применить (null — готово).
+  double? _restoreScroll(ScrollController controller, double? offset) {
+    if (offset == null) return null;
+    if (!_notesReady || !controller.hasClients) return offset;
+    final max = controller.position.maxScrollExtent;
+    controller.jumpTo(offset.clamp(0.0, max));
+    return null;
+  }
+
+  Future<void> _loadDraftText() async {
+    final draft = await _session.loadDraft();
+    if (draft != null && draft.isNotEmpty) _controller.text = draft;
+  }
+
+  void _saveDraftText() => _session.saveDraft(_controller.text);
+
+  void _saveNotesScrollPosition() {
+    if (_scroll.hasClients) {
+      _session.saveScroll(NotesSessionStore.notesScrollKey, _scroll.offset);
+    }
+  }
+
+  void _saveCalendarScrollPosition() {
+    if (_calendarScroll.hasClients) {
+      _session.saveScroll(NotesSessionStore.calendarScrollKey, _calendarScroll.offset);
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // Меню «⋯»
+  // ─────────────────────────────────────────────
+
+  void _onMenuSelected(String value) {
+    final Widget page;
+    switch (value) {
+      case 'calendar_list':
+        _setCalendarView(CalendarViewMode.list);
+        return;
+      case 'calendar_grid':
+        _setCalendarView(CalendarViewMode.grid);
+        return;
+      case 'commands':
+        page = CommandsPage(
+          commands: _commands.commands,
+          onCommandsChanged: _commands.replaceAll,
+        );
+      case 'history':
+        page = LogsPage(actionLogs: _history.logs);
+      case 'trash':
+        page = TrashPage(
+          deletedNotes: _trash.items,
+          onRestore: _notes.restore,
+          onPermanentDelete: _trash.remove,
+        );
+      default:
+        return;
+    }
+    Navigator.push(context, MaterialPageRoute(builder: (context) => page))
+        .then((_) => _rebuild());
+  }
+
+  List<PopupMenuEntry<String>> _menuItems(AppLocalizations l10n) {
+    PopupMenuItem<String> item(String value, Widget icon, String label) =>
+        PopupMenuItem<String>(
+          value: value,
+          child: Row(children: [icon, const SizedBox(width: 12), Text(label)]),
+        );
+    return [
+      item(
+        'commands',
+        const Text('#', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        l10n.menuCommands,
+      ),
+      item('history', const Icon(Icons.history, size: 20),
+          l10n.menuHistory),
+      item('trash', const Icon(Icons.delete_outline, size: 20),
+          l10n.menuTrash),
+      // Вид календаря — только на вкладке «Календарь».
+      if (_calendarTabShown) ...[
+        const PopupMenuDivider(),
+        PopupMenuItem<String>(
+          enabled: false,
+          height: 32,
+          child: Text(l10n.calendarView),
+        ),
+        _viewItem('calendar_list', Icons.view_list, l10n.calendarViewList,
+            CalendarViewMode.list),
+        _viewItem('calendar_grid', Icons.calendar_view_month,
+            l10n.calendarViewGrid, CalendarViewMode.grid),
+      ],
+    ];
+  }
+
+  /// Пункт выбора вида календаря; выбранный отмечен галочкой.
+  PopupMenuItem<String> _viewItem(
+      String value, IconData icon, String label, CalendarViewMode mode) {
+    return PopupMenuItem<String>(
+      value: value,
+      child: Row(children: [
+        Icon(icon, size: 20),
+        const SizedBox(width: 12),
+        Expanded(child: Text(label)),
+        if (_calendarView == mode) const Icon(Icons.check, size: 20),
+      ]),
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // Интерфейс
+  // ─────────────────────────────────────────────
+
+  /// Действия с записью — общие для «Заметок» и «Архива».
+  NoteActions get _noteActions => NoteActions(
+        onEdit: _editNote,
+        onCopy: _copyNote,
+        onChangeDate: _changeNoteDate,
+        onChangeTime: _changeNoteTime,
+        onDelete: _deleteNote,
+      );
+
+  Widget _tabWidget(String tabId) {
+    switch (tabId) {
+      case 'notes':
+        return NotesTab(
+          notesByDay: _notes.groupedByDay(),
+          inputController: _controller,
+          inputFocus: _inputFocus,
+          scrollController: _scroll,
+          animationsEnabled: _animationsEnabled,
+          expandedDays: _expandedDays,
+          onToggleDay: (key, expanded) =>
+              setState(() => _expandedDays[key] = expanded),
+          onSend: _addNote,
+          onCopyDay: _copyDay,
+          onDayInfo: _showDayInfo,
+          actions: _noteActions,
+        );
+      case 'calendar':
+        return CalendarViewPage(
+          notes: _notes.notes,
+          onEditNote: (note) => _editNote(note),
+          onDeleteNote: (note) => _deleteNote(note),
+          locationFor: (day, dayNotes) =>
+              _facts.locationFor(dayKey(day), dayNotes),
+          onSetLocation: (day, location) =>
+              _facts.setUserLocation(dayKey(day), location),
+          scrollController: _calendarScroll,
+          commands: _commands.commands,
+          viewMode: _calendarView,
+          initialMonth: _calendarMonth,
+          onMonthChanged: _onCalendarMonthChanged,
+        );
+      case 'quests':
+        return const QuestsPage();
+      case 'archive':
+        return ArchivePage(notes: _notes.notes, actions: _noteActions);
+      case 'places':
+        return PlacesPage(notes: _notes.notes, facts: _facts);
+      default:
+        return const SizedBox();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    focusInputIfPending();
+    final l10n = AppLocalizations.of(context)!;
+    final visibleTabs = _tabs.visibleTabs;
+
+    // Пока TabController не готов — индикатор загрузки.
+    if (_tabController == null || _tabController!.length != visibleTabs.length) {
+      return Scaffold(
+        appBar: AppBar(title: _title(l10n)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: _title(l10n),
+        bottom: visibleTabs.isEmpty
+            ? null
+            : TabBar(
+                controller: _tabController!,
+                tabs: [for (final id in visibleTabs) Tab(text: tabName(l10n, id))],
+              ),
+        actions: [
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert),
+            onSelected: _onMenuSelected,
+            itemBuilder: (context) => _menuItems(l10n),
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: _openSettings,
+            tooltip: l10n.settings,
+          ),
+        ],
+      ),
+      body: visibleTabs.isEmpty
+          ? Center(
+              child: Text(
+                l10n.noTabsAvailable,
+                style: TextStyle(color: Colors.grey.shade600),
+              ),
+            )
+          : TabBarView(
+              controller: _tabController!,
+              children: [for (final id in visibleTabs) _tabWidget(id)],
+            ),
+    );
+  }
+}

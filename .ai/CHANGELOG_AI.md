@@ -2,6 +2,475 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 21:45 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** подготовка стабильного выпуска 1.4.0 по просьбе пользователя: версия `1.4.0+14`; раздел `[Unreleased]` в `CHANGELOG.md` стал `[1.4.0] - 2026-12-05`, повторявшиеся заголовки (две группы «Добавлено/Изменено/Исправлено» после слияния веток) сведены в одну, все 45 пунктов сохранены; ссылки сравнения версий; статус в README.
+- **Затронутые файлы:** `pubspec.yaml`, `CHANGELOG.md`, `README.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* дальше PR в beta, затем PR beta → main и выпуск с main.
+
+---
+
+## 2026-12-05 21:15 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** экспорт за период по просьбе пользователя: все записи / день / месяц / год / промежуток дат.
+  - `ExportPeriod` (границы по местному времени, начало включительно, конец — нет; промежуток включает оба дня), `fileSuffix` для имени архива;
+  - `MarkdownExport.buildZip(backup: null)` — без полной копии; `zipFileName(periodSuffix:)`;
+  - выбор: диалог видов периода, день — `showDatePicker`, месяц — свой диалог (год стрелками + 12 месяцев), год — годы, за которые есть записи, + текущий, промежуток — `showDateRangePicker`;
+  - за период полная копия не кладётся: она всегда содержит все данные, и выгрузка «одного месяца» иначе унесла бы всё;
+  - период не запоминается: каждый раз по умолчанию «Все записи».
+  - Версия 1.4.0-beta.5+13 (1.4.0-beta.4 уже выпущена).
+- **Затронутые файлы:** `lib/features/export/data/{export_period,markdown_export}.dart`, `lib/features/export/ui/{export_page,export_period_picker}.dart`, `lib/l10n/*`, `test/features/export/{export_period_test,export_page_test}.dart`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`, `pubspec.yaml`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* выбор периода сначала читает записи из базы (годы), поэтому в тестах продолжение диалога шло в настоящем времени и не обрабатывалось `pumpAndSettle`.
+  - *Что пробовал:* `pumpAndSettle` после нажатий — второй диалог не появлялся.
+  - *Что сработало:* весь диалог в тесте — через `runAsync` с кадрами до появления нужного виджета.
+
+---
+
+## 2026-12-05 20:15 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** два бага, найденные пользователем на 1.4.0-beta:
+  - клавиатура, закрытая кнопкой «Назад» после запуска, открывалась снова: запланированные повторы `TextInput.show` (до 1,5 с) срабатывали, потому что фокус в поле остаётся. В `LaunchKeyboard` добавлен `didChangeMetrics`: когда высота клавиатуры падает до нуля, номер серии повторов увеличивается, и старые повторы не срабатывают;
+  - при «Запоминать вкладку и положение» и «Открывать клавиатуру при запуске» приложение возвращалось на «Заметки»: `openNewNoteInput()` всегда переключал вкладку — при запуске и при каждом возврате из фона. Теперь возврат из фона вкладку не меняет (`openNewNoteInput(switchTab: false)`, открывает клавиатуру только на вкладке с полем); при запуске `_onLaunch` ждёт выбора стартовой вкладки (`_tabsReady`) и переключает её только при запуске с виджета или если положение не запоминается.
+- **Затронутые файлы:** `lib/features/notes/ui/launch_keyboard.dart`, `lib/app/home_page.dart`, `test/app/app_test.dart`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `_onLaunch` и выбор запомненной вкладки шли параллельно в разных post-frame колбэках.
+  - *Что пробовал:* —
+  - *Что сработало:* `Completer` готовности вкладок. Новые тесты падают на старом коде и проходят на новом; `flutter test`: 184 из 184.
+
+---
+
+## 2026-12-05 19:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** технический долг, по просьбе пользователя закрыть:
+  - переход на `material_ui` 1.12.0 и `cupertino_ui` 1.1.7: импорты `package:material_ui/material_ui.dart`, `GlobalCupertinoLocalizations` из `cupertino_ui`, у `flutter_localizations` — только `GlobalWidgetsLocalizations`; сгенерированные `lib/l10n/app_localizations*.dart` исключены из анализа (их `localizationsDelegates` устаревший и не используется). `flutter analyze`: «No issues found»;
+  - тесты квестов: `pump()` после `enterText` перед нажатием кнопки, чтение хранилища в `runAsync`. Полный набор прошёл 4 раза подряд; конкретный сбой не воспроизвёлся, исправлены возможные причины;
+  - главный экран `NotesPage` → `HomePage` в `lib/app/home_page.dart` (ARCHITECTURE: правило «app/ собирает всё вместе»).
+- **Затронутые файлы:** почти все `lib/**/ui/*.dart` и `test/**` (строка импорта), `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml`, `lib/app/{app,home_page}.dart`, `test/features/quests/*`, `test/app/app_test.dart`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `flutter_localizations` и `material_ui` оба экспортируют `GlobalMaterialLocalizations` — импорт `flutter_localizations` ограничен через `show`.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 181 из 181.
+
+---
+
+## 2026-12-05 19:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:**
+  - Счётчики «Архива» по просьбе пользователя: год — месяцы, дни, записи; месяц — дни, записи (плюральные `monthCount`/`dayCount`). Порядок и видимость — Настройки → Интерфейс → «Счётчики в архиве» (`archive_counters_order`, `archive_counters_hidden`).
+  - Пользователь уточнил своё хранилище Obsidian: файл дня `01` в `ГГГГ/ГГГГ.ММ/`, текст начинается с даты `дд.мм.гг`, «хочу, чтобы система понимала оба формата». Сделано: выбор структуры экспорта (`export_layout`: одна папка / по годам и месяцам с текстом в формате «Копировать день» и датой `дд.мм.гг`); «Импорт текстом» понимает `ДД.ММ.ГГ` (год 20ГГ). Экспорт по годам и месяцам снова читается импортом — проверено тестом.
+  - Версия 1.4.0-beta.3+11: ручной релиз беты упал, потому что тег v1.4.0-beta.2 уже был.
+- **Затронутые файлы:** `lib/features/archive/{data/archive_counters,data/archive_notes,ui/archive_page}.dart`, `lib/features/settings/ui/{archive_counters_page,settings_page}.dart`, `lib/features/export/{data/markdown_export,ui/export_page}.dart`, `lib/features/import/data/text_import.dart`, `lib/l10n/*`, `pubspec.yaml`, тесты архива, настроек, экспорта и импорта, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* в тесте перетаскивания на телефоне нужен долгий тап и движение по шагам.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test` — все тесты проходят.
+
+---
+
+## 2026-12-05 18:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя экспорт ZIP можно сохранить на устройстве без отправки. Новая зависимость `file_picker` (13.4.1): `FilePicker.saveFile` открывает системный диалог «Сохранить как» (Storage Access Framework) — без разрешений на память, плагин добавляет только `<queries>`. Пригодится и для будущего импорта из файла `.txt`/`.md`. Сборка ZIP вынесена в `_buildZip`, «Поделиться» осталось («Отправить ZIP»). Для тестов `ExportPage.saveFile` подменяется.
+- **Затронутые файлы:** `pubspec.yaml`, `pubspec.lock`, `lib/features/export/ui/export_page.dart`, `lib/l10n/*` (`exportSave*`, `exportSaved`, тексты `exportMarkdown*`), тесты `test/features/export/export_page_test.dart`, `test/features/settings/settings_about_test.dart`, `test/features/import/text_import_page_test.dart`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test` — все тесты проходят. Диалог сохранения на телефоне не проверен.
+
+---
+
+## 2026-12-05 18:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** пользователь сообщил, что на экране «Импорт текстом» кнопка подтверждения уходит под системные кнопки и не прокручивается выше, и попросил предотвратить такое в будущем. Причина — edge-to-edge на Android 15+ (targetSdk 36): нижний системный отступ не учитывался. Вместо `SafeArea` на отдельных экранах — общий `SystemBarsInset` (SafeArea без верха + фон темы) в `MaterialApp.builder`, для всех экранов, включая будущие. Тест эмулирует панель 48 dp и проверяет главный экран и настройки; без исправления он падает (666,7 вместо 618,7).
+- **Затронутые файлы:** `lib/app/system_bars_inset.dart` (новое), `lib/app/app.dart`, `test/app/system_bars_inset_test.dart`, `ARCHITECTURE.md` (раздел «Экран и системные панели»), `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* первый вариант (SafeArea только на экране импорта, прошлый коммит) решал один экран — заменён общим.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 174 из 174. На телефоне не проверено.
+
+---
+
+## 2026-12-05 17:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя экспорт и импорт собраны в одно меню: Настройки → Данные → «Импорт и экспорт» (разделы «Экспорт» и «Импорт»). Отдельный пункт «Импорт текстом» убран с экрана настроек. Отдельным коммитом — ошибка, замеченная на скриншоте пользователя: кнопка «Импортировать» уходила под системную панель навигации (`SafeArea`).
+- **Затронутые файлы:** `lib/features/export/ui/export_page.dart`, `lib/features/settings/ui/settings_page.dart`, `lib/features/import/ui/text_import_page.dart`, `lib/l10n/*` (`exportMenu*`, `importExportSection*`), тесты `test/features/import/text_import_page_test.dart`, `test/features/settings/settings_about_test.dart`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 173 из 173.
+
+---
+
+## 2026-12-05 17:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя версия приложения справа от названия на главном экране, с переключателем в Настройки → Интерфейс и в приветствии. По умолчанию включено. Версия — `PackageInfo.version` (у тестовой сборки с суффиксом `-prN`). Настройка `show_version_in_title` в SharedPreferences; главный экран перечитывает её после настроек и сразу узнаёт о переключении в приветствии (колбэк).
+- **Затронутые файлы:** `lib/features/notes/ui/app_title.dart` (новое), `lib/features/notes/ui/notes_page.dart`, `lib/features/settings/{data/ui_preferences,ui/settings_page}.dart`, `lib/features/onboarding/ui/welcome_dialog.dart`, `lib/l10n/*`, тесты `test/features/notes/app_title_test.dart`, `test/app/app_test.dart`, `test/features/settings/settings_about_test.dart`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* новый переключатель сдвинул настройки — тест раздела «Для разработчиков» прокручивает список дальше; в приветствии два переключателя — тест темы берёт первый.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 172 из 172.
+
+---
+
+## 2026-12-05 16:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя правильное название приложения — CapitansJournal вместо «Captain's Journal» везде, версия прежняя. Заменено отображаемое имя (метки Android для стабильной/беты/теста/dev, `appTitle`, виджет в подсказке, «О приложении», заголовок `MaterialApp` — был «Notes Demo»), папка экспорта Obsidian, документы, CI-тексты, конфигурация запуска `.run/`. Не менялись технические идентификаторы: `captains-journal-*.apk` (постоянная ссылка на тестовую сборку), имя архива экспорта, формат резервной копии, applicationId. Старые записи CHANGELOG о выпущенных версиях не переписывались.
+- **Затронутые файлы:** `android/app/build.gradle.kts`, `lib/l10n/*`, `lib/app/app.dart`, `lib/features/export/data/markdown_export.dart`, `lib/features/settings/ui/about_app_dialog.dart`, `pubspec.yaml`, `.github/workflows/*`, `.run/`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `android/test-signing/README.md`, тесты экспорта и «О приложении»
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test` — все тесты проходят.
+
+---
+
+## 2026-12-05 16:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** импорт текстом по просьбе пользователя (ручной перенос из старой версии в Obsidian шёл медленно). Решения пользователя: две отдельные функции — импорт в приложение и сразу файлы Obsidian, сначала первая; вставка текстом сначала, выбор файла — позже; повторы пропускать; в конце отчёт, который сохраняется в отдельный системный журнал на будущее.
+  - `parseTextImport`: `ДД.ММ.ГГГГ` — день, `Ч:ММ: текст` / `ЧЧ:ММ: текст` — запись, остальное — продолжение записи; CRLF, BOM, неразрывные пробелы. Предупреждения с номерами строк: текст до даты, несуществующая дата (записи под ней пропускаются), неверное время (строка остаётся в прошлой записи), пустая запись.
+  - Повтор = день + ЧЧ:ММ + текст (без пробелов по краям), сверяется с записями приложения и с уже встреченными в тексте.
+  - `NotesController.importNotes`: пишет через репозиторий по одной, ошибки не останавливают остальные; в «Историю» по записи не пишется.
+  - `SystemLogStore` (`records`/`system_log_json`, до 500 событий) — общий для будущих операций; отчёт импорта без текста записей.
+- **Затронутые файлы:**
+  - `lib/features/import/**`, `lib/features/system_log/**` (новое)
+  - `lib/features/notes/data/notes_controller.dart`, `lib/features/notes/ui/notes_page.dart`, `lib/features/settings/ui/settings_page.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные (`importText*`, `systemLog*`)
+  - тесты: `test/features/import/*`
+  - `ARCHITECTURE.md`, `README.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* строка с неверным временем без текущей записи давала два предупреждения — исправлено до коммита.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 171 из 171. На телефоне не проверено.
+
+---
+
+## 2026-12-05 15:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** многослойные данные по просьбе пользователя («Локация: Германия, Мюнхен (предположительно ИИ [модель; когда] на основании записей <ссылка>, подтверждено пользователем [когда])»). Решения пользователя: добавить уверенность выводов; перестать писать `#location:` в текст; сделать слой фактов до выпуска «Локаций».
+  - База v4: таблица `day_facts` (day, kind, value JSON, source user/rules/ai, source_detail, confidence 0–1, evidence JSON [{note_id, quote}], status suggested/confirmed/edited/rejected, created/decided_at_utc, supersedes). Факты только добавляются. Доступ через `RecordsDatabase.readDayFacts/insertDayFact`; без базы — JSON `day_facts_json` в SharedPreferences.
+  - `FactsStore`: локация дня = последний принятый факт, иначе `#location:` из текста (не копируется в базу — чтобы правка текста не расходилась с копией; от обещанного «переноса один раз» отказался по этой причине). Календарь пишет факт `user`; «Локации» — факт `rules` (v1) с уверенностью (0,9 крупный город / 0,8 небольшой / 0,6 есть тёзка сопоставимого размера — минимум по маршруту) и основаниями. `applyLocation` удалён.
+  - `FactProvenance`: источник · время, уверенность, чипы записей-оснований (открывают текст, удалённая — «запись удалена»), «✓ Подтверждено / ✎ Исправлено вами …». Показывается в окне выбора локации, окне дня (сетка) и на карточке «Локаций».
+  - Экспорт: локация дня из фактов (иначе из текста), факты в резервной копии (`day_facts`).
+  - Текст локации в факте сохраняется в формате на момент решения; смена формата в настройках действует на новые предположения.
+- **Затронутые файлы:**
+  - `lib/features/facts/**` (новое), `lib/features/notes/data/journal_database.dart`, `lib/core/storage/records_database.dart`
+  - `lib/features/places/**`, `lib/features/calendar/{data/calendar_notes,ui/calendar_view_page,ui/calendar_day_dialog,ui/location_dialog}.dart`, `lib/features/notes/ui/notes_page.dart`
+  - `lib/features/export/{data/markdown_export,data/backup_data,ui/export_page}.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные (`fact*`)
+  - тесты: `test/features/facts/*`, `test/features/places/*`, `test/features/calendar/*`, `test/features/notes/journal_database_test.dart`, `test/features/export/markdown_export_test.dart`, `test/core/storage/db_list_store_test.dart`
+  - `ARCHITECTURE.md` (раздел «Слои данных»), `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* имя `LocationValue` уже занято моделью команд — значение факта названо `FactLocation`. «Неоднозначность» по любому тёзке давала Берлину 0,6 из-за Берлина в США — неоднозначным считается только тёзка с населением ≥10% выбранного.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 162 из 162. На телефоне не проверено.
+
+---
+
+## 2026-12-05 14:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** вкладка «Локации» — автоопределение локации по тексту записей. По ответам пользователя: только по тексту (без GPS); не ставить автоматически, а предлагать в отдельной вкладке с подтверждением и правкой; маршрут по умолчанию «Германия: Мюнхен → Хоф; Чехия: Прага», формат меняется в настройках (и правкой конкретного дня); сейчас — словарь и правила, позже — ИИ.
+  - Словарь: `tool/build_places.py` (geonamescache + babel с PyPI; сам GeoNames из этой среды недоступен) → `assets/places/cities.tsv.gz` (34 006 городов ≥15 000 жителей, названия латиницей и кириллицей, 1,4 МБ) и `countries.json` (ru/uk/de/en). Разбор в `Isolate.run`, один раз за запуск.
+  - Поиск: только после предлога места и с заглавной буквы; падежи — `nominativeCandidates` (сначала -а/-я, затем основа, -ь, -ия, украинское чередование о/е→і, є→ї, слово как есть — последним, т. к. в GeoNames есть падежные формы вроде «Киеву»). Одноимённые города: страна поездки (переносится и на следующий день), затем население.
+  - Предположения: день показывается, если маршрут ≠ записанной `#location:` и решение по этой подписи (id городов) ещё не принято; решения в `place_decisions`.
+  - Известное ограничение: слово с заглавной после предлога, совпавшее с небольшим городом («в Кафе» → Кафуэ, Замбия), будет предложено — поэтому всё через подтверждение.
+- **Затронутые файлы:**
+  - `lib/features/places/**`, `assets/places/*`, `tool/build_places.py`, `pubspec.yaml` (ассеты)
+  - `lib/features/notes/ui/notes_page.dart`, `lib/features/settings/{data/tab_settings,ui/tab_names,ui/settings_page,ui/about_app_dialog}.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные файлы (`tabPlaces`, `places*`, `routeFormat*`)
+  - тесты: `test/features/places/*`, `test/features/settings/{tab_settings_test,tab_order_page_test}.dart`
+  - `ARCHITECTURE.md`, `README.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `TextEditingController` окна правки освобождался до конца анимации закрытия — вынес окно в отдельный `StatefulWidget`. В тестах закешированный `Future` словаря из другого теста не завершается — репозиторий создаётся в каждом тесте.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 155 из 155. На телефоне не проверено (скорость загрузки словаря — тоже).
+
+---
+
+## 2026-12-05 13:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** исправлена ошибка: локация из календаря не сохранялась. `applyLocation` менял `note.text` прямо в памяти, затем календарь вызывал `onEditNote` → `_editNote` открывал окно правки; при «Сохранить» `result.text == note.text`, и `updateText` не вызывался — в базу ничего не попадало, после перезапуска локация пропадала. Теперь `applyLocation` чистая функция (возвращает `LocationChange(note, text)`), календарь вызывает новый `onNoteTextChanged` → `NotesController.updateText`.
+- **Затронутые файлы:**
+  - `lib/features/calendar/{data/calendar_notes,ui/calendar_view_page}.dart`, `lib/features/notes/ui/notes_page.dart`
+  - тесты: `test/features/calendar/{calendar_notes_test,calendar_location_save_test}.dart`
+  - `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* найдено при подготовке автоопределения локаций.
+  - *Что пробовал:* тест с перезапуском приложения — падает на старом коде.
+  - *Что сработало:* сохранение нового текста напрямую; тест проходит.
+
+---
+
+## 2026-12-05 09:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** тестовые сборки из PR (пользователь выбрал вариант «APK из каждого PR, отдельным приложением рядом» и тестовый ключ в репозитории). `CJ_TEST=true` в Gradle: суффикс `.test`, название «Test Captain’s Journal», подпись ключом `android/test-signing/test.keystore` (не секретный, пароль открыт в README рядом; с релизным ключом не связан, релизный ключ в PR-проверки не попадает). В `ci.yml` для `pull_request` вместо проверочной release-сборки собирается тестовая (arm64, `--build-name X.Y.Z-prN`, `--build-number` = номер запуска CI, чтобы ставилась поверх) и сохраняется артефактом на 14 дней, а также выкладывается в постоянный пре-релиз `test-build` (пересоздаётся каждым PR; прямая ссылка на `.apk` без zip и входа — по просьбе пользователя, артефакты GitHub всегда в zip); для push в `main`/`beta` всё как было.
+- **Затронутые файлы:**
+  - `android/app/build.gradle.kts`, `android/test-signing/{test.keystore,README.md}`
+  - `.github/workflows/ci.yml`, `.gitignore`, `android/.gitignore` (исключение для тестового ключа)
+  - `README.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* в CI ключ debug создаётся заново на каждом запуске — сборки не ставились бы друг поверх друга; использовать релизный ключ в PR небезопасно.
+  - *Что пробовал:* —
+  - *Что сработало:* отдельный открытый тестовый ключ. Локально Android SDK нет — сборка проверяется в CI.
+
+---
+
+## 2026-12-05 09:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** настройка «Запоминать вкладку и положение» (просьба пользователя: «запоминать и сохранять положение вкладки и экрана»). Ключ `remember_position` (`ui_preferences.dart`), выключена по умолчанию. Когда включена, при запуске восстанавливаются: последняя вкладка (`last_tab`, сохраняется всегда при смене вкладки, применяется только при включённой настройке), месяц календаря (`calendar_month`, `YYYY-MM`, через новый `CalendarViewPage.onMonthChanged`) и прокрутка списков записей и календаря. Старое восстановление прокрутки (`_loadScrollPositions`) никогда не работало — `jumpTo` вызывался до появления у контроллера клиентов; заменено на отложенное: позиция ждёт загрузки записей и появления списка, затем `jumpTo` с ограничением по `maxScrollExtent`.
+- **Затронутые файлы:**
+  - `lib/features/settings/{data/ui_preferences,ui/settings_page}.dart`
+  - `lib/features/notes/{data/notes_session_store,ui/notes_page}.dart`
+  - `lib/features/calendar/ui/calendar_view_page.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные файлы (`rememberPosition`, `rememberPositionSubtitle`)
+  - `test/app/app_test.dart`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* тесты зависали при заведении 40 записей через `NotesRepository.instance.add` внутри `tester.runAsync`.
+  - *Что пробовал:* запуск тестов по одному — зависали только два с записями.
+  - *Что сработало:* записи кладутся в старый `notes_json`, репозиторий переносит их в базу при запуске. `flutter test`: 126 из 126. На телефоне не проверено.
+
+---
+
+## 2026-12-05 08:54 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** новая вкладка «Архив» (`lib/features/archive/`). По ответам пользователя: архив — другой способ показать все записи и выполненные квесты, ничего не переносится и не скрывается в других вкладках; квесты в архиве — только просмотр; вкладка видна сразу. «Записи»: `archiveTree`/`archiveDays`/`searchNotes`, дерево на `ExpansionTile` (свежий год и месяц раскрыты), поиск; действия с записью — общая функция `showNoteActions` (вынесена из `_NoteTile` в `day_section.dart`, поведение «Заметок» не изменилось), `NotesPage._noteActions` общий для обеих вкладок. «Квесты»: выполненные по папкам, `showQuestPreview`. `TabSettings.load` теперь дописывает в сохранённый порядок вкладки, которых в нём не было (и выбрасывает неизвестные id) — иначе «Архив» не появился бы у тех, кто менял порядок.
+- **Затронутые файлы:**
+  - `lib/features/archive/{data/archive_notes,ui/archive_page,ui/quest_preview_dialog}.dart`
+  - `lib/features/notes/ui/{day_section,notes_page}.dart`
+  - `lib/features/settings/{data/tab_settings,ui/tab_names}.dart`
+  - `lib/l10n/app_*.arb` и сгенерированные файлы (`tabArchive`, `archive*`, `noteCount`)
+  - тесты: `test/features/archive/*`, `test/features/settings/{tab_settings_test,tab_order_page_test}.dart`, `test/app/app_test.dart`
+  - `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* сохранённый порядок вкладок — список; новая вкладка в нём отсутствовала бы.
+  - *Что пробовал:* —
+  - *Что сработало:* дописывание отсутствующих вкладок при загрузке, тест со «старым» порядком. `flutter test`: 122 из 122. На телефоне не проверено.
+
+---
+
+## 2026-12-05 08:41 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** календарь. (1) Исправлено: колонка даты была 15% ширины, на телефоне число со стрелкой переносилось «0 / 3»; теперь фиксированная ширина 64, заголовки колонок уменьшаются вместо переноса. (2) Исправлено: `extractCommandValue` не находил `#location` в конце записи — в регулярке было `\$` (буквальный доллар) вместо конца текста. (3) Добавлен вид «сетка месяца»: `CalendarMonthGrid` (недели с понедельника по `monthGridCells`, дни недели через `intl` `DateFormat.E`, точка у дней с записями, сегодня обведён), окно дня `showCalendarDayDialog`, долгое нажатие — прежнее меню дня. Вид (`CalendarViewMode`, ключ `calendar_view_mode`) выбирается в меню «⋮» только на вкладке «Календарь» — так попросил пользователь (набросок «view → list / grid»).
+- **Затронутые файлы:**
+  - `lib/features/calendar/data/{calendar_notes,calendar_view_mode}.dart`
+  - `lib/features/calendar/ui/{calendar_day_row,calendar_view_page,calendar_month_grid,calendar_day_dialog}.dart`
+  - `lib/features/notes/ui/notes_page.dart` (пункты меню)
+  - `lib/l10n/app_*.arb` и сгенерированные файлы (`calendarView`, `calendarViewList`, `calendarViewGrid`)
+  - тесты: `test/features/calendar/{calendar_day_row_test,calendar_month_grid_test,calendar_notes_test}.dart`, `test/app/app_test.dart`
+  - `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* ошибку с `#location` в конце записи нашёл тест окна дня.
+  - *Что пробовал:* —
+  - *Что сработало:* исправления — отдельными коммитами с тестами, которые без исправления падают. `flutter test`: 111 из 111. Вид на телефоне не проверен.
+
+---
+
+## 2026-12-04 19:02 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** исправлена клавиатура при возврате из фона (настройка «Открывать клавиатуру»). На Android `FocusManager` не снимает фокус при уходе в фон (`_respondToLifecycleChange` = false для android/iOS), поле остаётся в фокусе, а система закрывает связь с IME; после возврата `LaunchKeyboard` слал только `TextInput.show`, и Android его игнорировал. Теперь при уже стоящем фокусе фокус снимается и ставится заново через кадр — поле заново подключается к клавиатуре (`setClient` → `show`), как при запуске, плюс прежние повторы показа.
+- **Затронутые файлы:**
+  - `lib/features/notes/ui/launch_keyboard.dart`
+  - `test/app/app_test.dart` (тест возврата из фона)
+  - `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* при первом запуске клавиатура открывалась, после сворачивания и возврата — нет.
+  - *Что пробовал:* прогнал в тесте полный цикл inactive → hidden → paused → resumed: фокус сохраняется, в журнале ввода только `TextInput.show` без `setClient`.
+  - *Что сработало:* переподключение поля через unfocus + requestFocus в следующем кадре. Новый тест без исправления падает, с ним проходит; `flutter test`: 98 из 98. На устройстве не проверено.
+
+---
+
+## 2026-12-04 05:29 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** SQLite, шаги 2–3: корзина, журнал действий, квесты (папки и квесты), команды и шаблоны переведены в базу. Общая таблица `records` (collection, position, data JSON), схема базы 3 (миграция 2→3 добавляет таблицу). `DbListStore<T> extends JsonListStore<T>` (core): разовый перенос из JSON по отметкам в `app_metadata`, JSON не удаляется; без базы или при ошибке чтения — JSON до перезапуска (чтобы не затереть базу). `RecordsDatabase` — интерфейс в core, реализует `JournalDatabase`, подключается в `main.dart`. Резервная копия (`export/data/backup_data.dart`) кладёт актуальные списки из базы под прежними ключами.
+- **Затронутые файлы:**
+  - `lib/core/storage/{records_database,db_list_store}.dart`, `lib/features/notes/data/{journal_database,notes_repository}.dart`, `lib/main.dart`
+  - хранилища в `features/{trash,history,quests,commands,templates}/data/`
+  - `lib/features/export/{data/backup_data.dart,ui/export_page.dart}`
+  - тесты: `test/core/storage/db_list_store_test.dart`, обновление схемы в `journal_database_test`, `app_test` (корзина в базе), `commands_store_test`, `test/helpers/in_memory_notes.dart`
+  - `ARCHITECTURE.md`, `README.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* отдельные таблицы на каждую функцию потребовали бы, чтобы база (в notes) знала о квестах и командах; хранилища пишут списки целиком.
+  - *Что пробовал:* —
+  - *Что сработало:* общая таблица `records` со строкой на объект — схема не зависит от функций, интерфейсы хранилищ не изменились, поиск по `json_extract` возможен. `flutter test`: 97 из 97.
+
+---
+
+## 2026-12-04 05:14 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Квесты. (1) Хранение вынесено из `quests_page.dart` в `features/quests/data/quests_store.dart` (`QuestsStore`, ChangeNotifier, JSON в SharedPreferences, те же ключи); общий `QuestsStore.generateId()` вместо трёх копий. (2) `Quest.isCompleted` (JSON `isCompleted`, у старых квестов — false): галочка в списке папки (сохраняется сразу) и в редакторе, зачёркивание, «выполнено: N» у папки. (3) Редактор квеста: `PopScope` + диалог «Сохранить изменения?» (сохранить / не сохранять / отмена), если что-то изменено.
+- **Затронутые файлы:**
+  - `lib/features/quests/**`, `lib/l10n/*`
+  - тесты: `test/features/quests/{quests_store_test,quests_page_test,quest_editing_test}.dart`
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* нет.
+  - *Что пробовал:* —
+  - *Что сработало:* `quest_edit_page.dart` отформатирован `dart format` (экран обёрнут в `PopScope`, отступы сдвинулись). `flutter test`: все проходят.
+
+---
+
+## 2026-12-04 05:06 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 4 (переводы). Переводы перенесены из ручной таблицы в `lib/l10n/app_{ru,en,uk,de}.arb` (шаблон — `app_ru.arb`, `l10n.yaml`, `generate: true`, сгенерированные файлы закоммичены). Все строки `isEnglish ? … : …` и `calendarText` в экранах заменены ключами на 4 языках (~90 ключей): корзина, история, команды, квесты, календарь, вкладки, меню. `ActionLog.actionName/actionNameEn` убраны из модели — название действия теперь в `LogsPage`. `calendar_strings.dart` удалён, названия вкладок — `settings/ui/tab_names.dart`.
+- **Затронутые файлы:**
+  - `lib/l10n/*`, `l10n.yaml`, `pubspec.yaml`
+  - экраны в `lib/features/{calendar,commands,history,notes,quests,settings,trash}/ui/`, `history/models/action_log.dart`
+  - тесты: `test/l10n/app_localizations_test.dart`, `test/helpers/localized_app.dart`, календарь и порядок вкладок
+  - `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* в русской таблице не было ключей `ukrainian`/`german` (в выборе языка были видны сами ключи) — исправлено отдельным коммитом с тестом. Склонения в корзине и квестах считались вручную и ошибались на 0, 21, 22 — теперь ICU plural.
+  - *Что пробовал:* —
+  - *Что сработало:* тест сверяет ключи всех ARB-файлов. `flutter test`: 79 из 79.
+  - Анализатор: исправлены `RadioGroup` в диалоге локации (+ тест), `onReorderItem` (Flutter сам сдвигает newIndex — ручная поправка убрана), `initialValue` + ключ у выбора вкладки по умолчанию, `withValues`, `context.mounted` после await, порядок `child`, лишний импорт `dart:ui`. Остались только ~40 замечаний про переезд на `material_ui` — записано в долг.
+
+---
+
+## 2026-12-04 04:54 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 3 — календарь (1319 → 226 строк экрана) и настройки (660 → 327) разделены. Календарь: `data/calendar_notes.dart` (группировка по дням, поиск `#команд`, текст дня, запись локации), `calendar_day_row.dart` (заголовок и строка дня), `calendar_day_menu.dart`, `location_dialog.dart`, `calendar_strings.dart`. Удалены 12 `debugPrint`, неиспользуемые `_buildDateCell`/`_buildNotesCell`/`_defaultMaxNotes`. Настройки: `tab_order_page.dart` на `TabSettings`, `about_app_dialog.dart`, `data/ui_preferences.dart` (ключ анимаций — одно место вместо двух), `data/notes_statistics.dart`.
+- **Затронутые файлы:**
+  - `lib/features/calendar/**`, `lib/features/settings/**`, `lib/features/notes/ui/notes_page.dart`
+  - тесты: `calendar_notes_test` (новый, вместо фиктивных «утилит»), `tab_order_page_test` (новый)
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* нет.
+  - *Что пробовал:* —
+  - *Что сработало:* состояние развёрнутых дней сведено к `Set` дней текущего месяца, очищаемому при смене месяца (раньше то же делалось сбросом карты во время build). Пересборка списка по счётчику и восстановление прокрутки сохранены как были. `flutter test`: 68 из 68.
+
+---
+
+## 2026-12-04 04:47 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 2 — `notes_page.dart` (1633 → ~530 строк) разделён: `NotesController` (записи + «История» + корзина), `ActionLogStore`, `TrashStore`, `CommandsStore`, `TemplatesStore`, `TabSettings`, `NotesSessionStore`, общий `JsonListStore` и `date_format`; UI — `NotesTab`, `DaySection` (две копии плитки записи сведены в одну), `note_dialogs`, `CapitalizeNewLineFormatter`, mixin `LaunchKeyboard`, `welcome_dialog` (onboarding), `home_widget_launch` (виджет; настройки тоже пользуются им). `ARCHITECTURE.md` обновлён.
+- **Затронутые файлы:**
+  - `lib/features/notes/ui/notes_page.dart` и новые файлы в `lib/core/`, `lib/features/{notes,history,trash,commands,templates,settings,onboarding,home_widget}/`
+  - `lib/features/settings/ui/settings_page.dart`
+  - тесты: `notes_controller_test`, `trash_store_test`, `action_log_store_test`, `commands_store_test`, `tab_settings_test`; `app_test` (isNewNoteUri)
+  - `ARCHITECTURE.md`, `CHANGELOG.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* при восстановлении незаконченной правки, если запись не найдена, открывался диалог для пустой записи (проверка `createdAt == DateTime.now()` никогда не срабатывала).
+  - *Что пробовал:* —
+  - *Что сработало:* теперь правка сбрасывается. Раскрытые дни хранятся на экране (не в вкладке), чтобы не сбрасываться при переключении вкладок. `flutter test`: 61 из 61.
+
+---
+
+## 2026-12-04 04:41 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Рефакторинг, шаг 1 — структура по функциям: `lib/app/` (MyApp, наблюдатель навигации), `lib/core/debug/` (журнал отладки, подключение к ошибкам — вынесено из `main.dart`), `lib/features/<функция>/models|data|ui` (notes, calendar, quests, trash, history, commands, templates, export, settings, developers). Тесты повторяют структуру. Все импорты внутри проекта — абсолютные `package:`. Удалены неиспользуемые `note_item`, `note_list`, `day_section`, `template_selector`, `templates_page`. Создан `ARCHITECTURE.md` (дерево, назначение файлов, правила зависимостей, хранение данных, как добавить функцию, известный долг); в `.ai/CONTEXT.md` — обязательное чтение и обновление `ARCHITECTURE.md`, правила раскладки и «рефакторинг без изменения поведения»; README ссылается на `ARCHITECTURE.md`. Поведение не менялось.
+- **Затронутые файлы:**
+  - все файлы `lib/` и `test/` (перенос, импорты)
+  - `lib/app/app.dart`, `lib/core/debug/error_hooks.dart` (новые, из `main.dart`)
+  - `ARCHITECTURE.md`, `README.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `dart format` по всему проекту дал огромный шумовой дифф.
+  - *Что пробовал:* форматирование вместе с переносом.
+  - *Что сработало:* перенос без форматирования (git видит переименования), форматирование — отдельно, если понадобится. `flutter test`: 52 из 52, `flutter analyze` без ошибок.
+
+---
+
+## 2026-12-04 04:25 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Журнал отладки: `DebugLog` (файл, 500 строк, уровни INFO/WARN/ERROR), перехват `FlutterError.onError` и `PlatformDispatcher.onError`, строка о запуске (версия, режим сборки, ОС), итог переноса в SQLite и запасной режим, ошибки сохранения записей. В настройках — раскрывающийся раздел «Для разработчиков» → «Журнал отладки» (копировать, поделиться файлом, очистить). Строки RU/EN/UK/DE.
+- **Затронутые файлы:**
+  - `lib/debug/debug_log.dart`
+  - `lib/pages/debug_log_page.dart`
+  - `lib/pages/settings_page.dart`
+  - `lib/main.dart`
+  - `lib/data/notes_repository.dart`
+  - `lib/pages/notes_page.dart`
+  - `lib/l10n/app_localizations.dart`
+  - `test/debug_log_test.dart`, `test/settings_about_test.dart`
+  - `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* настоящего журнала отладки не было — только «История» действий и `debugPrint` в календаре (видно лишь в консоли).
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 52 из 52.
+
+---
+
+## 2026-12-04 04:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Клавиатура при запуске: при возврате из настроек, меню «⋯» или диалогов Flutter возвращал фокус в поле ввода и открывал клавиатуру. Теперь `NotesPage` подписан на `routeObserver` (`lib/route_observer.dart`, `navigatorObservers` в `MaterialApp`): `didPushNext` снимает фокус с поля, `didPopNext` — страховка. При возврате приложения из фона (`AppLifecycleState.resumed`) и включённой настройке поле получает фокус и клавиатуру, если сверху нет других экранов.
+- **Затронутые файлы:**
+  - `lib/route_observer.dart`
+  - `lib/main.dart`
+  - `lib/pages/notes_page.dart`
+  - `test/widget_test.dart`
+  - `CHANGELOG.md`
+  - `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* сообщение владельца с видео: клавиатура открывалась после выхода из настроек и после закрытия меню «⋯».
+  - *Что пробовал:* —
+  - *Что сработало:* новый тест (меню, настройки, возврат из фона) падает без исправления и проходит с ним. `flutter test`: 46 из 46.
+
+---
+
+## 2026-12-04 04:16 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Шаг 1 переезда на SQLite: экраны записей, экспорт и статистика работают через новый `NotesRepository` поверх `JournalDatabase` (Drift). Перенос из `notes_json` — один раз в транзакции, JSON остаётся копией. Если база не открылась — запасной режим на `notes_json`. В базе добавлены `getAllActiveNotes` и `restoreActiveNote`. Ошибки сохранения показываются снэкбаром (`storage_error`, RU/EN/UK/DE); текст новой записи при ошибке возвращается в поле.
+- **Затронутые файлы:**
+  - `lib/data/notes_repository.dart`
+  - `lib/data/journal_database.dart`
+  - `lib/pages/notes_page.dart`
+  - `lib/pages/export_page.dart`
+  - `lib/pages/settings_page.dart`
+  - `lib/l10n/app_localizations.dart`
+  - `test/helpers/in_memory_notes.dart`
+  - `test/notes_repository_test.dart`
+  - `test/widget_test.dart`, `test/notes_page_actions_test.dart`, `test/settings_about_test.dart`
+  - `README.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* в интерфейсе `Note.createdAt` изменяемый и означает время записи; в базе это `entry_at`, а `created_at` неизменяем. Виджет-тесты без подмены базы не видели записи.
+  - *Что пробовал:* —
+  - *Что сработало:* репозиторий отдаёт экрану `createdAt = entry_at` (локальное), правки даты идут в `moveActiveNote`. Тестам — база в памяти через `useInMemoryNotes()`. `flutter test`: 45 из 45.
+
+---
+
+## 2026-12-04 04:09 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** Добавлен файл `LICENSE` (MIT, Copyright (c) 2026 Evgeniy Tsupikov), в README — ссылка на него.
+- **Затронутые файлы:**
+  - `LICENSE`
+  - `README.md`
+  - `CHANGELOG.md`
+  - `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* при обзоре хранилища выяснилось, что `JournalDatabase` (Drift) нигде в приложении не используется: записи по-прежнему читаются и пишутся в `notes_json` в SharedPreferences.
+  - *Что пробовал:* —
+  - *Что сработало:* —
+
+---
+
 ## 2026-12-04 01:33 CET
 
 - **AI-агент и версия:** Claude Code

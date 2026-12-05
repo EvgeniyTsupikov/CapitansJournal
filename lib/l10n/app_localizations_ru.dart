@@ -1,0 +1,939 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appTitle => 'CapitansJournal';
+
+  @override
+  String get hintText => 'Введите заметку...';
+
+  @override
+  String get editNote => 'Редактировать заметку';
+
+  @override
+  String get enterNoteText => 'Введите текст заметки...';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get changeDate => 'Изменить дату';
+
+  @override
+  String get changeTime => 'Изменить время';
+
+  @override
+  String get selectDate => 'Выберите дату';
+
+  @override
+  String get selectTime => 'Выберите время';
+
+  @override
+  String get deleteNote => 'Удалить заметку?';
+
+  @override
+  String get deleteConfirmation =>
+      'Вы уверены, что хотите удалить эту заметку?';
+
+  @override
+  String get cannotUndo => 'Это действие нельзя отменить.';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get noteDeleted => 'Заметка удалена';
+
+  @override
+  String get editText => 'Редактировать текст';
+
+  @override
+  String get copy => 'Копировать';
+
+  @override
+  String get noteCopied => 'Запись скопирована';
+
+  @override
+  String get dayInfo => 'Информация о дне';
+
+  @override
+  String get notesCount => 'Записей';
+
+  @override
+  String get exportMenu => 'Импорт и экспорт';
+
+  @override
+  String get exportMenuSubtitle => 'Obsidian, резервная копия, импорт текстом';
+
+  @override
+  String get exportMarkdown => 'Отправить ZIP';
+
+  @override
+  String get exportMarkdownSubtitle =>
+      'То же самое — в мессенджер, на почту или на ПК';
+
+  @override
+  String get exportNoNotes => 'Нет записей для экспорта';
+
+  @override
+  String get exportFailed => 'Не удалось выполнить экспорт';
+
+  @override
+  String get exportNotesHeading => 'Записи';
+
+  @override
+  String get settings => 'Настройки';
+
+  @override
+  String get appearance => 'Внешний вид';
+
+  @override
+  String get darkTheme => 'Темная тема';
+
+  @override
+  String get darkThemeSubtitle => 'Переключить между светлой и темной темой';
+
+  @override
+  String get statistics => 'Статистика';
+
+  @override
+  String get totalNotes => 'Всего заметок';
+
+  @override
+  String get daysWithNotes => 'Дней с заметками';
+
+  @override
+  String get data => 'Данные';
+
+  @override
+  String get aboutApp => 'О приложении';
+
+  @override
+  String get version => 'Версия';
+
+  @override
+  String get aboutDialogTitle => 'О приложении';
+
+  @override
+  String get aboutDialogContent =>
+      'Приложение с открытым исходным кодом для ведения дневника и заметок.';
+
+  @override
+  String get welcomeTitle => 'Привет!';
+
+  @override
+  String get developers => 'Для разработчиков';
+
+  @override
+  String get developersSubtitle => 'Журнал отладки и служебные инструменты';
+
+  @override
+  String get debugLog => 'Журнал отладки';
+
+  @override
+  String get debugLogSubtitle => 'Ошибки и технические события приложения';
+
+  @override
+  String get debugLogEmpty => 'Журнал пуст';
+
+  @override
+  String get debugLogCopied => 'Журнал скопирован';
+
+  @override
+  String get debugLogShare => 'Поделиться файлом';
+
+  @override
+  String get debugLogClear => 'Очистить журнал';
+
+  @override
+  String get debugLogClearConfirm => 'Удалить все строки журнала?';
+
+  @override
+  String get clear => 'Очистить';
+
+  @override
+  String get storageError => 'Не удалось сохранить запись';
+
+  @override
+  String get welcomeThemeHint =>
+      'Язык и тему можно выбрать сейчас или позже в настройках.';
+
+  @override
+  String get ok => 'ОК';
+
+  @override
+  String get sourceCode => 'Исходный код на GitHub';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String get language => 'Язык';
+
+  @override
+  String get languageSubtitle => 'Выберите язык интерфейса';
+
+  @override
+  String get russian => 'Русский';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get ukrainian => 'Українська';
+
+  @override
+  String get german => 'Deutsch';
+
+  @override
+  String get ui => 'Интерфейс';
+
+  @override
+  String get uiSubtitle => 'Настройка отображения элементов интерфейса';
+
+  @override
+  String get tabOrder => 'Порядок вкладок';
+
+  @override
+  String get tabOrderSubtitle => 'Изменить порядок или скрыть вкладки';
+
+  @override
+  String get hideTab => 'Скрыть вкладку';
+
+  @override
+  String get showTab => 'Показать вкладку';
+
+  @override
+  String get animations => 'Анимации';
+
+  @override
+  String get animationsSubtitle =>
+      'Включить или выключить анимации в приложении';
+
+  @override
+  String get enableAnimations => 'Включить анимации';
+
+  @override
+  String get onLaunch => 'При запуске';
+
+  @override
+  String get keyboardOnLaunch => 'Открывать клавиатуру';
+
+  @override
+  String get addWidget => 'Добавить виджет на главный экран';
+
+  @override
+  String get addWidgetSubtitle =>
+      'Поле «Введите заметку…»: нажатие открывает приложение сразу с клавиатурой';
+
+  @override
+  String get addWidgetManual =>
+      'Добавьте виджет вручную: долгое нажатие на главном экране → Виджеты → CapitansJournal';
+
+  @override
+  String get keyboardOnLaunchSubtitle =>
+      'Сразу ставить курсор в поле новой записи, чтобы можно было писать';
+
+  @override
+  String get rememberPosition => 'Запоминать вкладку и положение';
+
+  @override
+  String get rememberPositionSubtitle =>
+      'Открывать вкладку, месяц календаря и место в списке, где вы остановились';
+
+  @override
+  String get add => 'Добавить';
+
+  @override
+  String get edit => 'Редактировать';
+
+  @override
+  String get untitled => 'Без названия';
+
+  @override
+  String get tabNotes => 'Заметки';
+
+  @override
+  String get tabCalendar => 'Календарь';
+
+  @override
+  String get tabQuests => 'Квесты';
+
+  @override
+  String get tabArchive => 'Архив';
+
+  @override
+  String get menuCommands => 'Команды';
+
+  @override
+  String get menuHistory => 'История';
+
+  @override
+  String get menuTrash => 'Корзина';
+
+  @override
+  String get noTabsAvailable => 'Нет доступных вкладок';
+
+  @override
+  String get saveChanges => 'Сохранить изменения';
+
+  @override
+  String get tabVisible => 'Видима';
+
+  @override
+  String get tabHidden => 'Скрыта';
+
+  @override
+  String get currentTabDisplay => 'Текущее отображение вкладок';
+
+  @override
+  String get noVisibleTabs => 'Нет видимых вкладок';
+
+  @override
+  String get defaultTab => 'Вкладка по умолчанию';
+
+  @override
+  String get trashEmpty => 'Корзина пуста';
+
+  @override
+  String get clearTrashTitle => 'Очистить корзину?';
+
+  @override
+  String get clearTrashMessage =>
+      'Все заметки будут удалены навсегда. Это действие нельзя отменить.';
+
+  @override
+  String get trashCleared => 'Корзина очищена';
+
+  @override
+  String get clearAll => 'Очистить всё';
+
+  @override
+  String trashCreatedAt(String date) {
+    return 'Создано: $date';
+  }
+
+  @override
+  String trashDeletedAt(String date) {
+    return 'Удалено: $date';
+  }
+
+  @override
+  String trashDeletedIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return 'Будет удалено через: $_temp0';
+  }
+
+  @override
+  String get trashDeletedSoon => 'Будет удалено в ближайшее время';
+
+  @override
+  String get noteRestored => 'Заметка восстановлена';
+
+  @override
+  String get restore => 'Восстановить';
+
+  @override
+  String get deleteForeverTitle => 'Удалить навсегда?';
+
+  @override
+  String get deleteForeverMessage =>
+      'Эта заметка будет удалена навсегда и не может быть восстановлена.';
+
+  @override
+  String get notePermanentlyDeleted => 'Заметка удалена навсегда';
+
+  @override
+  String get deleteForever => 'Удалить навсегда';
+
+  @override
+  String get actionLogsTitle => 'Логи действий';
+
+  @override
+  String get noLogsYet => 'Логов пока нет';
+
+  @override
+  String get actionCreate => 'Создание';
+
+  @override
+  String get actionEdit => 'Редактирование';
+
+  @override
+  String get actionDelete => 'Удаление';
+
+  @override
+  String get actionRestore => 'Восстановление';
+
+  @override
+  String get actionChangeDate => 'Изменение даты';
+
+  @override
+  String get actionChangeTime => 'Изменение времени';
+
+  @override
+  String get commandsEmpty => 'Команды пока не добавлены';
+
+  @override
+  String get commandValues => 'Значения:';
+
+  @override
+  String get addCommand => 'Добавить команду';
+
+  @override
+  String get editCommand => 'Редактировать команду';
+
+  @override
+  String get commandNameLabel => 'Имя команды (без #)';
+
+  @override
+  String get nameCannotBeEmpty => 'Имя не может быть пустым';
+
+  @override
+  String get addCountry => 'Добавить страну';
+
+  @override
+  String get addCity => 'Добавить город';
+
+  @override
+  String get addLocation => 'Добавить локацию';
+
+  @override
+  String get enterName => 'Введите название';
+
+  @override
+  String get calendarDate => 'Дата';
+
+  @override
+  String get calendarLocation => 'Локация';
+
+  @override
+  String get calendarDailyLog => 'КЖ лог';
+
+  @override
+  String get calendarNoLocation => 'Нет локации';
+
+  @override
+  String get calendarNoNotes => 'Нет записей';
+
+  @override
+  String get calendarView => 'Вид календаря';
+
+  @override
+  String get calendarViewList => 'Список';
+
+  @override
+  String get calendarViewGrid => 'Сетка';
+
+  @override
+  String get showAll => 'Показать все';
+
+  @override
+  String get collapse => 'Свернуть';
+
+  @override
+  String get copiedToClipboard => 'Скопировано в буфер обмена';
+
+  @override
+  String get selectLocation => 'Выберите локацию';
+
+  @override
+  String get countryLabel => 'Страна:';
+
+  @override
+  String get cityLabel => 'Город:';
+
+  @override
+  String get locationLabel => 'Локация:';
+
+  @override
+  String get customLocation => 'Произвольная локация';
+
+  @override
+  String get enterLocation => 'Введите локацию';
+
+  @override
+  String monthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Январь',
+      '2': 'Февраль',
+      '3': 'Март',
+      '4': 'Апрель',
+      '5': 'Май',
+      '6': 'Июнь',
+      '7': 'Июль',
+      '8': 'Август',
+      '9': 'Сентябрь',
+      '10': 'Октябрь',
+      '11': 'Ноябрь',
+      '12': 'Декабрь',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newFolder => 'Новая папка';
+
+  @override
+  String get folderName => 'Название папки';
+
+  @override
+  String get editFolder => 'Редактировать папку';
+
+  @override
+  String get deleteFolderTitle => 'Удалить папку?';
+
+  @override
+  String get deleteFolderMessage =>
+      'Все квесты в этой папке также будут удалены. Это действие нельзя отменить.';
+
+  @override
+  String get noFoldersYet => 'Пока нет папок';
+
+  @override
+  String questCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count квестов',
+      few: '$count квеста',
+      one: '$count квест',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addFolder => 'Добавить папку';
+
+  @override
+  String get deleteQuestTitle => 'Удалить квест?';
+
+  @override
+  String get priorityHigh => 'Высокий';
+
+  @override
+  String get priorityMedium => 'Средний';
+
+  @override
+  String get priorityLow => 'Низкий';
+
+  @override
+  String get noQuestsYet => 'Пока нет квестов';
+
+  @override
+  String get addQuest => 'Добавить квест';
+
+  @override
+  String get addChecklistItem => 'Добавить элемент';
+
+  @override
+  String get addItem => 'Добавить элемент';
+
+  @override
+  String get itemText => 'Текст элемента';
+
+  @override
+  String get editChecklistItem => 'Редактировать элемент';
+
+  @override
+  String get editQuest => 'Редактировать квест';
+
+  @override
+  String get questTitle => 'Название';
+
+  @override
+  String get priority => 'Приоритет';
+
+  @override
+  String get questNotes => 'Заметки';
+
+  @override
+  String get enterNotes => 'Введите заметки...';
+
+  @override
+  String get checklist => 'Чеклист';
+
+  @override
+  String get noChecklistItems => 'Пока нет элементов';
+
+  @override
+  String get questDone => 'Выполнено';
+
+  @override
+  String questsDone(int count) {
+    return 'выполнено: $count';
+  }
+
+  @override
+  String get unsavedChangesTitle => 'Сохранить изменения?';
+
+  @override
+  String get unsavedChangesMessage => 'В квесте есть несохранённые изменения.';
+
+  @override
+  String get discard => 'Не сохранять';
+
+  @override
+  String get archiveNotes => 'Записи';
+
+  @override
+  String get archiveQuests => 'Квесты';
+
+  @override
+  String get archiveSearchHint => 'Поиск по записям';
+
+  @override
+  String get archiveEmpty => 'Записей пока нет';
+
+  @override
+  String get archiveNothingFound => 'Ничего не найдено';
+
+  @override
+  String get archiveNoCompletedQuests => 'Выполненных квестов пока нет';
+
+  @override
+  String noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count записей',
+      few: '$count записи',
+      one: '$count запись',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tabPlaces => 'Локации';
+
+  @override
+  String get placesLoading => 'Загружаю словарь городов…';
+
+  @override
+  String get placesEmpty =>
+      'Новых предположений нет.\n\nПишите, где вы, например: «Прибыл в Мюнхен», «Выехал из Берлина» — город появится здесь, и его можно будет записать в локацию дня.';
+
+  @override
+  String get placesHint => 'Похоже, вы были здесь. Записать в локацию дня?';
+
+  @override
+  String placesCurrent(String location) {
+    return 'Сейчас: $location';
+  }
+
+  @override
+  String get placesAccept => 'Записать';
+
+  @override
+  String get placesEdit => 'Изменить';
+
+  @override
+  String get placesDismiss => 'Скрыть';
+
+  @override
+  String get placesEditTitle => 'Локация дня';
+
+  @override
+  String get placesSaved => 'Локация записана';
+
+  @override
+  String get placesSettings => 'Локации';
+
+  @override
+  String get routeFormat => 'Формат поездки';
+
+  @override
+  String get routeFormatSubtitle =>
+      'Как записывать в локацию дня несколько городов';
+
+  @override
+  String get routeFormatByCountry => 'Германия: Мюнхен → Хоф; Чехия: Прага';
+
+  @override
+  String get routeFormatWithCountry => 'Мюнхен (Германия) → Прага (Чехия)';
+
+  @override
+  String get routeFormatCitiesOnly => 'Мюнхен → Хоф → Прага';
+
+  @override
+  String get placesDataCredit => 'Города: GeoNames (CC BY 4.0)';
+
+  @override
+  String get factByUser => 'Указано вами';
+
+  @override
+  String get factByUserInNote => 'Указано вами в записи';
+
+  @override
+  String factByRules(String version) {
+    return 'Предположено правилами $version';
+  }
+
+  @override
+  String factByAi(String model) {
+    return 'Предположено ИИ: $model';
+  }
+
+  @override
+  String factConfidence(int percent) {
+    return 'Уверенность: $percent%';
+  }
+
+  @override
+  String get factEvidence => 'По записям:';
+
+  @override
+  String factConfirmed(String date) {
+    return '✓ Подтверждено вами $date';
+  }
+
+  @override
+  String factEdited(String date) {
+    return '✎ Исправлено вами $date';
+  }
+
+  @override
+  String get factNoteDeleted => 'запись удалена';
+
+  @override
+  String get importText => 'Импорт текстом';
+
+  @override
+  String get importTextSubtitle =>
+      'Текст за месяц из старой версии → записи по дням';
+
+  @override
+  String get importTextHint =>
+      'Вставьте текст из старой версии приложения. Строка с датой начинает день, у каждой записи в начале время. Строки без времени — продолжение записи. Записи, которые уже есть (та же дата, время и текст), пропускаются — импорт можно повторять.';
+
+  @override
+  String get importTextExample => 'Пример';
+
+  @override
+  String get importTextFieldHint => 'Вставьте текст сюда';
+
+  @override
+  String get importTextPaste => 'Вставить';
+
+  @override
+  String get importTextClear => 'Очистить';
+
+  @override
+  String get importTextCheck => 'Разобрать';
+
+  @override
+  String importTextSummary(int days, int notes) {
+    return 'Дней: $days · записей: $notes';
+  }
+
+  @override
+  String importTextPeriod(String from, String to) {
+    return 'Период: $from — $to';
+  }
+
+  @override
+  String importTextNew(int count) {
+    return 'Новых: $count';
+  }
+
+  @override
+  String importTextDuplicates(int count) {
+    return 'Уже есть, пропустим: $count';
+  }
+
+  @override
+  String importTextWarnings(int count) {
+    return 'Не разобрано строк: $count';
+  }
+
+  @override
+  String importTextIssueBeforeFirstDate(int line) {
+    return 'Строка $line: текст без даты или времени — пропущен';
+  }
+
+  @override
+  String importTextIssueBadDate(int line) {
+    return 'Строка $line: такой даты нет';
+  }
+
+  @override
+  String importTextIssueBadTime(int line) {
+    return 'Строка $line: неверное время — строка оставлена в предыдущей записи';
+  }
+
+  @override
+  String importTextIssueEmptyNote(int line) {
+    return 'Строка $line: запись без текста — пропущена';
+  }
+
+  @override
+  String importTextIssueNoDate(int line) {
+    return 'Строка $line: запись без верной даты дня — пропущена';
+  }
+
+  @override
+  String importTextRun(int count) {
+    return 'Импортировать ($count)';
+  }
+
+  @override
+  String get importTextNothingNew =>
+      'Новых записей нет — всё уже есть в приложении';
+
+  @override
+  String get importTextNoNotes =>
+      'Записей не найдено. Сверьте формат с примером.';
+
+  @override
+  String get importTextDone => 'Импорт завершён';
+
+  @override
+  String importTextAdded(int count) {
+    return 'Добавлено записей: $count';
+  }
+
+  @override
+  String importTextFailed(int count) {
+    return 'Не удалось сохранить: $count';
+  }
+
+  @override
+  String get importTextLogged =>
+      'Отчёт сохранён в системный журнал: Настройки → Для разработчиков.';
+
+  @override
+  String get systemLog => 'Системный журнал';
+
+  @override
+  String get systemLogSubtitle => 'Отчёты об импорте и других операциях';
+
+  @override
+  String get systemLogEmpty => 'Пока пусто';
+
+  @override
+  String get showVersionInTitle => 'Версия рядом с названием';
+
+  @override
+  String get showVersionInTitleSubtitle =>
+      'Показывать номер версии справа от названия приложения';
+
+  @override
+  String get importExportSectionExport => 'Экспорт';
+
+  @override
+  String get importExportSectionImport => 'Импорт';
+
+  @override
+  String get exportSaveToDevice => 'Сохранить ZIP на устройстве';
+
+  @override
+  String get exportSaveToDeviceSubtitle =>
+      'Markdown для Obsidian и полная копия — в выбранную папку, без отправки';
+
+  @override
+  String exportSaved(String name) {
+    return 'Сохранено: $name';
+  }
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count месяцев',
+      few: '$count месяца',
+      one: '$count месяц',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveCounters => 'Счётчики в архиве';
+
+  @override
+  String get archiveCountersSubtitle =>
+      'Что показывать у года и месяца и в каком порядке';
+
+  @override
+  String get archiveCountersHint =>
+      'Перетащите, чтобы изменить порядок. У месяца счётчика месяцев нет.';
+
+  @override
+  String get archiveCounterMonths => 'Месяцы';
+
+  @override
+  String get archiveCounterDays => 'Дни';
+
+  @override
+  String get archiveCounterNotes => 'Записи';
+
+  @override
+  String get archiveCountersNone => 'Ничего';
+
+  @override
+  String get exportLayout => 'Структура папок';
+
+  @override
+  String get exportLayoutFlat => 'Одна папка: CapitansJournal/ГГГГ-ММ-ДД.md';
+
+  @override
+  String get exportLayoutByYearMonth =>
+      'По годам и месяцам: ГГГГ/ГГГГ.ММ/ДД.md';
+
+  @override
+  String get exportLayoutByYearMonthHint =>
+      'Файл дня начинается с даты дд.мм.гг, дальше записи «ЧЧ:ММ: текст»';
+
+  @override
+  String get exportPeriod => 'Период';
+
+  @override
+  String get exportPeriodAll => 'Все записи';
+
+  @override
+  String get exportPeriodDay => 'День';
+
+  @override
+  String get exportPeriodMonth => 'Месяц';
+
+  @override
+  String get exportPeriodYear => 'Год';
+
+  @override
+  String get exportPeriodRange => 'Промежуток дат';
+
+  @override
+  String get exportPeriodPartialHint =>
+      'Только записи за период, без полной копии';
+
+  @override
+  String get exportNoNotesInPeriod => 'Нет записей за выбранный период';
+}

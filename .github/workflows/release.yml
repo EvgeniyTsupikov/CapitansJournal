@@ -7,7 +7,7 @@ name: Release
 #       - ветка main → стабильный релиз, версия строго X.Y.Z;
 #       - ветка beta → pre-release, версия строго X.Y.Z-beta.N.
 # Версия с суффиксом (-beta.N) собирается как отдельное приложение
-# «β Captain's Journal» (applicationId …captainsjournal.beta) со своими данными.
+# «β CapitansJournal» (applicationId …captainsjournal.beta) со своими данными.
 # Для стабильной версии в CHANGELOG.md нужен раздел "## [X.Y.Z]"; для беты он
 # необязателен — тогда в заметки идёт раздел [Unreleased].
 on:
@@ -73,7 +73,7 @@ jobs:
             *-*)
               echo "prerelease=true" >> "$GITHUB_OUTPUT"
               {
-                echo "Бета-версия: ставится отдельным приложением «β Captain's Journal» со своими данными, стабильная версия не затрагивается."
+                echo "Бета-версия: ставится отдельным приложением «β CapitansJournal» со своими данными, стабильная версия не затрагивается."
                 echo
                 tool/release_notes.sh "$version" 2>/dev/null \
                   || tool/release_notes.sh Unreleased 2>/dev/null \
@@ -154,6 +154,6 @@ jobs:
             flags+=(--verify-tag)
           fi
           gh release create "${{ steps.meta.outputs.tag }}" dist/* \
-            --title "Captain's Journal ${{ steps.meta.outputs.version }}" \
+            --title "CapitansJournal ${{ steps.meta.outputs.version }}" \
             --notes-file "$RUNNER_TEMP/notes.md" \
             "${flags[@]}"
