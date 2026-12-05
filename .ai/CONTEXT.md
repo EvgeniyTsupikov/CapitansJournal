@@ -57,7 +57,7 @@
 - `CHANGELOG.md` — пользовательская история версий (Keep a Changelog, SemVer).
 - `dev.notes` — заметки разработчика о реализованных функциях.
 - `.github/workflows/release.yml` — публикация GitHub Release: кнопкой Run workflow с `main` (стабильная `X.Y.Z`) или с `beta` (pre-release `X.Y.Z-beta.N`), либо по тегу; порядок выпуска описан в README, раздел «Релизы».
-- `lib/features/export/data/markdown_export.dart` — экспорт записей в Markdown (файл на день для Obsidian) и ZIP с полной копией SharedPreferences; меню `lib/features/export/ui/export_page.dart` (Настройки → Данные → «Экспорт и резервная копия»).
+- `lib/features/export/data/markdown_export.dart` — экспорт записей в Markdown (файл на день для Obsidian) и ZIP с полной копией SharedPreferences; меню `lib/features/export/ui/export_page.dart` (Настройки → Данные → «Импорт и экспорт»). Период экспорта — `lib/features/export/data/export_period.dart`: при «Все записи» ZIP с полной копией, за период — только файлы дней.
 - `android/app/src/main/kotlin/.../NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`, `res/xml/note_input_widget_info.xml` — виджет главного экрана «поле ввода»; нажатие открывает `captainsjournal://new-note`, обработка в `HomePage` (`lib/app/home_page.dart`) через `home_widget`.
 - `tool/release_notes.sh` — извлекает раздел версии из `CHANGELOG.md`.
 - Платформенные каталоги: `android/`, `linux/`, `windows/`, `web/`.

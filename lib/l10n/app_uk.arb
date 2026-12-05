@@ -256,5 +256,13 @@
   "exportLayout": "Структура папок",
   "exportLayoutFlat": "Одна папка: CapitansJournal/РРРР-ММ-ДД.md",
   "exportLayoutByYearMonth": "За роками й місяцями: РРРР/РРРР.ММ/ДД.md",
-  "exportLayoutByYearMonthHint": "Файл дня починається з дати дд.мм.рр, далі записи «ГГ:ХХ: текст»"
+  "exportLayoutByYearMonthHint": "Файл дня починається з дати дд.мм.рр, далі записи «ГГ:ХХ: текст»",
+  "exportPeriod": "Період",
+  "exportPeriodAll": "Усі записи",
+  "exportPeriodDay": "День",
+  "exportPeriodMonth": "Місяць",
+  "exportPeriodYear": "Рік",
+  "exportPeriodRange": "Проміжок дат",
+  "exportPeriodPartialHint": "Лише записи за період, без повної копії",
+  "exportNoNotesInPeriod": "Немає записів за вибраний період"
 }

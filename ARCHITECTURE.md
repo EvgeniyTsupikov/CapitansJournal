@@ -127,7 +127,9 @@ lib/
     ├── export/                                 # Импорт и экспорт: экспорт для Obsidian, резервная копия
     │   ├── data/markdown_export.dart           # Markdown для Obsidian + ZIP с копией данных
     │   ├── data/backup_data.dart               # Данные копии: настройки + актуальные списки из базы
-    │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: структура папок, сохранить/отправить ZIP, вход в «Импорт текстом»
+    │   ├── data/export_period.dart             # Период экспорта: все / день / месяц / год / промежуток
+    │   ├── ui/export_period_picker.dart        # Выбор периода (диалоги)
+    │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: период, структура папок, сохранить/отправить ZIP, вход в «Импорт текстом»
     ├── settings/
     │   ├── data/tab_settings.dart              # Порядок, видимость и вкладка по умолчанию
     │   ├── data/ui_preferences.dart            # Анимации вкл/выкл

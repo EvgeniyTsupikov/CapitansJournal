@@ -911,4 +911,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get exportLayoutByYearMonthHint =>
       'Eine Tagesdatei beginnt mit dem Datum tt.mm.jj, dann Einträge „HH:MM: Text“';
+
+  @override
+  String get exportPeriod => 'Zeitraum';
+
+  @override
+  String get exportPeriodAll => 'Alle Einträge';
+
+  @override
+  String get exportPeriodDay => 'Tag';
+
+  @override
+  String get exportPeriodMonth => 'Monat';
+
+  @override
+  String get exportPeriodYear => 'Jahr';
+
+  @override
+  String get exportPeriodRange => 'Datumsbereich';
+
+  @override
+  String get exportPeriodPartialHint =>
+      'Nur Einträge aus dem Zeitraum, ohne vollständige Sicherung';
+
+  @override
+  String get exportNoNotesInPeriod => 'Keine Einträge im gewählten Zeitraum';
 }

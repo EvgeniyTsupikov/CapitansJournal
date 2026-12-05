@@ -3,7 +3,8 @@
 // Меню «Импорт и экспорт» (Настройки → Данные): экспорт в Markdown для
 // Obsidian с полной резервной копией — сохранить ZIP на устройстве (в
 // выбранную папку) или отправить через «Поделиться», — и импорт текстом
-// из старой версии.
+// из старой версии. Период экспорта — все записи (с полной копией) или
+// день, месяц, год, промежуток дат (только файлы дней за период).
 // Позже — восстановление из копии и импорт из файла.
 
 import 'dart:io';
@@ -20,7 +21,9 @@ import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 import 'package:flutter_test_logger/features/export/data/backup_data.dart';
+import 'package:flutter_test_logger/features/export/data/export_period.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
+import 'package:flutter_test_logger/features/export/ui/export_period_picker.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class ExportPage extends StatefulWidget {
@@ -40,6 +43,7 @@ class ExportPage extends StatefulWidget {
 class _ExportPageState extends State<ExportPage> {
   bool _exporting = false;
   ExportLayout _layout = ExportLayout.flat;
+  ExportPeriod _period = const ExportPeriod.all();
 
   @override
   void initState() {
@@ -85,11 +89,26 @@ class _ExportPageState extends State<ExportPage> {
     await saveExportLayout(chosen);
   }
 
-  /// ZIP с файлами дней для Obsidian и копией всех данных; null — записей нет.
-  Future<(String, Uint8List)?> _buildZip(AppLocalizations l10n) async {
+  Future<void> _choosePeriod() async {
     final notes = await NotesRepository.instance.loadAll();
+    if (!mounted) return;
+    final chosen = await pickExportPeriod(
+      context,
+      current: _period,
+      years: {for (final n in notes) n.createdAt.year}.toList(),
+    );
+    if (chosen == null || !mounted) return;
+    setState(() => _period = chosen);
+  }
+
+  /// ZIP с файлами дней для Obsidian и копией всех данных (за период —
+  /// только файлы дней); null — записей нет.
+  Future<(String, Uint8List)?> _buildZip(AppLocalizations l10n) async {
+    final allNotes = await NotesRepository.instance.loadAll();
+    final period = _period;
+    final notes = period.filter(allNotes);
     if (notes.isEmpty) return null;
-    final backup = await collectBackup(notes);
+    final backup = period.isAll ? await collectBackup(allNotes) : null;
     final facts = FactsStore();
     await facts.load();
     final now = DateTime.now();
@@ -105,7 +124,9 @@ class _ExportPageState extends State<ExportPage> {
             fact.day: FactLocation.fromJson(accepted.value).text,
       },
     );
-    return (MarkdownExport.zipFileName(now), Uint8List.fromList(bytes));
+    final name =
+        MarkdownExport.zipFileName(now, periodSuffix: period.fileSuffix);
+    return (name, Uint8List.fromList(bytes));
   }
 
   static Future<bool> _saveWithDialog(String name, Uint8List bytes) async {
@@ -129,7 +150,11 @@ class _ExportPageState extends State<ExportPage> {
     try {
       final zip = await _buildZip(l10n);
       if (zip == null) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.exportNoNotes)));
+        messenger.showSnackBar(SnackBar(
+          content: Text(
+            _period.isAll ? l10n.exportNoNotes : l10n.exportNoNotesInPeriod,
+          ),
+        ));
         return;
       }
       await deliver(zip.$1, zip.$2);
@@ -188,6 +213,18 @@ class _ExportPageState extends State<ExportPage> {
                   : _layoutName(l10n, _layout),
             ),
             onTap: () => _chooseLayout(l10n),
+          ),
+          ListTile(
+            key: const Key('export_period'),
+            leading: const Icon(Icons.date_range),
+            title: Text(l10n.exportPeriod),
+            subtitle: Text(
+              _period.isAll
+                  ? exportPeriodLabel(l10n, _period)
+                  : '${exportPeriodLabel(l10n, _period)}\n'
+                        '${l10n.exportPeriodPartialHint}',
+            ),
+            onTap: _exporting ? null : _choosePeriod,
           ),
           ListTile(
             key: const Key('export_save'),
