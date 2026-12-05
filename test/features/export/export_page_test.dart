@@ -1,0 +1,93 @@
+// test/features/export/export_page_test.dart
+//
+// «Сохранить ZIP на устройстве»: архив уходит в диалог «Сохранить как»
+// без отправки; после сохранения — сообщение, после отмены — ничего.
+
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/features/export/ui/export_page.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
+import 'package:flutter_test_logger/features/notes/models/note.dart';
+
+import '../../helpers/in_memory_notes.dart';
+import '../../helpers/localized_app.dart';
+
+void main() {
+  useInMemoryNotes();
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  Future<void> tapSave(WidgetTester tester) async {
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const Key('export_save')));
+      for (var i = 0; i < 100; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await tester.pump();
+        if (find.byType(SnackBar).evaluate().isNotEmpty) break;
+      }
+    });
+    await tester.pump();
+  }
+
+  testWidgets('saves the ZIP to a chosen place without sharing', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => NotesRepository.instance.add(
+        Note(text: 'Утро', createdAt: DateTime(2026, 12, 5, 8)),
+      ),
+    );
+    String? savedName;
+    Uint8List? savedBytes;
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          saveFile: (name, bytes) async {
+            savedName = name;
+            savedBytes = bytes;
+            return true;
+          },
+        ),
+      ),
+    );
+    await tapSave(tester);
+
+    expect(savedName, matches(RegExp(r'^captains-journal-export-.*\.zip$')));
+    final files = ZipDecoder().decodeBytes(savedBytes!).map((f) => f.name);
+    expect(files, contains('CapitansJournal/2026-12-05.md'));
+    expect(find.text('Saved: $savedName'), findsOneWidget);
+  });
+
+  testWidgets('says nothing when saving is cancelled', (tester) async {
+    await tester.runAsync(
+      () => NotesRepository.instance.add(
+        Note(text: 'Утро', createdAt: DateTime(2026, 12, 5, 8)),
+      ),
+    );
+    var asked = false;
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          saveFile: (name, bytes) async {
+            asked = true;
+            return false;
+          },
+        ),
+      ),
+    );
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const Key('export_save')));
+      for (var i = 0; i < 100 && !asked; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    });
+    await tester.pumpAndSettle();
+    expect(asked, isTrue);
+    expect(find.byType(SnackBar), findsNothing);
+  });
+}

@@ -160,7 +160,7 @@ void main() {
   testWidgets('import lives in the Import & export menu', (tester) async {
     await tester.pumpWidget(localizedApp(ExportPage(notes: notes)));
     await tester.pumpAndSettle();
-    expect(find.text('Export to Markdown (Obsidian)'), findsOneWidget);
+    expect(find.text('Save ZIP to device'), findsOneWidget);
     await tester.tap(find.byKey(const Key('text_import_tile')));
     await tester.pumpAndSettle();
     expect(find.byType(TextImportPage), findsOneWidget);

@@ -118,7 +118,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // The export action itself is not on the main settings screen.
-    expect(find.text('Экспорт в Markdown (Obsidian)'), findsNothing);
+    expect(find.text('Сохранить ZIP на устройстве'), findsNothing);
 
     final menu = find.text('Импорт и экспорт');
     await tester.scrollUntilVisible(menu, 200);
@@ -128,6 +128,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ExportPage), findsOneWidget);
-    expect(find.text('Экспорт в Markdown (Obsidian)'), findsOneWidget);
+    expect(find.text('Сохранить ZIP на устройстве'), findsOneWidget);
   });
 }

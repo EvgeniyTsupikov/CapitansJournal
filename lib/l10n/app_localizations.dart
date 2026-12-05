@@ -237,13 +237,13 @@ abstract class AppLocalizations {
   /// No description provided for @exportMarkdown.
   ///
   /// In ru, this message translates to:
-  /// **'Экспорт в Markdown (Obsidian)'**
+  /// **'Отправить ZIP'**
   String get exportMarkdown;
 
   /// No description provided for @exportMarkdownSubtitle.
   ///
   /// In ru, this message translates to:
-  /// **'ZIP: файл на каждый день и полная резервная копия'**
+  /// **'То же самое — в мессенджер, на почту или на ПК'**
   String get exportMarkdownSubtitle;
 
   /// No description provided for @exportNoNotes.
@@ -1547,6 +1547,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Импорт'**
   String get importExportSectionImport;
+
+  /// No description provided for @exportSaveToDevice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить ZIP на устройстве'**
+  String get exportSaveToDevice;
+
+  /// No description provided for @exportSaveToDeviceSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Markdown для Obsidian и полная копия — в выбранную папку, без отправки'**
+  String get exportSaveToDeviceSubtitle;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранено: {name}'**
+  String exportSaved(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -76,11 +76,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get exportMenuSubtitle => 'Obsidian, резервная копия, импорт текстом';
 
   @override
-  String get exportMarkdown => 'Экспорт в Markdown (Obsidian)';
+  String get exportMarkdown => 'Отправить ZIP';
 
   @override
   String get exportMarkdownSubtitle =>
-      'ZIP: файл на каждый день и полная резервная копия';
+      'То же самое — в мессенджер, на почту или на ПК';
 
   @override
   String get exportNoNotes => 'Нет записей для экспорта';
@@ -838,4 +838,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get importExportSectionImport => 'Импорт';
+
+  @override
+  String get exportSaveToDevice => 'Сохранить ZIP на устройстве';
+
+  @override
+  String get exportSaveToDeviceSubtitle =>
+      'Markdown для Obsidian и полная копия — в выбранную папку, без отправки';
+
+  @override
+  String exportSaved(String name) {
+    return 'Сохранено: $name';
+  }
 }

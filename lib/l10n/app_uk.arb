@@ -22,8 +22,8 @@
   "notesCount": "Записів",
   "exportMenu": "Імпорт і експорт",
   "exportMenuSubtitle": "Obsidian, резервна копія, імпорт текстом",
-  "exportMarkdown": "Експорт у Markdown (Obsidian)",
-  "exportMarkdownSubtitle": "ZIP: файл на кожен день і повна резервна копія",
+  "exportMarkdown": "Надіслати ZIP",
+  "exportMarkdownSubtitle": "Те саме — у месенджер, на пошту чи на ПК",
   "exportNoNotes": "Немає записів для експорту",
   "exportFailed": "Не вдалося виконати експорт",
   "exportNotesHeading": "Записи",
@@ -240,5 +240,8 @@
   "showVersionInTitle": "Версія поруч із назвою",
   "showVersionInTitleSubtitle": "Показувати номер версії праворуч від назви застосунку",
   "importExportSectionExport": "Експорт",
-  "importExportSectionImport": "Імпорт"
+  "importExportSectionImport": "Імпорт",
+  "exportSaveToDevice": "Зберегти ZIP на пристрої",
+  "exportSaveToDeviceSubtitle": "Markdown для Obsidian і повна копія — у вибрану папку, без надсилання",
+  "exportSaved": "Збережено: {name}"
 }

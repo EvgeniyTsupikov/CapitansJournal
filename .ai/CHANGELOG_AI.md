@@ -2,6 +2,18 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 18:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя экспорт ZIP можно сохранить на устройстве без отправки. Новая зависимость `file_picker` (13.4.1): `FilePicker.saveFile` открывает системный диалог «Сохранить как» (Storage Access Framework) — без разрешений на память, плагин добавляет только `<queries>`. Пригодится и для будущего импорта из файла `.txt`/`.md`. Сборка ZIP вынесена в `_buildZip`, «Поделиться» осталось («Отправить ZIP»). Для тестов `ExportPage.saveFile` подменяется.
+- **Затронутые файлы:** `pubspec.yaml`, `pubspec.lock`, `lib/features/export/ui/export_page.dart`, `lib/l10n/*` (`exportSave*`, `exportSaved`, тексты `exportMarkdown*`), тесты `test/features/export/export_page_test.dart`, `test/features/settings/settings_about_test.dart`, `test/features/import/text_import_page_test.dart`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test` — все тесты проходят. Диалог сохранения на телефоне не проверен.
+
+---
+
 ## 2026-12-05 18:00 CET
 
 - **AI-агент и версия:** Claude Code

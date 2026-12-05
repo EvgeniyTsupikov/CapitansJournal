@@ -76,11 +76,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportMenuSubtitle => 'Obsidian, Sicherung, Import aus Text';
 
   @override
-  String get exportMarkdown => 'Export nach Markdown (Obsidian)';
+  String get exportMarkdown => 'ZIP senden';
 
   @override
   String get exportMarkdownSubtitle =>
-      'ZIP: eine Datei pro Tag plus vollständige Sicherung';
+      'Dasselbe – an Messenger, E-Mail oder PC';
 
   @override
   String get exportNoNotes => 'Keine Einträge zum Exportieren';
@@ -840,4 +840,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importExportSectionImport => 'Import';
+
+  @override
+  String get exportSaveToDevice => 'ZIP auf dem Gerät speichern';
+
+  @override
+  String get exportSaveToDeviceSubtitle =>
+      'Markdown für Obsidian und vollständige Sicherung – in einen gewählten Ordner, ohne Senden';
+
+  @override
+  String exportSaved(String name) {
+    return 'Gespeichert: $name';
+  }
 }

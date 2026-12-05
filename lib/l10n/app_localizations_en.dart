@@ -75,11 +75,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportMenuSubtitle => 'Obsidian, backup, import from text';
 
   @override
-  String get exportMarkdown => 'Export to Markdown (Obsidian)';
+  String get exportMarkdown => 'Send ZIP';
 
   @override
-  String get exportMarkdownSubtitle =>
-      'ZIP: one file per day plus a full backup';
+  String get exportMarkdownSubtitle => 'The same — to a messenger, email or PC';
 
   @override
   String get exportNoNotes => 'No notes to export';
@@ -834,4 +833,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importExportSectionImport => 'Import';
+
+  @override
+  String get exportSaveToDevice => 'Save ZIP to device';
+
+  @override
+  String get exportSaveToDeviceSubtitle =>
+      'Markdown for Obsidian plus a full backup — to a folder you choose, without sending';
+
+  @override
+  String exportSaved(String name) {
+    return 'Saved: $name';
+  }
 }

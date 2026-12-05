@@ -22,8 +22,8 @@
   "notesCount": "Notes",
   "exportMenu": "Import & export",
   "exportMenuSubtitle": "Obsidian, backup, import from text",
-  "exportMarkdown": "Export to Markdown (Obsidian)",
-  "exportMarkdownSubtitle": "ZIP: one file per day plus a full backup",
+  "exportMarkdown": "Send ZIP",
+  "exportMarkdownSubtitle": "The same — to a messenger, email or PC",
   "exportNoNotes": "No notes to export",
   "exportFailed": "Export failed",
   "exportNotesHeading": "Notes",
@@ -240,5 +240,8 @@
   "showVersionInTitle": "Version next to the title",
   "showVersionInTitleSubtitle": "Show the version number to the right of the app name",
   "importExportSectionExport": "Export",
-  "importExportSectionImport": "Import"
+  "importExportSectionImport": "Import",
+  "exportSaveToDevice": "Save ZIP to device",
+  "exportSaveToDeviceSubtitle": "Markdown for Obsidian plus a full backup — to a folder you choose, without sending",
+  "exportSaved": "Saved: {name}"
 }
