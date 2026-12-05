@@ -69,10 +69,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesCount => 'Notes';
 
   @override
-  String get exportMenu => 'Export and backup';
+  String get exportMenu => 'Import & export';
 
   @override
-  String get exportMenuSubtitle => 'Obsidian, ZIP archive with all data';
+  String get exportMenuSubtitle => 'Obsidian, backup, import from text';
 
   @override
   String get exportMarkdown => 'Export to Markdown (Obsidian)';
@@ -828,4 +828,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get showVersionInTitleSubtitle =>
       'Show the version number to the right of the app name';
+
+  @override
+  String get importExportSectionExport => 'Export';
+
+  @override
+  String get importExportSectionImport => 'Import';
 }

@@ -2,6 +2,18 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 17:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя экспорт и импорт собраны в одно меню: Настройки → Данные → «Импорт и экспорт» (разделы «Экспорт» и «Импорт»). Отдельный пункт «Импорт текстом» убран с экрана настроек. Отдельным коммитом — ошибка, замеченная на скриншоте пользователя: кнопка «Импортировать» уходила под системную панель навигации (`SafeArea`).
+- **Затронутые файлы:** `lib/features/export/ui/export_page.dart`, `lib/features/settings/ui/settings_page.dart`, `lib/features/import/ui/text_import_page.dart`, `lib/l10n/*` (`exportMenu*`, `importExportSection*`), тесты `test/features/import/text_import_page_test.dart`, `test/features/settings/settings_about_test.dart`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 173 из 173.
+
+---
+
 ## 2026-12-05 17:10 CET
 
 - **AI-агент и версия:** Claude Code

@@ -20,8 +20,8 @@
   "noteCopied": "Запись скопирована",
   "dayInfo": "Информация о дне",
   "notesCount": "Записей",
-  "exportMenu": "Экспорт и резервная копия",
-  "exportMenuSubtitle": "Obsidian, ZIP-архив со всеми данными",
+  "exportMenu": "Импорт и экспорт",
+  "exportMenuSubtitle": "Obsidian, резервная копия, импорт текстом",
   "exportMarkdown": "Экспорт в Markdown (Obsidian)",
   "exportMarkdownSubtitle": "ZIP: файл на каждый день и полная резервная копия",
   "exportNoNotes": "Нет записей для экспорта",
@@ -439,5 +439,7 @@
   "systemLogSubtitle": "Отчёты об импорте и других операциях",
   "systemLogEmpty": "Пока пусто",
   "showVersionInTitle": "Версия рядом с названием",
-  "showVersionInTitleSubtitle": "Показывать номер версии справа от названия приложения"
+  "showVersionInTitleSubtitle": "Показывать номер версии справа от названия приложения",
+  "importExportSectionExport": "Экспорт",
+  "importExportSectionImport": "Импорт"
 }

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter_test_logger/features/export/ui/export_page.dart';
 import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
@@ -154,5 +155,14 @@ void main() {
     expect(find.textContaining('Import from text'), findsOneWidget);
     expect(find.text('Notes added: 2'), findsOneWidget);
     expect(find.text('Line 4: no such date'), findsOneWidget);
+  });
+
+  testWidgets('import lives in the Import & export menu', (tester) async {
+    await tester.pumpWidget(localizedApp(ExportPage(notes: notes)));
+    await tester.pumpAndSettle();
+    expect(find.text('Export to Markdown (Obsidian)'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('text_import_tile')));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextImportPage), findsOneWidget);
   });
 }

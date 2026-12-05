@@ -225,13 +225,13 @@ abstract class AppLocalizations {
   /// No description provided for @exportMenu.
   ///
   /// In ru, this message translates to:
-  /// **'Экспорт и резервная копия'**
+  /// **'Импорт и экспорт'**
   String get exportMenu;
 
   /// No description provided for @exportMenuSubtitle.
   ///
   /// In ru, this message translates to:
-  /// **'Obsidian, ZIP-архив со всеми данными'**
+  /// **'Obsidian, резервная копия, импорт текстом'**
   String get exportMenuSubtitle;
 
   /// No description provided for @exportMarkdown.
@@ -1535,6 +1535,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Показывать номер версии справа от названия приложения'**
   String get showVersionInTitleSubtitle;
+
+  /// No description provided for @importExportSectionExport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт'**
+  String get importExportSectionExport;
+
+  /// No description provided for @importExportSectionImport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт'**
+  String get importExportSectionImport;
 }
 
 class _AppLocalizationsDelegate

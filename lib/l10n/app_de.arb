@@ -20,8 +20,8 @@
   "noteCopied": "Eintrag kopiert",
   "dayInfo": "Tagesinfo",
   "notesCount": "Einträge",
-  "exportMenu": "Export und Sicherung",
-  "exportMenuSubtitle": "Obsidian, ZIP-Archiv mit allen Daten",
+  "exportMenu": "Import & Export",
+  "exportMenuSubtitle": "Obsidian, Sicherung, Import aus Text",
   "exportMarkdown": "Export nach Markdown (Obsidian)",
   "exportMarkdownSubtitle": "ZIP: eine Datei pro Tag plus vollständige Sicherung",
   "exportNoNotes": "Keine Einträge zum Exportieren",
@@ -238,5 +238,7 @@
   "systemLogSubtitle": "Berichte über Importe und andere Vorgänge",
   "systemLogEmpty": "Noch leer",
   "showVersionInTitle": "Version neben dem Titel",
-  "showVersionInTitleSubtitle": "Versionsnummer rechts neben dem App-Namen anzeigen"
+  "showVersionInTitleSubtitle": "Versionsnummer rechts neben dem App-Namen anzeigen",
+  "importExportSectionExport": "Export",
+  "importExportSectionImport": "Import"
 }

@@ -12,7 +12,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/features/developers/ui/debug_log_page.dart';
 import 'package:flutter_test_logger/features/export/ui/export_page.dart';
 import 'package:flutter_test_logger/features/home_widget/data/home_widget_launch.dart';
-import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/places/data/place_route.dart';
@@ -30,7 +29,7 @@ class SettingsPage extends StatefulWidget {
   final void Function(Locale locale)? onLanguageChanged;
   final Locale? currentLocale;
 
-  /// Записи — для «Импорта текстом». Без них пункт не показывается.
+  /// Записи — для «Импорта текстом» в «Импорт и экспорт».
   final NotesController? notes;
 
   const SettingsPage({
@@ -363,23 +362,11 @@ class _SettingsPageState extends State<SettingsPage> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ExportPage()),
-            ),
-          ),
-          if (widget.notes != null)
-            ListTile(
-              key: const Key('text_import_tile'),
-              leading: const Icon(Icons.post_add),
-              title: Text(l10n.importText),
-              subtitle: Text(l10n.importTextSubtitle),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => TextImportPage(notes: widget.notes!),
-                ),
+              MaterialPageRoute(
+                builder: (context) => ExportPage(notes: widget.notes),
               ),
             ),
+          ),
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(l10n.aboutApp),

@@ -20,8 +20,8 @@
   "noteCopied": "Note copied",
   "dayInfo": "Day info",
   "notesCount": "Notes",
-  "exportMenu": "Export and backup",
-  "exportMenuSubtitle": "Obsidian, ZIP archive with all data",
+  "exportMenu": "Import & export",
+  "exportMenuSubtitle": "Obsidian, backup, import from text",
   "exportMarkdown": "Export to Markdown (Obsidian)",
   "exportMarkdownSubtitle": "ZIP: one file per day plus a full backup",
   "exportNoNotes": "No notes to export",
@@ -238,5 +238,7 @@
   "systemLogSubtitle": "Reports on imports and other operations",
   "systemLogEmpty": "Nothing yet",
   "showVersionInTitle": "Version next to the title",
-  "showVersionInTitleSubtitle": "Show the version number to the right of the app name"
+  "showVersionInTitleSubtitle": "Show the version number to the right of the app name",
+  "importExportSectionExport": "Export",
+  "importExportSectionImport": "Import"
 }

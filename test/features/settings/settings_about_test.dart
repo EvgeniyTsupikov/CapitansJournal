@@ -120,7 +120,7 @@ void main() {
     // The export action itself is not on the main settings screen.
     expect(find.text('Экспорт в Markdown (Obsidian)'), findsNothing);
 
-    final menu = find.text('Экспорт и резервная копия');
+    final menu = find.text('Импорт и экспорт');
     await tester.scrollUntilVisible(menu, 200);
     await tester.ensureVisible(menu);
     await tester.pumpAndSettle();
