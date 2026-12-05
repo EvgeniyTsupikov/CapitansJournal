@@ -2,6 +2,21 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-05 19:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** технический долг, по просьбе пользователя закрыть:
+  - переход на `material_ui` 1.12.0 и `cupertino_ui` 1.1.7: импорты `package:material_ui/material_ui.dart`, `GlobalCupertinoLocalizations` из `cupertino_ui`, у `flutter_localizations` — только `GlobalWidgetsLocalizations`; сгенерированные `lib/l10n/app_localizations*.dart` исключены из анализа (их `localizationsDelegates` устаревший и не используется). `flutter analyze`: «No issues found»;
+  - тесты квестов: `pump()` после `enterText` перед нажатием кнопки, чтение хранилища в `runAsync`. Полный набор прошёл 4 раза подряд; конкретный сбой не воспроизвёлся, исправлены возможные причины;
+  - главный экран `NotesPage` → `HomePage` в `lib/app/home_page.dart` (ARCHITECTURE: правило «app/ собирает всё вместе»).
+- **Затронутые файлы:** почти все `lib/**/ui/*.dart` и `test/**` (строка импорта), `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml`, `lib/app/{app,home_page}.dart`, `test/features/quests/*`, `test/app/app_test.dart`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `flutter_localizations` и `material_ui` оба экспортируют `GlobalMaterialLocalizations` — импорт `flutter_localizations` ограничен через `show`.
+  - *Что пробовал:* —
+  - *Что сработало:* `flutter test`: 181 из 181.
+
+---
+
 ## 2026-12-05 19:00 CET
 
 - **AI-агент и версия:** Claude Code

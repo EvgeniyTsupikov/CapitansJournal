@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/system_bars_inset.dart';
 import 'package:flutter_test_logger/app/route_observer.dart';
-import 'package:flutter_test_logger/features/notes/ui/notes_page.dart';
+import 'package:flutter_test_logger/app/home_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class MyApp extends StatefulWidget {
@@ -77,7 +77,7 @@ class _MyAppState extends State<MyApp> {
         Locale('uk', ''),
         Locale('de', ''),
       ],
-      home: NotesPage(
+      home: HomePage(
         onThemeChanged: _toggleTheme,
         onLanguageChanged: _changeLanguage,
         currentLocale: _locale,
