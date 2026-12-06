@@ -1889,6 +1889,222 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'в копии {all} · новых {added}'**
   String restoreCounts(int all, int added);
+
+  /// No description provided for @security.
+  ///
+  /// In ru, this message translates to:
+  /// **'Безопасность'**
+  String get security;
+
+  /// No description provided for @securitySubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-код на вход, скрытие в недавних'**
+  String get securitySubtitle;
+
+  /// No description provided for @appLock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход по ПИН-коду'**
+  String get appLock;
+
+  /// No description provided for @appLockSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение открывается только после ввода ПИН-кода'**
+  String get appLockSubtitle;
+
+  /// No description provided for @appLockNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-код защищает от тех, кто возьмёт телефон в руки. Сами записи пока хранятся без шифрования — оно будет следующим шагом. С виджета можно добавить запись и без ПИН-кода: остальные записи при этом не видны. Автокопия Android в Google Drive отключена — переносите данные экспортом в ZIP.'**
+  String get appLockNote;
+
+  /// No description provided for @pinEnter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите ПИН-код'**
+  String get pinEnter;
+
+  /// No description provided for @pinEnterCurrent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите текущий ПИН-код'**
+  String get pinEnterCurrent;
+
+  /// No description provided for @pinCreate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Придумайте ПИН-код'**
+  String get pinCreate;
+
+  /// No description provided for @pinCreateHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'От 4 до 6 цифр, затем «OK»'**
+  String get pinCreateHint;
+
+  /// No description provided for @pinRepeat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторите ПИН-код'**
+  String get pinRepeat;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-коды не совпали — ещё раз'**
+  String get pinMismatch;
+
+  /// No description provided for @pinChange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сменить ПИН-код'**
+  String get pinChange;
+
+  /// No description provided for @pinChanged.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-код изменён'**
+  String get pinChanged;
+
+  /// No description provided for @pinForgot.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забыли ПИН-код?'**
+  String get pinForgot;
+
+  /// No description provided for @lockAfter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блокировать'**
+  String get lockAfter;
+
+  /// No description provided for @lockImmediately.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сразу после выхода'**
+  String get lockImmediately;
+
+  /// No description provided for @lockAfter1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 1 минуту в фоне'**
+  String get lockAfter1;
+
+  /// No description provided for @lockAfter5.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 5 минут в фоне'**
+  String get lockAfter5;
+
+  /// No description provided for @lockAfter15.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 15 минут в фоне'**
+  String get lockAfter15;
+
+  /// No description provided for @hideContent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрывать содержимое'**
+  String get hideContent;
+
+  /// No description provided for @hideContentSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'В списке недавних приложений — пустой экран; скриншоты запрещены'**
+  String get hideContentSubtitle;
+
+  /// No description provided for @recoveryCodeTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код восстановления'**
+  String get recoveryCodeTitle;
+
+  /// No description provided for @recoveryCodeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если забудете ПИН-код, этот код позволит задать новый, не потеряв записи. Запишите его и храните отдельно от телефона — больше он показан не будет.'**
+  String get recoveryCodeHint;
+
+  /// No description provided for @recoveryCodeSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Я записал код'**
+  String get recoveryCodeSaved;
+
+  /// No description provided for @recoveryCodeDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get recoveryCodeDone;
+
+  /// No description provided for @recoveryCodeNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый код восстановления'**
+  String get recoveryCodeNew;
+
+  /// No description provided for @recoveryCodeNewSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Старый код перестанет подходить'**
+  String get recoveryCodeNewSubtitle;
+
+  /// No description provided for @recoveryEnterHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите код восстановления, который был показан при включении ПИН-кода.'**
+  String get recoveryEnterHint;
+
+  /// No description provided for @recoveryCheck.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверить'**
+  String get recoveryCheck;
+
+  /// No description provided for @quickNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Быстрая запись'**
+  String get quickNote;
+
+  /// No description provided for @quickNoteHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись добавится без ПИН-кода; остальные записи не видны.'**
+  String get quickNoteHint;
+
+  /// No description provided for @quickNoteUnlock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти по ПИН-коду'**
+  String get quickNoteUnlock;
+
+  /// No description provided for @quickNoteSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись сохранена'**
+  String get quickNoteSaved;
+
+  /// No description provided for @pinWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный ПИН-код. Осталось попыток: {count}'**
+  String pinWrong(int count);
+
+  /// No description provided for @recoveryCodeWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный код. Осталось попыток: {count}'**
+  String recoveryCodeWrong(int count);
+
+  /// No description provided for @pinBlocked.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком много попыток. Повторите через {wait}'**
+  String pinBlocked(String wait);
 }
 
 class _AppLocalizationsDelegate

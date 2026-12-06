@@ -28,6 +28,7 @@ import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_session_store.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/app_title.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
@@ -156,6 +157,7 @@ class _HomePageState extends State<HomePage>
     _commands.load();
     _facts.load();
     dataRestored.addListener(_reloadRestored);
+    AppLock.instance.quickNoteSaver = _saveQuickNote;
     _loadDraftText();
     _scroll.addListener(_saveNotesScrollPosition);
     _calendarScroll.addListener(_saveCalendarScrollPosition);
@@ -190,8 +192,22 @@ class _HomePageState extends State<HomePage>
     if (mounted) setState(() {});
   }
 
+  /// «Быстрая запись» с экрана блокировки (нажали на виджет).
+  Future<bool> _saveQuickNote(String text) async {
+    await _notesLoaded;
+    return _notes.add(Note(text: text, createdAt: DateTime.now()));
+  }
+
+  /// Нажали на виджет: при блокировке — «Быстрая запись», иначе поле ввода.
+  void _onNoteWidget() {
+    if (!AppLock.instance.requestQuickNote()) openNewNoteInput();
+  }
+
   @override
   void dispose() {
+    if (AppLock.instance.quickNoteSaver == _saveQuickNote) {
+      AppLock.instance.quickNoteSaver = null;
+    }
     dataRestored.removeListener(_reloadRestored);
     disposeLaunchKeyboard();
     _widgetClicks?.cancel();
@@ -227,8 +243,12 @@ class _HomePageState extends State<HomePage>
       },
     );
     final keyboardOnLaunch = await keyboardOnLaunchEnabled();
-    final fromWidget = await launchedFromNoteWidget();
-    _widgetClicks = listenNoteWidgetClicks(openNewNoteInput);
+    var fromWidget = await launchedFromNoteWidget();
+    _widgetClicks = listenNoteWidgetClicks(_onNoteWidget);
+    // При блокировке виджет открывает «Быструю запись», а клавиатуру
+    // после ввода ПИН-кода откроет [LaunchKeyboard].
+    if (fromWidget && AppLock.instance.requestQuickNote()) fromWidget = false;
+    if (AppLock.instance.locked.value) return;
     if (!keyboardOnLaunch && !fromWidget) return;
     // Иначе клавиатура откроется раньше, чем выбрана запомненная вкладка.
     await _tabsReady.future;
@@ -434,6 +454,9 @@ class _HomePageState extends State<HomePage>
   Future<void> _restoreEditingNoteState() async {
     final draft = await _session.loadEditing();
     if (draft == null || !mounted) return;
+    // Окно правки — не поверх экрана блокировки.
+    await AppLock.instance.whenUnlocked();
+    if (!mounted) return;
     final matches = _notes.notes
         .where((n) => n.createdAt.toIso8601String() == draft.noteCreatedAt);
     if (matches.isEmpty) {

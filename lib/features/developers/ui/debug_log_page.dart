@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 
 class DebugLogPage extends StatefulWidget {
   const DebugLogPage({super.key});
@@ -43,12 +44,15 @@ class _DebugLogPageState extends State<DebugLogPage> {
   Future<void> _share() async {
     final file = await DebugLog.instance.file();
     if (file != null && await file.exists()) {
-      await SharePlus.instance.share(
-        ShareParams(files: [XFile(file.path, mimeType: 'text/plain')]),
+      await AppLock.instance.whileAway(
+        () => SharePlus.instance.share(
+          ShareParams(files: [XFile(file.path, mimeType: 'text/plain')]),
+        ),
       );
     } else {
-      await SharePlus.instance.share(
-        ShareParams(text: await DebugLog.instance.asText()),
+      final text = await DebugLog.instance.asText();
+      await AppLock.instance.whileAway(
+        () => SharePlus.instance.share(ShareParams(text: text)),
       );
     }
   }

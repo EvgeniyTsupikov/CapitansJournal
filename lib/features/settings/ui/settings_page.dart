@@ -1,7 +1,8 @@
 // lib/features/settings/ui/settings_page.dart
 //
 // Экран настроек: тема, язык, вкладки, клавиатура и виджет, анимации,
-// статистика, экспорт, «О приложении», раздел «Для разработчиков».
+// статистика, безопасность (ПИН-код), экспорт, «О приложении», раздел
+// «Для разработчиков».
 
 import 'dart:io';
 
@@ -17,6 +18,7 @@ import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/places/data/place_route.dart';
 import 'package:flutter_test_logger/features/places/data/places_repository.dart';
+import 'package:flutter_test_logger/features/security/ui/security_settings_page.dart';
 import 'package:flutter_test_logger/features/settings/data/notes_statistics.dart';
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/about_app_dialog.dart';
@@ -371,6 +373,26 @@ class _SettingsPageState extends State<SettingsPage> {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
+          const Divider(),
+
+          // ─────────────────────────────────────────────
+          // Безопасность
+          // ─────────────────────────────────────────────
+          _SectionHeader(l10n.security),
+          ListTile(
+            key: const Key('security_tile'),
+            leading: const Icon(Icons.lock_outline),
+            title: Text(l10n.appLock),
+            subtitle: Text(l10n.securitySubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SecuritySettingsPage(),
               ),
             ),
           ),

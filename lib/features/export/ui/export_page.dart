@@ -31,6 +31,7 @@ import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/export/ui/export_period_picker.dart';
 import 'package:flutter_test_logger/features/export/ui/restore_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 
 class ExportPage extends StatefulWidget {
   const ExportPage({super.key, this.notes, this.saveFile, this.pickZip});
@@ -140,9 +141,11 @@ class _ExportPageState extends State<ExportPage> {
   }
 
   static Future<(String, Uint8List)?> _pickZipWithDialog() async {
-    final file = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: ['zip'],
+    final file = await AppLock.instance.whileAway(
+      () => FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['zip'],
+      ),
     );
     if (file == null) return null;
     return (file.name, await file.readAsBytes());
@@ -237,10 +240,12 @@ class _ExportPageState extends State<ExportPage> {
   }
 
   static Future<bool> _saveWithDialog(String name, Uint8List bytes) async {
-    final uri = await FilePicker.saveFile(
-      fileName: name,
-      bytes: bytes,
-      mimeType: 'application/zip',
+    final uri = await AppLock.instance.whileAway(
+      () => FilePicker.saveFile(
+        fileName: name,
+        bytes: bytes,
+        mimeType: 'application/zip',
+      ),
     );
     return uri != null;
   }
@@ -292,10 +297,12 @@ class _ExportPageState extends State<ExportPage> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/$name');
       await file.writeAsBytes(bytes, flush: true);
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path, mimeType: 'application/zip')],
-          subject: name,
+      await AppLock.instance.whileAway(
+        () => SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(file.path, mimeType: 'application/zip')],
+            subject: name,
+          ),
         ),
       );
     });

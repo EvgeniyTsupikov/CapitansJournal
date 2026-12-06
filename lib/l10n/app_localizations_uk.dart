@@ -1050,4 +1050,124 @@ class AppLocalizationsUk extends AppLocalizations {
   String restoreCounts(int all, int added) {
     return 'у копії $all · нових $added';
   }
+
+  @override
+  String get security => 'Безпека';
+
+  @override
+  String get securitySubtitle => 'ПІН-код на вхід, приховування в недавніх';
+
+  @override
+  String get appLock => 'Вхід за ПІН-кодом';
+
+  @override
+  String get appLockSubtitle =>
+      'Застосунок відкривається лише після введення ПІН-коду';
+
+  @override
+  String get appLockNote =>
+      'ПІН-код захищає від тих, хто візьме телефон до рук. Самі записи поки зберігаються без шифрування — це буде наступним кроком. З віджета можна додати запис і без ПІН-коду: інші записи при цьому не видно. Автокопію Android у Google Drive вимкнено — переносьте дані експортом у ZIP.';
+
+  @override
+  String get pinEnter => 'Введіть ПІН-код';
+
+  @override
+  String get pinEnterCurrent => 'Введіть поточний ПІН-код';
+
+  @override
+  String get pinCreate => 'Придумайте ПІН-код';
+
+  @override
+  String get pinCreateHint => 'Від 4 до 6 цифр, потім «OK»';
+
+  @override
+  String get pinRepeat => 'Повторіть ПІН-код';
+
+  @override
+  String get pinMismatch => 'ПІН-коди не збіглися — ще раз';
+
+  @override
+  String get pinChange => 'Змінити ПІН-код';
+
+  @override
+  String get pinChanged => 'ПІН-код змінено';
+
+  @override
+  String get pinForgot => 'Забули ПІН-код?';
+
+  @override
+  String get lockAfter => 'Блокувати';
+
+  @override
+  String get lockImmediately => 'Одразу після виходу';
+
+  @override
+  String get lockAfter1 => 'Через 1 хвилину у фоні';
+
+  @override
+  String get lockAfter5 => 'Через 5 хвилин у фоні';
+
+  @override
+  String get lockAfter15 => 'Через 15 хвилин у фоні';
+
+  @override
+  String get hideContent => 'Приховувати вміст';
+
+  @override
+  String get hideContentSubtitle =>
+      'У списку недавніх застосунків — порожній екран; знімки екрана заборонені';
+
+  @override
+  String get recoveryCodeTitle => 'Код відновлення';
+
+  @override
+  String get recoveryCodeHint =>
+      'Якщо забудете ПІН-код, цей код дозволить задати новий, не втративши записи. Запишіть його й зберігайте окремо від телефона — більше його не буде показано.';
+
+  @override
+  String get recoveryCodeSaved => 'Я записав код';
+
+  @override
+  String get recoveryCodeDone => 'Готово';
+
+  @override
+  String get recoveryCodeNew => 'Новий код відновлення';
+
+  @override
+  String get recoveryCodeNewSubtitle => 'Старий код перестане підходити';
+
+  @override
+  String get recoveryEnterHint =>
+      'Введіть код відновлення, який було показано під час увімкнення ПІН-коду.';
+
+  @override
+  String get recoveryCheck => 'Перевірити';
+
+  @override
+  String get quickNote => 'Швидкий запис';
+
+  @override
+  String get quickNoteHint =>
+      'Запис додасться без ПІН-коду; інші записи не видно.';
+
+  @override
+  String get quickNoteUnlock => 'Увійти за ПІН-кодом';
+
+  @override
+  String get quickNoteSaved => 'Запис збережено';
+
+  @override
+  String pinWrong(int count) {
+    return 'Невірний ПІН-код. Залишилось спроб: $count';
+  }
+
+  @override
+  String recoveryCodeWrong(int count) {
+    return 'Невірний код. Залишилось спроб: $count';
+  }
+
+  @override
+  String pinBlocked(String wait) {
+    return 'Забагато спроб. Повторіть через $wait';
+  }
 }
