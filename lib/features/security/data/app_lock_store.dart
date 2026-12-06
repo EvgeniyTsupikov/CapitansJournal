@@ -7,6 +7,7 @@
 //   - хеш кода восстановления;
 //   - через сколько секунд в фоне блокировать;
 //   - скрывать ли содержимое в списке недавних и на скриншотах;
+//   - входить ли по отпечатку пальца или лицу (по желанию, выключено);
 //   - неверные попытки и «ввод заблокирован до» — переживают перезапуск,
 //     чтобы подбор нельзя было продолжить, закрыв приложение.
 
@@ -22,6 +23,7 @@ const String _pinLengthKey = 'app_lock_pin_length';
 const String _recoveryKey = 'app_lock_recovery';
 const String _timeoutKey = 'app_lock_timeout';
 const String _hideContentKey = 'app_lock_hide_content';
+const String _biometricKey = 'app_lock_biometric';
 const String _failuresKey = 'app_lock_failures';
 const String _blockedUntilKey = 'app_lock_blocked_until';
 
@@ -85,8 +87,7 @@ class AppLockStore {
       (await _prefs).getInt(_pinLengthKey) ?? minPinLength;
 
   /// Секунд в фоне до блокировки (по умолчанию — сразу).
-  Future<int> timeoutSeconds() async =>
-      (await _prefs).getInt(_timeoutKey) ?? 0;
+  Future<int> timeoutSeconds() async => (await _prefs).getInt(_timeoutKey) ?? 0;
 
   Future<void> setTimeoutSeconds(int seconds) async =>
       (await _prefs).setInt(_timeoutKey, seconds);
@@ -97,6 +98,13 @@ class AppLockStore {
 
   Future<void> setHideContent(bool value) async =>
       (await _prefs).setBool(_hideContentKey, value);
+
+  /// Вход по отпечатку пальца или лицу (по умолчанию — нет).
+  Future<bool> biometric() async =>
+      (await _prefs).getBool(_biometricKey) ?? false;
+
+  Future<void> setBiometric(bool value) async =>
+      (await _prefs).setBool(_biometricKey, value);
 
   /// Включает блокировку (или меняет ПИН). Возвращает новый код
   /// восстановления, если его ещё не было или [newRecovery] = true;
@@ -127,6 +135,7 @@ class AppLockStore {
       _pinKey,
       _pinLengthKey,
       _recoveryKey,
+      _biometricKey,
       _failuresKey,
       _blockedUntilKey,
     ]) {

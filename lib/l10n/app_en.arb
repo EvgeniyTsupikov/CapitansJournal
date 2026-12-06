@@ -333,5 +333,12 @@
   "quickNoteSaved": "Note saved",
   "pinWrong": "Wrong PIN. Attempts left: {count}",
   "recoveryCodeWrong": "Wrong code. Attempts left: {count}",
-  "pinBlocked": "Too many attempts. Try again in {wait}"
+  "pinBlocked": "Too many attempts. Try again in {wait}",
+  "biometric": "Fingerprint or face",
+  "biometricSubtitle": "Unlock without the PIN; the PIN stays as a fallback",
+  "biometricUnavailable": "No fingerprint or face is set up on this phone",
+  "biometricConfirm": "Confirm to unlock with fingerprint or face",
+  "biometricReason": "Unlock CapitansJournal",
+  "biometricUnlock": "Unlock with fingerprint or face",
+  "biometricUsePin": "Use PIN"
 }

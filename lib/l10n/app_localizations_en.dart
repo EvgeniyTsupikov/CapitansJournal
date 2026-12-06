@@ -1162,4 +1162,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String pinBlocked(String wait) {
     return 'Too many attempts. Try again in $wait';
   }
+
+  @override
+  String get biometric => 'Fingerprint or face';
+
+  @override
+  String get biometricSubtitle =>
+      'Unlock without the PIN; the PIN stays as a fallback';
+
+  @override
+  String get biometricUnavailable =>
+      'No fingerprint or face is set up on this phone';
+
+  @override
+  String get biometricConfirm => 'Confirm to unlock with fingerprint or face';
+
+  @override
+  String get biometricReason => 'Unlock CapitansJournal';
+
+  @override
+  String get biometricUnlock => 'Unlock with fingerprint or face';
+
+  @override
+  String get biometricUsePin => 'Use PIN';
 }

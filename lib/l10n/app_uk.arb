@@ -333,5 +333,12 @@
   "quickNoteSaved": "Запис збережено",
   "pinWrong": "Невірний ПІН-код. Залишилось спроб: {count}",
   "recoveryCodeWrong": "Невірний код. Залишилось спроб: {count}",
-  "pinBlocked": "Забагато спроб. Повторіть через {wait}"
+  "pinBlocked": "Забагато спроб. Повторіть через {wait}",
+  "biometric": "Відбиток пальця або обличчя",
+  "biometricSubtitle": "Входити без ПІН-коду; ПІН-код лишається запасним",
+  "biometricUnavailable": "На телефоні не налаштовано відбиток пальця або обличчя",
+  "biometricConfirm": "Підтвердьте, щоб входити за відбитком або обличчям",
+  "biometricReason": "Вхід у CapitansJournal",
+  "biometricUnlock": "Увійти за відбитком або обличчям",
+  "biometricUsePin": "Ввести ПІН-код"
 }

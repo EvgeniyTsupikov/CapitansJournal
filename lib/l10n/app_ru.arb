@@ -610,5 +610,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "biometric": "Отпечаток пальца или лицо",
+  "biometricSubtitle": "Входить без ПИН-кода; ПИН-код остаётся запасным",
+  "biometricUnavailable": "На телефоне не настроен отпечаток пальца или лицо",
+  "biometricConfirm": "Подтвердите, чтобы входить по отпечатку или лицу",
+  "biometricReason": "Вход в CapitansJournal",
+  "biometricUnlock": "Войти по отпечатку или лицу",
+  "biometricUsePin": "Ввести ПИН-код"
 }

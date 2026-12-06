@@ -2,6 +2,22 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-06 12:52 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** безопасность, ступень 2 — вход по отпечатку пальца или лицу; по просьбе пользователя — по желанию (выключено по умолчанию).
+  - `BiometricAuth` (local_auth 3, `biometricOnly: true`, подписи окна на языке приложения); результат — успех, не вышло (ПИН-код), недоступно.
+  - `AppLock.checkBiometric` — через `whileAway` (окно не считается выходом), без двух окон сразу; `app_lock_biometric` в prefs, сбрасывается при выключении ПИН-кода.
+  - `LockPage` открывает окно сам один раз, когда приложение на экране (`AppLifecycleListener`), не в «Быстрой записи»; кнопка — открыть снова.
+  - В настройках переключатель включается только после удачной проверки; без отпечатка на телефоне — недоступен.
+  - Android: `FlutterFragmentActivity`, темы `Theme.AppCompat.*` (+ `androidx.appcompat`), `USE_BIOMETRIC`.
+  - Версия 1.5.0-beta.4+18.
+- **Затронутые файлы:** `lib/features/security/**`, `android/app/{build.gradle.kts,src/main/AndroidManifest.xml,src/main/kotlin/.../MainActivity.kt,src/main/res/values*/styles.xml}`, `lib/l10n/*`, `test/features/security/app_lock_test.dart`, `pubspec.yaml`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* при запуске экран блокировки строится раньше, чем приложение на экране, — окно отпечатка тогда не откроется.
+  - *Что пробовал:* —
+  - *Решение:* окно открывается после кадра, а если приложение ещё не активно — по `onResume`.
+
 ## 2026-12-06 12:26 CET
 
 - **AI-агент и версия:** Claude Code

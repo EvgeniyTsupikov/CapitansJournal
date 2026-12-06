@@ -10,6 +10,8 @@
 //   - Экран блокировки — верхний маршрут навигатора: «Назад» на нём
 //     сворачивает приложение, а не открывает экран под ним; поле ввода под
 //     ним теряет фокус, клавиатура закрывается.
+//   - По желанию — вход по отпечатку пальца или лицу: окно открывается
+//     само на экране блокировки, ПИН-код остаётся запасным.
 //   - Нажатие на виджет при блокировке — «Быстрая запись»: поле для новой
 //     записи без ПИН-кода, остальные записи не видны.
 //   - После разблокировки [unlocks] увеличивается (после кадра) — экран
@@ -20,22 +22,26 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/security/data/biometric_auth.dart';
 import 'package:flutter_test_logger/features/security/data/secure_window.dart';
 import 'package:flutter_test_logger/features/security/ui/lock_page.dart';
 
 class AppLock with WidgetsBindingObserver {
-  AppLock({AppLockStore? store}) : store = store ?? AppLockStore();
+  AppLock({AppLockStore? store, BiometricAuth? biometrics})
+    : store = store ?? AppLockStore(),
+      biometrics = biometrics ?? const BiometricAuth();
 
   static AppLock instance = AppLock();
 
   /// Новый экземпляр для теста (старый перестаёт следить за приложением).
   @visibleForTesting
-  static void resetForTests({AppLockStore? store}) {
+  static void resetForTests({AppLockStore? store, BiometricAuth? biometrics}) {
     WidgetsBinding.instance.removeObserver(instance);
-    instance = AppLock(store: store);
+    instance = AppLock(store: store, biometrics: biometrics);
   }
 
   final AppLockStore store;
+  final BiometricAuth biometrics;
 
   /// Навигатор приложения — экран блокировки открывается в нём.
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -43,10 +49,15 @@ class AppLock with WidgetsBindingObserver {
   bool _enabled = false;
   int _timeoutSeconds = 0;
   bool _hideContent = true;
+  bool _biometric = false;
+  bool _biometricPrompting = false;
 
   bool get enabled => _enabled;
   int get timeoutSeconds => _timeoutSeconds;
   bool get hideContent => _hideContent;
+
+  /// Включён вход по отпечатку пальца или лицу.
+  bool get biometricEnabled => _enabled && _biometric;
 
   /// Сейчас открыт экран блокировки.
   final ValueNotifier<bool> locked = ValueNotifier<bool>(false);
@@ -72,6 +83,7 @@ class AppLock with WidgetsBindingObserver {
     _enabled = await store.isEnabled();
     _timeoutSeconds = await store.timeoutSeconds();
     _hideContent = await store.hideContent();
+    _biometric = await store.biometric();
     locked.value = _enabled;
     await setSecureWindow(_enabled && _hideContent);
     if (!_observing) {
@@ -205,12 +217,40 @@ class AppLock with WidgetsBindingObserver {
   Future<void> disable() async {
     await store.disable();
     _enabled = false;
+    _biometric = false;
     await setSecureWindow(false);
   }
 
   Future<void> setTimeoutSeconds(int seconds) async {
     _timeoutSeconds = seconds;
     await store.setTimeoutSeconds(seconds);
+  }
+
+  Future<void> setBiometric(bool value) async {
+    _biometric = value;
+    await store.setBiometric(value);
+  }
+
+  /// Системное окно отпечатка/лица. Окно не считается выходом из
+  /// приложения ([whileAway]); два окна сразу не открываются.
+  Future<BiometricResult> checkBiometric({
+    required String reason,
+    required String title,
+    required String cancel,
+  }) async {
+    if (_biometricPrompting) return BiometricResult.failed;
+    _biometricPrompting = true;
+    try {
+      return await whileAway(
+        () => biometrics.authenticate(
+          reason: reason,
+          title: title,
+          cancel: cancel,
+        ),
+      );
+    } finally {
+      _biometricPrompting = false;
+    }
   }
 
   Future<void> setHideContent(bool value) async {

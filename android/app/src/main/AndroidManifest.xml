@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Вход по отпечатку пальца или лицу. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- allowBackup=false: без автокопии Android в Google Drive — данные
          переносятся экспортом в ZIP («Импорт и экспорт»). -->
     <application

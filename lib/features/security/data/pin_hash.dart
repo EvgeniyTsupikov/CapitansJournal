@@ -38,12 +38,7 @@ bool verifySecret(String secret, String? stored) {
   } on FormatException {
     return false;
   }
-  final actual = pbkdf2(
-    utf8.encode(secret),
-    salt,
-    iterations,
-    expected.length,
-  );
+  final actual = pbkdf2(utf8.encode(secret), salt, iterations, expected.length);
   // Сравнение без раннего выхода.
   var diff = actual.length ^ expected.length;
   for (var i = 0; i < actual.length && i < expected.length; i++) {
@@ -53,7 +48,12 @@ bool verifySecret(String secret, String? stored) {
 }
 
 /// PBKDF2-HMAC-SHA256 (RFC 8018).
-Uint8List pbkdf2(List<int> password, List<int> salt, int iterations, int length) {
+Uint8List pbkdf2(
+  List<int> password,
+  List<int> salt,
+  int iterations,
+  int length,
+) {
   final hmac = Hmac(sha256, password);
   final out = BytesBuilder(copy: false);
   for (var block = 1; out.length < length; block++) {

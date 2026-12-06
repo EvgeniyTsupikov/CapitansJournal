@@ -1173,4 +1173,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String pinBlocked(String wait) {
     return 'Zu viele Versuche. Erneut in $wait';
   }
+
+  @override
+  String get biometric => 'Fingerabdruck oder Gesicht';
+
+  @override
+  String get biometricSubtitle =>
+      'Ohne PIN entsperren; die PIN bleibt als Ersatz';
+
+  @override
+  String get biometricUnavailable =>
+      'Auf diesem Telefon ist kein Fingerabdruck oder Gesicht eingerichtet';
+
+  @override
+  String get biometricConfirm =>
+      'Bestätigen, um mit Fingerabdruck oder Gesicht zu entsperren';
+
+  @override
+  String get biometricReason => 'CapitansJournal entsperren';
+
+  @override
+  String get biometricUnlock => 'Mit Fingerabdruck oder Gesicht entsperren';
+
+  @override
+  String get biometricUsePin => 'PIN verwenden';
 }

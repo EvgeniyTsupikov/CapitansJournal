@@ -5,6 +5,8 @@
 // главный экран. Возврат из фона блокирует, выбор файла — нет.
 // «Быстрая запись» с виджета без ПИН-кода. «Забыли ПИН-код?» — код
 // восстановления и новый ПИН. Настройки: включить, сменить, выключить.
+// Отпечаток/лицо — по желанию: окно само на экране блокировки, ПИН-код
+// остаётся запасным; без настройки окно не открывается.
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +16,7 @@ import 'package:flutter_test_logger/app/app.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/security/data/biometric_auth.dart';
 import 'package:flutter_test_logger/features/security/ui/lock_page.dart';
 import 'package:flutter_test_logger/features/security/ui/security_settings_page.dart';
 
@@ -29,7 +32,10 @@ Future<void> _type(WidgetTester tester, String pin, {bool ok = false}) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _lifecycle(WidgetTester tester, List<AppLifecycleState> states) async {
+Future<void> _lifecycle(
+  WidgetTester tester,
+  List<AppLifecycleState> states,
+) async {
   for (final s in states) {
     tester.binding.handleAppLifecycleStateChanged(s);
   }
@@ -47,16 +53,46 @@ const _toForeground = [
   AppLifecycleState.resumed,
 ];
 
+/// Отпечаток/лицо в тестах: заданный ответ и счётчик окон.
+class _FakeBiometrics extends BiometricAuth {
+  _FakeBiometrics({
+    this.available = true,
+    this.result = BiometricResult.success,
+  });
+
+  bool available;
+  BiometricResult result;
+  int prompts = 0;
+
+  @override
+  Future<bool> isAvailable() async => available;
+
+  @override
+  Future<BiometricResult> authenticate({
+    required String reason,
+    required String title,
+    required String cancel,
+  }) async {
+    prompts++;
+    return result;
+  }
+}
+
 void main() {
   useInMemoryNotes();
 
   late String recoveryCode;
 
   /// Приложение с включённой блокировкой (ПИН 1234).
-  Future<void> startLocked(WidgetTester tester) async {
+  Future<void> startLocked(
+    WidgetTester tester, {
+    _FakeBiometrics? biometrics,
+    bool biometric = false,
+  }) async {
     SharedPreferences.setMockInitialValues({'welcome_shown': true});
     AppLockStore.iterations = 10;
-    AppLock.resetForTests();
+    AppLock.resetForTests(biometrics: biometrics ?? _FakeBiometrics());
+    if (biometric) await AppLock.instance.store.setBiometric(true);
     recoveryCode = (await AppLock.instance.store.setPin(
       '1234',
       newRecovery: true,
@@ -225,5 +261,94 @@ void main() {
     expect(AppLock.instance.enabled, isFalse);
     expect(await AppLock.instance.store.isEnabled(), isFalse);
     expect(find.byKey(const Key('app_lock_change')), findsNothing);
+  });
+
+  testWidgets('fingerprint is optional: off by default, no prompt', (
+    tester,
+  ) async {
+    final bio = _FakeBiometrics();
+    await startLocked(tester, biometrics: bio);
+    expect(bio.prompts, 0);
+    expect(find.byKey(const Key('biometric_button')), findsNothing);
+    expect(find.byType(LockPage), findsOneWidget);
+  });
+
+  testWidgets('fingerprint unlocks by itself when turned on', (tester) async {
+    final bio = _FakeBiometrics();
+    await startLocked(tester, biometrics: bio, biometric: true);
+    expect(bio.prompts, 1);
+    expect(find.byType(LockPage), findsNothing);
+    expect(find.byType(AppBar).hitTestable(), findsOneWidget);
+
+    // Возврат из фона — снова окно отпечатка.
+    await _lifecycle(tester, _toBackground);
+    await _lifecycle(tester, _toForeground);
+    expect(bio.prompts, 2);
+    expect(find.byType(LockPage), findsNothing);
+  });
+
+  testWidgets('a cancelled fingerprint leaves the PIN as a fallback', (
+    tester,
+  ) async {
+    final bio = _FakeBiometrics(result: BiometricResult.failed);
+    await startLocked(tester, biometrics: bio, biometric: true);
+    expect(bio.prompts, 1);
+    expect(find.byType(LockPage), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('biometric_button')));
+    await tester.pumpAndSettle();
+    expect(bio.prompts, 2);
+    expect(find.byType(LockPage), findsOneWidget);
+
+    await _type(tester, '1234');
+    expect(find.byType(LockPage), findsNothing);
+  });
+
+  testWidgets('settings: fingerprint needs a successful check to turn on', (
+    tester,
+  ) async {
+    final bio = _FakeBiometrics(result: BiometricResult.failed);
+    await startLocked(tester, biometrics: bio);
+    await _type(tester, '1234');
+    await tester.pumpWidget(localizedApp(const SecuritySettingsPage()));
+    await tester.pumpAndSettle();
+
+    final tile = find.byKey(const Key('app_lock_biometric'));
+    expect(tile, findsOneWidget);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(AppLock.instance.biometricEnabled, isFalse);
+
+    bio.result = BiometricResult.success;
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(AppLock.instance.biometricEnabled, isTrue);
+    expect(await AppLock.instance.store.biometric(), isTrue);
+
+    // Выключить ПИН-код — выключается и отпечаток.
+    await tester.tap(find.byKey(const Key('app_lock_switch')));
+    await tester.pumpAndSettle();
+    await _type(tester, '1234');
+    expect(AppLock.instance.biometricEnabled, isFalse);
+    expect(await AppLock.instance.store.biometric(), isFalse);
+  });
+
+  testWidgets('settings: no fingerprint on the phone — the switch is off', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    AppLockStore.iterations = 10;
+    AppLock.resetForTests(biometrics: _FakeBiometrics(available: false));
+    await AppLock.instance.enable('1234');
+    await tester.pumpWidget(localizedApp(const SecuritySettingsPage()));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('No fingerprint or face is set up on this phone'),
+      findsOneWidget,
+    );
+    final tile = tester.widget<SwitchListTile>(
+      find.byKey(const Key('app_lock_biometric')),
+    );
+    expect(tile.onChanged, isNull);
   });
 }

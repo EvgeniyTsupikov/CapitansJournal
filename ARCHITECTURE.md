@@ -141,6 +141,7 @@ lib/
     │   ├── data/pin_hash.dart                  # PBKDF2-HMAC-SHA256, код восстановления
     │   ├── data/app_lock_store.dart            # Хеши, «Блокировать через», попытки и паузы (app_lock_*)
     │   ├── data/app_lock.dart                  # AppLock: когда блокировать, экран блокировки в навигаторе, «Быстрая запись»
+    │   ├── data/biometric_auth.dart            # Отпечаток/лицо (local_auth): доступно ли, системное окно
     │   ├── data/secure_window.dart             # FLAG_SECURE и «свернуть» через канал captainsjournal/security
     │   ├── ui/lock_page.dart                   # Экран блокировки, «Забыли ПИН-код?», «Быстрая запись»
     │   ├── ui/pin_pad.dart                     # Точки и цифровая панель
@@ -171,7 +172,7 @@ test/                                           # Повторяет струк�
 
 | Путь | Назначение |
 |---|---|
-| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`), канал блокировки в `MainActivity.kt`; `allowBackup=false` |
+| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`), канал блокировки в `MainActivity.kt` (`FlutterFragmentActivity` — для local_auth, темы AppCompat); `allowBackup=false` |
 | `linux/`, `windows/`, `web/` | Остальные платформы (не поддерживаются, не собираются в CI) |
 | `.github/workflows/` | `ci.yml` — проверки PR, `release.yml` — публикация релизов |
 | `tool/release_notes.sh` | Достаёт раздел версии из `CHANGELOG.md` для текста релиза |
@@ -196,7 +197,7 @@ test/                                           # Повторяет струк�
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
-| Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
+| Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», отпечаток вкл/выкл, попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 

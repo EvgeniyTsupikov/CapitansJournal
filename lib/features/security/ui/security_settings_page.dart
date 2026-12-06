@@ -1,7 +1,8 @@
 // lib/features/security/ui/security_settings_page.dart
 //
 // Настройки → «Безопасность»: вход по ПИН-коду (включить — придумать ПИН
-// и записать код восстановления; выключить — ввести ПИН), сменить ПИН,
+// и записать код восстановления; выключить — ввести ПИН), по желанию —
+// вход по отпечатку пальца или лицу (включить — приложить палец), сменить ПИН,
 // «Блокировать» (сразу / через 1, 5, 15 минут в фоне), скрывать содержимое
 // в недавних, новый код восстановления.
 
@@ -9,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/security/data/biometric_auth.dart';
 import 'package:flutter_test_logger/features/security/ui/pin_setup_page.dart';
 import 'package:flutter_test_logger/features/security/ui/pin_verifier.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -31,6 +33,49 @@ class SecuritySettingsPage extends StatefulWidget {
 
 class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
   AppLock get _lock => AppLock.instance;
+
+  /// Есть ли на телефоне отпечаток или лицо (null — ещё проверяем).
+  bool? _biometricAvailable;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkBiometric();
+  }
+
+  Future<void> _checkBiometric() async {
+    final available = await _lock.biometrics.isAvailable();
+    if (mounted) setState(() => _biometricAvailable = available);
+  }
+
+  /// Включить — только после удачной проверки: так видно, что работает.
+  Future<void> _toggleBiometric(bool on) async {
+    if (!on) {
+      await _lock.setBiometric(false);
+      if (mounted) setState(() {});
+      return;
+    }
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await _lock.checkBiometric(
+      reason: l10n.biometricConfirm,
+      title: l10n.biometric,
+      cancel: l10n.cancel,
+    );
+    if (!mounted) return;
+    switch (result) {
+      case BiometricResult.success:
+        await _lock.setBiometric(true);
+        if (mounted) setState(() {});
+      case BiometricResult.unavailable:
+        setState(() => _biometricAvailable = false);
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.biometricUnavailable)),
+        );
+      case BiometricResult.failed:
+        break;
+    }
+  }
 
   Future<void> _toggle(bool on) async {
     if (on) {
@@ -111,6 +156,21 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
             onChanged: _toggle,
           ),
           if (enabled) ...[
+            if (_biometricAvailable != null)
+              SwitchListTile(
+                key: const Key('app_lock_biometric'),
+                secondary: const Icon(Icons.fingerprint),
+                title: Text(l10n.biometric),
+                subtitle: Text(
+                  _biometricAvailable!
+                      ? l10n.biometricSubtitle
+                      : l10n.biometricUnavailable,
+                ),
+                value: _lock.biometricEnabled,
+                onChanged: _biometricAvailable! || _lock.biometricEnabled
+                    ? _toggleBiometric
+                    : null,
+              ),
             ListTile(
               key: const Key('app_lock_change'),
               leading: const Icon(Icons.password),

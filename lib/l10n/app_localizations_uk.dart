@@ -1170,4 +1170,28 @@ class AppLocalizationsUk extends AppLocalizations {
   String pinBlocked(String wait) {
     return 'Забагато спроб. Повторіть через $wait';
   }
+
+  @override
+  String get biometric => 'Відбиток пальця або обличчя';
+
+  @override
+  String get biometricSubtitle =>
+      'Входити без ПІН-коду; ПІН-код лишається запасним';
+
+  @override
+  String get biometricUnavailable =>
+      'На телефоні не налаштовано відбиток пальця або обличчя';
+
+  @override
+  String get biometricConfirm =>
+      'Підтвердьте, щоб входити за відбитком або обличчям';
+
+  @override
+  String get biometricReason => 'Вхід у CapitansJournal';
+
+  @override
+  String get biometricUnlock => 'Увійти за відбитком або обличчям';
+
+  @override
+  String get biometricUsePin => 'Ввести ПІН-код';
 }

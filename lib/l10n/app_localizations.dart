@@ -2105,6 +2105,48 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Слишком много попыток. Повторите через {wait}'**
   String pinBlocked(String wait);
+
+  /// No description provided for @biometric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отпечаток пальца или лицо'**
+  String get biometric;
+
+  /// No description provided for @biometricSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Входить без ПИН-кода; ПИН-код остаётся запасным'**
+  String get biometricSubtitle;
+
+  /// No description provided for @biometricUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'На телефоне не настроен отпечаток пальца или лицо'**
+  String get biometricUnavailable;
+
+  /// No description provided for @biometricConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, чтобы входить по отпечатку или лицу'**
+  String get biometricConfirm;
+
+  /// No description provided for @biometricReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход в CapitansJournal'**
+  String get biometricReason;
+
+  /// No description provided for @biometricUnlock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти по отпечатку или лицу'**
+  String get biometricUnlock;
+
+  /// No description provided for @biometricUsePin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ввести ПИН-код'**
+  String get biometricUsePin;
 }
 
 class _AppLocalizationsDelegate

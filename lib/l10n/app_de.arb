@@ -333,5 +333,12 @@
   "quickNoteSaved": "Eintrag gespeichert",
   "pinWrong": "Falsche PIN. Verbleibende Versuche: {count}",
   "recoveryCodeWrong": "Falscher Code. Verbleibende Versuche: {count}",
-  "pinBlocked": "Zu viele Versuche. Erneut in {wait}"
+  "pinBlocked": "Zu viele Versuche. Erneut in {wait}",
+  "biometric": "Fingerabdruck oder Gesicht",
+  "biometricSubtitle": "Ohne PIN entsperren; die PIN bleibt als Ersatz",
+  "biometricUnavailable": "Auf diesem Telefon ist kein Fingerabdruck oder Gesicht eingerichtet",
+  "biometricConfirm": "Bestätigen, um mit Fingerabdruck oder Gesicht zu entsperren",
+  "biometricReason": "CapitansJournal entsperren",
+  "biometricUnlock": "Mit Fingerabdruck oder Gesicht entsperren",
+  "biometricUsePin": "PIN verwenden"
 }
