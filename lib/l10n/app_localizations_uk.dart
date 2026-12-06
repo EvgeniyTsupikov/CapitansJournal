@@ -1307,7 +1307,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dataHistory => 'Історія й журнал';
 
   @override
-  String get dataPlaces => 'Локації днів';
+  String get dataPlaces => 'Локації та підсумки днів';
 
   @override
   String get dataSupplements => 'БАДи';
@@ -1368,4 +1368,70 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noteActionsTooltip => 'Дії із записом';
+
+  @override
+  String get searchTooltip => 'Пошук';
+
+  @override
+  String get searchHint => 'Пошук у записах';
+
+  @override
+  String get searchClear => 'Очистити';
+
+  @override
+  String get searchStart =>
+      'Введіть слово або кілька — знайдуться записи, де є всі. Регістр не важливий.';
+
+  @override
+  String get searchNothing => 'Нічого не знайдено';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Знайдено $count записів',
+      few: 'Знайдено $count записи',
+      one: 'Знайдено $count запис',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteViewRemoved => 'Запис видалено';
+
+  @override
+  String get daySummary => 'Підсумок дня';
+
+  @override
+  String get daySummaryHint => 'Як минув день — своїми словами';
+
+  @override
+  String get daySummarySaved => 'Підсумок дня збережено';
+
+  @override
+  String get supplementNotIntake => 'Це не прийом';
+
+  @override
+  String get supplementIsIntake => 'Це прийом';
+
+  @override
+  String get supplementExcluded => 'не прийом';
+
+  @override
+  String get supplementIntakesHint =>
+      'Довге натискання — позначити «не прийом» («скінчився магній»)';
+
+  @override
+  String get archiveAll => 'Усе';
+
+  @override
+  String get archiveSummaries => 'Підсумки';
+
+  @override
+  String get archiveSection => 'Розділ';
+
+  @override
+  String get archiveNoSummaries =>
+      'Підсумків поки немає. Підсумок дня пишеться в ⓘ біля дня на вкладці «Нотатки».';
 }

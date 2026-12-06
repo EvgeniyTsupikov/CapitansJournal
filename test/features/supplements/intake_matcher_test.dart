@@ -115,6 +115,30 @@ void main() {
     expect(by['mg']!.first.at, DateTime(2026, 12, 6, 22));
   });
 
+  test('a mention marked as not an intake is found but not counted', () {
+    final kept = Note(
+      id: 'n1',
+      text: 'кончился магний',
+      createdAt: DateTime(2026, 12, 6, 9),
+    );
+    final old = Note(text: 'магний', createdAt: DateTime(2026, 12, 5, 9));
+    final marked = Supplement(
+      id: 'mg',
+      categoryId: 'min',
+      name: 'Магний',
+      notIntakes: ['n1', intakeNoteKey(old)],
+    );
+    final all = IntakeMatcher([marked]).bySupplement([
+      kept,
+      old,
+      _note('магний 100 мг'),
+    ])['mg']!;
+    expect(all, hasLength(3));
+    expect(all.where((i) => i.notIntake), hasLength(2));
+    expect(countedIntakes(all).single.amount, 100);
+    expect(intakeNoteKey(old), startsWith('at:'));
+  });
+
   test('the take sheet text is recognised back', () {
     final text = intakeText([
       (_magnesium, '400'),

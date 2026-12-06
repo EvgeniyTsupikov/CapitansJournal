@@ -5,7 +5,7 @@
 // восстанавливается из неё (только недостающее). Архив → «БАДы»: пустой
 // справочник с подсказкой, добавить категорию и вещество, число приёмов
 // и последний приём из записей, правка (долгое нажатие) и удаление; окно
-// вещества, даты приёмов и сама запись. «Принял БАД»: выбрать
+// вещества, даты приёмов и сама запись; «не приём». «Принял БАД»: выбрать
 // вещества и дозу — текст в поле ввода.
 
 import 'dart:convert';
@@ -307,11 +307,53 @@ void main() {
       expect(
         tester
             .widget<SelectableText>(find.byKey(const Key('note_view_text')))
-            .data,
+            .textSpan!
+            .toPlainText(),
         'Вечер.\nМагний перед сном',
       );
       // Без действий с записью — без меню.
       expect(find.byKey(const Key('note_view_actions')), findsNothing);
+
+      // «Кончился магний» — не приём: серым, не считается.
+      Navigator.of(
+        tester.element(find.byKey(const Key('note_view_text'))),
+      ).pop();
+      await tester.pumpAndSettle();
+      await tester.longPress(find.byKey(const Key('intake_0')));
+      await tester.pumpAndSettle();
+      expect(find.text('Это не приём'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('intake_toggle')));
+      await tester.pumpAndSettle();
+      expect(find.text('не приём'), findsOneWidget);
+      expect(find.text('Магний · 1 приём'), findsOneWidget);
+      expect(store.supplements.single.notIntakes, hasLength(1));
+      Navigator.of(tester.element(find.byKey(const Key('intake_0')))).pop();
+      await tester.pumpAndSettle();
+      expect(find.text('Всего: 300 мг'), findsOneWidget);
+      expect(find.text('Последний приём: 2026-12-01 08:15'), findsOneWidget);
+      await tester.tap(find.text('Закрыть'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('400 мг · 1 приём · последний 2026-12-01'),
+        findsOneWidget,
+      );
+
+      // Правка вещества отметку не теряет; вернуть приём.
+      await tester.longPress(find.byKey(const Key('supplement_Магний')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('supplement_save')));
+      await tester.pumpAndSettle();
+      expect(store.supplements.single.notIntakes, hasLength(1));
+      await tester.tap(find.byKey(const Key('supplement_Магний')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('supplement_intakes')));
+      await tester.pumpAndSettle();
+      await tester.longPress(find.byKey(const Key('intake_0')));
+      await tester.pumpAndSettle();
+      expect(find.text('Это приём'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('intake_toggle')));
+      await tester.pumpAndSettle();
+      expect(find.text('Магний · 2 приёма'), findsOneWidget);
     });
 
     testWidgets('take sheet builds the note text', (tester) async {

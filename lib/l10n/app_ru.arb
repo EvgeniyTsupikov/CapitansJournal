@@ -680,7 +680,7 @@
   "dataTemplates": "Шаблоны",
   "dataCommands": "Команды",
   "dataHistory": "История и журнал",
-  "dataPlaces": "Локации дней",
+  "dataPlaces": "Локации и итоги дней",
   "dataSupplements": "БАДы",
   "dataSettings": "Настройки",
   "dataAll": "Все данные",
@@ -738,5 +738,30 @@
   },
   "supplementShowIntakes": "Показать даты приёмов",
   "supplementFromDefault": "доза по умолчанию",
-  "noteActionsTooltip": "Действия с записью"
+  "noteActionsTooltip": "Действия с записью",
+  "searchTooltip": "Поиск",
+  "searchHint": "Поиск по записям",
+  "searchClear": "Очистить",
+  "searchStart": "Введите слово или несколько — найдутся записи, где есть все. Регистр и «ё» не важны.",
+  "searchNothing": "Ничего не найдено",
+  "searchFound": "{count, plural, one{Найдена {count} запись} few{Найдено {count} записи} other{Найдено {count} записей}}",
+  "@searchFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noteViewRemoved": "Запись удалена",
+  "daySummary": "Итог дня",
+  "daySummaryHint": "Как прошёл день — своими словами",
+  "daySummarySaved": "Итог дня сохранён",
+  "supplementNotIntake": "Это не приём",
+  "supplementIsIntake": "Это приём",
+  "supplementExcluded": "не приём",
+  "supplementIntakesHint": "Долгое нажатие — отметить «не приём» («кончился магний»)",
+  "archiveAll": "Всё",
+  "archiveSummaries": "Итоги",
+  "archiveSection": "Раздел",
+  "archiveNoSummaries": "Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки»."
 }

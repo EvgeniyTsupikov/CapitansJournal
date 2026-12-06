@@ -46,6 +46,7 @@ class SupplementsView extends StatelessWidget {
         .firstOrNull;
     final edit = await showSupplementDetails(
       context,
+      store: store,
       supplement: supplement,
       categoryName: category?.name,
       intakes: intakes,
@@ -111,6 +112,7 @@ class SupplementsView extends StatelessWidget {
             aliases: aliases,
             dose: dose,
             unit: unit,
+            notIntakes: supplement.notIntakes,
           ),
         );
       case SupplementDeleted():
@@ -258,7 +260,8 @@ class SupplementsView extends StatelessWidget {
   }
 
   /// «400 мг · 12 приёмов · последний 2026-12-05».
-  String _subtitle(AppLocalizations l10n, Supplement s, List<Intake>? intakes) {
+  String _subtitle(AppLocalizations l10n, Supplement s, List<Intake>? all) {
+    final intakes = all == null ? null : countedIntakes(all);
     final parts = <String>[
       if (s.dose != null) '${formatDose(s.dose!)} ${s.unit}'.trim(),
       if (intakes == null || intakes.isEmpty)

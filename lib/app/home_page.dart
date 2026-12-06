@@ -40,6 +40,7 @@ import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/settings_page.dart';
+import 'package:flutter_test_logger/features/search/ui/search_page.dart';
 import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
 import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
@@ -450,12 +451,20 @@ class _HomePageState extends State<HomePage>
     await Clipboard.setData(ClipboardData(text: buf.toString()));
   }
 
-  void _showDayInfo(String key) {
-    showDayInfoDialog(
+  /// ⓘ у дня: сколько записей и «Итог дня».
+  Future<void> _showDayInfo(String key) async {
+    final before = _facts.daySummary(key) ?? '';
+    final summary = await showDayInfoDialog(
       context,
       title: formatDayKey(key),
       notesCount: _notes.groupedByDay()[key]?.length ?? 0,
+      summary: before,
     );
+    if (summary == null || summary.trim() == before || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final saved = AppLocalizations.of(context)!.daySummarySaved;
+    await _facts.setDaySummary(key, summary);
+    messenger.showSnackBar(SnackBar(content: Text(saved)));
   }
 
   Future<void> _copyNote(Note note) async {
@@ -629,6 +638,16 @@ class _HomePageState extends State<HomePage>
         .then((_) => _rebuild());
   }
 
+  /// Поиск по записям; правки оттуда видны сразу.
+  void _openSearch() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => SearchPage(notes: _notes, actions: _noteActions),
+      ),
+    ).then((_) => _rebuild());
+  }
+
   List<PopupMenuEntry<String>> _menuItems(AppLocalizations l10n) {
     PopupMenuItem<String> item(String value, Widget icon, String label) =>
         PopupMenuItem<String>(
@@ -703,6 +722,7 @@ class _HomePageState extends State<HomePage>
           onSend: _addNote,
           onCopyDay: _copyDay,
           onDayInfo: _showDayInfo,
+          hasSummary: (key) => _facts.daySummary(key) != null,
           actions: _noteActions,
           onSupplements: _supplements.supplements.isEmpty
               ? null
@@ -730,6 +750,7 @@ class _HomePageState extends State<HomePage>
           notes: _notes.notes,
           actions: _noteActions,
           supplements: _supplements,
+          facts: _facts,
         );
       case 'places':
         return PlacesPage(notes: _notes.notes, facts: _facts);
@@ -762,6 +783,12 @@ class _HomePageState extends State<HomePage>
                 tabs: [for (final id in visibleTabs) Tab(text: tabName(l10n, id))],
               ),
         actions: [
+          IconButton(
+            key: const Key('search_button'),
+            icon: const Icon(Icons.search),
+            tooltip: l10n.searchTooltip,
+            onPressed: _openSearch,
+          ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             onSelected: _onMenuSelected,

@@ -2337,7 +2337,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataPlaces.
   ///
   /// In ru, this message translates to:
-  /// **'Локации дней'**
+  /// **'Локации и итоги дней'**
   String get dataPlaces;
 
   /// No description provided for @dataSupplements.
@@ -2435,6 +2435,114 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Действия с записью'**
   String get noteActionsTooltip;
+
+  /// No description provided for @searchTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск'**
+  String get searchTooltip;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по записям'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get searchClear;
+
+  /// No description provided for @searchStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите слово или несколько — найдутся записи, где есть все. Регистр и «ё» не важны.'**
+  String get searchStart;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get searchNothing;
+
+  /// No description provided for @searchFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{Найдена {count} запись} few{Найдено {count} записи} other{Найдено {count} записей}}'**
+  String searchFound(int count);
+
+  /// No description provided for @noteViewRemoved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись удалена'**
+  String get noteViewRemoved;
+
+  /// No description provided for @daySummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог дня'**
+  String get daySummary;
+
+  /// No description provided for @daySummaryHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как прошёл день — своими словами'**
+  String get daySummaryHint;
+
+  /// No description provided for @daySummarySaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог дня сохранён'**
+  String get daySummarySaved;
+
+  /// No description provided for @supplementNotIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это не приём'**
+  String get supplementNotIntake;
+
+  /// No description provided for @supplementIsIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это приём'**
+  String get supplementIsIntake;
+
+  /// No description provided for @supplementExcluded.
+  ///
+  /// In ru, this message translates to:
+  /// **'не приём'**
+  String get supplementExcluded;
+
+  /// No description provided for @supplementIntakesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Долгое нажатие — отметить «не приём» («кончился магний»)'**
+  String get supplementIntakesHint;
+
+  /// No description provided for @archiveAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё'**
+  String get archiveAll;
+
+  /// No description provided for @archiveSummaries.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итоги'**
+  String get archiveSummaries;
+
+  /// No description provided for @archiveSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Раздел'**
+  String get archiveSection;
+
+  /// No description provided for @archiveNoSummaries.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки».'**
+  String get archiveNoSummaries;
 }
 
 class _AppLocalizationsDelegate

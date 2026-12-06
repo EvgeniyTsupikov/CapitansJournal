@@ -1,7 +1,12 @@
 // lib/features/archive/ui/archive_page.dart
 //
 // Вкладка «Архив»: другой взгляд на те же данные, в остальных вкладках
-// ничего не пропадает.
+// ничего не пропадает. Раздел выбирается в выпадающем списке (выбор
+// запоминается):
+//  - «Всё»: по дням, новые сверху — итог дня и записи (позже — события
+//    из других приложений).
+//  - «Итоги»: итоги дней, которые вы написали (позже — недели, месяца,
+//    года); нажатие — правка.
 //  - «Записи»: все записи деревом год → месяц → день и поиск по тексту.
 //    Долгое нажатие на запись — то же меню, что во вкладке «Заметки».
 //  - «Квесты»: выполненные квесты по папкам, только просмотр.
@@ -10,20 +15,28 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_notes.dart';
 import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
+import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/ui/supplements_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-enum _Section { notes, quests, supplements }
+enum _Section { all, notes, summaries, quests, supplements }
+
+/// Выбранный раздел архива.
+const String _sectionKey = 'archive_section';
 
 class ArchivePage extends StatefulWidget {
   /// Все записи.
@@ -38,12 +51,16 @@ class ArchivePage extends StatefulWidget {
   /// Справочник БАДов (общий с кнопкой «Принял БАД»); null — свой.
   final SupplementsStore? supplements;
 
+  /// Факты о днях (итоги дней); null — свои.
+  final FactsStore? facts;
+
   const ArchivePage({
     super.key,
     required this.notes,
     required this.actions,
     this.questsStore,
     this.supplements,
+    this.facts,
   });
 
   @override
@@ -54,6 +71,7 @@ class _ArchivePageState extends State<ArchivePage> {
   late final QuestsStore _quests = widget.questsStore ?? QuestsStore();
   late final SupplementsStore _supplements =
       widget.supplements ?? (SupplementsStore()..load());
+  late final FactsStore _facts = widget.facts ?? (FactsStore()..load());
   final TextEditingController _search = TextEditingController();
   _Section _section = _Section.notes;
   ArchiveCounterSettings _counters = ArchiveCounterSettings();
@@ -62,6 +80,13 @@ class _ArchivePageState extends State<ArchivePage> {
   void initState() {
     super.initState();
     _quests.addListener(_rebuild);
+    _facts.addListener(_rebuild);
+    SharedPreferences.getInstance().then((prefs) {
+      final saved = prefs.getString(_sectionKey);
+      for (final s in _Section.values) {
+        if (s.name == saved && mounted) setState(() => _section = s);
+      }
+    });
     // Вкладка строится заново при каждом переходе на неё, поэтому
     // выполненные квесты всегда свежие.
     _quests.load();
@@ -79,6 +104,7 @@ class _ArchivePageState extends State<ArchivePage> {
   void dispose() {
     dataRestored.removeListener(_reloadQuests);
     _quests.removeListener(_rebuild);
+    _facts.removeListener(_rebuild);
     _search.dispose();
     super.dispose();
   }
@@ -94,32 +120,43 @@ class _ArchivePageState extends State<ArchivePage> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: SegmentedButton<_Section>(
-            segments: [
-              ButtonSegment(
-                value: _Section.notes,
-                icon: const Icon(Icons.notes),
-                label: Text(l10n.archiveNotes),
-              ),
-              ButtonSegment(
-                value: _Section.quests,
-                icon: const Icon(Icons.task_alt),
-                label: Text(l10n.archiveQuests),
-              ),
-              ButtonSegment(
-                value: _Section.supplements,
-                icon: const Icon(Icons.medication_outlined),
-                label: Text(l10n.archiveSupplements),
-              ),
+          child: DropdownButtonFormField<_Section>(
+            key: const Key('archive_section'),
+            initialValue: _section,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.archiveSection,
+              border: const OutlineInputBorder(),
+              isDense: true,
+            ),
+            items: [
+              for (final section in _Section.values)
+                DropdownMenuItem(
+                  key: Key('archive_section_${section.name}'),
+                  value: section,
+                  child: Row(
+                    children: [
+                      Icon(_sectionIcon(section), size: 20),
+                      const SizedBox(width: 12),
+                      Text(_sectionName(l10n, section)),
+                    ],
+                  ),
+                ),
             ],
-            selected: {_section},
-            onSelectionChanged: (selection) =>
-                setState(() => _section = selection.first),
+            onChanged: (section) {
+              if (section == null) return;
+              setState(() => _section = section);
+              SharedPreferences.getInstance().then(
+                (prefs) => prefs.setString(_sectionKey, section.name),
+              );
+            },
           ),
         ),
         Expanded(
           child: switch (_section) {
+            _Section.all => _allView(l10n),
             _Section.notes => _notesView(l10n),
+            _Section.summaries => _summariesView(l10n),
             _Section.quests => _questsView(l10n),
             _Section.supplements => SupplementsView(
               store: _supplements,
@@ -129,6 +166,114 @@ class _ArchivePageState extends State<ArchivePage> {
           },
         ),
       ],
+    );
+  }
+
+  static IconData _sectionIcon(_Section section) => switch (section) {
+    _Section.all => Icons.view_agenda_outlined,
+    _Section.notes => Icons.notes,
+    _Section.summaries => Icons.summarize_outlined,
+    _Section.quests => Icons.task_alt,
+    _Section.supplements => Icons.medication_outlined,
+  };
+
+  static String _sectionName(AppLocalizations l10n, _Section section) =>
+      switch (section) {
+        _Section.all => l10n.archiveAll,
+        _Section.notes => l10n.archiveNotes,
+        _Section.summaries => l10n.archiveSummaries,
+        _Section.quests => l10n.archiveQuests,
+        _Section.supplements => l10n.archiveSupplements,
+      };
+
+  // ─────────────────────────────────────────────
+  // Итоги и «Всё»
+  // ─────────────────────────────────────────────
+
+  /// Итоги дней: день → текст.
+  Map<String, String> _summaries() => {
+    for (final day in {
+      for (final f in _facts.facts)
+        if (f.kind == FactKind.summary) f.day,
+    })
+      if (_facts.daySummary(day) case final text?) day: text,
+  };
+
+  /// Правка итога дня (то же окно, что ⓘ на «Заметках»).
+  Future<void> _editSummary(String day) async {
+    final before = _facts.daySummary(day) ?? '';
+    final count = widget.notes.where((n) => dayKey(n.createdAt) == day).length;
+    final summary = await showDayInfoDialog(
+      context,
+      title: formatDayKey(day),
+      notesCount: count,
+      summary: before,
+    );
+    if (summary == null || summary.trim() == before) return;
+    await _facts.setDaySummary(day, summary);
+  }
+
+  Widget _summaryTile(String day, String text, {bool withDate = true}) {
+    final theme = Theme.of(context);
+    return ListTile(
+      key: Key('archive_summary_$day'),
+      leading: Icon(Icons.summarize_outlined, color: theme.colorScheme.primary),
+      title: withDate ? Text(formatDayKey(day)) : Text(text),
+      subtitle: withDate ? Text(text) : null,
+      onTap: () => _editSummary(day),
+    );
+  }
+
+  Widget _summariesView(AppLocalizations l10n) {
+    final summaries = _summaries();
+    if (summaries.isEmpty) return _hint(l10n.archiveNoSummaries);
+    final days = summaries.keys.toList()..sort((a, b) => b.compareTo(a));
+    return ListView.builder(
+      itemCount: days.length,
+      itemBuilder: (context, i) => _summaryTile(days[i], summaries[days[i]]!),
+    );
+  }
+
+  /// По дням, новые сверху: итог дня, затем записи.
+  Widget _allView(AppLocalizations l10n) {
+    final summaries = _summaries();
+    final byDay = <String, List<Note>>{};
+    for (final note in widget.notes) {
+      byDay.putIfAbsent(dayKey(note.createdAt), () => []).add(note);
+    }
+    final days = {...byDay.keys, ...summaries.keys}.toList()
+      ..sort((a, b) => b.compareTo(a));
+    if (days.isEmpty) return _hint(l10n.archiveEmpty);
+    // Плоский список: заголовок дня, итог, записи (новые сверху).
+    final items = <Object>[];
+    for (final day in days) {
+      items.add(day);
+      if (summaries[day] case final text?) items.add((day, text));
+      final notes = byDay[day] ?? const <Note>[];
+      items.addAll(
+        <Note>[...notes]..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+      );
+    }
+    final primary = Theme.of(context).colorScheme.primary;
+    return ListView.builder(
+      key: const PageStorageKey('archive_all'),
+      itemCount: items.length,
+      itemBuilder: (context, i) => switch (items[i]) {
+        final String day => Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Text(
+            _dayTitle(l10n, DateTime.parse(day)),
+            style: TextStyle(fontWeight: FontWeight.w600, color: primary),
+          ),
+        ),
+        (final String day, final String text) => _summaryTile(
+          day,
+          text,
+          withDate: false,
+        ),
+        final Note note => _noteTile(note),
+        _ => const SizedBox.shrink(),
+      },
     );
   }
 

@@ -18,6 +18,8 @@
 // число с единицей перед ним («2 капсулы глицина»). Время («магний 22:00»)
 // дозой не считается. Число без единицы — в единице вещества. Дозы нет —
 // доза по умолчанию из справочника (отмечается как «по умолчанию»).
+// Упоминание, отмеченное «не приём», находится, но не считается
+// ([Intake.counts]).
 
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
@@ -30,9 +32,17 @@ class Intake {
     required this.amount,
     required this.unit,
     required this.fromDefault,
+    this.notIntake = false,
   });
 
   final Supplement supplement;
+
+  /// Отмечено «не приём» («кончился магний») — не считается.
+  final bool notIntake;
+
+  bool get counts => !notIntake;
+
+  String get noteKey => intakeNoteKey(note);
 
   /// Запись, где найден приём; время приёма — её время.
   final Note note;
@@ -46,6 +56,15 @@ class Intake {
   /// Доза взята из справочника, а не из записи.
   final bool fromDefault;
 }
+
+/// Ключ записи для отметки «не приём»: id, а у старых записей без id —
+/// время.
+String intakeNoteKey(Note note) =>
+    note.id ?? 'at:${note.entryAt.millisecondsSinceEpoch}';
+
+/// Только настоящие приёмы (без «не приём»).
+List<Intake> countedIntakes(Iterable<Intake> intakes) =>
+    intakes.where((i) => i.counts).toList();
 
 /// Единицы в тексте → как показывать.
 const List<(String, String)> _units = [
@@ -168,6 +187,7 @@ class IntakeMatcher {
     int start,
     int end,
   ) {
+    final notIntake = supplement.notIntakes.contains(intakeNoteKey(note));
     // До конца фрагмента (запятая, точка с запятой, перевод строки).
     final rest = text.substring(end);
     final after = _doseAfter.firstMatch(rest.split(_clauseEnd).first);
@@ -179,6 +199,7 @@ class IntakeMatcher {
         amount: _parse(after.group(1)!),
         unit: unit == null ? supplement.unit : _normalizeUnit(unit),
         fromDefault: false,
+        notIntake: notIntake,
       );
     }
     final head = text.substring(0, start).split(_clauseEnd).last;
@@ -190,6 +211,7 @@ class IntakeMatcher {
         amount: _parse(before.group(1)!),
         unit: _normalizeUnit(before.group(2)!),
         fromDefault: false,
+        notIntake: notIntake,
       );
     }
     return Intake(
@@ -198,13 +220,15 @@ class IntakeMatcher {
       amount: supplement.dose,
       unit: supplement.unit,
       fromDefault: true,
+      notIntake: notIntake,
     );
   }
 
   static double _parse(String number) =>
       double.parse(number.replaceAll(',', '.'));
 
-  /// Все приёмы по веществам (id → приёмы, новые сверху).
+  /// Все упоминания по веществам (id → приёмы, новые сверху), вместе
+  /// с отмеченными «не приём» — считать через [countedIntakes].
   Map<String, List<Intake>> bySupplement(Iterable<Note> notes) {
     final result = <String, List<Intake>>{};
     if (_patterns.isEmpty) return result;
