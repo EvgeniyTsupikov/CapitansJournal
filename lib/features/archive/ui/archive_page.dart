@@ -124,6 +124,7 @@ class _ArchivePageState extends State<ArchivePage> {
             _Section.supplements => SupplementsView(
               store: _supplements,
               notes: widget.notes,
+              actions: widget.actions,
             ),
           },
         ),
