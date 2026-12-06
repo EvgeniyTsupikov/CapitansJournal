@@ -2,7 +2,7 @@
 //
 // Окна справочника БАДов: название категории; вещество — название, другие
 // названия (через запятую), доза по умолчанию и единица, категория,
-// «Удалить».
+// «Удалить»; порядок категорий.
 
 import 'package:material_ui/material_ui.dart';
 
@@ -297,4 +297,83 @@ class _SupplementDialogState extends State<_SupplementDialog> {
       ],
     );
   }
+}
+
+/// «Изменить порядок» категорий: перетащить или стрелки; null — отмена.
+Future<List<SupplementCategory>?> showCategoryOrderDialog(
+  BuildContext context,
+  List<SupplementCategory> categories,
+) {
+  final l10n = AppLocalizations.of(context)!;
+  var order = [...categories];
+  return showDialog<List<SupplementCategory>>(
+    context: context,
+    builder: (dialogContext) => StatefulBuilder(
+      builder: (dialogContext, setState) {
+        void move(int from, int to) => setState(() {
+          final item = order.removeAt(from);
+          order.insert(to, item);
+        });
+        return AlertDialog(
+          title: Text(l10n.supplementCategoryOrder),
+          contentPadding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
+          content: SizedBox(
+            width: double.maxFinite,
+            height: 56.0 * order.length + 40,
+            child: Column(
+              children: [
+                Text(
+                  l10n.supplementCategoryOrderHint,
+                  style: TextStyle(color: Colors.grey.shade600),
+                ),
+                Expanded(
+                  child: ReorderableListView.builder(
+                    itemCount: order.length,
+                    onReorderItem: move,
+                    itemBuilder: (_, i) {
+                      final c = order[i];
+                      return ListTile(
+                        key: Key('category_order_${c.name}'),
+                        title: Text(c.name),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              key: Key('category_up_${c.name}'),
+                              tooltip: l10n.moveUp,
+                              icon: const Icon(Icons.arrow_upward),
+                              onPressed: i == 0 ? null : () => move(i, i - 1),
+                            ),
+                            IconButton(
+                              key: Key('category_down_${c.name}'),
+                              tooltip: l10n.moveDown,
+                              icon: const Icon(Icons.arrow_downward),
+                              onPressed: i == order.length - 1
+                                  ? null
+                                  : () => move(i, i + 1),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              key: const Key('category_order_save'),
+              onPressed: () => Navigator.pop(dialogContext, order),
+              child: Text(l10n.save),
+            ),
+          ],
+        );
+      },
+    ),
+  );
 }

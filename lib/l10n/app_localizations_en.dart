@@ -1449,4 +1449,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get summarySaved => 'Summary saved';
+
+  @override
+  String get supplementCategoryOrder => 'Change order';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Drag a category or tap the arrows.';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
 }

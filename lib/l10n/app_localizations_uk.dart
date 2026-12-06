@@ -1460,4 +1460,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get summarySaved => 'Підсумок збережено';
+
+  @override
+  String get supplementCategoryOrder => 'Змінити порядок';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Перетягніть категорію або натисніть стрілки.';
+
+  @override
+  String get moveUp => 'Вище';
+
+  @override
+  String get moveDown => 'Нижче';
 }

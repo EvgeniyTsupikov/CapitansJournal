@@ -414,5 +414,9 @@
   "summaryPeriodHint": "Wie dieser Zeitraum war, in eigenen Worten",
   "summaryChoosePeriod": "Zeitraum wählen",
   "summaryWritten": "Fazit geschrieben",
-  "summarySaved": "Fazit gespeichert"
+  "summarySaved": "Fazit gespeichert",
+  "supplementCategoryOrder": "Reihenfolge ändern",
+  "supplementCategoryOrderHint": "Kategorie ziehen oder Pfeile tippen.",
+  "moveUp": "Nach oben",
+  "moveDown": "Nach unten"
 }

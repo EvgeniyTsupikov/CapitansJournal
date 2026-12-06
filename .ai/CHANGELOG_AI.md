@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-06 16:05 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — порядок категорий БАДов: пункт «Изменить порядок» в «⋮» категории, окно с перетаскиванием (`ReorderableListView`, `onReorderItem`) и стрелками; `SupplementsStore.reorderCategories`. Версия 1.5.0-beta.8+22.
+- **Затронутые файлы:** `lib/features/supplements/{data/supplements_store,ui/supplement_dialogs,ui/supplements_view}.dart`, `lib/l10n/*`, `test/features/supplements/supplements_test.dart`, документация
+- **Проблемы, попытки и решения:** —
+
 ## 2026-12-06 15:45 CET
 
 - **AI-агент и версия:** Claude Code

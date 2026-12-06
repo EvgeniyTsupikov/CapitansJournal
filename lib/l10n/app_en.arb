@@ -414,5 +414,9 @@
   "summaryPeriodHint": "How this period went, in your own words",
   "summaryChoosePeriod": "Choose a period",
   "summaryWritten": "summary written",
-  "summarySaved": "Summary saved"
+  "summarySaved": "Summary saved",
+  "supplementCategoryOrder": "Change order",
+  "supplementCategoryOrderHint": "Drag a category or tap the arrows.",
+  "moveUp": "Move up",
+  "moveDown": "Move down"
 }

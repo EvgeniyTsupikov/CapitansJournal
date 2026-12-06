@@ -781,5 +781,9 @@
   "summaryPeriodHint": "Как прошёл этот период — своими словами",
   "summaryChoosePeriod": "Выберите период",
   "summaryWritten": "итог написан",
-  "summarySaved": "Итог сохранён"
+  "summarySaved": "Итог сохранён",
+  "supplementCategoryOrder": "Изменить порядок",
+  "supplementCategoryOrderHint": "Перетащите категорию или нажмите стрелки.",
+  "moveUp": "Выше",
+  "moveDown": "Ниже"
 }

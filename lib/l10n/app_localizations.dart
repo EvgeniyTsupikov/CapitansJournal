@@ -2591,6 +2591,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Итог сохранён'**
   String get summarySaved;
+
+  /// No description provided for @supplementCategoryOrder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить порядок'**
+  String get supplementCategoryOrder;
+
+  /// No description provided for @supplementCategoryOrderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перетащите категорию или нажмите стрелки.'**
+  String get supplementCategoryOrderHint;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выше'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ниже'**
+  String get moveDown;
 }
 
 class _AppLocalizationsDelegate

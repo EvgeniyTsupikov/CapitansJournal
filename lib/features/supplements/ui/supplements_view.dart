@@ -19,7 +19,7 @@ import 'package:flutter_test_logger/features/supplements/ui/supplement_details.d
 import 'package:flutter_test_logger/features/supplements/ui/supplement_dialogs.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-enum _CategoryAction { addSupplement, rename, delete }
+enum _CategoryAction { addSupplement, rename, reorder, delete }
 
 class SupplementsView extends StatelessWidget {
   const SupplementsView({
@@ -143,6 +143,9 @@ class SupplementsView extends StatelessWidget {
           initial: category.name,
         );
         if (name != null) await store.renameCategory(category, name);
+      case _CategoryAction.reorder:
+        final order = await showCategoryOrderDialog(context, store.categories);
+        if (order != null) await store.reorderCategories(order);
       case _CategoryAction.delete:
         final count = store.inCategory(category.id).length;
         final ok = await _confirm(
@@ -224,6 +227,12 @@ class SupplementsView extends StatelessWidget {
                   value: _CategoryAction.rename,
                   child: Text(l10n.supplementCategoryRename),
                 ),
+                if (store.categories.length > 1)
+                  PopupMenuItem(
+                    key: const Key('supplement_category_reorder'),
+                    value: _CategoryAction.reorder,
+                    child: Text(l10n.supplementCategoryOrder),
+                  ),
                 PopupMenuItem(
                   value: _CategoryAction.delete,
                   child: Text(l10n.delete),

@@ -1461,4 +1461,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get summarySaved => 'Итог сохранён';
+
+  @override
+  String get supplementCategoryOrder => 'Изменить порядок';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Перетащите категорию или нажмите стрелки.';
+
+  @override
+  String get moveUp => 'Выше';
+
+  @override
+  String get moveDown => 'Ниже';
 }

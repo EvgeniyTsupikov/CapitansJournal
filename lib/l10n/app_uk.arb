@@ -414,5 +414,9 @@
   "summaryPeriodHint": "Як минув цей період — своїми словами",
   "summaryChoosePeriod": "Виберіть період",
   "summaryWritten": "підсумок написано",
-  "summarySaved": "Підсумок збережено"
+  "summarySaved": "Підсумок збережено",
+  "supplementCategoryOrder": "Змінити порядок",
+  "supplementCategoryOrderHint": "Перетягніть категорію або натисніть стрілки.",
+  "moveUp": "Вище",
+  "moveDown": "Нижче"
 }

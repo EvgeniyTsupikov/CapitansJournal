@@ -1461,4 +1461,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get summarySaved => 'Fazit gespeichert';
+
+  @override
+  String get supplementCategoryOrder => 'Reihenfolge ändern';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Kategorie ziehen oder Pfeile tippen.';
+
+  @override
+  String get moveUp => 'Nach oben';
+
+  @override
+  String get moveDown => 'Nach unten';
 }
