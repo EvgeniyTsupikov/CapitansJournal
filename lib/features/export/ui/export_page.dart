@@ -206,7 +206,12 @@ class _ExportPageState extends State<ExportPage> {
       backup: backup,
       exportedAt: now,
       notesHeading: l10n.exportNotesHeading,
+      summaryHeading: l10n.daySummary,
       layout: _layout,
+      summaries: {
+        for (final day in {for (final f in facts.facts) f.day})
+          if (facts.daySummary(day) case final summary?) day: summary,
+      },
       locations: {
         for (final fact in facts.facts)
           if (facts.acceptedLocation(fact.day) case final accepted?)

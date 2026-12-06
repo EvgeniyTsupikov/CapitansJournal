@@ -4,7 +4,8 @@
 // («Магний», «L-теанин», «Глицин»). У вещества — другие названия, по
 // которым оно узнаётся в тексте записей («л-теанин», «теанин»), и доза по
 // умолчанию с единицей (400 мг, 1 шт) — для кнопки «Принял БАД» и для
-// записей без дозы.
+// записей без дозы. Упоминание можно отметить «не приём» — оно не
+// считается.
 
 class SupplementCategory {
   SupplementCategory({required this.id, required this.name});
@@ -29,6 +30,7 @@ class Supplement {
     this.aliases = const [],
     this.dose,
     this.unit = '',
+    this.notIntakes = const [],
   });
 
   final String id;
@@ -44,6 +46,10 @@ class Supplement {
   /// Единица: мг, г, мкг, мл, шт, капс, МЕ…
   String unit;
 
+  /// Записи, где вещество упомянуто, но это не приём («кончился магний»):
+  /// ключи записей (см. `intakeNoteKey`).
+  List<String> notIntakes;
+
   /// Название и другие названия — всё, по чему вещество узнаётся.
   List<String> get names => [
     name,
@@ -57,6 +63,7 @@ class Supplement {
     'aliases': aliases,
     'dose': dose,
     'unit': unit,
+    if (notIntakes.isNotEmpty) 'notIntakes': notIntakes,
   };
 
   factory Supplement.fromJson(Map<String, dynamic> json) => Supplement(
@@ -69,6 +76,10 @@ class Supplement {
     ],
     dose: (json['dose'] as num?)?.toDouble(),
     unit: json['unit'] as String? ?? '',
+    notIntakes: [
+      for (final k in (json['notIntakes'] as List? ?? const []))
+        if (k is String) k,
+    ],
   );
 }
 

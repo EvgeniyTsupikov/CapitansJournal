@@ -48,6 +48,17 @@ void main() {
     });
   });
 
+  test('day summary goes before the notes', () {
+    final files = MarkdownExport.buildDayFiles(
+      [note('a', DateTime(2026, 1, 1, 8)), note('b', DateTime(2026, 1, 2, 8))],
+      summaryHeading: 'Итог дня',
+      summaries: {'2026-01-01': ' Хороший день '},
+    );
+    final first = files['CapitansJournal/2026-01-01.md']!;
+    expect(first, contains('## Итог дня\n\nХороший день\n\n## Записи'));
+    expect(files['CapitansJournal/2026-01-02.md'], isNot(contains('Итог')));
+  });
+
   test('buildDayFiles groups notes by local day', () {
     final files = MarkdownExport.buildDayFiles([
       note('b', DateTime(2026, 12, 2, 23, 59)),

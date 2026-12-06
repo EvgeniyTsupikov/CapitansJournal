@@ -39,6 +39,7 @@ class DaySection extends StatelessWidget {
     required this.onCopy,
     required this.onInfo,
     required this.actions,
+    this.hasSummary = false,
   });
 
   /// Дата дня для заголовка (ДД.ММ.ГГГГ).
@@ -50,6 +51,9 @@ class DaySection extends StatelessWidget {
   final VoidCallback onToggle;
   final VoidCallback onCopy;
   final VoidCallback onInfo;
+
+  /// У дня есть «Итог дня» — значок ⓘ закрашен.
+  final bool hasSummary;
   final NoteActions actions;
 
   @override
@@ -91,7 +95,11 @@ class DaySection extends StatelessWidget {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.info_outline, size: 18),
+                key: Key('day_info_$title'),
+                icon: Icon(
+                  hasSummary ? Icons.info : Icons.info_outline,
+                  size: 18,
+                ),
                 onPressed: onInfo,
                 tooltip: l10n.dayInfo,
               ),

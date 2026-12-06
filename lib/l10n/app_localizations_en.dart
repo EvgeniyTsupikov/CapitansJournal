@@ -1297,7 +1297,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataHistory => 'History and log';
 
   @override
-  String get dataPlaces => 'Day locations';
+  String get dataPlaces => 'Day locations and summaries';
 
   @override
   String get dataSupplements => 'Supplements';
@@ -1358,4 +1358,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteActionsTooltip => 'Note actions';
+
+  @override
+  String get searchTooltip => 'Search';
+
+  @override
+  String get searchHint => 'Search notes';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchStart =>
+      'Type one or more words — notes containing all of them are found. Case does not matter.';
+
+  @override
+  String get searchNothing => 'Nothing found';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes found',
+      one: '$count note found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteViewRemoved => 'The note was deleted';
+
+  @override
+  String get daySummary => 'Day summary';
+
+  @override
+  String get daySummaryHint => 'How the day went, in your own words';
+
+  @override
+  String get daySummarySaved => 'Day summary saved';
+
+  @override
+  String get supplementNotIntake => 'Not an intake';
+
+  @override
+  String get supplementIsIntake => 'This is an intake';
+
+  @override
+  String get supplementExcluded => 'not an intake';
+
+  @override
+  String get supplementIntakesHint =>
+      'Long press — mark as not an intake (“ran out of magnesium”)';
+
+  @override
+  String get archiveAll => 'Everything';
+
+  @override
+  String get archiveSummaries => 'Summaries';
+
+  @override
+  String get archiveSection => 'Section';
+
+  @override
+  String get archiveNoSummaries =>
+      'No summaries yet. Write a day summary with ⓘ next to the day on the Notes tab.';
 }

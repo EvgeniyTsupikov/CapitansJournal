@@ -1,12 +1,14 @@
 // test/features/archive/archive_page_test.dart
 //
-// Вкладка «Архив»: дерево записей, поиск, меню записи и выполненные квесты.
+// Вкладка «Архив»: дерево записей, поиск, меню записи, выполненные квесты;
+// разделы в выпадающем списке (выбор запоминается), «Итоги» и «Всё».
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
@@ -69,7 +71,22 @@ void main() {
     return QuestsStore(folderStorage: folders, questStorage: quests);
   }
 
-  Future<void> pump(WidgetTester tester, {List<Note>? list}) async {
+  Future<void> openSection(WidgetTester tester, String name) async {
+    await tester.tap(find.byKey(const Key('archive_section')));
+    await tester.pumpAndSettle();
+    // Нажатие ловит InkWell меню вокруг пункта — предупреждение лишнее.
+    await tester.tap(
+      find.byKey(Key('archive_section_$name')).last,
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> pump(
+    WidgetTester tester, {
+    List<Note>? list,
+    FactsStore? facts,
+  }) async {
     final store = await tester.runAsync(questsStore);
     await tester.pumpWidget(
       localizedApp(
@@ -78,6 +95,7 @@ void main() {
             notes: list ?? notes,
             actions: actions(),
             questsStore: store,
+            facts: facts,
           ),
         ),
       ),
@@ -143,8 +161,7 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.text('Quests'));
-    await tester.pumpAndSettle();
+    await openSection(tester, 'quests');
 
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Fix the door'), findsOneWidget);
@@ -176,5 +193,53 @@ void main() {
     await pump(tester);
     expect(find.text('2 notes, 1 month'), findsOneWidget); // год
     expect(find.text('1 month, 1 day, 2 notes'), findsNothing);
+  });
+
+  testWidgets(
+    'итоги и «всё»: итог дня перед записями, правка, выбор помнится',
+    (tester) async {
+      final facts = FactsStore(clock: () => DateTime.utc(2026, 12, 6));
+      await tester.runAsync(
+        () => facts.setDaySummary('2026-12-05', 'Good day'),
+      );
+      await pump(tester, facts: facts);
+
+      await openSection(tester, 'summaries');
+      expect(find.text('05.12.2026'), findsOneWidget);
+      expect(find.text('Good day'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('archive_summary_2026-12-05')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('day_summary_field')),
+        'Great day',
+      );
+      await tester.tap(find.byKey(const Key('day_summary_save')));
+      await tester.pumpAndSettle();
+      expect(find.text('Great day'), findsOneWidget);
+      expect(facts.daySummary('2026-12-05'), 'Great day');
+
+      await openSection(tester, 'all');
+      final summary = tester.getTopLeft(find.text('Great day')).dy;
+      final walk = tester.getTopLeft(find.text('Walk in the park')).dy;
+      final breakfast = tester.getTopLeft(find.text('Breakfast')).dy;
+      expect(summary, lessThan(walk));
+      expect(walk, lessThan(breakfast));
+      expect(find.text('Old trip'), findsOneWidget);
+      expect(
+        (await SharedPreferences.getInstance()).getString('archive_section'),
+        'all',
+      );
+
+      // Снова на вкладку — открыт тот же раздел.
+      await tester.pumpWidget(const SizedBox());
+      await pump(tester, facts: facts);
+      expect(find.text('Great day'), findsOneWidget);
+    },
+  );
+
+  testWidgets('итогов нет — подсказка', (tester) async {
+    await pump(tester, facts: FactsStore());
+    await openSection(tester, 'summaries');
+    expect(find.textContaining('No summaries yet'), findsOneWidget);
   });
 }

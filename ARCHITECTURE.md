@@ -61,7 +61,8 @@ lib/
     │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, прокрутка, последняя вкладка и месяц календаря
     │   ├── ui/notes_tab.dart                   # Вкладка «Заметки»: поле ввода + дни
     │   ├── ui/day_section.dart                 # День: заголовок, записи, меню долгого нажатия
-    │   ├── ui/note_dialogs.dart                # Диалоги: правка, удаление, дата, время, сведения о дне
+    │   ├── ui/note_dialogs.dart                # Диалоги: правка, удаление, дата, время, сведения о дне и «Итог дня»
+    │   ├── ui/note_view_page.dart              # Запись целиком (из поиска и приёмов БАДа), подсветка, меню действий
     │   ├── ui/note_input.dart                  # Поле ввода новой записи
     │   ├── ui/capitalize_new_line_formatter.dart # Заглавная буква в начале каждой строки
     │   └── ui/launch_keyboard.dart             # Клавиатура при запуске и возврате из фона (mixin)
@@ -77,12 +78,15 @@ lib/
     ├── archive/                                # Вкладка «Архив»: другой взгляд на те же данные
     │   ├── data/archive_notes.dart             # Дерево год → месяц → день, поиск по записям
     │   ├── data/archive_counters.dart          # Счётчики года и месяца: какие показывать и в каком порядке
-    │   ├── ui/archive_page.dart                # Экран: «Записи» (дерево, поиск, меню записи) и «Квесты» (выполненные)
+    │   ├── ui/archive_page.dart                # Экран: выпадающий список разделов — «Всё», «Записи» (дерево, поиск), «Итоги», «Квесты», «БАДы»
     │   └── ui/quest_preview_dialog.dart        # Просмотр выполненного квеста (только чтение)
     ├── facts/                                  # Факты о днях — слой выводов над записями с происхождением
     │   ├── models/day_fact.dart                # Факт: значение, источник, уверенность, основания, статус
-    │   ├── data/facts_store.dart               # Загрузка, решения, локация дня (факт или #location из текста)
+    │   ├── data/facts_store.dart               # Загрузка, решения, локация дня (факт или #location из текста), итог дня
     │   └── ui/fact_provenance.dart             # «Предположено правилами v1 · уверенность · по записям · ✓»
+    ├── search/                                 # Поиск по записям (лупа в шапке)
+    │   ├── data/note_search.dart               # Все слова, без регистра и «ё», места для подсветки, кусок текста
+    │   └── ui/search_page.dart                 # Строка поиска, список, переход к записи
     ├── import/                                 # Импорт текстом и из ZIP экспорта → записи
     │   ├── data/text_import.dart               # Разбор: «ДД.ММ.ГГГГ» — день, «ЧЧ:ММ: текст» — запись
     │   ├── data/zip_import.dart                # ZIP: файлы дней обеих структур папок, копия пропускается
@@ -205,7 +209,7 @@ test/                                           # Повторяет струк�
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Справочник БАДов | `records` / `supplement_categories_json`, `supplements_json` (приёмы не хранятся — находятся в тексте записей) | `features/supplements/data/` |
-| Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
+| Факты о днях (локация, итог дня) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», отпечаток вкл/выкл, попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |

@@ -119,6 +119,26 @@ class SupplementsStore extends ChangeNotifier {
     await _saveSupplements();
   }
 
+  /// Отметить упоминание в записи как «не приём» или вернуть приём.
+  Future<void> setNotIntake(
+    Supplement supplement,
+    String noteKey, {
+    required bool notIntake,
+  }) async {
+    final current = byId(supplement.id);
+    if (current == null) return;
+    final keys = {...current.notIntakes};
+    if (notIntake) {
+      keys.add(noteKey);
+    } else {
+      keys.remove(noteKey);
+    }
+    current.notIntakes = keys.toList();
+    _supplements = [..._supplements];
+    notifyListeners();
+    await _saveSupplements();
+  }
+
   Future<void> deleteSupplement(Supplement supplement) async {
     _supplements = _supplements.where((s) => s.id != supplement.id).toList();
     notifyListeners();

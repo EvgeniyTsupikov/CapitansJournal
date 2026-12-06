@@ -49,11 +49,14 @@ class MarkdownExport {
   /// Файлы дней: путь в архиве → содержимое. Дни по возрастанию.
   ///
   /// [locations] — локации дней из фактов (ключ дня → текст); если для
-  /// дня её нет, берётся `#location:` из текста записей.
+  /// дня её нет, берётся `#location:` из текста записей. [summaries] —
+  /// «Итог дня» (ключ дня → текст): раздел перед записями.
   static Map<String, String> buildDayFiles(
     List<Note> notes, {
     String notesHeading = 'Записи',
+    String summaryHeading = 'Итог дня',
     Map<String, String> locations = const {},
+    Map<String, String> summaries = const {},
     ExportLayout layout = ExportLayout.flat,
   }) {
     final byDay = <String, List<Note>>{};
@@ -75,6 +78,8 @@ class MarkdownExport {
               byDay[day]!,
               notesHeading: notesHeading,
               location: locations[day],
+              summaryHeading: summaryHeading,
+              summary: summaries[day],
             ),
     };
   }
@@ -106,6 +111,8 @@ class MarkdownExport {
     List<Note> notes, {
     String notesHeading = 'Записи',
     String? location,
+    String summaryHeading = 'Итог дня',
+    String? summary,
   }) {
     final sorted = [...notes]
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
@@ -130,7 +137,15 @@ class MarkdownExport {
     out
       ..writeln('source: captains-journal')
       ..writeln('---')
-      ..writeln()
+      ..writeln();
+    if (summary != null && summary.trim().isNotEmpty) {
+      out
+        ..writeln('## $summaryHeading')
+        ..writeln()
+        ..writeln(summary.trim())
+        ..writeln();
+    }
+    out
       ..writeln('## $notesHeading')
       ..writeln();
 
@@ -152,14 +167,18 @@ class MarkdownExport {
     required Map<String, Object?>? backup,
     required DateTime exportedAt,
     String notesHeading = 'Записи',
+    String summaryHeading = 'Итог дня',
     Map<String, String> locations = const {},
+    Map<String, String> summaries = const {},
     ExportLayout layout = ExportLayout.flat,
   }) {
     final archive = Archive();
     buildDayFiles(
       notes,
       notesHeading: notesHeading,
+      summaryHeading: summaryHeading,
       locations: locations,
+      summaries: summaries,
       layout: layout,
     ).forEach((path, content) {
       archive.addFile(ArchiveFile.string(path, content));

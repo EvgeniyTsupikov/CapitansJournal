@@ -2,6 +2,21 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-06 14:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — поиск по записям, итог дня, «не приём» в БАДах, выпадающий список разделов «Архива» (по скриншоту) с «Всё» и «Итоги».
+  - Поиск: лупа в шапке, все слова без регистра и «ё», подсветка, запись целиком (`NoteViewPage` вынесен из БАДов в `notes/ui`).
+  - Итог дня — факт `summary` (не новая таблица): копия и восстановление уже были; в Obsidian — раздел «Итог дня».
+  - «Не приём» хранится у вещества (`notIntakes`), без нового раздела копии.
+  - «Архив»: `DropdownButtonFormField` вместо `SegmentedButton`, выбор в prefs.
+  - Категория копии «Локации дней» переименована в «Локации и итоги дней».
+- **Затронутые файлы:** `lib/features/search/**`, `lib/features/notes/ui/{note_view_page,note_dialogs,day_section,notes_tab}.dart`, `lib/features/facts/**`, `lib/features/archive/ui/archive_page.dart`, `lib/features/supplements/**`, `lib/features/export/{data/markdown_export,ui/export_page}.dart`, `lib/app/home_page.dart`, `lib/l10n/*`, тесты, документация
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `pageBack` не находит кнопку «Назад» на экранах из `material_ui`; нажатие на пункт выпадающего списка в тесте даёт предупреждение о промахе (его ловит InkWell меню).
+  - *Что пробовал:* `ensureVisible` — не помогло.
+  - *Решение:* `Navigator.pop` в тесте; `warnIfMissed: false` с пояснением.
+
 ## 2026-12-06 13:50 CET
 
 - **AI-агент и версия:** Claude Code

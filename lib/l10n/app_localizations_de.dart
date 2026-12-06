@@ -1309,7 +1309,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dataHistory => 'Verlauf und Protokoll';
 
   @override
-  String get dataPlaces => 'Orte der Tage';
+  String get dataPlaces => 'Orte und Fazits der Tage';
 
   @override
   String get dataSupplements => 'Nahrungsergänzung';
@@ -1370,4 +1370,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noteActionsTooltip => 'Aktionen mit der Notiz';
+
+  @override
+  String get searchTooltip => 'Suche';
+
+  @override
+  String get searchHint => 'Notizen durchsuchen';
+
+  @override
+  String get searchClear => 'Leeren';
+
+  @override
+  String get searchStart =>
+      'Ein oder mehrere Wörter eingeben — Notizen mit allen Wörtern werden gefunden. Groß-/Kleinschreibung egal.';
+
+  @override
+  String get searchNothing => 'Nichts gefunden';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Notizen gefunden',
+      one: '$count Notiz gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteViewRemoved => 'Die Notiz wurde gelöscht';
+
+  @override
+  String get daySummary => 'Tagesfazit';
+
+  @override
+  String get daySummaryHint => 'Wie der Tag war, in eigenen Worten';
+
+  @override
+  String get daySummarySaved => 'Tagesfazit gespeichert';
+
+  @override
+  String get supplementNotIntake => 'Keine Einnahme';
+
+  @override
+  String get supplementIsIntake => 'Das ist eine Einnahme';
+
+  @override
+  String get supplementExcluded => 'keine Einnahme';
+
+  @override
+  String get supplementIntakesHint =>
+      'Lange drücken — als „keine Einnahme“ markieren („Magnesium ist alle“)';
+
+  @override
+  String get archiveAll => 'Alles';
+
+  @override
+  String get archiveSummaries => 'Fazits';
+
+  @override
+  String get archiveSection => 'Bereich';
+
+  @override
+  String get archiveNoSummaries =>
+      'Noch keine Fazits. Das Tagesfazit schreibt man über ⓘ am Tag im Tab „Notizen“.';
 }
