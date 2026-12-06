@@ -1734,12 +1734,6 @@ abstract class AppLocalizations {
   /// **'Не удалось прочитать архив'**
   String get importZipBad;
 
-  /// No description provided for @importZipBackupNote.
-  ///
-  /// In ru, this message translates to:
-  /// **'Полная копия из архива (backup/) не восстанавливается — импортируются только записи из файлов дней.'**
-  String get importZipBackupNote;
-
   /// No description provided for @importZipFiles.
   ///
   /// In ru, this message translates to:
@@ -1751,6 +1745,150 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Строка {line}: не распознана — пропущена'**
   String importTextIssueUnrecognized(int line);
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить из копии'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полная копия из ZIP экспорта: записи, корзина, квесты, шаблоны, команды, история, локации'**
+  String get restoreBackupSubtitle;
+
+  /// No description provided for @restoreBackupHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Из копии добавляется то, чего нет в приложении. Ничего не удаляется и не заменяется, а то, что уже есть, пропускается — восстановление можно повторять.'**
+  String get restoreBackupHint;
+
+  /// No description provided for @restoreNoBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архиве нет полной копии. Она есть в ZIP, сохранённом с периодом «Все записи».'**
+  String get restoreNoBackup;
+
+  /// No description provided for @restoreBadBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полная копия в архиве повреждена'**
+  String get restoreBadBackup;
+
+  /// No description provided for @restoreSectionNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи'**
+  String get restoreSectionNotes;
+
+  /// No description provided for @restoreSectionTrash.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина'**
+  String get restoreSectionTrash;
+
+  /// No description provided for @restoreSectionQuestFolders.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папки квестов'**
+  String get restoreSectionQuestFolders;
+
+  /// No description provided for @restoreSectionQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты'**
+  String get restoreSectionQuests;
+
+  /// No description provided for @restoreSectionTemplates.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаблоны'**
+  String get restoreSectionTemplates;
+
+  /// No description provided for @restoreSectionCommands.
+  ///
+  /// In ru, this message translates to:
+  /// **'Команды'**
+  String get restoreSectionCommands;
+
+  /// No description provided for @restoreSectionHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'История действий'**
+  String get restoreSectionHistory;
+
+  /// No description provided for @restoreSectionFacts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локации дней'**
+  String get restoreSectionFacts;
+
+  /// No description provided for @restoreSectionSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get restoreSectionSettings;
+
+  /// No description provided for @restoreSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Также настройки'**
+  String get restoreSettings;
+
+  /// No description provided for @restoreSettingsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тема, язык, вкладки и другие — заменят текущие. Полностью применятся после перезапуска приложения.'**
+  String get restoreSettingsHint;
+
+  /// No description provided for @restoreRun.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить'**
+  String get restoreRun;
+
+  /// No description provided for @restoreNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё из копии уже есть в приложении'**
+  String get restoreNothing;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановление завершено'**
+  String get restoreDone;
+
+  /// No description provided for @restoreRestart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перезапустите приложение, чтобы настройки применились полностью.'**
+  String get restoreRestart;
+
+  /// No description provided for @restoreFromArchive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить из полной копии'**
+  String get restoreFromArchive;
+
+  /// No description provided for @restoreArchiveHasBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архиве есть полная копия: она вернёт не только записи, но и корзину, квесты, шаблоны, команды, историю и локации.'**
+  String get restoreArchiveHasBackup;
+
+  /// No description provided for @restoreFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия от {date}'**
+  String restoreFrom(String date);
+
+  /// No description provided for @restoreCounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'в копии {all} · новых {added}'**
+  String restoreCounts(int all, int added);
 }
 
 class _AppLocalizationsDelegate

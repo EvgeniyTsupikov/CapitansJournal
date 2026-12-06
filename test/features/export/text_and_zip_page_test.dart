@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/export/ui/export_page.dart';
 import 'package:flutter_test_logger/features/export/ui/text_export_page.dart';
@@ -170,5 +171,135 @@ void main() {
       find.text('Could not read the archive'),
     );
     expect(find.byType(ZipImportPage), findsNothing);
+  });
+
+  testWidgets('restore from backup: plan, restore, report, nothing new', (
+    tester,
+  ) async {
+    final bytes = MarkdownExport.buildZip(
+      notes: const [],
+      backup: {
+        'active_notes': [
+          Note(text: 'Из копии', createdAt: DateTime(2025, 3, 14, 8)).toJson(),
+        ],
+        'isDarkTheme': false,
+      },
+      exportedAt: DateTime(2026, 12, 1, 9, 30),
+    );
+    final notes = NotesController(
+      history: ActionLogStore(),
+      trash: TrashStore(),
+    );
+    await tester.runAsync(notes.load);
+    final restoredBefore = dataRestored.value;
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          notes: notes,
+          pickZip: () async => ('old-phone.zip', Uint8List.fromList(bytes)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('restore_backup_tile')),
+      find.byKey(const Key('restore_plan')),
+    );
+    expect(find.text('old-phone.zip'), findsOneWidget);
+    expect(find.text('Backup from 2026-12-01 09:30'), findsOneWidget);
+    expect(find.text('in backup 1 · new 1'), findsOneWidget);
+    // Приложение пустое — настройки по умолчанию тоже восстанавливаются.
+    expect(
+      tester
+          .widget<CheckboxListTile>(find.byKey(const Key('restore_settings')))
+          .value,
+      isTrue,
+    );
+
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('restore_run')),
+      find.byKey(const Key('restore_report')),
+    );
+    expect(find.text('Notes: +1'), findsOneWidget);
+    expect(notes.notes.map((n) => n.text), ['Из копии']);
+    expect(dataRestored.value, restoredBefore + 1);
+    expect(
+      (await SharedPreferences.getInstance()).getBool('isDarkTheme'),
+      isFalse,
+    );
+
+    await tester.tap(find.text('Close'));
+    await tester.runAsync(() async {
+      for (var i = 0; i < 50; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await tester.pump(const Duration(milliseconds: 100));
+        if (find.byKey(const Key('restore_plan')).evaluate().isNotEmpty) break;
+      }
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('in backup 1 · new 0'), findsOneWidget);
+  });
+
+  testWidgets('restore: a ZIP without a backup is reported', (tester) async {
+    final bytes = MarkdownExport.buildZip(
+      notes: [Note(text: 'Утро', createdAt: DateTime(2025, 3, 14, 8))],
+      backup: null,
+      exportedAt: DateTime(2026, 12, 1),
+    );
+    final notes = NotesController(
+      history: ActionLogStore(),
+      trash: TrashStore(),
+    );
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          notes: notes,
+          pickZip: () async => ('march.zip', Uint8List.fromList(bytes)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('restore_backup_tile')),
+      find.textContaining('The archive has no full backup'),
+    );
+  });
+
+  testWidgets('ZIP import offers the full backup when it is there', (
+    tester,
+  ) async {
+    final bytes = MarkdownExport.buildZip(
+      notes: [Note(text: 'Утро', createdAt: DateTime(2025, 3, 14, 8))],
+      backup: {'notes_json': '[]'},
+      exportedAt: DateTime(2026, 12, 1),
+    );
+    final notes = NotesController(
+      history: ActionLogStore(),
+      trash: TrashStore(),
+    );
+    await tester.runAsync(notes.load);
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          notes: notes,
+          pickZip: () async => ('export.zip', Uint8List.fromList(bytes)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('zip_import_tile')),
+      find.byKey(const Key('zip_import_restore')),
+    );
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('zip_import_restore')),
+      find.byKey(const Key('restore_plan')),
+    );
   });
 }

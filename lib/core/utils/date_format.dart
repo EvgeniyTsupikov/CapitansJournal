@@ -15,3 +15,10 @@ String formatDayKey(String key) {
 
 /// `ЧЧ:ММ`.
 String formatTime(DateTime d) => '${_two(d.hour)}:${_two(d.minute)}';
+
+/// Дата цифрами — год, месяц, день: `ГГГГ-ММ-ДД` на любом языке, чтобы
+/// не путать `12/3/2026` (3 декабря) с 12 марта.
+String formatDate(DateTime d) => dayKey(d);
+
+/// `ГГГГ-ММ-ДД ЧЧ:ММ`.
+String formatDateTime(DateTime d) => '${formatDate(d)} ${formatTime(d)}';

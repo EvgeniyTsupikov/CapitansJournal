@@ -6,7 +6,7 @@
 // из старой версии и из ZIP экспорта. Период экспорта — все записи (с
 // полной копией) или день, месяц, год, промежуток дат (только файлы дней
 // за период). «Экспорт текстом» показывает текст за период и копирует его.
-// Позже — восстановление из полной копии.
+// «Восстановить из копии» — полная копия из ZIP экспорта.
 
 import 'dart:io';
 import 'dart:typed_data';
@@ -29,6 +29,7 @@ import 'package:flutter_test_logger/features/export/data/backup_data.dart';
 import 'package:flutter_test_logger/features/export/data/export_period.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/export/ui/export_period_picker.dart';
+import 'package:flutter_test_logger/features/export/ui/restore_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class ExportPage extends StatefulWidget {
@@ -174,30 +175,61 @@ class _ExportPageState extends State<ExportPage> {
     );
   }
 
-  /// Импорт из ZIP: выбрать архив, разобрать и показать, что найдено.
-  Future<void> _importZip(AppLocalizations l10n, NotesController notes) async {
+  /// Восстановление из полной копии: выбрать ZIP экспорта, найти в нём
+  /// копию и показать, что из неё добавится.
+  Future<void> _restore(AppLocalizations l10n, NotesController notes) async {
+    final picked = await _pickAndParseZip(l10n);
+    if (picked == null || !mounted) return;
+    final (name, result) = picked;
+    final backup = result.backup;
+    if (backup == null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(
+          result.backupDamaged ? l10n.restoreBadBackup : l10n.restoreNoBackup,
+        ),
+      ));
+      return;
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            RestorePage(notes: notes, contents: backup, fileName: name),
+      ),
+    );
+  }
+
+  /// Выбор и разбор ZIP; ошибки — сообщением, null — отменено или ошибка.
+  Future<(String, ZipImportResult)?> _pickAndParseZip(
+    AppLocalizations l10n,
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
     final (String, Uint8List)? picked;
     try {
       picked = await (widget.pickZip ?? _pickZipWithDialog)();
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('${l10n.importZipBad}: $e')));
-      return;
+      return null;
     }
-    if (picked == null || !mounted) return;
-    final ZipImportResult result;
+    if (picked == null) return null;
     try {
-      result = parseZipImport(picked.$2);
+      return (picked.$1, parseZipImport(picked.$2));
     } on FormatException {
       messenger.showSnackBar(SnackBar(content: Text(l10n.importZipBad)));
-      return;
+      return null;
     }
+  }
+
+  /// Импорт из ZIP: выбрать архив, разобрать и показать, что найдено.
+  Future<void> _importZip(AppLocalizations l10n, NotesController notes) async {
+    final navigator = Navigator.of(context);
+    final picked = await _pickAndParseZip(l10n);
+    if (picked == null || !mounted) return;
+    final (name, result) = picked;
     await navigator.push(
       MaterialPageRoute<void>(
         builder: (_) => ZipImportPage(
           notes: notes,
-          fileName: picked!.$1,
+          fileName: name,
           result: result,
         ),
       ),
@@ -351,6 +383,14 @@ class _ExportPageState extends State<ExportPage> {
               subtitle: Text(l10n.importZipSubtitle),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _importZip(l10n, notes),
+            ),
+            ListTile(
+              key: const Key('restore_backup_tile'),
+              leading: const Icon(Icons.settings_backup_restore),
+              title: Text(l10n.restoreBackup),
+              subtitle: Text(l10n.restoreBackupSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _restore(l10n, notes),
             ),
           ],
         ],

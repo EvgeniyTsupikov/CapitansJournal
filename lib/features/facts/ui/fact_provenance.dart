@@ -28,8 +28,7 @@ class FactProvenance extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final style = TextStyle(fontSize: 12, color: Colors.grey.shade600);
     final fact = location.fact;
-    String when(DateTime t) =>
-        DateFormat.yMd(l10n.localeName).add_Hm().format(t.toLocal());
+    String when(DateTime t) => formatDateTime(t.toLocal());
 
     final lines = <Widget>[];
     final chips = <Widget>[];

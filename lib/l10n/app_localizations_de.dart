@@ -961,10 +961,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get importZipBad => 'Archiv konnte nicht gelesen werden';
 
   @override
-  String get importZipBackupNote =>
-      'Die vollständige Sicherung im Archiv (backup/) wird nicht wiederhergestellt – nur Einträge aus Tagesdateien werden importiert.';
-
-  @override
   String importZipFiles(int read, int skipped) {
     return 'Dateien mit Einträgen: $read · andere Dateien übersprungen: $skipped';
   }
@@ -972,5 +968,89 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String importTextIssueUnrecognized(int line) {
     return 'Zeile $line: nicht erkannt – übersprungen';
+  }
+
+  @override
+  String get restoreBackup => 'Aus Sicherung wiederherstellen';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'Vollständige Sicherung aus dem Export-ZIP: Einträge, Papierkorb, Quests, Vorlagen, Befehle, Verlauf, Orte';
+
+  @override
+  String get restoreBackupHint =>
+      'Aus der Sicherung wird nur hinzugefügt, was in der App fehlt. Nichts wird gelöscht oder ersetzt, Vorhandenes wird übersprungen – die Wiederherstellung kann wiederholt werden.';
+
+  @override
+  String get restoreNoBackup =>
+      'Das Archiv enthält keine vollständige Sicherung. Sie steckt in einem ZIP, das mit dem Zeitraum „Alle Einträge“ gespeichert wurde.';
+
+  @override
+  String get restoreBadBackup =>
+      'Die vollständige Sicherung im Archiv ist beschädigt';
+
+  @override
+  String get restoreSectionNotes => 'Einträge';
+
+  @override
+  String get restoreSectionTrash => 'Papierkorb';
+
+  @override
+  String get restoreSectionQuestFolders => 'Quest-Ordner';
+
+  @override
+  String get restoreSectionQuests => 'Quests';
+
+  @override
+  String get restoreSectionTemplates => 'Vorlagen';
+
+  @override
+  String get restoreSectionCommands => 'Befehle';
+
+  @override
+  String get restoreSectionHistory => 'Aktionsverlauf';
+
+  @override
+  String get restoreSectionFacts => 'Tagesorte';
+
+  @override
+  String get restoreSectionSettings => 'Einstellungen';
+
+  @override
+  String get restoreSettings => 'Auch Einstellungen';
+
+  @override
+  String get restoreSettingsHint =>
+      'Design, Sprache, Tabs usw. ersetzen die aktuellen. Sie gelten vollständig nach einem Neustart der App.';
+
+  @override
+  String get restoreRun => 'Wiederherstellen';
+
+  @override
+  String get restoreNothing => 'Alles aus der Sicherung ist schon in der App';
+
+  @override
+  String get restoreDone => 'Wiederherstellung abgeschlossen';
+
+  @override
+  String get restoreRestart =>
+      'Starten Sie die App neu, damit die Einstellungen vollständig gelten.';
+
+  @override
+  String get restoreFromArchive =>
+      'Aus der vollständigen Sicherung wiederherstellen';
+
+  @override
+  String get restoreArchiveHasBackup =>
+      'Das Archiv enthält eine vollständige Sicherung: Neben Einträgen bringt sie Papierkorb, Quests, Vorlagen, Befehle, Verlauf und Orte zurück.';
+
+  @override
+  String restoreFrom(String date) {
+    return 'Sicherung vom $date';
+  }
+
+  @override
+  String restoreCounts(int all, int added) {
+    return 'in der Sicherung $all · neu $added';
   }
 }

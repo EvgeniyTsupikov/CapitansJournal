@@ -21,6 +21,9 @@ abstract final class SystemEventKind {
 
   /// Импорт из ZIP ([ImportReport.toJson]).
   static const String zipImport = 'zip_import';
+
+  /// Восстановление из полной копии: раздел → сколько добавлено.
+  static const String backupRestore = 'backup_restore';
 }
 
 class SystemEvent {

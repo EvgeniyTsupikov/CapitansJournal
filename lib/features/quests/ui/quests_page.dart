@@ -4,6 +4,7 @@
 // перетаскивание. Данные — QuestsStore.
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_folder_page.dart';
@@ -27,10 +28,14 @@ class _QuestsPageState extends State<QuestsPage> {
     super.initState();
     _store.addListener(_rebuild);
     _store.load();
+    dataRestored.addListener(_reload);
   }
+
+  void _reload() => _store.load();
 
   @override
   void dispose() {
+    dataRestored.removeListener(_reload);
     _store.removeListener(_rebuild);
     super.dispose();
   }

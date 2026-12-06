@@ -3,10 +3,12 @@
 // Импорт из ZIP: архив уже разобран ([parseZipImport]); здесь — имя файла,
 // сколько файлов с записями прочитано и сколько пропущено, затем тот же
 // предпросмотр и кнопка «Импортировать», что у «Импорта текстом».
-// Повторы (та же дата, время и текст) пропускаются.
+// Повторы (та же дата, время и текст) пропускаются. Если в архиве есть
+// полная копия — кнопка «Восстановить из полной копии».
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_test_logger/features/export/ui/restore_page.dart';
 import 'package:flutter_test_logger/features/import/data/import_plan.dart';
 import 'package:flutter_test_logger/features/import/data/zip_import.dart';
 import 'package:flutter_test_logger/features/import/ui/import_plan_view.dart';
@@ -56,8 +58,40 @@ class _ZipImportPageState extends State<ZipImportPage> {
             ),
             key: const Key('zip_import_files'),
           ),
-          const SizedBox(height: 4),
-          Text(l10n.importZipBackupNote, style: grey),
+          if (widget.result.backup case final backup?) ...[
+            const SizedBox(height: 12),
+            Card(
+              key: const Key('zip_import_backup'),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.restoreArchiveHasBackup),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      key: const Key('zip_import_restore'),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => RestorePage(
+                            notes: widget.notes,
+                            contents: backup,
+                            fileName: widget.fileName,
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.restore),
+                      label: Text(l10n.restoreFromArchive),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ] else if (widget.result.backupDamaged) ...[
+            const SizedBox(height: 4),
+            Text(l10n.restoreBadBackup, style: grey),
+          ],
           if (widget.result.parsed.notes.isEmpty) ...[
             const SizedBox(height: 16),
             Text(l10n.importTextNoNotes, key: const Key('import_no_notes')),
