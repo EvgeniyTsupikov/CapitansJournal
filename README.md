@@ -179,7 +179,9 @@ flutter build apk --release
 
 **Скачать последнюю тестовую сборку:** <https://github.com/EvgeniyTsupikov/CapitansJournal/releases/download/test-build/captains-journal-test.apk> — сразу `.apk`, без архива и без входа в GitHub. Ссылка постоянная: каждый новый PR заменяет файл своей сборкой (пре-релиз `test-build`), так что её можно сохранить в закладки на телефоне.
 
-Сборка конкретного PR также лежит в самом PR: **Checks** → **CI** → внизу раздел **Artifacts** → `captains-journal-test-prN` (zip, нужен вход в GitHub, хранится 14 дней).
+Рядом в том же пре-релиз лежит тот же APK с версией в имени: `captains-journal-test-X.Y.Z-prN.apk` (например, `captains-journal-test-1.5.0-beta.7-pr47.apk`) — <https://github.com/EvgeniyTsupikov/CapitansJournal/releases/tag/test-build>.
+
+Сборка конкретного PR также лежит в самом PR: **Checks** → **CI** → внизу раздел **Artifacts** → `captains-journal-test-X.Y.Z-prN` (zip, нужен вход в GitHub, хранится 14 дней).
 
 Тестовые сборки подписаны не секретным ключом из [`android/test-signing/`](android/test-signing/README.md), поэтому каждая новая ставится поверх предыдущей. Версия в «О приложении» — `X.Y.Z-prN`. APK собирается только для arm64 (все современные телефоны).
 
