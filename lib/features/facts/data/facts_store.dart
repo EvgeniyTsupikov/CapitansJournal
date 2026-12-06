@@ -138,9 +138,17 @@ class FactsStore extends ChangeNotifier {
   }
 
   /// Итог дня (последний ваш); null — не написан или стёрт.
-  String? daySummary(String day) {
+  String? daySummary(String day) => summaryOf(FactKind.summary, day);
+
+  /// Записать итог дня (пустой — стереть).
+  Future<void> setDaySummary(String day, String text) =>
+      setSummary(FactKind.summary, day, text);
+
+  /// Итог вида [kind] (день, неделя, месяц, год) для периода, который
+  /// начинается в [day]; null — не написан или стёрт.
+  String? summaryOf(String kind, String day) {
     DayFact? latest;
-    for (final fact in forDay(day, FactKind.summary)) {
+    for (final fact in forDay(day, kind)) {
       if (!fact.isAccepted) continue;
       if (latest == null || !_decidedAt(fact).isBefore(_decidedAt(latest))) {
         latest = fact;
@@ -150,18 +158,27 @@ class FactsStore extends ChangeNotifier {
     return text.isEmpty ? null : text;
   }
 
-  /// Записать итог дня (пустой — стереть). Прежний остаётся в истории
+  /// Все написанные итоги вида [kind]: первый день периода → текст.
+  Map<String, String> summaries(String kind) => {
+        for (final day in {
+          for (final f in _facts)
+            if (f.kind == kind) f.day,
+        })
+          if (summaryOf(kind, day) case final text?) day: text,
+      };
+
+  /// Записать итог (пустой — стереть). Прежний остаётся в истории
   /// фактов: новый ссылается на него.
-  Future<void> setDaySummary(String day, String text) {
+  Future<void> setSummary(String kind, String day, String text) {
     final now = _clock().toUtc();
     DayFact? previous;
-    for (final fact in forDay(day, FactKind.summary)) {
+    for (final fact in forDay(day, kind)) {
       if (fact.isAccepted) previous = fact;
     }
     return add(DayFact(
       id: _uuid.v7(),
       day: day,
-      kind: FactKind.summary,
+      kind: kind,
       value: {'text': text.trim()},
       source: FactSource.user,
       status: FactStatus.confirmed,

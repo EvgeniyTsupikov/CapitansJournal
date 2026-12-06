@@ -36,6 +36,12 @@ abstract final class FactKind {
   /// Итог дня, который пишете вы; значение — `{'text': …}` (пустой текст —
   /// итог стёрт).
   static const String summary = 'summary';
+
+  /// Итоги недели, месяца и года; факт — о первом дне периода
+  /// (см. summary_period.dart), значение — как у итога дня.
+  static const String weekSummary = 'summary_week';
+  static const String monthSummary = 'summary_month';
+  static const String yearSummary = 'summary_year';
 }
 
 /// Основание: запись и фраза из неё, по которой сделан вывод.

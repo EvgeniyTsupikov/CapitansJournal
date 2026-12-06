@@ -32,6 +32,33 @@ class MarkdownExport {
   /// Папка с файлами дней внутри архива — её можно целиком положить в хранилище.
   static const String vaultFolder = "CapitansJournal";
 
+  /// Итоги недель, месяцев и лет: `CapitansJournal/summaries/2026-W49.md`,
+  /// `…/2026-12.md`, `…/2026.md`. Импорт из ZIP эту папку пропускает.
+  static const String summariesFolder = '$vaultFolder/summaries';
+
+  /// Файл итога периода: свойства (вид, первый и последний день),
+  /// заголовок и текст.
+  static String buildSummaryFile({
+    required String period,
+    required String start,
+    required String end,
+    required String title,
+    required String text,
+  }) {
+    return (StringBuffer()
+          ..writeln('---')
+          ..writeln('period: $period')
+          ..writeln('start: $start')
+          ..writeln('end: $end')
+          ..writeln('source: captains-journal')
+          ..writeln('---')
+          ..writeln()
+          ..writeln('# $title')
+          ..writeln()
+          ..writeln(text.trim()))
+        .toString();
+  }
+
   /// Полная копия SharedPreferences (записи, корзина, журнал, квесты, настройки).
   static const String backupPath = 'backup/shared_preferences.json';
 
@@ -170,9 +197,14 @@ class MarkdownExport {
     String summaryHeading = 'Итог дня',
     Map<String, String> locations = const {},
     Map<String, String> summaries = const {},
+    Map<String, String> summaryFiles = const {},
     ExportLayout layout = ExportLayout.flat,
   }) {
     final archive = Archive();
+    // Итоги периодов: путь → содержимое (см. [buildSummaryFile]).
+    summaryFiles.forEach((path, content) {
+      archive.addFile(ArchiveFile.string(path, content));
+    });
     buildDayFiles(
       notes,
       notesHeading: notesHeading,

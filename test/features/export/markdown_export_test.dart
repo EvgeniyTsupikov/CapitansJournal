@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/import/data/text_import.dart';
+import 'package:flutter_test_logger/features/import/data/zip_import.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 
 void main() {
@@ -38,11 +39,9 @@ void main() {
     });
 
     test('no location property without #location', () {
-      final md = MarkdownExport.buildDayMarkdown(
-        '2026-01-01',
-        [note('a', DateTime(2026, 1, 1, 8))],
-        notesHeading: 'Notes',
-      );
+      final md = MarkdownExport.buildDayMarkdown('2026-01-01', [
+        note('a', DateTime(2026, 1, 1, 8)),
+      ], notesHeading: 'Notes');
       expect(md, isNot(contains('location:')));
       expect(md, contains('## Notes'));
     });
@@ -57,6 +56,36 @@ void main() {
     final first = files['CapitansJournal/2026-01-01.md']!;
     expect(first, contains('## Итог дня\n\nХороший день\n\n## Записи'));
     expect(files['CapitansJournal/2026-01-02.md'], isNot(contains('Итог')));
+  });
+
+  test('summaries go into the ZIP and are not imported as notes', () {
+    final bytes = MarkdownExport.buildZip(
+      notes: [note('Утро', DateTime(2026, 12, 1, 8))],
+      backup: null,
+      exportedAt: DateTime(2026, 12, 6),
+      summaryHeading: 'Итог дня',
+      summaries: {'2026-12-01': 'Хороший день\nи ещё строка'},
+      summaryFiles: {
+        '${MarkdownExport.summariesFolder}/2026-W49.md':
+            MarkdownExport.buildSummaryFile(
+              period: 'week',
+              start: '2026-11-30',
+              end: '2026-12-06',
+              title: 'Итог недели · Неделя 49',
+              text: 'Неделя прошла',
+            ),
+      },
+    );
+    final archive = ZipDecoder().decodeBytes(bytes);
+    final week = archive.findFile('CapitansJournal/summaries/2026-W49.md')!;
+    final weekText = utf8.decode(week.content as List<int>);
+    expect(weekText, contains('period: week'));
+    expect(weekText, contains('# Итог недели · Неделя 49\n\nНеделя прошла'));
+
+    final imported = parseZipImport(bytes);
+    expect(imported.parsed.notes.map((n) => n.text), ['Утро']);
+    expect(imported.parsed.warnings, isEmpty);
+    expect(imported.filesRead, 1);
   });
 
   test('buildDayFiles groups notes by local day', () {
@@ -84,8 +113,9 @@ void main() {
     expect(names, contains(MarkdownExport.backupPath));
 
     final backupFile = archive.findFile(MarkdownExport.backupPath)!;
-    final json = jsonDecode(utf8.decode(backupFile.content as List<int>))
-        as Map<String, dynamic>;
+    final json =
+        jsonDecode(utf8.decode(backupFile.content as List<int>))
+            as Map<String, dynamic>;
     expect(json['format'], 'captains-journal-shared-preferences');
     expect(json['exportedAt'], '2026-12-03T15:00:00.000Z');
     expect(json['data'], {'notes_json': '[]', 'is_dark_theme': true});
@@ -104,8 +134,10 @@ void main() {
       Note(text: 'Утро\nвторая строка', createdAt: DateTime(2025, 12, 1, 9)),
       Note(text: 'Новый год', createdAt: DateTime(2026, 1, 1, 0, 1)),
     ];
-    final files =
-        MarkdownExport.buildDayFiles(notes, layout: ExportLayout.byYearMonth);
+    final files = MarkdownExport.buildDayFiles(
+      notes,
+      layout: ExportLayout.byYearMonth,
+    );
     expect(files.keys, ['2025/2025.12/01.md', '2026/2026.01/01.md']);
     expect(
       files['2025/2025.12/01.md'],

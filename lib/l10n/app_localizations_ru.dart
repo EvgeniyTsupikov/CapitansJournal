@@ -1434,5 +1434,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get archiveNoSummaries =>
-      'Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки».';
+      'Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки», итоги недели, месяца и года — кнопками выше.';
+
+  @override
+  String get summaryWeek => 'Итог недели';
+
+  @override
+  String get summaryMonth => 'Итог месяца';
+
+  @override
+  String get summaryYear => 'Итог года';
+
+  @override
+  String summaryWeekLabel(int week, String range) {
+    return 'Неделя $week · $range';
+  }
+
+  @override
+  String get summaryPeriodHint => 'Как прошёл этот период — своими словами';
+
+  @override
+  String get summaryChoosePeriod => 'Выберите период';
+
+  @override
+  String get summaryWritten => 'итог написан';
+
+  @override
+  String get summarySaved => 'Итог сохранён';
 }

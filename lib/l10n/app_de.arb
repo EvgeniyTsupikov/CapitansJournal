@@ -406,5 +406,13 @@
   "archiveAll": "Alles",
   "archiveSummaries": "Fazits",
   "archiveSection": "Bereich",
-  "archiveNoSummaries": "Noch keine Fazits. Das Tagesfazit schreibt man über ⓘ am Tag im Tab „Notizen“."
+  "archiveNoSummaries": "Noch keine Fazits. Das Tagesfazit schreibt man über ⓘ am Tag im Tab „Notizen“, Wochen-, Monats- und Jahresfazits mit den Schaltflächen oben.",
+  "summaryWeek": "Wochenfazit",
+  "summaryMonth": "Monatsfazit",
+  "summaryYear": "Jahresfazit",
+  "summaryWeekLabel": "Woche {week} · {range}",
+  "summaryPeriodHint": "Wie dieser Zeitraum war, in eigenen Worten",
+  "summaryChoosePeriod": "Zeitraum wählen",
+  "summaryWritten": "Fazit geschrieben",
+  "summarySaved": "Fazit gespeichert"
 }

@@ -1422,5 +1422,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveNoSummaries =>
-      'No summaries yet. Write a day summary with ⓘ next to the day on the Notes tab.';
+      'No summaries yet. Write a day summary with ⓘ next to the day on the Notes tab, and week, month and year summaries with the buttons above.';
+
+  @override
+  String get summaryWeek => 'Week summary';
+
+  @override
+  String get summaryMonth => 'Month summary';
+
+  @override
+  String get summaryYear => 'Year summary';
+
+  @override
+  String summaryWeekLabel(int week, String range) {
+    return 'Week $week · $range';
+  }
+
+  @override
+  String get summaryPeriodHint => 'How this period went, in your own words';
+
+  @override
+  String get summaryChoosePeriod => 'Choose a period';
+
+  @override
+  String get summaryWritten => 'summary written';
+
+  @override
+  String get summarySaved => 'Summary saved';
 }
