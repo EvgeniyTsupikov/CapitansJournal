@@ -1043,4 +1043,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String restoreCounts(int all, int added) {
     return 'in backup $all · new $added';
   }
+
+  @override
+  String get security => 'Security';
+
+  @override
+  String get securitySubtitle => 'PIN on launch, hiding in recent apps';
+
+  @override
+  String get appLock => 'PIN lock';
+
+  @override
+  String get appLockSubtitle => 'The app opens only after entering the PIN';
+
+  @override
+  String get appLockNote =>
+      'The PIN protects against someone who picks up your phone. The notes themselves are not encrypted yet — that is the next step. From the widget you can add a note without the PIN; other notes stay hidden. Android auto-backup to Google Drive is off — move data with a ZIP export.';
+
+  @override
+  String get pinEnter => 'Enter PIN';
+
+  @override
+  String get pinEnterCurrent => 'Enter current PIN';
+
+  @override
+  String get pinCreate => 'Create a PIN';
+
+  @override
+  String get pinCreateHint => '4 to 6 digits, then “OK”';
+
+  @override
+  String get pinRepeat => 'Repeat the PIN';
+
+  @override
+  String get pinMismatch => 'The PINs don\'t match — try again';
+
+  @override
+  String get pinChange => 'Change PIN';
+
+  @override
+  String get pinChanged => 'PIN changed';
+
+  @override
+  String get pinForgot => 'Forgot PIN?';
+
+  @override
+  String get lockAfter => 'Lock';
+
+  @override
+  String get lockImmediately => 'Right after leaving';
+
+  @override
+  String get lockAfter1 => 'After 1 minute in background';
+
+  @override
+  String get lockAfter5 => 'After 5 minutes in background';
+
+  @override
+  String get lockAfter15 => 'After 15 minutes in background';
+
+  @override
+  String get hideContent => 'Hide content';
+
+  @override
+  String get hideContentSubtitle =>
+      'Recent apps show a blank screen; screenshots are blocked';
+
+  @override
+  String get recoveryCodeTitle => 'Recovery code';
+
+  @override
+  String get recoveryCodeHint =>
+      'If you forget the PIN, this code lets you set a new one without losing notes. Write it down and keep it away from the phone — it won\'t be shown again.';
+
+  @override
+  String get recoveryCodeSaved => 'I wrote the code down';
+
+  @override
+  String get recoveryCodeDone => 'Done';
+
+  @override
+  String get recoveryCodeNew => 'New recovery code';
+
+  @override
+  String get recoveryCodeNewSubtitle => 'The old code will stop working';
+
+  @override
+  String get recoveryEnterHint =>
+      'Enter the recovery code shown when you turned the PIN on.';
+
+  @override
+  String get recoveryCheck => 'Check';
+
+  @override
+  String get quickNote => 'Quick note';
+
+  @override
+  String get quickNoteHint =>
+      'The note is added without the PIN; other notes stay hidden.';
+
+  @override
+  String get quickNoteUnlock => 'Unlock with PIN';
+
+  @override
+  String get quickNoteSaved => 'Note saved';
+
+  @override
+  String pinWrong(int count) {
+    return 'Wrong PIN. Attempts left: $count';
+  }
+
+  @override
+  String recoveryCodeWrong(int count) {
+    return 'Wrong code. Attempts left: $count';
+  }
+
+  @override
+  String pinBlocked(String wait) {
+    return 'Too many attempts. Try again in $wait';
+  }
 }

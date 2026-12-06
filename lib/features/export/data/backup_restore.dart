@@ -41,6 +41,7 @@ import 'package:flutter_test_logger/features/templates/data/templates_store.dart
 import 'package:flutter_test_logger/features/templates/models/template.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
 
 /// Разделы копии — в отчёте и на экране восстановления.
 enum RestoreSection {
@@ -118,11 +119,13 @@ class BackupContents {
     ];
   }
 
-  /// Настройки — всё, кроме данных и положения на экране.
+  /// Настройки — всё, кроме данных, положения на экране и блокировки
+  /// (ПИН-код из старой копии не должен запереть приложение).
   Map<String, Object?> get settings => {
     for (final entry in data.entries)
       if (!_notSettings.contains(entry.key) &&
           !entry.key.endsWith('_json') &&
+          !entry.key.startsWith(appLockKeyPrefix) &&
           entry.value != null)
         entry.key: entry.value,
   };

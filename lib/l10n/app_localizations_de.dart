@@ -1053,4 +1053,124 @@ class AppLocalizationsDe extends AppLocalizations {
   String restoreCounts(int all, int added) {
     return 'in der Sicherung $all · neu $added';
   }
+
+  @override
+  String get security => 'Sicherheit';
+
+  @override
+  String get securitySubtitle =>
+      'PIN beim Öffnen, Ausblenden in „Zuletzt verwendet“';
+
+  @override
+  String get appLock => 'PIN-Sperre';
+
+  @override
+  String get appLockSubtitle => 'Die App öffnet sich erst nach Eingabe der PIN';
+
+  @override
+  String get appLockNote =>
+      'Die PIN schützt vor jemandem, der Ihr Telefon in die Hand nimmt. Die Einträge selbst sind noch nicht verschlüsselt – das ist der nächste Schritt. Über das Widget lässt sich ein Eintrag auch ohne PIN hinzufügen; andere Einträge bleiben verborgen. Die automatische Android-Sicherung in Google Drive ist aus – übertragen Sie Daten per ZIP-Export.';
+
+  @override
+  String get pinEnter => 'PIN eingeben';
+
+  @override
+  String get pinEnterCurrent => 'Aktuelle PIN eingeben';
+
+  @override
+  String get pinCreate => 'PIN festlegen';
+
+  @override
+  String get pinCreateHint => '4 bis 6 Ziffern, dann „OK“';
+
+  @override
+  String get pinRepeat => 'PIN wiederholen';
+
+  @override
+  String get pinMismatch => 'Die PINs stimmen nicht überein – noch einmal';
+
+  @override
+  String get pinChange => 'PIN ändern';
+
+  @override
+  String get pinChanged => 'PIN geändert';
+
+  @override
+  String get pinForgot => 'PIN vergessen?';
+
+  @override
+  String get lockAfter => 'Sperren';
+
+  @override
+  String get lockImmediately => 'Sofort nach dem Verlassen';
+
+  @override
+  String get lockAfter1 => 'Nach 1 Minute im Hintergrund';
+
+  @override
+  String get lockAfter5 => 'Nach 5 Minuten im Hintergrund';
+
+  @override
+  String get lockAfter15 => 'Nach 15 Minuten im Hintergrund';
+
+  @override
+  String get hideContent => 'Inhalt ausblenden';
+
+  @override
+  String get hideContentSubtitle =>
+      '„Zuletzt verwendet“ zeigt einen leeren Bildschirm; Screenshots sind gesperrt';
+
+  @override
+  String get recoveryCodeTitle => 'Wiederherstellungscode';
+
+  @override
+  String get recoveryCodeHint =>
+      'Wenn Sie die PIN vergessen, können Sie mit diesem Code eine neue festlegen, ohne Einträge zu verlieren. Schreiben Sie ihn auf und bewahren Sie ihn getrennt vom Telefon auf – er wird nicht erneut angezeigt.';
+
+  @override
+  String get recoveryCodeSaved => 'Ich habe den Code notiert';
+
+  @override
+  String get recoveryCodeDone => 'Fertig';
+
+  @override
+  String get recoveryCodeNew => 'Neuer Wiederherstellungscode';
+
+  @override
+  String get recoveryCodeNewSubtitle => 'Der alte Code wird ungültig';
+
+  @override
+  String get recoveryEnterHint =>
+      'Geben Sie den Wiederherstellungscode ein, der beim Einschalten der PIN angezeigt wurde.';
+
+  @override
+  String get recoveryCheck => 'Prüfen';
+
+  @override
+  String get quickNote => 'Schnelleintrag';
+
+  @override
+  String get quickNoteHint =>
+      'Der Eintrag wird ohne PIN hinzugefügt; andere Einträge bleiben verborgen.';
+
+  @override
+  String get quickNoteUnlock => 'Mit PIN entsperren';
+
+  @override
+  String get quickNoteSaved => 'Eintrag gespeichert';
+
+  @override
+  String pinWrong(int count) {
+    return 'Falsche PIN. Verbleibende Versuche: $count';
+  }
+
+  @override
+  String recoveryCodeWrong(int count) {
+    return 'Falscher Code. Verbleibende Versuche: $count';
+  }
+
+  @override
+  String pinBlocked(String wait) {
+    return 'Zu viele Versuche. Erneut in $wait';
+  }
 }

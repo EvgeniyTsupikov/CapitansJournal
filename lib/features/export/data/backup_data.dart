@@ -3,7 +3,8 @@
 // Данные для резервной копии: все настройки из SharedPreferences, а поверх
 // них — актуальные списки из базы (корзина, журнал, квесты, команды,
 // шаблоны) под теми же ключами и в том же формате (JSON-строка списка),
-// и факты о днях (`day_facts`, список объектов).
+// и факты о днях (`day_facts`, список объектов). Настройки блокировки
+// (`app_lock_…`) не копируются.
 // Так копия выглядит как раньше, но содержит свежие данные, а не JSON
 // на момент переноса в базу.
 
@@ -11,11 +12,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/core/storage/records_database.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
 
 Future<Map<String, Object?>> collectBackup(List<Note> notes) async {
   final prefs = await SharedPreferences.getInstance();
   final backup = <String, Object?>{
-    for (final key in prefs.getKeys()) key: prefs.get(key),
+    // ПИН-код (даже хеш) и код восстановления в копию не попадают.
+    for (final key in prefs.getKeys())
+      if (!key.startsWith(appLockKeyPrefix)) key: prefs.get(key),
   };
   final db = await RecordsDatabase.provider?.call();
   if (db != null) {

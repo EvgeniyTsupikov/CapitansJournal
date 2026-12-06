@@ -2,6 +2,24 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-06 12:26 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** безопасность, ступень 1 — вход по ПИН-коду (по просьбе пользователя; решения: ключ не привязан к ПИН-коду, автокопию Android отключить, виджет без ПИН-кода).
+  - ПИН 4–6 цифр, хранится только PBKDF2-HMAC-SHA256 (20000 итераций, соль 16 байт); код восстановления 12 символов, тоже только хеш.
+  - Паузы после 5 неверных попыток (30 с → 1 ч), хранятся в prefs и переживают перезапуск.
+  - `AppLock`: блокирует при запуске и после «Блокировать через» в фоне; `whileAway` — выбор файла и «Поделиться» не блокируют.
+  - Экран блокировки — маршрут навигатора (`PopScope`, «Назад» сворачивает); после разблокировки `unlocks` — `LaunchKeyboard` открывает клавиатуру; недописанная правка ждёт `whenUnlocked`.
+  - Виджет при блокировке — «Быстрая запись» (`quickNoteSaver` из `HomePage`).
+  - FLAG_SECURE и moveTaskToBack — канал `captainsjournal/security` в `MainActivity.kt`; `allowBackup=false`.
+  - `app_lock_*` исключены из `collectBackup` и из восстанавливаемых настроек.
+  - Версия 1.5.0-beta.3+17.
+- **Затронутые файлы:** `lib/features/security/**`, `lib/main.dart`, `lib/app/{app,home_page}.dart`, `lib/features/notes/ui/launch_keyboard.dart`, `lib/features/settings/ui/settings_page.dart`, `lib/features/export/{data/backup_data,data/backup_restore,ui/export_page}.dart`, `lib/features/developers/ui/debug_log_page.dart`, `android/app/src/main/{AndroidManifest.xml,kotlin/.../MainActivity.kt}`, `lib/l10n/*`, `test/features/security/*`, `pubspec.yaml`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `home` и `onGenerateInitialRoutes` нельзя задать вместе; вызов канала без обработчика в тесте зависал (ответ платформы приходит вне fake async).
+  - *Что пробовал:* —
+  - *Решение:* главный экран — через `onGenerateRoute`/`initialRoutes` с построением по текущим теме и языку; канал вызывается только на Android.
+
 ## 2026-12-05 23:00 CET
 
 - **AI-агент и версия:** Claude Code

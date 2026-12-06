@@ -6,13 +6,14 @@
 // диалога клавиатура сама не открывается. Возврат из фона вкладку не
 // меняет: клавиатура открывается, только если открыта вкладка с полем.
 // Если клавиатуру закрыли кнопкой «Назад», повторные попытки её показать
-// отменяются.
+// отменяются. При блокировке ПИН-кодом — то же после ввода ПИН-кода.
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/app/route_observer.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 
 /// Ключ настройки «Открывать клавиатуру при запуске».
 const String keyboardOnLaunchKey = 'keyboard_on_launch';
@@ -54,7 +55,18 @@ mixin LaunchKeyboard<T extends StatefulWidget>
     }
   }
 
-  void initLaunchKeyboard() => WidgetsBinding.instance.addObserver(this);
+  void initLaunchKeyboard() {
+    WidgetsBinding.instance.addObserver(this);
+    AppLock.instance.unlocks.addListener(_onUnlocked);
+  }
+
+  /// Ввели ПИН-код: как возврат из фона — клавиатура, если включена.
+  void _onUnlocked() {
+    if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+    keyboardOnLaunchEnabled().then((enabled) {
+      if (mounted && enabled) openNewNoteInput(switchTab: false);
+    });
+  }
 
   void subscribeLaunchKeyboardRoute() {
     final route = ModalRoute.of(context);
@@ -66,6 +78,7 @@ mixin LaunchKeyboard<T extends StatefulWidget>
 
   void disposeLaunchKeyboard() {
     WidgetsBinding.instance.removeObserver(this);
+    AppLock.instance.unlocks.removeListener(_onUnlocked);
     routeObserver.unsubscribe(this);
   }
 

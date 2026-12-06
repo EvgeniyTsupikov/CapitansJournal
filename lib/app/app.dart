@@ -1,6 +1,7 @@
 // lib/app/app.dart
 //
-// Корневой виджет: MaterialApp, тема, язык, переводы, наблюдатель навигации.
+// Корневой виджет: MaterialApp, тема, язык, переводы, наблюдатель навигации,
+// экран блокировки при запуске.
 // Выбор темы и языка сохраняется в настройках.
 
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/app/system_bars_inset.dart';
 import 'package:flutter_test_logger/app/route_observer.dart';
 import 'package:flutter_test_logger/app/home_page.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class MyApp extends StatefulWidget {
@@ -55,6 +57,12 @@ class _MyAppState extends State<MyApp> {
     await prefs.setString('languageCode', locale.languageCode);
   }
 
+  Widget _home() => HomePage(
+    onThemeChanged: _toggleTheme,
+    onLanguageChanged: _changeLanguage,
+    currentLocale: _locale,
+  );
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -77,11 +85,17 @@ class _MyAppState extends State<MyApp> {
         Locale('uk', ''),
         Locale('de', ''),
       ],
-      home: HomePage(
-        onThemeChanged: _toggleTheme,
-        onLanguageChanged: _changeLanguage,
-        currentLocale: _locale,
-      ),
+      navigatorKey: AppLock.instance.navigatorKey,
+      onGenerateRoute: (settings) =>
+          settings.name == Navigator.defaultRouteName
+          ? MaterialPageRoute<void>(settings: settings, builder: (_) => _home())
+          : null,
+      // При включённой блокировке над главным экраном сразу экран
+      // блокировки — содержимое не мелькает. Главный экран строится заново
+      // при смене темы и языка (маршруты перестраиваются вслед за
+      // навигатором).
+      onGenerateInitialRoutes: (_) =>
+          AppLock.instance.initialRoutes((_) => _home()),
     );
   }
 }

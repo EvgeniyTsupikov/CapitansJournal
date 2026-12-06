@@ -137,6 +137,16 @@ lib/
     │   ├── ui/text_export_page.dart            # Текст за период и кнопка «Копировать»
     │   ├── ui/export_period_picker.dart        # Выбор периода (диалоги)
     │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: период, структура папок, сохранить/отправить ZIP, вход в «Импорт текстом»
+    ├── security/                               # Блокировка ПИН-кодом
+    │   ├── data/pin_hash.dart                  # PBKDF2-HMAC-SHA256, код восстановления
+    │   ├── data/app_lock_store.dart            # Хеши, «Блокировать через», попытки и паузы (app_lock_*)
+    │   ├── data/app_lock.dart                  # AppLock: когда блокировать, экран блокировки в навигаторе, «Быстрая запись»
+    │   ├── data/secure_window.dart             # FLAG_SECURE и «свернуть» через канал captainsjournal/security
+    │   ├── ui/lock_page.dart                   # Экран блокировки, «Забыли ПИН-код?», «Быстрая запись»
+    │   ├── ui/pin_pad.dart                     # Точки и цифровая панель
+    │   ├── ui/pin_verifier.dart                # Проверка ПИН-кода с паузами; VerifyPinPage для настроек
+    │   ├── ui/pin_setup_page.dart              # Новый ПИН (дважды), окно кода восстановления
+    │   └── ui/security_settings_page.dart      # Настройки → «Вход по ПИН-коду»
     ├── settings/
     │   ├── data/tab_settings.dart              # Порядок, видимость и вкладка по умолчанию
     │   ├── data/ui_preferences.dart            # Анимации вкл/выкл
@@ -161,7 +171,7 @@ test/                                           # Повторяет струк�
 
 | Путь | Назначение |
 |---|---|
-| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`) |
+| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`), канал блокировки в `MainActivity.kt`; `allowBackup=false` |
 | `linux/`, `windows/`, `web/` | Остальные платформы (не поддерживаются, не собираются в CI) |
 | `.github/workflows/` | `ci.yml` — проверки PR, `release.yml` — публикация релизов |
 | `tool/release_notes.sh` | Достаёт раздел версии из `CHANGELOG.md` для текста релиза |
@@ -186,6 +196,7 @@ test/                                           # Повторяет струк�
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
+| Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
