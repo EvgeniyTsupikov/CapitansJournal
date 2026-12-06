@@ -352,7 +352,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.editQuest),
+          title: Text(
+            widget.quest.number == null
+                ? l10n.editQuest
+                : '${l10n.editQuest} · ${widget.quest.code}',
+          ),
           actions: [
             TextButton.icon(
               icon: const Icon(Icons.check),

@@ -9,6 +9,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
@@ -42,11 +43,16 @@ class QuestsStore extends ChangeNotifier {
     'Устойчивое развитие',
   ];
 
+  /// Последний выданный номер квеста (SharedPreferences): номера не
+  /// повторяются, даже если квест с самым большим номером удалён.
+  static const String lastNumberKey = 'quest_last_number';
+
   final JsonListStore<QuestFolder> _folderStorage;
   final JsonListStore<Quest> _questStorage;
 
   List<QuestFolder> _folders = [];
   List<Quest> _quests = [];
+  int _lastNumber = 0;
 
   List<QuestFolder> get folders => _folders;
   List<Quest> get quests => _quests;
@@ -163,7 +169,51 @@ class QuestsStore extends ChangeNotifier {
       _folders = folders;
     }
     _quests = await _questStorage.load() ?? [];
+    final prefs = await SharedPreferences.getInstance();
+    _lastNumber = prefs.getInt(lastNumberKey) ?? 0;
+    if (_ensureNumbers()) _saveQuests();
     notifyListeners();
+  }
+
+  /// Квест с номером [number] («Q-12» → 12).
+  Quest? byNumber(int number) {
+    for (final q in _quests) {
+      if (q.number == number) return q;
+    }
+    return null;
+  }
+
+  int _takeNumber() {
+    final biggest = _quests.fold<int>(
+      0,
+      (m, q) => q.number != null && q.number! > m ? q.number! : m,
+    );
+    _lastNumber = max(_lastNumber, biggest) + 1;
+    SharedPreferences.getInstance()
+        .then((p) => p.setInt(lastNumberKey, _lastNumber));
+    return _lastNumber;
+  }
+
+  /// Выдаёт номера квестам без номера (старым — по дате создания) и
+  /// повторам (например, после восстановления копии: номер остаётся у
+  /// квеста, который был раньше в списке). true — что-то поменялось.
+  bool _ensureNumbers() {
+    final used = <int>{};
+    final need = <int>[];
+    for (var i = 0; i < _quests.length; i++) {
+      final n = _quests[i].number;
+      if (n == null || n <= 0 || !used.add(n)) need.add(i);
+    }
+    if (need.isEmpty) return false;
+    need.sort((a, b) => _quests[a].createdAt.compareTo(_quests[b].createdAt));
+    // Пока не выдали — считаем, что номера у них нет.
+    for (final i in need) {
+      _quests[i] = Quest.fromJson({..._quests[i].toJson()}..remove('number'));
+    }
+    for (final i in need) {
+      _quests[i] = _quests[i].copyWith(number: _takeNumber());
+    }
+    return true;
   }
 
   // ─────────────────────────────────────────────
@@ -223,8 +273,11 @@ class QuestsStore extends ChangeNotifier {
   // Квесты
   // ─────────────────────────────────────────────
 
+  /// Новый квест; номер выдаётся, если его ещё нет.
   void addQuest(Quest quest) {
-    _quests.add(quest);
+    final n = quest.number;
+    final free = n != null && n > 0 && byNumber(n) == null;
+    _quests.add(free ? quest : quest.copyWith(number: _takeNumber()));
     _saveQuests();
   }
 
@@ -232,7 +285,10 @@ class QuestsStore extends ChangeNotifier {
   void updateQuest(Quest quest) {
     final index = _quests.indexWhere((q) => q.id == quest.id);
     if (index == -1) return;
-    _quests[index] = quest;
+    // Номер не теряется, даже если правка пришла без него.
+    _quests[index] = quest.number == null
+        ? quest.copyWith(number: _quests[index].number)
+        : quest;
     _saveQuests();
   }
 
@@ -245,6 +301,7 @@ class QuestsStore extends ChangeNotifier {
   void replaceQuestsIn(String folderId, List<Quest> quests) {
     _quests.removeWhere((q) => q.folderId == folderId);
     _quests.addAll(quests);
+    _ensureNumbers();
     _saveQuests();
   }
 

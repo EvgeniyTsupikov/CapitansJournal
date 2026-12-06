@@ -25,6 +25,13 @@ class Quest {
 
   /// Теги: «здоровье», «финансы», «развитие».
   final List<String> tags;
+
+  /// Номер квеста — короткий уникальный идентификатор «Q-12». Выдаётся
+  /// хранилищем по порядку и не повторяется, даже после удаления.
+  final int? number;
+
+  /// «Q-12»; пусто, пока номер не выдан.
+  String get code => number == null ? '' : 'Q-$number';
   final DateTime createdAt;
   DateTime? updatedAt;
 
@@ -37,6 +44,7 @@ class Quest {
     this.isCompleted = false,
     required this.folderId,
     this.tags = const [],
+    this.number,
     required this.createdAt,
     this.updatedAt,
   });
@@ -50,6 +58,7 @@ class Quest {
         'isCompleted': isCompleted,
         'folderId': folderId,
         if (tags.isNotEmpty) 'tags': tags,
+        if (number != null) 'number': number,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt?.toIso8601String(),
       };
@@ -85,6 +94,7 @@ class Quest {
         for (final t in json['tags'] as List<dynamic>? ?? const [])
           if (t is String) t,
       ],
+      number: (json['number'] as num?)?.toInt(),
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: json['updatedAt'] != null
           ? DateTime.parse(json['updatedAt'] as String)
@@ -101,6 +111,7 @@ class Quest {
     bool? isCompleted,
     String? folderId,
     List<String>? tags,
+    int? number,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -113,6 +124,7 @@ class Quest {
       isCompleted: isCompleted ?? this.isCompleted,
       folderId: folderId ?? this.folderId,
       tags: tags ?? this.tags,
+      number: number ?? this.number,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

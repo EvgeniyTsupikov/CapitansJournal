@@ -586,6 +586,9 @@ class _ArchivePageState extends State<ArchivePage> {
       subtitle: quest.notes.isEmpty
           ? null
           : Text(quest.notes, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: quest.number == null
+          ? null
+          : Text(quest.code, style: TextStyle(color: Colors.grey.shade600)),
       onTap: () => showQuestPreview(context, quest),
     );
   }

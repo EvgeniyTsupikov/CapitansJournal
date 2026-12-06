@@ -26,6 +26,10 @@ Future<void> showQuestPreview(BuildContext context, Quest quest) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (quest.number != null) ...[
+              Text(quest.code, style: label),
+              const SizedBox(height: 4),
+            ],
             Row(
               children: [
                 const Icon(Icons.check_circle, color: Colors.green, size: 18),

@@ -56,6 +56,7 @@ void main() {
 
     // Квест лежит на первом экране, под папками.
     expect(find.text('Call mom'), findsOneWidget);
+    expect(find.text('Q-1'), findsOneWidget);
     final store = QuestsStore();
     await tester.runAsync(store.load);
     expect(store.questsIn(Quest.rootFolderId).single.title, 'Call mom');

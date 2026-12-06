@@ -185,6 +185,14 @@ void main() {
     expect(normalizeQuestTag('  ##Health '), 'Health');
   });
 
+  test('номер квеста в JSON и код «Q-N»', () {
+    expect(_quest.code, isEmpty);
+    final numbered = _quest.copyWith(number: 12);
+    expect(numbered.code, 'Q-12');
+    expect(Quest.fromJson(numbered.toJson()).number, 12);
+    expect(_quest.toJson().containsKey('number'), isFalse);
+  });
+
   test('isCompleted сохраняется в JSON, старые квесты — не выполнены', () {
     final json = _quest.copyWith(isCompleted: true).toJson();
     expect(Quest.fromJson(json).isCompleted, isTrue);

@@ -1,5 +1,7 @@
 // test/features/quests/quests_store_test.dart
 
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -148,5 +150,46 @@ void main() {
     expect(saved.questsIn(Quest.rootFolderId).map((q) => q.title),
         ['Run', 'q2']);
     expect(saved.quests.first.tags, ['health', 'finance']);
+  });
+
+  test('номера квестов: по порядку, не повторяются после удаления',
+      () async {
+    final store = await _reloaded();
+    store.addQuest(_quest('q1', Quest.rootFolderId));
+    store.addQuest(_quest('q2', Quest.rootFolderId));
+    expect(store.quests.map((q) => q.code), ['Q-1', 'Q-2']);
+
+    store.deleteQuest('q2');
+    store.addQuest(_quest('q3', Quest.rootFolderId));
+    expect(store.quests.last.number, 3);
+
+    // Правка без номера номер не теряет.
+    store.updateQuest(_quest('q1', Quest.rootFolderId).copyWith(title: 'X'));
+    expect(store.byNumber(1)?.title, 'X');
+
+    await Future<void>.delayed(Duration.zero);
+    final saved = await _reloaded();
+    expect(saved.quests.map((q) => q.number), [1, 3]);
+    saved.addQuest(_quest('q4', Quest.rootFolderId));
+    expect(saved.quests.last.number, 4);
+  });
+
+  test('старые квесты получают номера по дате создания, повторы — новые',
+      () async {
+    SharedPreferences.setMockInitialValues({
+      'quests_json': jsonEncode([
+        _quest('late', 'f').copyWith(createdAt: DateTime(2025, 3)).toJson(),
+        _quest('early', 'f').copyWith(createdAt: DateTime(2025, 1)).toJson(),
+        _quest('a', 'f').copyWith(number: 7).toJson(),
+        _quest('b', 'f').copyWith(number: 7).toJson(),
+      ]),
+    });
+    final store = await _reloaded();
+    final byId = {for (final q in store.quests) q.id: q.number};
+    expect(byId['a'], 7);
+    expect(byId['early'], 8);
+    expect(byId['b'], 9);
+    expect(byId['late'], 10);
+    expect(store.quests.map((q) => q.number).toSet(), hasLength(4));
   });
 }

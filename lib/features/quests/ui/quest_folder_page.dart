@@ -340,6 +340,16 @@ class QuestFolderPage extends StatelessWidget {
               runSpacing: 4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
+                if (quest.number != null)
+                  Text(
+                    quest.code,
+                    key: Key('quest_code_${quest.id}'),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: grey,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
