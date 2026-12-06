@@ -12,11 +12,13 @@ import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 
+import '../../helpers/routine_stores.dart';
 import '../../helpers/localized_app.dart';
 
 void main() {
@@ -52,6 +54,7 @@ void main() {
     await folders.save([
       QuestFolder(id: 'f1', name: 'Home', createdAt: created),
       QuestFolder(id: 'f2', name: 'Work', createdAt: created),
+      QuestFolder(id: 'f3', name: 'Repairs', parentId: 'f1', createdAt: created),
     ]);
     await quests.save([
       Quest(
@@ -68,6 +71,21 @@ void main() {
       ),
       Quest(id: 'q2', title: 'Paint', folderId: 'f1', createdAt: created),
       Quest(id: 'q3', title: 'Report', folderId: 'f2', createdAt: created),
+      Quest(
+        id: 'q4',
+        title: 'Glue the chair',
+        folderId: 'f3',
+        createdAt: created,
+        isCompleted: true,
+        tags: ['home'],
+      ),
+      Quest(
+        id: 'q5',
+        title: 'Call the bank',
+        folderId: Quest.rootFolderId,
+        createdAt: created,
+        isCompleted: true,
+      ),
     ]);
     return QuestsStore(folderStorage: folders, questStorage: quests);
   }
@@ -87,6 +105,7 @@ void main() {
     WidgetTester tester, {
     List<Note>? list,
     FactsStore? facts,
+    RoutinesStore? routines,
   }) async {
     final store = await tester.runAsync(questsStore);
     await tester.pumpWidget(
@@ -97,6 +116,7 @@ void main() {
             actions: actions(),
             questsStore: store,
             facts: facts,
+            routines: routines,
           ),
         ),
       ),
@@ -153,6 +173,24 @@ void main() {
     expect(deleted.single.text, 'Old trip');
   });
 
+  testWidgets('рутины: библиотека с комплексами, папками и рутинами',
+      (tester) async {
+    final routines = prefsRoutinesStore();
+    routines.addFolder('Sport');
+    routines.addRoutine('Brush teeth', ['Top', 'Bottom']);
+    routines.addComplex('Evening', [routines.routines.single.id]);
+    await pump(tester, routines: routines);
+    await openSection(tester, 'routines');
+
+    expect(find.byKey(const Key('routine_complexes')), findsOneWidget);
+    expect(find.text('Evening'), findsOneWidget);
+    expect(find.text('Sport'), findsOneWidget);
+    expect(find.text('Brush teeth'), findsOneWidget);
+    expect(find.text('Top, Bottom'), findsOneWidget);
+    // В архиве у библиотеки нет своей шапки.
+    expect(find.byType(AppBar), findsNothing);
+  });
+
   testWidgets('нет записей — подсказка', (tester) async {
     await pump(tester, list: []);
     expect(find.text('No notes yet'), findsOneWidget);
@@ -168,6 +206,11 @@ void main() {
     expect(find.text('Fix the door'), findsOneWidget);
     expect(find.text('Paint'), findsNothing);
     expect(find.text('Work'), findsNothing);
+    // Вложенная папка — с путём, квесты без папки — отдельной группой.
+    expect(find.text('Home / Repairs'), findsOneWidget);
+    expect(find.text('Glue the chair'), findsOneWidget);
+    expect(find.text('No folder'), findsOneWidget);
+    expect(find.text('Call the bank'), findsOneWidget);
 
     await tester.tap(find.text('Fix the door'));
     await tester.pumpAndSettle();

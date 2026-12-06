@@ -7,7 +7,14 @@ void main() {
   test('defaults: all tabs visible, notes first', () async {
     SharedPreferences.setMockInitialValues({});
     final tabs = await TabSettings.load();
-    expect(tabs.visibleTabs, ['notes', 'calendar', 'quests', 'archive', 'places']);
+    expect(tabs.visibleTabs, [
+      'notes',
+      'calendar',
+      'quests',
+      'flow',
+      'archive',
+      'places',
+    ]);
     expect(tabs.defaultTab, 'notes');
   });
 
@@ -20,8 +27,8 @@ void main() {
     );
     await tabs.save();
     final loaded = await TabSettings.load();
-    // «Архива» не было в сохранённом порядке — он добавлен в конец.
-    expect(loaded.visibleTabs, ['quests', 'notes', 'archive', 'places']);
+    // «Потока» и «Архива» не было в сохранённом порядке — они в конце.
+    expect(loaded.visibleTabs, ['quests', 'notes', 'flow', 'archive', 'places']);
     expect(loaded.defaultTab, 'quests');
   });
 
@@ -32,7 +39,14 @@ void main() {
       TabSettings.visibilityKey: '{"notes":true,"calendar":true,"quests":false}',
     });
     final loaded = await TabSettings.load();
-    expect(loaded.order, ['calendar', 'notes', 'quests', 'archive', 'places']);
-    expect(loaded.visibleTabs, ['calendar', 'notes', 'archive', 'places']);
+    expect(loaded.order, [
+      'calendar',
+      'notes',
+      'quests',
+      'flow',
+      'archive',
+      'places',
+    ]);
+    expect(loaded.visibleTabs, ['calendar', 'notes', 'flow', 'archive', 'places']);
   });
 }

@@ -1461,4 +1461,207 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get summarySaved => 'Fazit gespeichert';
+
+  @override
+  String get supplementCategoryOrder => 'Reihenfolge ändern';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Kategorie ziehen oder Pfeile tippen.';
+
+  @override
+  String get moveUp => 'Nach oben';
+
+  @override
+  String get moveDown => 'Nach unten';
+
+  @override
+  String get newQuest => 'Neue Quest';
+
+  @override
+  String folderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ordner',
+      one: '$count Ordner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsEmpty => 'Noch keine Ordner oder Quests';
+
+  @override
+  String get questTags => 'Tags';
+
+  @override
+  String get questTagHint => 'Zum Beispiel: Gesundheit, Finanzen, Entwicklung';
+
+  @override
+  String get questAddTag => 'Tag hinzufügen';
+
+  @override
+  String get questRemoveTag => 'Tag entfernen';
+
+  @override
+  String get questsWithoutFolder => 'Ohne Ordner';
+
+  @override
+  String get deleteFolderNestedMessage =>
+      'Alle Unterordner und ihre Quests werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get tabFlow => 'Flow';
+
+  @override
+  String get archiveRoutines => 'Routinen';
+
+  @override
+  String get routineNew => 'Neue Routine';
+
+  @override
+  String get routineEdit => 'Routine bearbeiten';
+
+  @override
+  String get routineName => 'Name';
+
+  @override
+  String get routineSteps => 'Schritte – einer pro Zeile';
+
+  @override
+  String get routineStepsHint => 'Liegestütze\nKniebeugen\nRumpfbeugen';
+
+  @override
+  String routineStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Schritte',
+      one: '$count Schritt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Routinen',
+      one: '$count Routine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesEmpty =>
+      'Noch keine Routinen. Tippe auf „+“, um eine Routine oder einen Ordner anzulegen.';
+
+  @override
+  String get routineFolderEmpty => 'Noch keine Routinen in diesem Ordner';
+
+  @override
+  String get routineDeleteTitle => 'Routine löschen?';
+
+  @override
+  String get routineDeleteMessage =>
+      'Sie wird auch aus Komplexen entfernt. Was schon im Flow ist, bleibt.';
+
+  @override
+  String get routineFolderDeleteMessage =>
+      'Unterordner und ihre Routinen werden ebenfalls gelöscht. Was schon im Flow ist, bleibt.';
+
+  @override
+  String get complexes => 'Komplexe';
+
+  @override
+  String get complexNew => 'Neuer Komplex';
+
+  @override
+  String get complexEdit => 'Komplex bearbeiten';
+
+  @override
+  String get complexName => 'Name des Komplexes';
+
+  @override
+  String get complexesEmpty =>
+      'Noch keine Komplexe. Stelle einen aus Routinen zusammen, z. B. „Morgenroutine“.';
+
+  @override
+  String get complexAddRoutines => 'Routinen hinzufügen';
+
+  @override
+  String get complexNoRoutines => 'Noch keine Routinen in diesem Komplex';
+
+  @override
+  String get complexDeleteTitle => 'Komplex löschen?';
+
+  @override
+  String get flowAdd => 'Zum Flow hinzufügen';
+
+  @override
+  String get flowAddRoutine => 'Routine';
+
+  @override
+  String get flowAddComplex => 'Komplex';
+
+  @override
+  String get flowAddTask => 'Aufgabe';
+
+  @override
+  String get flowTaskHint => 'Was ist zu tun?';
+
+  @override
+  String get flowEditTask => 'Aufgabe bearbeiten';
+
+  @override
+  String get flowEmpty =>
+      'Für diesen Tag ist nichts geplant. Tippe auf „+“, um eine Routine, einen Komplex oder eine Aufgabe hinzuzufügen.';
+
+  @override
+  String flowProgress(int done, int total) {
+    return '$done von $total erledigt';
+  }
+
+  @override
+  String get flowToday => 'Heute';
+
+  @override
+  String get flowPrevDay => 'Vorheriger Tag';
+
+  @override
+  String get flowNextDay => 'Nächster Tag';
+
+  @override
+  String get flowNoRoutines =>
+      'Noch keine Routinen. Lege sie unter „Routinen“ an (Knopf oben).';
+
+  @override
+  String get flowNoComplexes =>
+      'Noch keine Komplexe. Stelle sie unter „Routinen“ → „Komplexe“ zusammen.';
+
+  @override
+  String get flowPickRoutines => 'Routinen auswählen';
+
+  @override
+  String get flowPickComplex => 'Komplex auswählen';
+
+  @override
+  String get dataRoutines => 'Routinen und Flow';
+
+  @override
+  String get restoreSectionRoutineFolders => 'Routine-Ordner';
+
+  @override
+  String get restoreSectionRoutines => 'Routinen';
+
+  @override
+  String get restoreSectionRoutineComplexes => 'Routine-Komplexe';
+
+  @override
+  String get restoreSectionFlow => 'Flow (Tagesplan)';
+
+  @override
+  String get aboutLicense => 'Open Source, Lizenz GNU AGPL-3.0';
 }

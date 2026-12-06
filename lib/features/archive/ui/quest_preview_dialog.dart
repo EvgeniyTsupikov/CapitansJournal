@@ -26,6 +26,10 @@ Future<void> showQuestPreview(BuildContext context, Quest quest) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (quest.number != null) ...[
+              Text(quest.code, style: label),
+              const SizedBox(height: 4),
+            ],
             Row(
               children: [
                 const Icon(Icons.check_circle, color: Colors.green, size: 18),
@@ -36,6 +40,11 @@ Future<void> showQuestPreview(BuildContext context, Quest quest) {
             const SizedBox(height: 12),
             Text(l10n.priority, style: label),
             Text(priorityText(quest.priority)),
+            if (quest.tags.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l10n.questTags, style: label),
+              Text(quest.tags.map((t) => '#$t').join(' ')),
+            ],
             if (quest.notes.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(l10n.questNotes, style: label),

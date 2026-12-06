@@ -31,6 +31,9 @@ import 'package:flutter_test_logger/features/notes/ui/app_title.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/ui/take_supplements_sheet.dart';
+import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/ui/flow_page.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
@@ -80,6 +83,8 @@ class _HomePageState extends State<HomePage>
   final TrashStore _trash = TrashStore();
   final CommandsStore _commands = CommandsStore();
   final SupplementsStore _supplements = SupplementsStore();
+  final RoutinesStore _routines = RoutinesStore();
+  final FlowStore _flow = FlowStore();
   final TemplatesStore _templates = TemplatesStore();
   final NotesSessionStore _session = NotesSessionStore();
   final FactsStore _facts = FactsStore();
@@ -168,6 +173,8 @@ class _HomePageState extends State<HomePage>
     _commands.load();
     _facts.load();
     _supplements.load();
+    _routines.load();
+    _flow.load();
     dataRestored.addListener(_reloadRestored);
     AppLock.instance.quickNoteSaver = _saveQuickNote;
     _loadDraftText();
@@ -201,6 +208,8 @@ class _HomePageState extends State<HomePage>
       _templates.load(),
       _facts.load(),
       _supplements.load(),
+      _routines.load(),
+      _flow.load(),
     ]);
     if (mounted) setState(() {});
   }
@@ -745,12 +754,15 @@ class _HomePageState extends State<HomePage>
         );
       case 'quests':
         return const QuestsPage();
+      case 'flow':
+        return FlowPage(flow: _flow, routines: _routines);
       case 'archive':
         return ArchivePage(
           notes: _notes.notes,
           actions: _noteActions,
           supplements: _supplements,
           facts: _facts,
+          routines: _routines,
         );
       case 'places':
         return PlacesPage(notes: _notes.notes, facts: _facts);

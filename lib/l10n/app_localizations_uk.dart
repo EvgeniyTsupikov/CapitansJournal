@@ -1460,4 +1460,210 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get summarySaved => 'Підсумок збережено';
+
+  @override
+  String get supplementCategoryOrder => 'Змінити порядок';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Перетягніть категорію або натисніть стрілки.';
+
+  @override
+  String get moveUp => 'Вище';
+
+  @override
+  String get moveDown => 'Нижче';
+
+  @override
+  String get newQuest => 'Новий квест';
+
+  @override
+  String folderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count папок',
+      few: '$count папки',
+      one: '$count папка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsEmpty => 'Поки немає ні папок, ні квестів';
+
+  @override
+  String get questTags => 'Теги';
+
+  @override
+  String get questTagHint => 'Наприклад: здоровʼя, фінанси, розвиток';
+
+  @override
+  String get questAddTag => 'Додати тег';
+
+  @override
+  String get questRemoveTag => 'Прибрати тег';
+
+  @override
+  String get questsWithoutFolder => 'Без папки';
+
+  @override
+  String get deleteFolderNestedMessage =>
+      'Усі вкладені папки та квести в них також буде видалено. Цю дію не можна скасувати.';
+
+  @override
+  String get tabFlow => 'Потік';
+
+  @override
+  String get archiveRoutines => 'Рутини';
+
+  @override
+  String get routineNew => 'Нова рутина';
+
+  @override
+  String get routineEdit => 'Змінити рутину';
+
+  @override
+  String get routineName => 'Назва';
+
+  @override
+  String get routineSteps => 'Кроки — по одному в рядку';
+
+  @override
+  String get routineStepsHint => 'Віджимання\nПрисідання\nНахили';
+
+  @override
+  String routineStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кроків',
+      few: '$count кроки',
+      one: '$count крок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count рутин',
+      few: '$count рутини',
+      one: '$count рутина',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesEmpty =>
+      'Поки немає рутин. Натисніть «+», щоб створити рутину або папку.';
+
+  @override
+  String get routineFolderEmpty => 'У папці поки немає рутин';
+
+  @override
+  String get routineDeleteTitle => 'Видалити рутину?';
+
+  @override
+  String get routineDeleteMessage =>
+      'З комплексів її теж буде прибрано. Вже додане в потік не зміниться.';
+
+  @override
+  String get routineFolderDeleteMessage =>
+      'Вкладені папки та рутини в них теж буде видалено. Вже додане в потік не зміниться.';
+
+  @override
+  String get complexes => 'Комплекси';
+
+  @override
+  String get complexNew => 'Новий комплекс';
+
+  @override
+  String get complexEdit => 'Змінити комплекс';
+
+  @override
+  String get complexName => 'Назва комплексу';
+
+  @override
+  String get complexesEmpty =>
+      'Поки немає комплексів. Зберіть комплекс із рутин: наприклад, «Ранкова рутина».';
+
+  @override
+  String get complexAddRoutines => 'Додати рутини';
+
+  @override
+  String get complexNoRoutines => 'У комплексі поки немає рутин';
+
+  @override
+  String get complexDeleteTitle => 'Видалити комплекс?';
+
+  @override
+  String get flowAdd => 'Додати в потік';
+
+  @override
+  String get flowAddRoutine => 'Рутина';
+
+  @override
+  String get flowAddComplex => 'Комплекс';
+
+  @override
+  String get flowAddTask => 'Завдання';
+
+  @override
+  String get flowTaskHint => 'Що зробити?';
+
+  @override
+  String get flowEditTask => 'Змінити завдання';
+
+  @override
+  String get flowEmpty =>
+      'На цей день поки нічого. Натисніть «+», щоб додати рутину, комплекс або завдання.';
+
+  @override
+  String flowProgress(int done, int total) {
+    return 'Виконано $done з $total';
+  }
+
+  @override
+  String get flowToday => 'Сьогодні';
+
+  @override
+  String get flowPrevDay => 'Попередній день';
+
+  @override
+  String get flowNextDay => 'Наступний день';
+
+  @override
+  String get flowNoRoutines =>
+      'Поки немає рутин. Створіть їх у «Рутинах» (кнопка вгорі).';
+
+  @override
+  String get flowNoComplexes =>
+      'Поки немає комплексів. Зберіть їх у «Рутинах» → «Комплекси».';
+
+  @override
+  String get flowPickRoutines => 'Виберіть рутини';
+
+  @override
+  String get flowPickComplex => 'Виберіть комплекс';
+
+  @override
+  String get dataRoutines => 'Рутини й потік';
+
+  @override
+  String get restoreSectionRoutineFolders => 'Папки рутин';
+
+  @override
+  String get restoreSectionRoutines => 'Рутини';
+
+  @override
+  String get restoreSectionRoutineComplexes => 'Комплекси рутин';
+
+  @override
+  String get restoreSectionFlow => 'Потік (план дня)';
+
+  @override
+  String get aboutLicense => 'Open source, ліцензія GNU AGPL-3.0';
 }

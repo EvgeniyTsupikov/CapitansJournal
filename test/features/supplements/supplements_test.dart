@@ -5,7 +5,7 @@
 // восстанавливается из неё (только недостающее). Архив → «БАДы»: пустой
 // справочник с подсказкой, добавить категорию и вещество, число приёмов
 // и последний приём из записей, правка (долгое нажатие) и удаление; окно
-// вещества, даты приёмов и сама запись; «не приём». «Принял БАД»: выбрать
+// вещества, даты приёмов и сама запись; «не приём»; порядок категорий. «Принял БАД»: выбрать
 // вещества и дозу — текст в поле ввода.
 
 import 'dart:convert';
@@ -354,6 +354,60 @@ void main() {
       await tester.tap(find.byKey(const Key('intake_toggle')));
       await tester.pumpAndSettle();
       expect(find.text('Магний · 2 приёма'), findsOneWidget);
+    });
+
+    testWidgets('category order: menu → move with arrows → saved', (
+      tester,
+    ) async {
+      final store = _prefsStore();
+      await store.load();
+      for (final name in ['Алкоголь', 'Бады', 'Грибы']) {
+        await store.addCategory(name);
+      }
+      await tester.pumpWidget(
+        localizedApp(
+          Scaffold(
+            body: SupplementsView(store: store, notes: const []),
+          ),
+          locale: const Locale('ru'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('supplement_category_menu_Грибы')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('supplement_category_reorder')));
+      await tester.pumpAndSettle();
+      // Первая — вверх нельзя.
+      expect(
+        tester
+            .widget<IconButton>(find.byKey(const Key('category_up_Алкоголь')))
+            .onPressed,
+        isNull,
+      );
+      await tester.tap(find.byKey(const Key('category_up_Грибы')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('category_up_Грибы')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('category_order_save')));
+      await tester.pumpAndSettle();
+      expect(store.categories.map((c) => c.name), [
+        'Грибы',
+        'Алкоголь',
+        'Бады',
+      ]);
+      expect(
+        tester.getTopLeft(find.text('Грибы')).dy,
+        lessThan(tester.getTopLeft(find.text('Алкоголь')).dy),
+      );
+
+      final again = _prefsStore();
+      await again.load();
+      expect(again.categories.map((c) => c.name), [
+        'Грибы',
+        'Алкоголь',
+        'Бады',
+      ]);
     });
 
     testWidgets('take sheet builds the note text', (tester) async {

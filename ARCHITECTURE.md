@@ -106,14 +106,24 @@ lib/
     │   ├── data/place_suggestions.dart         # Предположения по дням и принятые/скрытые решения
     │   ├── data/places_repository.dart         # Загрузка словаря и стран из ассетов, формат маршрута
     │   └── ui/places_page.dart                 # Экран: «Записать» / «Изменить» / «Скрыть»
+    ├── flow/                                   # Вкладка «Поток» — план на день
+    │   ├── models/flow_item.dart               # Пункт дня (рутина, рутина из комплекса, задача)
+    │   ├── data/flow_store.dart                # Пункты по дням: добавить, отметить, порядок
+    │   └── ui/flow_page.dart                   # Экран: день, прогресс, пункты, «+»
     ├── quests/                                 # Вкладка «Квесты»
-    │   ├── models/quest.dart                   # Квест
-    │   ├── models/quest_folder.dart            # Папка квестов
+    │   ├── models/quest.dart                   # Квест (folderId '' — без папки, теги)
+    │   ├── models/quest_folder.dart            # Папка квестов (parentId — вложенность)
     │   ├── models/quest_checklist_item.dart    # Пункт чек-листа
-    │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, изменения
-    │   ├── ui/quests_page.dart                 # Список папок
-    │   ├── ui/quest_folder_page.dart           # Содержимое папки
+    │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, дерево папок, теги
+    │   ├── ui/quests_page.dart                 # Вкладка: загрузка, первый экран = QuestFolderPage без папки
+    │   ├── ui/quest_folder_page.dart           # Содержимое папки: вложенные папки, квесты, «+»
     │   └── ui/quest_edit_page.dart             # Редактор квеста
+    ├── routines/                               # Рутины: библиотека для «Потока»
+    │   ├── models/routine.dart                 # Папка (parentId), рутина (шаги), комплекс
+    │   ├── data/routines_store.dart            # Папки, рутины, комплексы: хранение и изменения
+    │   ├── ui/routine_library_page.dart        # Библиотека: «Комплексы», папки, рутины (и в Архиве)
+    │   ├── ui/complexes_page.dart              # Комплексы и их редактор
+    │   └── ui/routine_dialogs.dart             # Окна: текст, рутина, удаление, выбор рутин/комплекса
     ├── trash/                                  # Корзина (30 дней)
     │   ├── models/deleted_note.dart
     │   ├── data/trash_store.dart               # Список корзины, сохранение, очистка старше 30 дней

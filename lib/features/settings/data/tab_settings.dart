@@ -18,6 +18,7 @@ class TabSettings {
     'notes',
     'calendar',
     'quests',
+    'flow',
     'archive',
     'places',
   ];

@@ -36,6 +36,8 @@
 
 - Не коммитить ключи SSH, keystore, `key.properties`, токены, пароли и `.env`-файлы — ни в код, ни в журнал.
 - Перед коммитом проверять `git status` и не использовать вслепую `git add .`.
+- Лицензия — GNU AGPL-3.0 (для всего, что выйдет после 1.5.0-beta.7; эта и прежние версии — MIT). Новые зависимости — только совместимые с AGPL-3.0 (MIT, BSD, Apache-2.0, MPL-2.0, LGPL, GPL-3.0/AGPL-3.0).
+- Коммиты и описания PR от ИИ-ассистентов: перед служебными строками (`Co-Authored-By`, `Claude-Session` и т. п.) — строка «Под руководством и управлением EvgeniyTsupikov <https://evgeniy-tsupikov.com/>». Поля `author`/`committer` в git — технические («кто внёс изменение»), правообладатель проекта — Evgeniy Tsupikov.
 - Секреты для CI хранить только в GitHub Secrets.
 
 ## Гигиена журнала
@@ -65,6 +67,8 @@
 - Итог дня — факт `FactKind.summary` (`{'text': …}`, история через `supersedes`), `FactsStore.daySummary` / `setDaySummary`; окно ⓘ — `showDayInfoDialog`; в Obsidian — раздел перед записями (только структура «одна папка»).
 - Итоги недели, месяца и года — факты `summary_week` / `summary_month` / `summary_year` о первом дне периода (`SummaryPeriod` в `facts/models/summary_period.dart`); `FactsStore.summaryOf` / `summaries` / `setSummary`; UI — `facts/ui/period_summaries.dart`; экспорт — `CapitansJournal/summaries/*.md`, импорт из ZIP их пропускает.
 - «Архив» — выпадающий список разделов (`archive_section` в prefs): «Всё», «Записи», «Итоги», «Квесты», «БАДы».
+- Квесты: `QuestFolder.parentId` (null — первый экран; пропавший родитель — тоже первый экран), `Quest.folderId == Quest.rootFolderId` ('') — квест без папки, `Quest.tags` (json `tags`, пустые не пишутся). `Quest.number` — уникальный номер (`code` = «Q-N»): выдаёт `QuestsStore` (`_takeNumber`, последний — в prefs `quest_last_number`, не повторяется), при загрузке `_ensureNumbers` нумерует старые (по `createdAt`) и повторы. Один экран `QuestFolderPage(store, folder?)` и для первого экрана, и для папки; правки сразу в `QuestsStore` (`addQuest/updateQuest/deleteQuest`, `addFolder(parentId:)`, `moveFolderIn`). Восстановление: папка совпадает по имени внутри того же (уже сопоставленного) родителя.
+- «Поток» (вкладка `flow`) и рутины: `RoutinesStore` (`routine_folders_json`, `routines_json`, `routine_complexes_json`) и `FlowStore` (`flow_items_json`) — общие экземпляры в `home_page`, передаются во `FlowPage` и `ArchivePage` (раздел «Рутины» = `RoutineLibraryPage(embedded: true)`). `FlowItem` копирует название и шаги рутины — прошлые дни не меняются. В копии — категория `DataCategory.routines`; `export_categories_known` помнит, какие категории были при сохранении выбора, новые выбираются сами. На будущее: синхронизация с Google Календарём.
 - «Не приём» — `Supplement.notIntakes` (ключи записей `intakeNoteKey`: id или `at:<entryAt ms>`); `IntakeMatcher` отдаёт все упоминания с `notIntake`, считать — `countedIntakes`.
 - Категории данных — `lib/features/export/data/data_category.dart`: `DataCategory`, `filterBackup` (экспорт, выбор в prefs `export_categories`), `RestorePlan.apply(only:)` (восстановление). Новый список в копии — добавить его ключ в `_keyCategories`, иначе он попадает только в копию «всего».
 - `tool/release_notes.sh` — извлекает раздел версии из `CHANGELOG.md`.

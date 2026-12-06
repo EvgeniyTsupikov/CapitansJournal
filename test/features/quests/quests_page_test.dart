@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
+import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
 import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 
 import '../../helpers/localized_app.dart';
@@ -23,6 +25,8 @@ void main() {
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quest_new_folder')));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Travel');
     // Текст должен попасть в поле до нажатия «Сохранить».
     await tester.pump();
@@ -34,5 +38,69 @@ void main() {
     final store = QuestsStore();
     await tester.runAsync(store.load);
     expect(store.folders.last.name, 'Travel');
+  });
+
+  testWidgets('квест можно добавить прямо на первом экране', (tester) async {
+    await tester.pumpWidget(localizedApp(const QuestsPage()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quest_new_quest')));
+    await tester.pumpAndSettle();
+    expect(find.byType(QuestEditPage), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Call mom');
+    await tester.pump();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+
+    // Квест лежит на первом экране, под папками.
+    expect(find.text('Call mom'), findsOneWidget);
+    expect(find.text('Q-1'), findsOneWidget);
+    final store = QuestsStore();
+    await tester.runAsync(store.load);
+    expect(store.questsIn(Quest.rootFolderId).single.title, 'Call mom');
+  });
+
+  testWidgets('внутри папки можно создать папку, а в ней квест',
+      (tester) async {
+    await tester.pumpWidget(localizedApp(const QuestsPage()));
+    await tester.pumpAndSettle();
+    final parent = QuestsStore.defaultFolderNames.first;
+
+    await tester.tap(find.text(parent));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, parent), findsOneWidget);
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quest_new_folder')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Repairs');
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Repairs'), findsOneWidget);
+
+    // Вложенная папка открывается так же.
+    await tester.tap(find.text('Repairs'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Repairs'), findsOneWidget);
+    expect(find.text('No quests yet'), findsOneWidget);
+
+    // Назад в родительскую — у вложенной папки счётчик, на первом экране
+    // у родителя — «1 папка».
+    Navigator.of(tester.element(find.byType(Scaffold).last)).pop();
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byType(Scaffold).last)).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('1 folder · 0 quests'), findsOneWidget);
+    // Вложенная папка не показывается на первом экране.
+    expect(find.text('Repairs'), findsNothing);
+
+    final store = QuestsStore();
+    await tester.runAsync(store.load);
+    final repairs = store.folders.firstWhere((f) => f.name == 'Repairs');
+    expect(store.folderById(repairs.parentId!)?.name, parent);
   });
 }

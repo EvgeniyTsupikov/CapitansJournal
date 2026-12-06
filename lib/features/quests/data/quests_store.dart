@@ -3,10 +3,13 @@
 // Папки квестов и квесты: загрузка, сохранение и изменения.
 // Хранятся JSON-строками в SharedPreferences (`quest_folders_json`,
 // `quests_json`). При первом запуске создаются четыре папки-примера.
+// Папки вкладываются друг в друга (`parentId`); квест может лежать и на
+// первом экране, без папки (`folderId` = [Quest.rootFolderId]).
 
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
@@ -40,14 +43,103 @@ class QuestsStore extends ChangeNotifier {
     'Устойчивое развитие',
   ];
 
+  /// Последний выданный номер квеста (SharedPreferences): номера не
+  /// повторяются, даже если квест с самым большим номером удалён.
+  static const String lastNumberKey = 'quest_last_number';
+
   final JsonListStore<QuestFolder> _folderStorage;
   final JsonListStore<Quest> _questStorage;
 
   List<QuestFolder> _folders = [];
   List<Quest> _quests = [];
+  int _lastNumber = 0;
 
   List<QuestFolder> get folders => _folders;
   List<Quest> get quests => _quests;
+
+  QuestFolder? folderById(String id) {
+    for (final f in _folders) {
+      if (f.id == id) return f;
+    }
+    return null;
+  }
+
+  /// Родитель папки; null — верхний уровень (и если родителя уже нет).
+  String? _parentOf(QuestFolder folder) {
+    final parent = folder.parentId;
+    return parent != null && folderById(parent) != null ? parent : null;
+  }
+
+  /// Папки внутри [parentId] (null — первый экран) в сохранённом порядке.
+  List<QuestFolder> foldersIn(String? parentId) =>
+      _folders.where((f) => _parentOf(f) == parentId).toList();
+
+  /// Все папки по дереву: папка, затем вложенные в неё, и так далее.
+  List<QuestFolder> get foldersByTree {
+    final result = <QuestFolder>[];
+    final seen = <String>{};
+    void walk(String? parentId) {
+      for (final f in foldersIn(parentId)) {
+        if (!seen.add(f.id)) continue;
+        result.add(f);
+        walk(f.id);
+      }
+    }
+
+    walk(null);
+    // Папки в кольце (A внутри B, B внутри A) не теряются.
+    for (final f in _folders) {
+      if (seen.add(f.id)) result.add(f);
+    }
+    return result;
+  }
+
+  /// Путь папки от верхнего уровня: «Дом / Ремонт».
+  String folderPath(String folderId) {
+    final names = <String>[];
+    final seen = <String>{};
+    var folder = folderById(folderId);
+    while (folder != null && seen.add(folder.id)) {
+      names.insert(0, folder.name);
+      final parent = _parentOf(folder);
+      folder = parent == null ? null : folderById(parent);
+    }
+    return names.join(' / ');
+  }
+
+  /// Папка и все вложенные в неё (id).
+  Set<String> _withNested(String folderId) {
+    final ids = {folderId};
+    var grew = true;
+    while (grew) {
+      grew = false;
+      for (final f in _folders) {
+        if (f.parentId != null &&
+            ids.contains(f.parentId) &&
+            ids.add(f.id)) {
+          grew = true;
+        }
+      }
+    }
+    return ids;
+  }
+
+  /// Теги всех квестов: сначала частые, потом по алфавиту.
+  List<String> get allTags {
+    final counts = <String, int>{};
+    for (final q in _quests) {
+      for (final t in q.tags) {
+        counts[t] = (counts[t] ?? 0) + 1;
+      }
+    }
+    return counts.keys.toList()
+      ..sort((a, b) {
+        final byCount = counts[b]!.compareTo(counts[a]!);
+        return byCount != 0
+            ? byCount
+            : a.toLowerCase().compareTo(b.toLowerCase());
+      });
+  }
 
   /// Квесты папки в сохранённом порядке.
   List<Quest> questsIn(String folderId) =>
@@ -77,16 +169,65 @@ class QuestsStore extends ChangeNotifier {
       _folders = folders;
     }
     _quests = await _questStorage.load() ?? [];
+    final prefs = await SharedPreferences.getInstance();
+    _lastNumber = prefs.getInt(lastNumberKey) ?? 0;
+    if (_ensureNumbers()) _saveQuests();
     notifyListeners();
+  }
+
+  /// Квест с номером [number] («Q-12» → 12).
+  Quest? byNumber(int number) {
+    for (final q in _quests) {
+      if (q.number == number) return q;
+    }
+    return null;
+  }
+
+  int _takeNumber() {
+    final biggest = _quests.fold<int>(
+      0,
+      (m, q) => q.number != null && q.number! > m ? q.number! : m,
+    );
+    _lastNumber = max(_lastNumber, biggest) + 1;
+    SharedPreferences.getInstance()
+        .then((p) => p.setInt(lastNumberKey, _lastNumber));
+    return _lastNumber;
+  }
+
+  /// Выдаёт номера квестам без номера (старым — по дате создания) и
+  /// повторам (например, после восстановления копии: номер остаётся у
+  /// квеста, который был раньше в списке). true — что-то поменялось.
+  bool _ensureNumbers() {
+    final used = <int>{};
+    final need = <int>[];
+    for (var i = 0; i < _quests.length; i++) {
+      final n = _quests[i].number;
+      if (n == null || n <= 0 || !used.add(n)) need.add(i);
+    }
+    if (need.isEmpty) return false;
+    need.sort((a, b) => _quests[a].createdAt.compareTo(_quests[b].createdAt));
+    // Пока не выдали — считаем, что номера у них нет.
+    for (final i in need) {
+      _quests[i] = Quest.fromJson({..._quests[i].toJson()}..remove('number'));
+    }
+    for (final i in need) {
+      _quests[i] = _quests[i].copyWith(number: _takeNumber());
+    }
+    return true;
   }
 
   // ─────────────────────────────────────────────
   // Папки
   // ─────────────────────────────────────────────
 
-  void addFolder(String name) {
-    _folders.add(
-        QuestFolder(id: generateId(), name: name, createdAt: DateTime.now()));
+  /// Новая папка; [parentId] — внутри какой папки (null — первый экран).
+  void addFolder(String name, {String? parentId}) {
+    _folders.add(QuestFolder(
+      id: generateId(),
+      name: name,
+      parentId: parentId,
+      createdAt: DateTime.now(),
+    ));
     _saveFolders();
   }
 
@@ -98,12 +239,27 @@ class QuestsStore extends ChangeNotifier {
     _saveFolders();
   }
 
-  /// Удаляет папку вместе со всеми её квестами.
+  /// Удаляет папку вместе с вложенными папками и всеми их квестами.
   void deleteFolder(String folderId) {
-    _folders.removeWhere((f) => f.id == folderId);
-    _quests.removeWhere((q) => q.folderId == folderId);
+    final ids = _withNested(folderId);
+    _folders.removeWhere((f) => ids.contains(f.id));
+    _quests.removeWhere((q) => ids.contains(q.folderId));
     _saveFolders();
     _saveQuests();
+  }
+
+  /// Перестановка папок внутри [parentId]: [newIndex] — итоговая позиция
+  /// среди соседних папок (уже с учётом удаления). Остальные папки
+  /// остаются на своих местах.
+  void moveFolderIn(String? parentId, int oldIndex, int newIndex) {
+    final siblings = foldersIn(parentId);
+    final ids = {for (final f in siblings) f.id};
+    siblings.insert(newIndex, siblings.removeAt(oldIndex));
+    var next = 0;
+    _folders = [
+      for (final f in _folders) ids.contains(f.id) ? siblings[next++] : f,
+    ];
+    _saveFolders();
   }
 
   /// [newIndex] — итоговая позиция папки (уже с учётом её удаления).
@@ -117,10 +273,35 @@ class QuestsStore extends ChangeNotifier {
   // Квесты
   // ─────────────────────────────────────────────
 
+  /// Новый квест; номер выдаётся, если его ещё нет.
+  void addQuest(Quest quest) {
+    final n = quest.number;
+    final free = n != null && n > 0 && byNumber(n) == null;
+    _quests.add(free ? quest : quest.copyWith(number: _takeNumber()));
+    _saveQuests();
+  }
+
+  /// Заменяет квест с тем же id; если такого нет — ничего не делает.
+  void updateQuest(Quest quest) {
+    final index = _quests.indexWhere((q) => q.id == quest.id);
+    if (index == -1) return;
+    // Номер не теряется, даже если правка пришла без него.
+    _quests[index] = quest.number == null
+        ? quest.copyWith(number: _quests[index].number)
+        : quest;
+    _saveQuests();
+  }
+
+  void deleteQuest(String questId) {
+    _quests.removeWhere((q) => q.id == questId);
+    _saveQuests();
+  }
+
   /// Заменяет квесты папки новым списком (порядок сохраняется).
   void replaceQuestsIn(String folderId, List<Quest> quests) {
     _quests.removeWhere((q) => q.folderId == folderId);
     _quests.addAll(quests);
+    _ensureNumbers();
     _saveQuests();
   }
 

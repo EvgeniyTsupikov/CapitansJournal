@@ -2591,6 +2591,342 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Итог сохранён'**
   String get summarySaved;
+
+  /// No description provided for @supplementCategoryOrder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить порядок'**
+  String get supplementCategoryOrder;
+
+  /// No description provided for @supplementCategoryOrderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перетащите категорию или нажмите стрелки.'**
+  String get supplementCategoryOrderHint;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выше'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ниже'**
+  String get moveDown;
+
+  /// No description provided for @newQuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый квест'**
+  String get newQuest;
+
+  /// No description provided for @folderCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} папка} few{{count} папки} other{{count} папок}}'**
+  String folderCount(int count);
+
+  /// No description provided for @questsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет ни папок, ни квестов'**
+  String get questsEmpty;
+
+  /// No description provided for @questTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Теги'**
+  String get questTags;
+
+  /// No description provided for @questTagHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: здоровье, финансы, развитие'**
+  String get questTagHint;
+
+  /// No description provided for @questAddTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить тег'**
+  String get questAddTag;
+
+  /// No description provided for @questRemoveTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать тег'**
+  String get questRemoveTag;
+
+  /// No description provided for @questsWithoutFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без папки'**
+  String get questsWithoutFolder;
+
+  /// No description provided for @deleteFolderNestedMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить.'**
+  String get deleteFolderNestedMessage;
+
+  /// No description provided for @tabFlow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поток'**
+  String get tabFlow;
+
+  /// No description provided for @archiveRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутины'**
+  String get archiveRoutines;
+
+  /// No description provided for @routineNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая рутина'**
+  String get routineNew;
+
+  /// No description provided for @routineEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить рутину'**
+  String get routineEdit;
+
+  /// No description provided for @routineName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get routineName;
+
+  /// No description provided for @routineSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаги — по одному в строке'**
+  String get routineSteps;
+
+  /// No description provided for @routineStepsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отжимания\nПриседания\nНаклоны'**
+  String get routineStepsHint;
+
+  /// No description provided for @routineStepCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} шаг} few{{count} шага} other{{count} шагов}}'**
+  String routineStepCount(int count);
+
+  /// No description provided for @routineCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} рутина} few{{count} рутины} other{{count} рутин}}'**
+  String routineCount(int count);
+
+  /// No description provided for @routinesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет рутин. Нажмите «+», чтобы создать рутину или папку.'**
+  String get routinesEmpty;
+
+  /// No description provided for @routineFolderEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'В папке пока нет рутин'**
+  String get routineFolderEmpty;
+
+  /// No description provided for @routineDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить рутину?'**
+  String get routineDeleteTitle;
+
+  /// No description provided for @routineDeleteMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Из комплексов она тоже уберётся. Уже добавленное в поток не изменится.'**
+  String get routineDeleteMessage;
+
+  /// No description provided for @routineFolderDeleteMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вложенные папки и рутины в них тоже будут удалены. Уже добавленное в поток не изменится.'**
+  String get routineFolderDeleteMessage;
+
+  /// No description provided for @complexes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплексы'**
+  String get complexes;
+
+  /// No description provided for @complexNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый комплекс'**
+  String get complexNew;
+
+  /// No description provided for @complexEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить комплекс'**
+  String get complexEdit;
+
+  /// No description provided for @complexName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название комплекса'**
+  String get complexName;
+
+  /// No description provided for @complexesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет комплексов. Соберите комплекс из рутин: например, «Утренняя рутина».'**
+  String get complexesEmpty;
+
+  /// No description provided for @complexAddRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить рутины'**
+  String get complexAddRoutines;
+
+  /// No description provided for @complexNoRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'В комплексе пока нет рутин'**
+  String get complexNoRoutines;
+
+  /// No description provided for @complexDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить комплекс?'**
+  String get complexDeleteTitle;
+
+  /// No description provided for @flowAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить в поток'**
+  String get flowAdd;
+
+  /// No description provided for @flowAddRoutine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина'**
+  String get flowAddRoutine;
+
+  /// No description provided for @flowAddComplex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплекс'**
+  String get flowAddComplex;
+
+  /// No description provided for @flowAddTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задача'**
+  String get flowAddTask;
+
+  /// No description provided for @flowTaskHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что сделать?'**
+  String get flowTaskHint;
+
+  /// No description provided for @flowEditTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить задачу'**
+  String get flowEditTask;
+
+  /// No description provided for @flowEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'На этот день пока ничего. Нажмите «+», чтобы добавить рутину, комплекс или задачу.'**
+  String get flowEmpty;
+
+  /// No description provided for @flowProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнено {done} из {total}'**
+  String flowProgress(int done, int total);
+
+  /// No description provided for @flowToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get flowToday;
+
+  /// No description provided for @flowPrevDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предыдущий день'**
+  String get flowPrevDay;
+
+  /// No description provided for @flowNextDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующий день'**
+  String get flowNextDay;
+
+  /// No description provided for @flowNoRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет рутин. Создайте их в «Рутинах» (кнопка вверху).'**
+  String get flowNoRoutines;
+
+  /// No description provided for @flowNoComplexes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет комплексов. Соберите их в «Рутинах» → «Комплексы».'**
+  String get flowNoComplexes;
+
+  /// No description provided for @flowPickRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите рутины'**
+  String get flowPickRoutines;
+
+  /// No description provided for @flowPickComplex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите комплекс'**
+  String get flowPickComplex;
+
+  /// No description provided for @dataRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутины и поток'**
+  String get dataRoutines;
+
+  /// No description provided for @restoreSectionRoutineFolders.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папки рутин'**
+  String get restoreSectionRoutineFolders;
+
+  /// No description provided for @restoreSectionRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутины'**
+  String get restoreSectionRoutines;
+
+  /// No description provided for @restoreSectionRoutineComplexes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплексы рутин'**
+  String get restoreSectionRoutineComplexes;
+
+  /// No description provided for @restoreSectionFlow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поток (план дня)'**
+  String get restoreSectionFlow;
+
+  /// No description provided for @aboutLicense.
+  ///
+  /// In ru, this message translates to:
+  /// **'Open source, лицензия GNU AGPL-3.0'**
+  String get aboutLicense;
 }
 
 class _AppLocalizationsDelegate

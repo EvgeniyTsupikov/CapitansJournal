@@ -78,6 +78,17 @@ class SupplementsStore extends ChangeNotifier {
     await _saveCategories();
   }
 
+  /// Новый порядок категорий (вещества не меняются).
+  Future<void> reorderCategories(List<SupplementCategory> ordered) async {
+    final ids = {for (final c in ordered) c.id};
+    _categories = [
+      ...ordered.where((c) => _categories.any((k) => k.id == c.id)),
+      ..._categories.where((c) => !ids.contains(c.id)),
+    ];
+    notifyListeners();
+    await _saveCategories();
+  }
+
   /// Удаляет категорию вместе с её веществами (записи не трогаются).
   Future<void> deleteCategory(SupplementCategory category) async {
     _categories = _categories.where((c) => c.id != category.id).toList();

@@ -2,6 +2,55 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-06 19:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — «Open source, лицензия GNU AGPL-3.0» в начале README и в окне «О приложении» (ссылка на текст лицензии на gnu.org, строка `aboutLicense` на 4 языках). Версия 1.5.0-beta.12+26.
+- **Затронутые файлы:** `README.md`, `lib/features/settings/ui/about_app_dialog.dart`, `lib/l10n/*`, `test/features/settings/settings_about_test.dart`, `pubspec.yaml`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 18:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по решению владельца лицензия сменена с MIT на GNU AGPL-3.0 (официальный текст, сверен по двум источникам: choosealicense.com и SPDX). README: раздел «Лицензия» — что можно, что обязательно, другие условия — по согласию автора, прошлые версии остаются под MIT. Зависимости — BSD/MIT/Apache-2.0/MPL-2.0, с AGPL-3.0 совместимы.
+- **Затронутые файлы:** `LICENSE`, `README.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:** gnu.org закрыт сетью окружения — текст взят из репозитория choosealicense.com и сверен по словам с SPDX.
+
+## 2026-12-06 18:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — в коммитах и описаниях PR от ИИ-ассистентов теперь строка «Под руководством и управлением EvgeniyTsupikov <https://evgeniy-tsupikov.com/>» (правило в `.ai/CONTEXT.md`). Старая история не переписывается.
+- **Затронутые файлы:** `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 17:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — уникальный номер квеста «Q-N» (`Quest.number`): выдаётся по порядку, не повторяется после удаления (prefs `quest_last_number`), старые квесты нумеруются при загрузке, повторы после восстановления перенумеровываются. Показ в списке, редакторе и Архиве. Версия 1.5.0-beta.11+25.
+- **Затронутые файлы:** `lib/features/quests/{models/quest,data/quests_store,ui/quest_folder_page,ui/quest_edit_page}.dart`, `lib/features/archive/ui/{archive_page,quest_preview_dialog}.dart`, тесты квестов, документация
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 17:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — вкладка «Поток» (план на день: рутины, комплексы, задачи, галочки, листание дней, прогресс) и библиотека рутин (вложенные папки, рутины с шагами без папки и в папках, «Комплексы»), раздел «Рутины» в Архиве, категория «Рутины и поток» в копии и восстановлении. Синхронизация с Google Календарём — в дорожной карте. Версия 1.5.0-beta.10+24.
+- **Затронутые файлы:** `lib/features/{flow,routines}/**`, `lib/app/home_page.dart`, `lib/features/archive/ui/archive_page.dart`, `lib/features/export/{data/backup_restore,data/data_category,ui/restore_page}.dart`, `lib/features/settings/{data/tab_settings,ui/tab_names}.dart`, `lib/l10n/*`, тесты, документация
+- **Проблемы, попытки и решения:** контроллеры полей в окнах закрывались до конца анимации закрытия («used after being disposed») — убран ручной `dispose`, как в остальных окнах. Сохранённый выбор «Что экспортировать» не знал новой категории — добавлен `export_categories_known`.
+
+## 2026-12-06 16:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — квесты: квест на первом экране (`Quest.rootFolderId = ''`), вложенные папки (`QuestFolder.parentId`, `QuestsStore.foldersIn/folderPath/foldersByTree/moveFolderIn`, удаление с вложенными), теги квеста (`Quest.tags`, поле и подсказки в редакторе, `QuestsStore.allTags`). `QuestFolderPage` теперь работает прямо с `QuestsStore` и показывает и первый экран; «+» — «Новый квест» / «Новая папка». Архив группирует по пути папки и «Без папки»; восстановление объединяет папки по имени внутри того же родителя. Версия 1.5.0-beta.9+23.
+- **Затронутые файлы:** `lib/features/quests/**`, `lib/features/archive/ui/{archive_page,quest_preview_dialog}.dart`, `lib/features/export/data/backup_restore.dart`, `lib/l10n/*`, `test/features/{quests,archive,export}/*`, документация
+- **Проблемы, попытки и решения:** у `InputChip` в M3 другая иконка удаления — в тесте крестик ищется по подсказке «Remove tag».
+
+## 2026-12-06 16:05 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — порядок категорий БАДов: пункт «Изменить порядок» в «⋮» категории, окно с перетаскиванием (`ReorderableListView`, `onReorderItem`) и стрелками; `SupplementsStore.reorderCategories`. Версия 1.5.0-beta.8+22.
+- **Затронутые файлы:** `lib/features/supplements/{data/supplements_store,ui/supplement_dialogs,ui/supplements_view}.dart`, `lib/l10n/*`, `test/features/supplements/supplements_test.dart`, документация
+- **Проблемы, попытки и решения:** —
+
 ## 2026-12-06 15:45 CET
 
 - **AI-агент и версия:** Claude Code

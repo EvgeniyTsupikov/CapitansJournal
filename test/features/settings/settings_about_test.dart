@@ -57,6 +57,7 @@ void main() {
     expect(find.textContaining('открытым исходным кодом'), findsOneWidget);
     expect(find.text('Версия 1.2.3'), findsNWidgets(2));
     expect(find.text('Исходный код на GitHub'), findsOneWidget);
+    expect(find.text('Open source, лицензия GNU AGPL-3.0'), findsOneWidget);
     expect(find.text('Created by Evgeniy Tsupikov'), findsOneWidget);
     expect(find.text('https://evgeniy-tsupikov.com/'), findsOneWidget);
   });

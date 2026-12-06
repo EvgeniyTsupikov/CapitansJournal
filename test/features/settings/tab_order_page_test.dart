@@ -18,6 +18,10 @@ void main() {
     SharedPreferences.setMockInitialValues({
       TabSettings.orderKey: '["quests","notes","calendar"]',
     });
+    // Высокий экран: все вкладки помещаются в список.
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
@@ -25,7 +29,14 @@ void main() {
         .widgetList<ListTile>(find.byType(ListTile))
         .map((t) => (t.title as Text).data)
         .toList();
-    expect(titles, ['Quests', 'Notes', 'Calendar', 'Archive', 'Places']);
+    expect(titles, [
+      'Quests',
+      'Notes',
+      'Calendar',
+      'Flow',
+      'Archive',
+      'Places',
+    ]);
   });
 
   testWidgets('скрытие вкладки по умолчанию переносит выбор на первую видимую',

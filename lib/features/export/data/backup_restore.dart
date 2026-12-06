@@ -29,6 +29,8 @@ import 'package:flutter_test_logger/features/commands/models/command.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
 import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/features/history/models/action_log.dart';
 import 'package:flutter_test_logger/features/import/data/text_import.dart';
@@ -42,6 +44,8 @@ import 'package:flutter_test_logger/features/templates/models/template.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
+import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
 import 'package:flutter_test_logger/features/export/data/data_category.dart';
@@ -58,6 +62,10 @@ enum RestoreSection {
   facts,
   supplementCategories,
   supplements,
+  routineFolders,
+  routines,
+  routineComplexes,
+  flow,
   settings,
 }
 
@@ -176,6 +184,10 @@ class RestorePlan {
   List<ActionLog>? _history;
   List<SupplementCategory>? _supplementCategories;
   List<Supplement>? _supplements;
+  List<RoutineFolder>? _routineFolders;
+  List<Routine>? _routines;
+  List<RoutineComplex>? _routineComplexes;
+  List<FlowItem>? _flow;
   late List<DayFact> _facts;
   late Map<String, Object?> _settings;
 
@@ -210,26 +222,41 @@ class RestorePlan {
       trashKey,
     );
 
-    // Папки квестов: по id, иначе по имени.
+    // Папки квестов: по id, иначе по имени в той же родительской папке.
     final currentFolders = await storages.questFolders.load() ?? [];
     final backupFolders = _parseAll(
       contents.list(QuestsStore.defaultFolderStorage.key),
       storages.questFolders.fromJson,
     );
-    final folderIds = {for (final f in currentFolders) f.id};
-    final folderByName = {for (final f in currentFolders) f.name: f.id};
+    final currentIds = {for (final f in currentFolders) f.id};
+    String place(String? parentId, String name) => '${parentId ?? ''}|$name';
+    final folderByPlace = {
+      for (final f in currentFolders) place(f.parentId, f.name): f.id,
+    };
+    final backupById = {for (final f in backupFolders) f.id: f};
+    // id папки в копии → id папки здесь (свой же, совпавший или новый).
     final folderMap = <String, String>{};
     final newFolders = <QuestFolder>[];
+    final resolving = <String>{};
+    String? resolve(String? id) {
+      if (id == null) return null;
+      if (folderMap[id] case final known?) return known;
+      if (currentIds.contains(id)) return folderMap[id] = id;
+      final f = backupById[id];
+      // Родителя нет ни здесь, ни в копии, или папки в кольце — наверх.
+      if (f == null || !resolving.add(id)) return null;
+      final parent = resolve(f.parentId);
+      final key = place(parent, f.name);
+      if (folderByPlace[key] case final same?) return folderMap[id] = same;
+      newFolders.add(
+        parent == f.parentId ? f : f.copyWith(parentId: () => parent),
+      );
+      folderByPlace[key] = f.id;
+      return folderMap[id] = f.id;
+    }
+
     for (final f in backupFolders) {
-      if (folderIds.contains(f.id)) continue;
-      final sameName = folderByName[f.name];
-      if (sameName != null) {
-        folderMap[f.id] = sameName;
-      } else {
-        newFolders.add(f);
-        folderIds.add(f.id);
-        folderByName[f.name] = f.id;
-      }
+      resolve(f.id);
     }
     plan._count(
       RestoreSection.questFolders,
@@ -250,12 +277,13 @@ class RestorePlan {
     final newQuests = [
       for (final q in backupQuests)
         if (questIds.add(q.id))
-          folderMap.containsKey(q.folderId)
-              ? Quest.fromJson({
-                  ...storages.quests.toJson(q),
-                  'folderId': folderMap[q.folderId],
-                })
-              : q,
+          switch (folderMap[q.folderId]) {
+            final to? when to != q.folderId => Quest.fromJson({
+                ...storages.quests.toJson(q),
+                'folderId': to,
+              }),
+            _ => q,
+          },
     ];
     plan._count(RestoreSection.quests, backupQuests.length, newQuests.length);
     plan._quests = newQuests.isEmpty ? null : [...currentQuests, ...newQuests];
@@ -327,6 +355,36 @@ class RestorePlan {
       storages.supplements,
       contents.list(storages.supplements.key),
       (s) => s.id,
+    );
+
+    // Рутины, их папки и комплексы, поток — по id.
+    plan._routineFolders = await _merge(
+      plan,
+      RestoreSection.routineFolders,
+      storages.routineFolders,
+      contents.list(storages.routineFolders.key),
+      (f) => f.id,
+    );
+    plan._routines = await _merge(
+      plan,
+      RestoreSection.routines,
+      storages.routines,
+      contents.list(storages.routines.key),
+      (r) => r.id,
+    );
+    plan._routineComplexes = await _merge(
+      plan,
+      RestoreSection.routineComplexes,
+      storages.routineComplexes,
+      contents.list(storages.routineComplexes.key),
+      (c) => c.id,
+    );
+    plan._flow = await _merge(
+      plan,
+      RestoreSection.flow,
+      storages.flow,
+      contents.list(storages.flow.key),
+      (i) => i.id,
     );
 
     // Факты о днях: по id.
@@ -401,6 +459,18 @@ class RestorePlan {
       _supplements,
       storages.supplements,
     );
+    await save(
+      RestoreSection.routineFolders,
+      _routineFolders,
+      storages.routineFolders,
+    );
+    await save(RestoreSection.routines, _routines, storages.routines);
+    await save(
+      RestoreSection.routineComplexes,
+      _routineComplexes,
+      storages.routineComplexes,
+    );
+    await save(RestoreSection.flow, _flow, storages.flow);
     if (chosen(RestoreSection.facts)) {
       if (_facts.isNotEmpty) {
         final facts = FactsStore();
@@ -517,4 +587,10 @@ class RestoreStorages {
       SupplementsStore.defaultCategoryStorage;
   JsonListStore<Supplement> get supplements =>
       SupplementsStore.defaultSupplementStorage;
+  JsonListStore<RoutineFolder> get routineFolders =>
+      RoutinesStore.defaultFolderStorage;
+  JsonListStore<Routine> get routines => RoutinesStore.defaultRoutineStorage;
+  JsonListStore<RoutineComplex> get routineComplexes =>
+      RoutinesStore.defaultComplexStorage;
+  JsonListStore<FlowItem> get flow => FlowStore.defaultStorage;
 }

@@ -1,0 +1,117 @@
+// lib/features/flow/data/flow_store.dart
+//
+// «Поток» — план на день: пункты по дням в выбранном порядке. Хранятся
+// в базе, таблица `records` (`flow_items_json`). Изменения сохраняются
+// сразу.
+
+import 'package:flutter/foundation.dart';
+
+import 'package:flutter_test_logger/core/storage/db_list_store.dart';
+import 'package:flutter_test_logger/core/storage/json_list_store.dart';
+import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
+import 'package:flutter_test_logger/features/routines/models/routine.dart';
+
+class FlowStore extends ChangeNotifier {
+  FlowStore({JsonListStore<FlowItem>? storage})
+      : _storage = storage ?? defaultStorage;
+
+  static final JsonListStore<FlowItem> defaultStorage = DbListStore(
+    key: 'flow_items_json',
+    fromJson: FlowItem.fromJson,
+    toJson: (i) => i.toJson(),
+  );
+
+  final JsonListStore<FlowItem> _storage;
+  List<FlowItem> _items = [];
+
+  List<FlowItem> get items => List.unmodifiable(_items);
+
+  Future<void> load() async {
+    _items = await _storage.load() ?? [];
+    notifyListeners();
+  }
+
+  /// Пункты дня [day] (`yyyy-MM-dd`) по порядку.
+  List<FlowItem> itemsOn(String day) =>
+      _items.where((i) => i.day == day).toList();
+
+  /// Дни, в которых есть пункты, — новые сверху.
+  List<String> get days {
+    final days = {for (final i in _items) i.day}.toList()..sort();
+    return days.reversed.toList();
+  }
+
+  FlowItem _fromRoutine(
+    String day,
+    Routine routine, {
+    RoutineComplex? complex,
+  }) =>
+      FlowItem(
+        id: RoutinesStore.generateId(),
+        day: day,
+        title: routine.title,
+        steps: routine.steps,
+        routineId: routine.id,
+        complexId: complex?.id,
+        complexName: complex?.name,
+        createdAt: DateTime.now(),
+      );
+
+  void addRoutine(String day, Routine routine) {
+    _items.add(_fromRoutine(day, routine));
+    _save();
+  }
+
+  /// Комплекс — каждой рутиной по пункту, с названием комплекса.
+  void addComplex(String day, RoutineComplex complex, List<Routine> routines) {
+    if (routines.isEmpty) return;
+    _items.addAll([
+      for (final r in routines) _fromRoutine(day, r, complex: complex),
+    ]);
+    _save();
+  }
+
+  void addTask(String day, String title) {
+    _items.add(FlowItem(
+      id: RoutinesStore.generateId(),
+      day: day,
+      title: title,
+      createdAt: DateTime.now(),
+    ));
+    _save();
+  }
+
+  void toggle(String id) => _replace(id, (i) => i.toggled(DateTime.now()));
+
+  void rename(String id, String title) => _replace(id, (i) => i.withTitle(title));
+
+  void delete(String id) {
+    _items.removeWhere((i) => i.id == id);
+    _save();
+  }
+
+  /// Перестановка внутри дня: [newIndex] — итоговая позиция (уже
+  /// с учётом удаления).
+  void moveIn(String day, int oldIndex, int newIndex) {
+    final dayItems = itemsOn(day);
+    dayItems.insert(newIndex, dayItems.removeAt(oldIndex));
+    var next = 0;
+    _items = [
+      for (final i in _items) i.day == day ? dayItems[next++] : i,
+    ];
+    _save();
+  }
+
+  void _replace(String id, FlowItem Function(FlowItem) change) {
+    final i = _items.indexWhere((x) => x.id == id);
+    if (i == -1) return;
+    _items[i] = change(_items[i]);
+    _save();
+  }
+
+  void _save() {
+    notifyListeners();
+    _storage.save(_items);
+  }
+}

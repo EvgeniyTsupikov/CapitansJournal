@@ -781,5 +781,92 @@
   "summaryPeriodHint": "Как прошёл этот период — своими словами",
   "summaryChoosePeriod": "Выберите период",
   "summaryWritten": "итог написан",
-  "summarySaved": "Итог сохранён"
+  "summarySaved": "Итог сохранён",
+  "supplementCategoryOrder": "Изменить порядок",
+  "supplementCategoryOrderHint": "Перетащите категорию или нажмите стрелки.",
+  "moveUp": "Выше",
+  "moveDown": "Ниже",
+  "newQuest": "Новый квест",
+  "folderCount": "{count, plural, one{{count} папка} few{{count} папки} other{{count} папок}}",
+  "@folderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questsEmpty": "Пока нет ни папок, ни квестов",
+  "questTags": "Теги",
+  "questTagHint": "Например: здоровье, финансы, развитие",
+  "questAddTag": "Добавить тег",
+  "questRemoveTag": "Убрать тег",
+  "questsWithoutFolder": "Без папки",
+  "deleteFolderNestedMessage": "Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить.",
+  "tabFlow": "Поток",
+  "archiveRoutines": "Рутины",
+  "routineNew": "Новая рутина",
+  "routineEdit": "Изменить рутину",
+  "routineName": "Название",
+  "routineSteps": "Шаги — по одному в строке",
+  "routineStepsHint": "Отжимания\nПриседания\nНаклоны",
+  "routineStepCount": "{count, plural, one{{count} шаг} few{{count} шага} other{{count} шагов}}",
+  "@routineStepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineCount": "{count, plural, one{{count} рутина} few{{count} рутины} other{{count} рутин}}",
+  "@routineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routinesEmpty": "Пока нет рутин. Нажмите «+», чтобы создать рутину или папку.",
+  "routineFolderEmpty": "В папке пока нет рутин",
+  "routineDeleteTitle": "Удалить рутину?",
+  "routineDeleteMessage": "Из комплексов она тоже уберётся. Уже добавленное в поток не изменится.",
+  "routineFolderDeleteMessage": "Вложенные папки и рутины в них тоже будут удалены. Уже добавленное в поток не изменится.",
+  "complexes": "Комплексы",
+  "complexNew": "Новый комплекс",
+  "complexEdit": "Изменить комплекс",
+  "complexName": "Название комплекса",
+  "complexesEmpty": "Пока нет комплексов. Соберите комплекс из рутин: например, «Утренняя рутина».",
+  "complexAddRoutines": "Добавить рутины",
+  "complexNoRoutines": "В комплексе пока нет рутин",
+  "complexDeleteTitle": "Удалить комплекс?",
+  "flowAdd": "Добавить в поток",
+  "flowAddRoutine": "Рутина",
+  "flowAddComplex": "Комплекс",
+  "flowAddTask": "Задача",
+  "flowTaskHint": "Что сделать?",
+  "flowEditTask": "Изменить задачу",
+  "flowEmpty": "На этот день пока ничего. Нажмите «+», чтобы добавить рутину, комплекс или задачу.",
+  "flowProgress": "Выполнено {done} из {total}",
+  "@flowProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "flowToday": "Сегодня",
+  "flowPrevDay": "Предыдущий день",
+  "flowNextDay": "Следующий день",
+  "flowNoRoutines": "Пока нет рутин. Создайте их в «Рутинах» (кнопка вверху).",
+  "flowNoComplexes": "Пока нет комплексов. Соберите их в «Рутинах» → «Комплексы».",
+  "flowPickRoutines": "Выберите рутины",
+  "flowPickComplex": "Выберите комплекс",
+  "dataRoutines": "Рутины и поток",
+  "restoreSectionRoutineFolders": "Папки рутин",
+  "restoreSectionRoutines": "Рутины",
+  "restoreSectionRoutineComplexes": "Комплексы рутин",
+  "restoreSectionFlow": "Поток (план дня)",
+  "aboutLicense": "Open source, лицензия GNU AGPL-3.0"
 }

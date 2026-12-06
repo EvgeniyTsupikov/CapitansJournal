@@ -1,4 +1,9 @@
 // lib/features/quests/ui/quest_edit_page.dart
+//
+// Редактор квеста: название, «Выполнено», приоритет, теги, заметки,
+// чеклист. Теги вводятся в поле (Enter или запятая — новый тег), ниже —
+// подсказки из тегов других квестов.
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
@@ -8,7 +13,14 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 class QuestEditPage extends StatefulWidget {
   final Quest quest;
 
-  const QuestEditPage({super.key, required this.quest});
+  /// Теги других квестов — подсказки под полем тегов.
+  final List<String> knownTags;
+
+  const QuestEditPage({
+    super.key,
+    required this.quest,
+    this.knownTags = const [],
+  });
 
   @override
   State<QuestEditPage> createState() => _QuestEditPageState();
@@ -20,6 +32,8 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late QuestPriority _priority;
   late List<QuestChecklistItem> _checklist;
   late bool _isCompleted;
+  late List<String> _tags;
+  final TextEditingController _tagController = TextEditingController();
 
   @override
   void initState() {
@@ -29,6 +43,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _priority = widget.quest.priority;
     _checklist = List.from(widget.quest.checklist);
     _isCompleted = widget.quest.isCompleted;
+    _tags = List.of(widget.quest.tags);
   }
 
   /// Есть ли изменения относительно открытого квеста.
@@ -38,6 +53,8 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _notesController.text.trim() != q.notes.trim() ||
         _priority != q.priority ||
         _isCompleted != q.isCompleted ||
+        _pendingTags.isNotEmpty ||
+        !listEquals(_tags, q.tags) ||
         _checklist.length != q.checklist.length) {
       return true;
     }
@@ -92,7 +109,43 @@ class _QuestEditPageState extends State<QuestEditPage> {
   void dispose() {
     _titleController.dispose();
     _notesController.dispose();
+    _tagController.dispose();
     super.dispose();
+  }
+
+  /// Теги, набранные в поле, но ещё не добавленные: «здоровье, спорт».
+  List<String> get _pendingTags => [
+        for (final part in _tagController.text.split(','))
+          if (normalizeQuestTag(part) case final tag
+              when tag.isNotEmpty && !_hasTag(tag))
+            tag,
+      ];
+
+  bool _hasTag(String tag) =>
+      _tags.any((t) => t.toLowerCase() == tag.toLowerCase());
+
+  void _addTag(String tag) {
+    final clean = normalizeQuestTag(tag);
+    if (clean.isEmpty || _hasTag(clean)) return;
+    setState(() => _tags.add(clean));
+  }
+
+  /// Добавляет всё, что набрано в поле, и очищает его.
+  void _commitTagField() {
+    final pending = _pendingTags;
+    setState(() {
+      _tags.addAll(pending);
+      _tagController.clear();
+    });
+  }
+
+  /// Запятая в поле — тег готов.
+  void _onTagChanged(String text) {
+    if (text.contains(',')) {
+      _commitTagField();
+    } else {
+      setState(() {});
+    }
   }
 
   void _addChecklistItem() {
@@ -197,6 +250,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
       priority: _priority,
       checklist: _checklist,
       isCompleted: _isCompleted,
+      tags: [..._tags, ..._pendingTags],
       updatedAt: DateTime.now(),
     );
 
@@ -212,6 +266,74 @@ class _QuestEditPageState extends State<QuestEditPage> {
       case QuestPriority.low:
         return Colors.green;
     }
+  }
+
+  /// Теги: выбранные (с крестиком), поле ввода и подсказки.
+  List<Widget> _tagsSection(AppLocalizations l10n) {
+    final suggestions = [
+      for (final t in widget.knownTags)
+        if (!_hasTag(t)) t,
+    ].take(12).toList();
+    return [
+      Text(
+        l10n.questTags,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+      const SizedBox(height: 8),
+      if (_tags.isNotEmpty) ...[
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final tag in _tags)
+              InputChip(
+                key: Key('quest_tag_$tag'),
+                label: Text(tag),
+                onDeleted: () => setState(() => _tags.remove(tag)),
+                deleteButtonTooltipMessage: l10n.questRemoveTag,
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+      ],
+      TextField(
+        key: const Key('quest_tag_field'),
+        controller: _tagController,
+        textInputAction: TextInputAction.done,
+        decoration: InputDecoration(
+          labelText: l10n.questAddTag,
+          hintText: l10n.questTagHint,
+          prefixIcon: const Icon(Icons.sell_outlined),
+          border: const OutlineInputBorder(),
+          suffixIcon: _tagController.text.trim().isEmpty
+              ? null
+              : IconButton(
+                  key: const Key('quest_tag_add'),
+                  tooltip: l10n.questAddTag,
+                  icon: const Icon(Icons.add),
+                  onPressed: _commitTagField,
+                ),
+        ),
+        onChanged: _onTagChanged,
+        onSubmitted: (_) => _commitTagField(),
+      ),
+      if (suggestions.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final tag in suggestions)
+              ActionChip(
+                key: Key('quest_tag_suggestion_$tag'),
+                avatar: const Icon(Icons.add, size: 16),
+                label: Text(tag),
+                onPressed: () => _addTag(tag),
+              ),
+          ],
+        ),
+      ],
+    ];
   }
 
   @override
@@ -230,7 +352,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.editQuest),
+          title: Text(
+            widget.quest.number == null
+                ? l10n.editQuest
+                : '${l10n.editQuest} · ${widget.quest.code}',
+          ),
           actions: [
             TextButton.icon(
               icon: const Icon(Icons.check),
@@ -309,6 +435,9 @@ class _QuestEditPageState extends State<QuestEditPage> {
                   });
                 },
               ),
+              const SizedBox(height: 24),
+
+              ..._tagsSection(l10n),
               const SizedBox(height: 24),
 
               // Заметки
