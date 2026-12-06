@@ -14,11 +14,10 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 class PinSetupPage extends StatefulWidget {
   const PinSetupPage({super.key});
 
-  static Future<String?> create(BuildContext context) =>
-      Navigator.push<String>(
-        context,
-        MaterialPageRoute(builder: (_) => const PinSetupPage()),
-      );
+  static Future<String?> create(BuildContext context) => Navigator.push<String>(
+    context,
+    MaterialPageRoute(builder: (_) => const PinSetupPage()),
+  );
 
   @override
   State<PinSetupPage> createState() => _PinSetupPageState();

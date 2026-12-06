@@ -1,7 +1,8 @@
 // lib/features/security/ui/lock_page.dart
 //
-// Экран блокировки: ввод ПИН-кода, «Забыли ПИН-код?» (код восстановления →
-// новый ПИН) и «Быстрая запись» — после нажатия на виджет можно добавить
+// Экран блокировки: ввод ПИН-кода, по желанию — отпечаток пальца или лицо
+// (окно открывается само, кнопка — открыть снова), «Забыли ПИН-код?» (код
+// восстановления → новый ПИН) и «Быстрая запись» — после нажатия на виджет можно добавить
 // запись без ПИН-кода; остальные записи при этом не видны.
 // «Назад» сворачивает приложение.
 
@@ -9,18 +10,73 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/security/data/biometric_auth.dart';
 import 'package:flutter_test_logger/features/security/data/secure_window.dart';
 import 'package:flutter_test_logger/features/security/ui/pin_setup_page.dart';
 import 'package:flutter_test_logger/features/security/ui/pin_verifier.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-class LockPage extends StatelessWidget {
+class LockPage extends StatefulWidget {
   const LockPage({super.key});
+
+  @override
+  State<LockPage> createState() => _LockPageState();
+}
+
+class _LockPageState extends State<LockPage> {
+  AppLock get _lock => AppLock.instance;
+
+  AppLifecycleListener? _resumeListener;
+
+  @override
+  void initState() {
+    super.initState();
+    // Окно отпечатка/лица — само, один раз, когда приложение на экране
+    // (при запуске экран блокировки строится раньше).
+    if (_lock.biometricEnabled) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoBiometric());
+    }
+  }
+
+  void _autoBiometric() {
+    if (!mounted || _lock.quickNote.value) return;
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (state == null || state == AppLifecycleState.resumed) {
+      _biometric();
+      return;
+    }
+    _resumeListener ??= AppLifecycleListener(
+      onResume: () {
+        _resumeListener?.dispose();
+        _resumeListener = null;
+        if (mounted && !_lock.quickNote.value) _biometric();
+      },
+    );
+  }
+
+  Future<void> _biometric() async {
+    final l10n = AppLocalizations.of(context)!;
+    final result = await _lock.checkBiometric(
+      reason: l10n.biometricReason,
+      title: l10n.appLock,
+      cancel: l10n.biometricUsePin,
+    );
+    if (!mounted) return;
+    if (result == BiometricResult.success && _lock.locked.value) {
+      _lock.unlock();
+    }
+  }
+
+  @override
+  void dispose() {
+    _resumeListener?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final lock = AppLock.instance;
+    final lock = _lock;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -49,6 +105,13 @@ class LockPage extends StatelessWidget {
                             title: l10n.pinEnter,
                             onAccepted: lock.unlock,
                           ),
+                          if (lock.biometricEnabled)
+                            TextButton.icon(
+                              key: const Key('biometric_button'),
+                              onPressed: _biometric,
+                              icon: const Icon(Icons.fingerprint),
+                              label: Text(l10n.biometricUnlock),
+                            ),
                           const SizedBox(height: 8),
                           TextButton(
                             key: const Key('pin_forgot'),

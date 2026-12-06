@@ -1171,4 +1171,121 @@ class AppLocalizationsRu extends AppLocalizations {
   String pinBlocked(String wait) {
     return 'Слишком много попыток. Повторите через $wait';
   }
+
+  @override
+  String get biometric => 'Отпечаток пальца или лицо';
+
+  @override
+  String get biometricSubtitle =>
+      'Входить без ПИН-кода; ПИН-код остаётся запасным';
+
+  @override
+  String get biometricUnavailable =>
+      'На телефоне не настроен отпечаток пальца или лицо';
+
+  @override
+  String get biometricConfirm =>
+      'Подтвердите, чтобы входить по отпечатку или лицу';
+
+  @override
+  String get biometricReason => 'Вход в CapitansJournal';
+
+  @override
+  String get biometricUnlock => 'Войти по отпечатку или лицу';
+
+  @override
+  String get biometricUsePin => 'Ввести ПИН-код';
+
+  @override
+  String get archiveSupplements => 'БАДы';
+
+  @override
+  String get supplementCategoryNew => 'Новая категория';
+
+  @override
+  String get supplementCategoryRename => 'Переименовать';
+
+  @override
+  String get supplementCategoryHint => 'Например, «Минералы»';
+
+  @override
+  String get supplementNew => 'Добавить вещество';
+
+  @override
+  String get supplementEdit => 'Вещество';
+
+  @override
+  String get supplementName => 'Название';
+
+  @override
+  String get supplementNameHint => 'Например, «Магний»';
+
+  @override
+  String get supplementAliases => 'Другие названия';
+
+  @override
+  String get supplementAliasesHint =>
+      'Через запятую — по ним вещество узнаётся в записях: «л-теанин, теанин»';
+
+  @override
+  String get supplementDose => 'Доза по умолчанию';
+
+  @override
+  String get supplementBadDose => 'Число, например 400 или 1,5';
+
+  @override
+  String get supplementUnit => 'Единица';
+
+  @override
+  String get supplementCategory => 'Категория';
+
+  @override
+  String get supplementsEmpty =>
+      'Справочник БАДов пуст. Добавьте категорию (например, «Минералы»), затем вещества в ней — и приложение будет находить их приёмы в ваших записях.';
+
+  @override
+  String get supplementsHint =>
+      'Приём находится в тексте записи: «магний 400 мг, глицин». Без дозы берётся доза по умолчанию. Кнопка «Принял БАД» у поля ввода вставляет такой текст.';
+
+  @override
+  String get supplementNoIntakes => 'приёмов нет';
+
+  @override
+  String get supplementTake => 'Принял БАД';
+
+  @override
+  String get supplementInsert => 'Вставить в запись';
+
+  @override
+  String get restoreSectionSupplementCategories => 'Категории БАДов';
+
+  @override
+  String get restoreSectionSupplements => 'БАДы';
+
+  @override
+  String supplementDeleteConfirm(String name) {
+    return 'Удалить «$name» из справочника? Записи не изменятся.';
+  }
+
+  @override
+  String supplementCategoryDeleteConfirm(String name, int count) {
+    return 'Удалить категорию «$name» и веществ в ней: $count? Записи не изменятся.';
+  }
+
+  @override
+  String supplementLast(String date) {
+    return 'последний $date';
+  }
+
+  @override
+  String supplementIntakes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count приёмов',
+      few: '$count приёма',
+      one: '$count приём',
+    );
+    return '$_temp0';
+  }
 }

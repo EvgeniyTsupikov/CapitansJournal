@@ -27,6 +27,9 @@ String restoreSectionName(AppLocalizations l10n, RestoreSection section) =>
       RestoreSection.commands => l10n.restoreSectionCommands,
       RestoreSection.history => l10n.restoreSectionHistory,
       RestoreSection.facts => l10n.restoreSectionFacts,
+      RestoreSection.supplementCategories =>
+        l10n.restoreSectionSupplementCategories,
+      RestoreSection.supplements => l10n.restoreSectionSupplements,
       RestoreSection.settings => l10n.restoreSectionSettings,
     };
 

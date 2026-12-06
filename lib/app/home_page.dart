@@ -29,6 +29,8 @@ import 'package:flutter_test_logger/features/notes/data/notes_session_store.dart
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/app_title.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock.dart';
+import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
+import 'package:flutter_test_logger/features/supplements/ui/take_supplements_sheet.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
@@ -76,6 +78,7 @@ class _HomePageState extends State<HomePage>
   final ActionLogStore _history = ActionLogStore();
   final TrashStore _trash = TrashStore();
   final CommandsStore _commands = CommandsStore();
+  final SupplementsStore _supplements = SupplementsStore();
   final TemplatesStore _templates = TemplatesStore();
   final NotesSessionStore _session = NotesSessionStore();
   final FactsStore _facts = FactsStore();
@@ -141,7 +144,14 @@ class _HomePageState extends State<HomePage>
   @override
   void initState() {
     super.initState();
-    for (final store in [_notes, _history, _trash, _commands, _facts]) {
+    for (final store in [
+      _notes,
+      _history,
+      _trash,
+      _commands,
+      _facts,
+      _supplements,
+    ]) {
       store.addListener(_rebuild);
     }
     _loadAnimationsSetting();
@@ -156,6 +166,7 @@ class _HomePageState extends State<HomePage>
     _templates.load();
     _commands.load();
     _facts.load();
+    _supplements.load();
     dataRestored.addListener(_reloadRestored);
     AppLock.instance.quickNoteSaver = _saveQuickNote;
     _loadDraftText();
@@ -188,8 +199,23 @@ class _HomePageState extends State<HomePage>
       _commands.load(),
       _templates.load(),
       _facts.load(),
+      _supplements.load(),
     ]);
     if (mounted) setState(() {});
+  }
+
+  /// «Принял БАД»: выбранное вставляется в поле ввода (с новой строки,
+  /// если там уже есть текст); отправляется запись как обычно.
+  Future<void> _takeSupplements() async {
+    _inputFocus.unfocus();
+    final text = await showTakeSupplementsSheet(context, _supplements);
+    if (text == null || !mounted) return;
+    final current = _controller.text.trimRight();
+    _controller.text = current.isEmpty ? text : '$current\n$text';
+    _controller.selection = TextSelection.collapsed(
+      offset: _controller.text.length,
+    );
+    openNewNoteInput(switchTab: false);
   }
 
   /// «Быстрая запись» с экрана блокировки (нажали на виджет).
@@ -211,7 +237,14 @@ class _HomePageState extends State<HomePage>
     dataRestored.removeListener(_reloadRestored);
     disposeLaunchKeyboard();
     _widgetClicks?.cancel();
-    for (final store in [_notes, _history, _trash, _commands, _facts]) {
+    for (final store in [
+      _notes,
+      _history,
+      _trash,
+      _commands,
+      _facts,
+      _supplements,
+    ]) {
       store.removeListener(_rebuild);
     }
     _inputFocus.dispose();
@@ -671,6 +704,9 @@ class _HomePageState extends State<HomePage>
           onCopyDay: _copyDay,
           onDayInfo: _showDayInfo,
           actions: _noteActions,
+          onSupplements: _supplements.supplements.isEmpty
+              ? null
+              : _takeSupplements,
         );
       case 'calendar':
         return CalendarViewPage(
@@ -690,7 +726,11 @@ class _HomePageState extends State<HomePage>
       case 'quests':
         return const QuestsPage();
       case 'archive':
-        return ArchivePage(notes: _notes.notes, actions: _noteActions);
+        return ArchivePage(
+          notes: _notes.notes,
+          actions: _noteActions,
+          supplements: _supplements,
+        );
       case 'places':
         return PlacesPage(notes: _notes.notes, facts: _facts);
       default:

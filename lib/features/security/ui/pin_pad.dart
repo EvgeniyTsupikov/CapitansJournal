@@ -62,7 +62,9 @@ class _PinPadState extends State<PinPad> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final dots = widget.length ?? (_pin.length < minPinLength ? minPinLength : _pin.length);
+    final dots =
+        widget.length ??
+        (_pin.length < minPinLength ? minPinLength : _pin.length);
     Widget key(Widget child, VoidCallback? onTap, String id) => SizedBox(
       width: 76,
       height: 64,

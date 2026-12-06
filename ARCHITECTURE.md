@@ -137,10 +137,18 @@ lib/
     │   ├── ui/text_export_page.dart            # Текст за период и кнопка «Копировать»
     │   ├── ui/export_period_picker.dart        # Выбор периода (диалоги)
     │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: период, структура папок, сохранить/отправить ZIP, вход в «Импорт текстом»
+    ├── supplements/                            # БАДы: справочник (Архив → «БАДы») и приёмы из записей
+    │   ├── models/supplement.dart              # Категория и вещество: другие названия, доза по умолчанию
+    │   ├── data/supplements_store.dart         # Справочник в базе (supplement_categories_json, supplements_json)
+    │   ├── data/intake_matcher.dart            # Приёмы из текста записей: окончания, доза, единицы
+    │   ├── ui/supplements_view.dart            # Архив → «БАДы»: категории, вещества, число приёмов
+    │   ├── ui/supplement_dialogs.dart          # Окна категории и вещества
+    │   └── ui/take_supplements_sheet.dart      # «Принял БАД»: выбрать вещества — текст в поле ввода
     ├── security/                               # Блокировка ПИН-кодом
     │   ├── data/pin_hash.dart                  # PBKDF2-HMAC-SHA256, код восстановления
     │   ├── data/app_lock_store.dart            # Хеши, «Блокировать через», попытки и паузы (app_lock_*)
     │   ├── data/app_lock.dart                  # AppLock: когда блокировать, экран блокировки в навигаторе, «Быстрая запись»
+    │   ├── data/biometric_auth.dart            # Отпечаток/лицо (local_auth): доступно ли, системное окно
     │   ├── data/secure_window.dart             # FLAG_SECURE и «свернуть» через канал captainsjournal/security
     │   ├── ui/lock_page.dart                   # Экран блокировки, «Забыли ПИН-код?», «Быстрая запись»
     │   ├── ui/pin_pad.dart                     # Точки и цифровая панель
@@ -171,7 +179,7 @@ test/                                           # Повторяет струк�
 
 | Путь | Назначение |
 |---|---|
-| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`), канал блокировки в `MainActivity.kt`; `allowBackup=false` |
+| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`), канал блокировки в `MainActivity.kt` (`FlutterFragmentActivity` — для local_auth, темы AppCompat); `allowBackup=false` |
 | `linux/`, `windows/`, `web/` | Остальные платформы (не поддерживаются, не собираются в CI) |
 | `.github/workflows/` | `ci.yml` — проверки PR, `release.yml` — публикация релизов |
 | `tool/release_notes.sh` | Достаёт раздел версии из `CHANGELOG.md` для текста релиза |
@@ -194,9 +202,10 @@ test/                                           # Повторяет струк�
 | Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
+| Справочник БАДов | `records` / `supplement_categories_json`, `supplements_json` (приёмы не хранятся — находятся в тексте записей) | `features/supplements/data/` |
 | Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
-| Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
+| Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», отпечаток вкл/выкл, попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 

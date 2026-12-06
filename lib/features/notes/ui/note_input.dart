@@ -1,4 +1,7 @@
 // lib/features/notes/ui/note_input.dart
+//
+// Поле новой записи: «Отправить» (долгое нажатие — с датой и временем)
+// и, если есть справочник БАДов, «Принял БАД».
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
@@ -10,12 +13,16 @@ class NoteInput extends StatefulWidget {
   /// Внешний узел фокуса — чтобы экран мог открыть клавиатуру при запуске.
   final FocusNode? focusNode;
 
+  /// «Принял БАД» (null — кнопки нет: справочник БАДов пуст).
+  final VoidCallback? onSupplements;
+
   const NoteInput({
     super.key,
     required this.controller,
     required this.onSend,
     this.onSendWithDateTime,
     this.focusNode,
+    this.onSupplements,
   });
 
   @override
@@ -42,16 +49,16 @@ class _NoteInputState extends State<NoteInput> {
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
     );
-    
+
     if (selectedDate == null || !context.mounted) return;
 
     TimeOfDay? selectedTime = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(now),
     );
-    
+
     if (selectedTime == null) return;
-    
+
     final finalDateTime = DateTime(
       selectedDate.year,
       selectedDate.month,
@@ -59,7 +66,7 @@ class _NoteInputState extends State<NoteInput> {
       selectedTime.hour,
       selectedTime.minute,
     );
-    
+
     if (widget.onSendWithDateTime != null) {
       widget.onSendWithDateTime!(finalDateTime);
     }
@@ -93,11 +100,22 @@ class _NoteInputState extends State<NoteInput> {
                 hintText: l10n.hintText,
                 border: InputBorder.none,
                 isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 8,
+                  horizontal: 0,
+                ),
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          if (widget.onSupplements != null)
+            IconButton(
+              key: const Key('take_supplements'),
+              tooltip: l10n.supplementTake,
+              icon: const Icon(Icons.medication_outlined),
+              onPressed: widget.onSupplements,
+            )
+          else
+            const SizedBox(width: 10),
           GestureDetector(
             onLongPress: widget.onSendWithDateTime != null
                 ? () => _showDateTimePicker(context)

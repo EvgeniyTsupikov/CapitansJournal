@@ -24,6 +24,7 @@ class NotesTab extends StatelessWidget {
     required this.onCopyDay,
     required this.onDayInfo,
     required this.actions,
+    this.onSupplements,
   });
 
   /// Записи по дням (`ГГГГ-ММ-ДД`), внутри дня новые сверху.
@@ -44,6 +45,9 @@ class NotesTab extends StatelessWidget {
   final void Function(String dayKey) onDayInfo;
   final NoteActions actions;
 
+  /// «Принял БАД» у поля ввода (null — кнопки нет).
+  final VoidCallback? onSupplements;
+
   @override
   Widget build(BuildContext context) {
     final keys = notesByDay.keys.toList()..sort((a, b) => b.compareTo(a));
@@ -55,6 +59,7 @@ class NotesTab extends StatelessWidget {
           child: NoteInput(
             focusNode: inputFocus,
             controller: inputController,
+            onSupplements: onSupplements,
             onSend: () => onSend(null),
             onSendWithDateTime: (dateTime) {
               if (dateTime != null) onSend(dateTime);

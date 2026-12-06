@@ -5,6 +5,8 @@
 //  - «Записи»: все записи деревом год → месяц → день и поиск по тексту.
 //    Долгое нажатие на запись — то же меню, что во вкладке «Заметки».
 //  - «Квесты»: выполненные квесты по папкам, только просмотр.
+//  - «БАДы»: справочник категорий и веществ (добавляется вручную), у
+//    вещества — сколько раз и когда последний раз принималось.
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -17,9 +19,11 @@ import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
+import 'package:flutter_test_logger/features/supplements/ui/supplements_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-enum _Section { notes, quests }
+enum _Section { notes, quests, supplements }
 
 class ArchivePage extends StatefulWidget {
   /// Все записи.
@@ -31,11 +35,15 @@ class ArchivePage extends StatefulWidget {
   /// Хранилище квестов; по умолчанию — общее хранилище приложения.
   final QuestsStore? questsStore;
 
+  /// Справочник БАДов (общий с кнопкой «Принял БАД»); null — свой.
+  final SupplementsStore? supplements;
+
   const ArchivePage({
     super.key,
     required this.notes,
     required this.actions,
     this.questsStore,
+    this.supplements,
   });
 
   @override
@@ -44,6 +52,8 @@ class ArchivePage extends StatefulWidget {
 
 class _ArchivePageState extends State<ArchivePage> {
   late final QuestsStore _quests = widget.questsStore ?? QuestsStore();
+  late final SupplementsStore _supplements =
+      widget.supplements ?? (SupplementsStore()..load());
   final TextEditingController _search = TextEditingController();
   _Section _section = _Section.notes;
   ArchiveCounterSettings _counters = ArchiveCounterSettings();
@@ -96,6 +106,11 @@ class _ArchivePageState extends State<ArchivePage> {
                 icon: const Icon(Icons.task_alt),
                 label: Text(l10n.archiveQuests),
               ),
+              ButtonSegment(
+                value: _Section.supplements,
+                icon: const Icon(Icons.medication_outlined),
+                label: Text(l10n.archiveSupplements),
+              ),
             ],
             selected: {_section},
             onSelectionChanged: (selection) =>
@@ -103,9 +118,14 @@ class _ArchivePageState extends State<ArchivePage> {
           ),
         ),
         Expanded(
-          child: _section == _Section.notes
-              ? _notesView(l10n)
-              : _questsView(l10n),
+          child: switch (_section) {
+            _Section.notes => _notesView(l10n),
+            _Section.quests => _questsView(l10n),
+            _Section.supplements => SupplementsView(
+              store: _supplements,
+              notes: widget.notes,
+            ),
+          },
         ),
       ],
     );

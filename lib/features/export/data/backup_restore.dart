@@ -42,6 +42,8 @@ import 'package:flutter_test_logger/features/templates/models/template.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
+import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
 
 /// Разделы копии — в отчёте и на экране восстановления.
 enum RestoreSection {
@@ -53,6 +55,8 @@ enum RestoreSection {
   commands,
   history,
   facts,
+  supplementCategories,
+  supplements,
   settings,
 }
 
@@ -169,6 +173,8 @@ class RestorePlan {
   List<Template>? _templates;
   List<Command>? _commands;
   List<ActionLog>? _history;
+  List<SupplementCategory>? _supplementCategories;
+  List<Supplement>? _supplements;
   late List<DayFact> _facts;
   late Map<String, Object?> _settings;
 
@@ -306,6 +312,22 @@ class RestorePlan {
               .take(ActionLogStore.maxEntries)
               .toList();
 
+    // БАДы: категории и вещества — по id.
+    plan._supplementCategories = await _merge(
+      plan,
+      RestoreSection.supplementCategories,
+      storages.supplementCategories,
+      contents.list(storages.supplementCategories.key),
+      (c) => c.id,
+    );
+    plan._supplements = await _merge(
+      plan,
+      RestoreSection.supplements,
+      storages.supplements,
+      contents.list(storages.supplements.key),
+      (s) => s.id,
+    );
+
     // Факты о днях: по id.
     final facts = FactsStore();
     await facts.load();
@@ -350,6 +372,10 @@ class RestorePlan {
     if (_templates case final list?) await storages.templates.save(list);
     if (_commands case final list?) await storages.commands.save(list);
     if (_history case final list?) await storages.history.save(list);
+    if (_supplementCategories case final list?) {
+      await storages.supplementCategories.save(list);
+    }
+    if (_supplements case final list?) await storages.supplements.save(list);
     for (final section in [
       RestoreSection.trash,
       RestoreSection.questFolders,
@@ -357,6 +383,8 @@ class RestorePlan {
       RestoreSection.templates,
       RestoreSection.commands,
       RestoreSection.history,
+      RestoreSection.supplementCategories,
+      RestoreSection.supplements,
     ]) {
       done[section] = toAdd[section] ?? 0;
     }
@@ -468,4 +496,8 @@ class RestoreStorages {
   JsonListStore<Template> get templates => TemplatesStore.defaultStorage;
   JsonListStore<Command> get commands => CommandsStore.defaultStorage;
   JsonListStore<ActionLog> get history => ActionLogStore.defaultStorage;
+  JsonListStore<SupplementCategory> get supplementCategories =>
+      SupplementsStore.defaultCategoryStorage;
+  JsonListStore<Supplement> get supplements =>
+      SupplementsStore.defaultSupplementStorage;
 }

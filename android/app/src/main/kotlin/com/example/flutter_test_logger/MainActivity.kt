@@ -1,14 +1,15 @@
 package com.example.flutter_test_logger
 
 import android.view.WindowManager
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 // Блокировка ПИН-кодом (lib/features/security/data/secure_window.dart):
 //   setSecure  — FLAG_SECURE: пустой экран в недавних, без скриншотов;
 //   moveToBack — «Назад» на экране блокировки сворачивает приложение.
-class MainActivity : FlutterActivity() {
+// FlutterFragmentActivity — для окна отпечатка/лица (local_auth).
+class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(
