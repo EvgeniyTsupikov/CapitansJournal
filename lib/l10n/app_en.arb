@@ -469,5 +469,6 @@
   "restoreSectionRoutineFolders": "Routine folders",
   "restoreSectionRoutines": "Routines",
   "restoreSectionRoutineComplexes": "Routine complexes",
-  "restoreSectionFlow": "Flow (day plan)"
+  "restoreSectionFlow": "Flow (day plan)",
+  "aboutLicense": "Open source, licensed under GNU AGPL-3.0"
 }

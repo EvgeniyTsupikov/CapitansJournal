@@ -2921,6 +2921,12 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Поток (план дня)'**
   String get restoreSectionFlow;
+
+  /// No description provided for @aboutLicense.
+  ///
+  /// In ru, this message translates to:
+  /// **'Open source, лицензия GNU AGPL-3.0'**
+  String get aboutLicense;
 }
 
 class _AppLocalizationsDelegate

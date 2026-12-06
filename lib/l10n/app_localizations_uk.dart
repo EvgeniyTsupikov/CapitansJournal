@@ -1663,4 +1663,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get restoreSectionFlow => 'Потік (план дня)';
+
+  @override
+  String get aboutLicense => 'Open source, ліцензія GNU AGPL-3.0';
 }

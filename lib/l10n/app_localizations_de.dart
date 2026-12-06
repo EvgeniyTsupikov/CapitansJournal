@@ -1661,4 +1661,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get restoreSectionFlow => 'Flow (Tagesplan)';
+
+  @override
+  String get aboutLicense => 'Open Source, Lizenz GNU AGPL-3.0';
 }

@@ -1664,4 +1664,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get restoreSectionFlow => 'Поток (план дня)';
+
+  @override
+  String get aboutLicense => 'Open source, лицензия GNU AGPL-3.0';
 }

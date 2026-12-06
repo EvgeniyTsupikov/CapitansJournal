@@ -867,5 +867,6 @@
   "restoreSectionRoutineFolders": "Папки рутин",
   "restoreSectionRoutines": "Рутины",
   "restoreSectionRoutineComplexes": "Комплексы рутин",
-  "restoreSectionFlow": "Поток (план дня)"
+  "restoreSectionFlow": "Поток (план дня)",
+  "aboutLicense": "Open source, лицензия GNU AGPL-3.0"
 }

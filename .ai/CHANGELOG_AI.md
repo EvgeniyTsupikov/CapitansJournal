@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-06 19:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — «Open source, лицензия GNU AGPL-3.0» в начале README и в окне «О приложении» (ссылка на текст лицензии на gnu.org, строка `aboutLicense` на 4 языках). Версия 1.5.0-beta.12+26.
+- **Затронутые файлы:** `README.md`, `lib/features/settings/ui/about_app_dialog.dart`, `lib/l10n/*`, `test/features/settings/settings_about_test.dart`, `pubspec.yaml`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:** —
+
 ## 2026-12-06 18:40 CET
 
 - **AI-агент и версия:** Claude Code
