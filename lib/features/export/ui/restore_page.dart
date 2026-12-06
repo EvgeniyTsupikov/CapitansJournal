@@ -32,6 +32,10 @@ String restoreSectionName(AppLocalizations l10n, RestoreSection section) =>
       RestoreSection.supplementCategories =>
         l10n.restoreSectionSupplementCategories,
       RestoreSection.supplements => l10n.restoreSectionSupplements,
+      RestoreSection.routineFolders => l10n.restoreSectionRoutineFolders,
+      RestoreSection.routines => l10n.restoreSectionRoutines,
+      RestoreSection.routineComplexes => l10n.restoreSectionRoutineComplexes,
+      RestoreSection.flow => l10n.restoreSectionFlow,
       RestoreSection.settings => l10n.restoreSectionSettings,
     };
 

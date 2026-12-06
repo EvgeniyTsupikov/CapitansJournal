@@ -17,6 +17,8 @@ import 'package:flutter_test_logger/features/export/data/backup_restore.dart';
 import 'package:flutter_test_logger/features/export/data/data_category.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
 import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/features/import/data/zip_import.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
@@ -24,6 +26,8 @@ import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
+import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
 import 'package:flutter_test_logger/features/templates/models/template.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
@@ -355,6 +359,79 @@ void main() {
     expect(quests.quests.firstWhere((q) => q.id == 'q-paint').tags,
         ['финансы']);
     expect(quests.questsIn(Quest.rootFolderId).map((q) => q.id), ['q-root']);
+  });
+
+  test('routines, complexes and the flow are restored by id', () async {
+    final created = DateTime(2026, 12, 1);
+    final backup = BackupContents(
+      data: {
+        'routine_folders_json': _list([
+          RoutineFolder(id: 'rf', name: 'Спорт', createdAt: created).toJson(),
+        ]),
+        'routines_json': _list([
+          Routine(
+            id: 'r1',
+            title: 'Отжимания',
+            steps: ['20'],
+            folderId: 'rf',
+            createdAt: created,
+          ).toJson(),
+        ]),
+        'routine_complexes_json': _list([
+          RoutineComplex(
+            id: 'c1',
+            name: 'Утро',
+            routineIds: ['r1'],
+            createdAt: created,
+          ).toJson(),
+        ]),
+        'flow_items_json': _list([
+          FlowItem(
+            id: 'i1',
+            day: '2026-12-01',
+            title: 'Отжимания',
+            routineId: 'r1',
+            done: true,
+            createdAt: created,
+          ).toJson(),
+        ]),
+      },
+    );
+    expect(
+      filterBackup(backup.data, {DataCategory.routines}).keys,
+      hasLength(4),
+    );
+    final plan = await RestorePlan.build(backup, currentNotes: notes.notes);
+    expect(plan.toAdd[RestoreSection.routineFolders], 1);
+    expect(plan.toAdd[RestoreSection.routines], 1);
+    expect(plan.toAdd[RestoreSection.routineComplexes], 1);
+    expect(plan.toAdd[RestoreSection.flow], 1);
+    await plan.apply(notes: notes, settings: false);
+
+    final routines = RoutinesStore();
+    await routines.load();
+    expect(routines.routinesIn('rf').single.steps, ['20']);
+    expect(routines.routinesOf(routines.complexes.single).single.id, 'r1');
+    final flow = FlowStore();
+    await flow.load();
+    expect(flow.itemsOn('2026-12-01').single.done, isTrue);
+
+    final again = await RestorePlan.build(backup, currentNotes: notes.notes);
+    expect(again.toAdd[RestoreSection.flow], 0);
+  });
+
+  test('a new category is chosen even if export categories were saved before',
+      () async {
+    SharedPreferences.setMockInitialValues({
+      exportCategoriesKey: ['notes', 'quests'],
+    });
+    expect(await loadExportCategories(), {
+      DataCategory.notes,
+      DataCategory.quests,
+      DataCategory.routines,
+    });
+    await saveExportCategories({DataCategory.notes});
+    expect(await loadExportCategories(), {DataCategory.notes});
   });
 
   test('old backups keep notes in notes_json', () async {

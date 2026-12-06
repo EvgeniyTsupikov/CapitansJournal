@@ -1498,4 +1498,155 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteFolderNestedMessage =>
       'All nested folders and their quests will be deleted too. This cannot be undone.';
+
+  @override
+  String get tabFlow => 'Flow';
+
+  @override
+  String get archiveRoutines => 'Routines';
+
+  @override
+  String get routineNew => 'New routine';
+
+  @override
+  String get routineEdit => 'Edit routine';
+
+  @override
+  String get routineName => 'Name';
+
+  @override
+  String get routineSteps => 'Steps — one per line';
+
+  @override
+  String get routineStepsHint => 'Push-ups\nSquats\nBends';
+
+  @override
+  String routineStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routines',
+      one: '$count routine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesEmpty =>
+      'No routines yet. Tap “+” to create a routine or a folder.';
+
+  @override
+  String get routineFolderEmpty => 'No routines in this folder yet';
+
+  @override
+  String get routineDeleteTitle => 'Delete routine?';
+
+  @override
+  String get routineDeleteMessage =>
+      'It will be removed from complexes too. What is already in the flow stays.';
+
+  @override
+  String get routineFolderDeleteMessage =>
+      'Nested folders and their routines will be deleted too. What is already in the flow stays.';
+
+  @override
+  String get complexes => 'Complexes';
+
+  @override
+  String get complexNew => 'New complex';
+
+  @override
+  String get complexEdit => 'Edit complex';
+
+  @override
+  String get complexName => 'Complex name';
+
+  @override
+  String get complexesEmpty =>
+      'No complexes yet. Build one from routines, e.g. “Morning routine”.';
+
+  @override
+  String get complexAddRoutines => 'Add routines';
+
+  @override
+  String get complexNoRoutines => 'No routines in this complex yet';
+
+  @override
+  String get complexDeleteTitle => 'Delete complex?';
+
+  @override
+  String get flowAdd => 'Add to flow';
+
+  @override
+  String get flowAddRoutine => 'Routine';
+
+  @override
+  String get flowAddComplex => 'Complex';
+
+  @override
+  String get flowAddTask => 'Task';
+
+  @override
+  String get flowTaskHint => 'What to do?';
+
+  @override
+  String get flowEditTask => 'Edit task';
+
+  @override
+  String get flowEmpty =>
+      'Nothing planned for this day. Tap “+” to add a routine, a complex or a task.';
+
+  @override
+  String flowProgress(int done, int total) {
+    return 'Done $done of $total';
+  }
+
+  @override
+  String get flowToday => 'Today';
+
+  @override
+  String get flowPrevDay => 'Previous day';
+
+  @override
+  String get flowNextDay => 'Next day';
+
+  @override
+  String get flowNoRoutines =>
+      'No routines yet. Create them in “Routines” (button at the top).';
+
+  @override
+  String get flowNoComplexes =>
+      'No complexes yet. Build them in “Routines” → “Complexes”.';
+
+  @override
+  String get flowPickRoutines => 'Choose routines';
+
+  @override
+  String get flowPickComplex => 'Choose a complex';
+
+  @override
+  String get dataRoutines => 'Routines and flow';
+
+  @override
+  String get restoreSectionRoutineFolders => 'Routine folders';
+
+  @override
+  String get restoreSectionRoutines => 'Routines';
+
+  @override
+  String get restoreSectionRoutineComplexes => 'Routine complexes';
+
+  @override
+  String get restoreSectionFlow => 'Flow (day plan)';
 }

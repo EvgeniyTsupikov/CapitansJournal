@@ -1,0 +1,158 @@
+// test/features/flow/flow_page_test.dart
+//
+// Рутины и «Поток» на экране: создать рутины (в папке и без), собрать
+// комплекс, добавить комплекс и задачу в поток, отметить, перейти на
+// другой день.
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/ui/flow_page.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
+import 'package:flutter_test_logger/features/routines/models/routine.dart';
+import 'package:flutter_test_logger/features/routines/ui/routine_library_page.dart';
+
+import '../../helpers/localized_app.dart';
+import '../../helpers/routine_stores.dart';
+
+Future<void> _tapKey(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(Key(key)));
+  await tester.pumpAndSettle();
+}
+
+/// «+» в библиотеке → «Новая рутина»: название и шаги.
+Future<void> _newRoutine(
+  WidgetTester tester,
+  String title,
+  String steps,
+) async {
+  await _tapKey(tester, 'routine_add');
+  await _tapKey(tester, 'routine_new_routine');
+  await tester.enterText(find.byKey(const Key('routine_name')), title);
+  await tester.enterText(find.byKey(const Key('routine_steps')), steps);
+  await tester.pump();
+  await _tapKey(tester, 'routine_save');
+}
+
+void main() {
+  late RoutinesStore routines;
+  late FlowStore flow;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    routines = prefsRoutinesStore();
+    flow = prefsFlowStore();
+  });
+
+  testWidgets('библиотека: рутины без папки и в папке, комплекс',
+      (tester) async {
+    await tester.pumpWidget(
+      localizedApp(RoutineLibraryPage(store: routines)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('routines_empty')), findsOneWidget);
+
+    await _newRoutine(tester, 'Brush teeth', '');
+    expect(find.byKey(const Key('routine_Brush teeth')), findsOneWidget);
+
+    // Папка и рутина в ней.
+    await _tapKey(tester, 'routine_add');
+    await _tapKey(tester, 'routine_new_folder');
+    await tester.enterText(find.byKey(const Key('ask_text_field')), 'Sport');
+    await tester.pump();
+    await _tapKey(tester, 'ask_text_save');
+    await tester.tap(find.text('Sport'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Sport'), findsOneWidget);
+    await _newRoutine(tester, 'Exercises', 'Push-ups\nSquats');
+    expect(find.text('Push-ups, Squats'), findsOneWidget);
+    Navigator.of(tester.element(find.byType(Scaffold).last)).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('1 routine'), findsOneWidget);
+
+    // Комплекс из двух рутин.
+    await _tapKey(tester, 'routine_complexes');
+    expect(find.text('No complexes yet. Build one from routines, e.g. “Morning routine”.'),
+        findsOneWidget);
+    await _tapKey(tester, 'complex_add');
+    await tester.enterText(find.byKey(const Key('complex_name')), 'Morning');
+    await _tapKey(tester, 'complex_add_routines');
+    await _tapKey(tester, 'pick_routine_Exercises');
+    await _tapKey(tester, 'pick_routine_Brush teeth');
+    await _tapKey(tester, 'pick_routines_ok');
+    await _tapKey(tester, 'complex_save');
+    expect(find.text('Morning'), findsOneWidget);
+    // Порядок — как в библиотеке: сначала без папки, потом папки.
+    expect(find.text('Brush teeth → Exercises'), findsOneWidget);
+
+    final saved = prefsRoutinesStore();
+    await tester.runAsync(saved.load);
+    expect(saved.routinesIn(Routine.rootFolderId).single.title, 'Brush teeth');
+    expect(saved.complexes.single.name, 'Morning');
+  });
+
+  testWidgets('поток: комплекс, задача, галочки, другой день', (tester) async {
+    routines.addRoutine('Exercises', ['Push-ups', 'Squats']);
+    routines.addRoutine('Surya namaskar', []);
+    routines.addComplex('Morning', [
+      for (final r in routines.routines) r.id,
+    ]);
+    await tester.pumpWidget(localizedApp(FlowPage(
+      flow: flow,
+      routines: routines,
+      now: () => DateTime(2026, 12, 6, 9),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Sunday, December 6'), findsOneWidget);
+    expect(find.byKey(const Key('flow_empty')), findsOneWidget);
+
+    await _tapKey(tester, 'flow_add');
+    await _tapKey(tester, 'flow_add_complex');
+    await _tapKey(tester, 'pick_complex_Morning');
+    expect(find.text('Morning'), findsOneWidget);
+    expect(find.text('Exercises'), findsOneWidget);
+    expect(find.text('Push-ups, Squats'), findsOneWidget);
+    expect(find.text('Done 0 of 2'), findsOneWidget);
+
+    await _tapKey(tester, 'flow_add');
+    await _tapKey(tester, 'flow_add_task');
+    await tester.enterText(find.byKey(const Key('ask_text_field')), 'Steam feet');
+    await tester.pump();
+    await _tapKey(tester, 'ask_text_save');
+    expect(find.text('Steam feet'), findsOneWidget);
+
+    await _tapKey(tester, 'flow_check_0');
+    await _tapKey(tester, 'flow_check_2');
+    expect(find.text('Done 2 of 3'), findsOneWidget);
+    expect(flow.itemsOn('2026-12-06').first.done, isTrue);
+
+    // Следующий день — пусто, «Сегодня» возвращает.
+    await _tapKey(tester, 'flow_next');
+    expect(find.text('Monday, December 7'), findsOneWidget);
+    expect(find.byKey(const Key('flow_empty')), findsOneWidget);
+    await _tapKey(tester, 'flow_today');
+    expect(find.text('Done 2 of 3'), findsOneWidget);
+
+    // Удаление пункта.
+    await _tapKey(tester, 'flow_menu_2');
+    await _tapKey(tester, 'flow_delete');
+    expect(find.text('Steam feet'), findsNothing);
+    expect(find.text('Done 1 of 2'), findsOneWidget);
+  });
+
+  testWidgets('без рутин — подсказка вместо выбора', (tester) async {
+    await tester.pumpWidget(localizedApp(FlowPage(
+      flow: flow,
+      routines: routines,
+    )));
+    await tester.pumpAndSettle();
+    await _tapKey(tester, 'flow_add');
+    await _tapKey(tester, 'flow_add_routine');
+    expect(
+      find.text('No routines yet. Create them in “Routines” (button at the top).'),
+      findsOneWidget,
+    );
+  });
+}

@@ -12,11 +12,13 @@ import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 
+import '../../helpers/routine_stores.dart';
 import '../../helpers/localized_app.dart';
 
 void main() {
@@ -103,6 +105,7 @@ void main() {
     WidgetTester tester, {
     List<Note>? list,
     FactsStore? facts,
+    RoutinesStore? routines,
   }) async {
     final store = await tester.runAsync(questsStore);
     await tester.pumpWidget(
@@ -113,6 +116,7 @@ void main() {
             actions: actions(),
             questsStore: store,
             facts: facts,
+            routines: routines,
           ),
         ),
       ),
@@ -167,6 +171,24 @@ void main() {
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     expect(deleted.single.text, 'Old trip');
+  });
+
+  testWidgets('рутины: библиотека с комплексами, папками и рутинами',
+      (tester) async {
+    final routines = prefsRoutinesStore();
+    routines.addFolder('Sport');
+    routines.addRoutine('Brush teeth', ['Top', 'Bottom']);
+    routines.addComplex('Evening', [routines.routines.single.id]);
+    await pump(tester, routines: routines);
+    await openSection(tester, 'routines');
+
+    expect(find.byKey(const Key('routine_complexes')), findsOneWidget);
+    expect(find.text('Evening'), findsOneWidget);
+    expect(find.text('Sport'), findsOneWidget);
+    expect(find.text('Brush teeth'), findsOneWidget);
+    expect(find.text('Top, Bottom'), findsOneWidget);
+    // В архиве у библиотеки нет своей шапки.
+    expect(find.byType(AppBar), findsNothing);
   });
 
   testWidgets('нет записей — подсказка', (tester) async {

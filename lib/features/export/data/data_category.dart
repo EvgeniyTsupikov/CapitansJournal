@@ -3,7 +3,7 @@
 // Категории данных — галочки «Что экспортировать» и «Что восстановить»:
 // записи, корзина, квесты (с папками), шаблоны, команды, история (журнал
 // действий и системный журнал), локации дней, БАДы (справочник),
-// настройки. Здесь же — к какой категории относится ключ полной копии
+// рутины и поток, настройки. Здесь же — к какой категории относится ключ полной копии
 // и раздел восстановления, и сохранённый выбор для экспорта.
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,6 +20,7 @@ enum DataCategory {
   history,
   places,
   supplements,
+  routines,
   settings,
 }
 
@@ -36,6 +37,10 @@ const Map<String, DataCategory> _keyCategories = {
   'day_facts': DataCategory.places,
   'supplement_categories_json': DataCategory.supplements,
   'supplements_json': DataCategory.supplements,
+  'routine_folders_json': DataCategory.routines,
+  'routines_json': DataCategory.routines,
+  'routine_complexes_json': DataCategory.routines,
+  'flow_items_json': DataCategory.routines,
 };
 
 /// Категория ключа полной копии; прочие списки (`…_json`) — null (входят
@@ -71,6 +76,10 @@ DataCategory categoryOfSection(RestoreSection section) => switch (section) {
   RestoreSection.facts => DataCategory.places,
   RestoreSection.supplementCategories ||
   RestoreSection.supplements => DataCategory.supplements,
+  RestoreSection.routineFolders ||
+  RestoreSection.routines ||
+  RestoreSection.routineComplexes ||
+  RestoreSection.flow => DataCategory.routines,
   RestoreSection.settings => DataCategory.settings,
 };
 
@@ -83,6 +92,7 @@ String dataCategoryName(AppLocalizations l10n, DataCategory c) => switch (c) {
   DataCategory.history => l10n.dataHistory,
   DataCategory.places => l10n.dataPlaces,
   DataCategory.supplements => l10n.dataSupplements,
+  DataCategory.routines => l10n.dataRoutines,
   DataCategory.settings => l10n.dataSettings,
 };
 
@@ -98,13 +108,31 @@ String dataCategoriesLabel(AppLocalizations l10n, Set<DataCategory> chosen) {
 /// Выбор «Что экспортировать» (по умолчанию — всё).
 const String exportCategoriesKey = 'export_categories';
 
+/// Какие категории были в приложении, когда выбор сохранили: новые
+/// (появившиеся позже) по умолчанию выбраны.
+const String exportCategoriesKnownKey = 'export_categories_known';
+
+/// Категории до появления [exportCategoriesKnownKey] (версия 1.5.0-beta.8).
+const List<String> _legacyKnown = [
+  'notes',
+  'trash',
+  'quests',
+  'templates',
+  'commands',
+  'history',
+  'places',
+  'supplements',
+  'settings',
+];
+
 Future<Set<DataCategory>> loadExportCategories() async {
   final prefs = await SharedPreferences.getInstance();
   final saved = prefs.getStringList(exportCategoriesKey);
   if (saved == null) return DataCategory.values.toSet();
+  final known = prefs.getStringList(exportCategoriesKnownKey) ?? _legacyKnown;
   return {
     for (final c in DataCategory.values)
-      if (saved.contains(c.name)) c,
+      if (saved.contains(c.name) || !known.contains(c.name)) c,
   };
 }
 
@@ -112,5 +140,8 @@ Future<void> saveExportCategories(Set<DataCategory> chosen) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.setStringList(exportCategoriesKey, [
     for (final c in chosen) c.name,
+  ]);
+  await prefs.setStringList(exportCategoriesKnownKey, [
+    for (final c in DataCategory.values) c.name,
   ]);
 }

@@ -31,11 +31,13 @@ import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
+import 'package:flutter_test_logger/features/routines/ui/routine_library_page.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/ui/supplements_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-enum _Section { all, notes, summaries, quests, supplements }
+enum _Section { all, notes, summaries, quests, routines, supplements }
 
 /// Выбранный раздел архива.
 const String _sectionKey = 'archive_section';
@@ -56,6 +58,9 @@ class ArchivePage extends StatefulWidget {
   /// Факты о днях (итоги дней); null — свои.
   final FactsStore? facts;
 
+  /// Библиотека рутин (раздел «Рутины»).
+  final RoutinesStore? routines;
+
   const ArchivePage({
     super.key,
     required this.notes,
@@ -63,6 +68,7 @@ class ArchivePage extends StatefulWidget {
     this.questsStore,
     this.supplements,
     this.facts,
+    this.routines,
   });
 
   @override
@@ -74,6 +80,8 @@ class _ArchivePageState extends State<ArchivePage> {
   late final SupplementsStore _supplements =
       widget.supplements ?? (SupplementsStore()..load());
   late final FactsStore _facts = widget.facts ?? (FactsStore()..load());
+  late final RoutinesStore _routines =
+      widget.routines ?? (RoutinesStore()..load());
   final TextEditingController _search = TextEditingController();
   _Section _section = _Section.notes;
   ArchiveCounterSettings _counters = ArchiveCounterSettings();
@@ -160,6 +168,10 @@ class _ArchivePageState extends State<ArchivePage> {
             _Section.notes => _notesView(l10n),
             _Section.summaries => _summariesView(l10n),
             _Section.quests => _questsView(l10n),
+            _Section.routines => RoutineLibraryPage(
+              store: _routines,
+              embedded: true,
+            ),
             _Section.supplements => SupplementsView(
               store: _supplements,
               notes: widget.notes,
@@ -176,6 +188,7 @@ class _ArchivePageState extends State<ArchivePage> {
     _Section.notes => Icons.notes,
     _Section.summaries => Icons.summarize_outlined,
     _Section.quests => Icons.task_alt,
+    _Section.routines => Icons.self_improvement,
     _Section.supplements => Icons.medication_outlined,
   };
 
@@ -185,6 +198,7 @@ class _ArchivePageState extends State<ArchivePage> {
         _Section.notes => l10n.archiveNotes,
         _Section.summaries => l10n.archiveSummaries,
         _Section.quests => l10n.archiveQuests,
+        _Section.routines => l10n.archiveRoutines,
         _Section.supplements => l10n.archiveSupplements,
       };
 

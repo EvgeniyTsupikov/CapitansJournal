@@ -29,6 +29,8 @@ import 'package:flutter_test_logger/features/commands/models/command.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
 import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/features/history/models/action_log.dart';
 import 'package:flutter_test_logger/features/import/data/text_import.dart';
@@ -42,6 +44,8 @@ import 'package:flutter_test_logger/features/templates/models/template.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
+import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
 import 'package:flutter_test_logger/features/export/data/data_category.dart';
@@ -58,6 +62,10 @@ enum RestoreSection {
   facts,
   supplementCategories,
   supplements,
+  routineFolders,
+  routines,
+  routineComplexes,
+  flow,
   settings,
 }
 
@@ -176,6 +184,10 @@ class RestorePlan {
   List<ActionLog>? _history;
   List<SupplementCategory>? _supplementCategories;
   List<Supplement>? _supplements;
+  List<RoutineFolder>? _routineFolders;
+  List<Routine>? _routines;
+  List<RoutineComplex>? _routineComplexes;
+  List<FlowItem>? _flow;
   late List<DayFact> _facts;
   late Map<String, Object?> _settings;
 
@@ -345,6 +357,36 @@ class RestorePlan {
       (s) => s.id,
     );
 
+    // Рутины, их папки и комплексы, поток — по id.
+    plan._routineFolders = await _merge(
+      plan,
+      RestoreSection.routineFolders,
+      storages.routineFolders,
+      contents.list(storages.routineFolders.key),
+      (f) => f.id,
+    );
+    plan._routines = await _merge(
+      plan,
+      RestoreSection.routines,
+      storages.routines,
+      contents.list(storages.routines.key),
+      (r) => r.id,
+    );
+    plan._routineComplexes = await _merge(
+      plan,
+      RestoreSection.routineComplexes,
+      storages.routineComplexes,
+      contents.list(storages.routineComplexes.key),
+      (c) => c.id,
+    );
+    plan._flow = await _merge(
+      plan,
+      RestoreSection.flow,
+      storages.flow,
+      contents.list(storages.flow.key),
+      (i) => i.id,
+    );
+
     // Факты о днях: по id.
     final facts = FactsStore();
     await facts.load();
@@ -417,6 +459,18 @@ class RestorePlan {
       _supplements,
       storages.supplements,
     );
+    await save(
+      RestoreSection.routineFolders,
+      _routineFolders,
+      storages.routineFolders,
+    );
+    await save(RestoreSection.routines, _routines, storages.routines);
+    await save(
+      RestoreSection.routineComplexes,
+      _routineComplexes,
+      storages.routineComplexes,
+    );
+    await save(RestoreSection.flow, _flow, storages.flow);
     if (chosen(RestoreSection.facts)) {
       if (_facts.isNotEmpty) {
         final facts = FactsStore();
@@ -533,4 +587,10 @@ class RestoreStorages {
       SupplementsStore.defaultCategoryStorage;
   JsonListStore<Supplement> get supplements =>
       SupplementsStore.defaultSupplementStorage;
+  JsonListStore<RoutineFolder> get routineFolders =>
+      RoutinesStore.defaultFolderStorage;
+  JsonListStore<Routine> get routines => RoutinesStore.defaultRoutineStorage;
+  JsonListStore<RoutineComplex> get routineComplexes =>
+      RoutinesStore.defaultComplexStorage;
+  JsonListStore<FlowItem> get flow => FlowStore.defaultStorage;
 }
