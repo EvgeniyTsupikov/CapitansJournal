@@ -145,7 +145,8 @@ Future<DateTime?> pickNoteTime(BuildContext context, DateTime current) async {
       picked.minute, current.second, current.millisecond);
 }
 
-/// Сведения о дне: сколько записей и «Итог дня» своими словами.
+/// Сведения о дне: сколько записей и «Итог дня» своими словами (то же
+/// окно — для итогов недели, месяца и года: [fieldLabel], [fieldHint]).
 /// Возвращает новый итог, если нажали «Сохранить» (пустой — стереть),
 /// иначе null.
 Future<String?> showDayInfoDialog(
@@ -153,6 +154,8 @@ Future<String?> showDayInfoDialog(
   required String title,
   required int notesCount,
   String? summary,
+  String? fieldLabel,
+  String? fieldHint,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   final controller = TextEditingController(text: summary ?? '');
@@ -174,8 +177,8 @@ Future<String?> showDayInfoDialog(
               maxLines: 8,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
-                labelText: l10n.daySummary,
-                hintText: l10n.daySummaryHint,
+                labelText: fieldLabel ?? l10n.daySummary,
+                hintText: fieldHint ?? l10n.daySummaryHint,
                 alignLabelWithHint: true,
                 border: const OutlineInputBorder(),
               ),

@@ -68,6 +68,8 @@ ZipImportResult parseZipImport(List<int> bytes) {
     final lower = name.toLowerCase();
     if (!lower.endsWith('.md') ||
         name.startsWith('__MACOSX/') ||
+        // Итоги недель, месяцев и лет из экспорта — не записи.
+        name.contains('/summaries/') ||
         name.split('/').any((part) => part.startsWith('.'))) {
       skipped++;
       continue;
@@ -132,6 +134,8 @@ TextImportResult parseObsidianDayFile(DateTime day, String input) {
     start = end < 0 ? rows.length : end + 1;
   }
 
+  // Раздел до записей («## Итог дня» и его текст) — не записи.
+  var inSection = false;
   DateTime? at;
   int? noteLine;
   List<String>? lines;
@@ -171,7 +175,12 @@ TextImportResult parseObsidianDayFile(DateTime day, String input) {
     }
     final line = raw.trim();
     // До первой записи — заголовок «## Записи» и пустые строки.
-    if (line.isEmpty || line.startsWith('#')) continue;
+    if (line.isEmpty) continue;
+    if (line.startsWith('#')) {
+      inSection = true;
+      continue;
+    }
+    if (inSection) continue;
     warnings.add(ImportWarning(number, ImportIssue.unrecognized));
   }
   finish();

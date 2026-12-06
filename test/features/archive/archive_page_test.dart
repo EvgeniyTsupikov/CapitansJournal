@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
@@ -241,5 +242,52 @@ void main() {
     await pump(tester, facts: FactsStore());
     await openSection(tester, 'summaries');
     expect(find.textContaining('No summaries yet'), findsOneWidget);
+  });
+
+  testWidgets('итог недели: выбрать неделю, написать; в «Всё» — над её днями', (
+    tester,
+  ) async {
+    final facts = FactsStore(clock: () => DateTime.utc(2026, 12, 6));
+    await tester.runAsync(
+      () => facts.setSummary(FactKind.yearSummary, '2025-01-01', 'Year one'),
+    );
+    await pump(tester, facts: facts);
+    await openSection(tester, 'summaries');
+    expect(find.textContaining('Year one'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('summary_new_week')));
+    await tester.pumpAndSettle();
+    // Неделя с записями 5 декабря 2026 — с понедельника 30 ноября.
+    await tester.tap(find.byKey(const Key('summary_period_2026-11-30')));
+    await tester.pumpAndSettle();
+    expect(find.text('Week 49 · 30.11–06.12.2026'), findsOneWidget);
+    expect(find.text('Notes: 2'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('day_summary_field')),
+      'Busy week',
+    );
+    await tester.tap(find.byKey(const Key('day_summary_save')));
+    await tester.pumpAndSettle();
+    expect(find.text('Summary saved'), findsOneWidget);
+    expect(facts.summaryOf(FactKind.weekSummary, '2026-11-30'), 'Busy week');
+    expect(
+      find.byKey(const Key('archive_summary_week_2026-11-30')),
+      findsOneWidget,
+    );
+    // Новые сверху: неделя 2026 выше года 2025.
+    expect(
+      tester.getTopLeft(find.text('Busy week')).dy,
+      lessThan(tester.getTopLeft(find.text('Year one')).dy),
+    );
+
+    await openSection(tester, 'all');
+    final week = tester.getTopLeft(find.text('Busy week')).dy;
+    final day = tester.getTopLeft(find.text('Saturday, December 5')).dy;
+    final year = tester.getTopLeft(find.text('Year one')).dy;
+    final june = tester.getTopLeft(find.text('Sunday, June 1')).dy;
+    expect(week, lessThan(day));
+    // Год 2025 — над его последним днём с записями (1 июня).
+    expect(day, lessThan(year));
+    expect(year, lessThan(june));
   });
 }

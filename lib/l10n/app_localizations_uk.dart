@@ -1433,5 +1433,31 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get archiveNoSummaries =>
-      'Підсумків поки немає. Підсумок дня пишеться в ⓘ біля дня на вкладці «Нотатки».';
+      'Підсумків поки немає. Підсумок дня пишеться в ⓘ біля дня на вкладці «Нотатки», підсумки тижня, місяця й року — кнопками вище.';
+
+  @override
+  String get summaryWeek => 'Підсумок тижня';
+
+  @override
+  String get summaryMonth => 'Підсумок місяця';
+
+  @override
+  String get summaryYear => 'Підсумок року';
+
+  @override
+  String summaryWeekLabel(int week, String range) {
+    return 'Тиждень $week · $range';
+  }
+
+  @override
+  String get summaryPeriodHint => 'Як минув цей період — своїми словами';
+
+  @override
+  String get summaryChoosePeriod => 'Виберіть період';
+
+  @override
+  String get summaryWritten => 'підсумок написано';
+
+  @override
+  String get summarySaved => 'Підсумок збережено';
 }

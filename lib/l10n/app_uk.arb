@@ -406,5 +406,13 @@
   "archiveAll": "Усе",
   "archiveSummaries": "Підсумки",
   "archiveSection": "Розділ",
-  "archiveNoSummaries": "Підсумків поки немає. Підсумок дня пишеться в ⓘ біля дня на вкладці «Нотатки»."
+  "archiveNoSummaries": "Підсумків поки немає. Підсумок дня пишеться в ⓘ біля дня на вкладці «Нотатки», підсумки тижня, місяця й року — кнопками вище.",
+  "summaryWeek": "Підсумок тижня",
+  "summaryMonth": "Підсумок місяця",
+  "summaryYear": "Підсумок року",
+  "summaryWeekLabel": "Тиждень {week} · {range}",
+  "summaryPeriodHint": "Як минув цей період — своїми словами",
+  "summaryChoosePeriod": "Виберіть період",
+  "summaryWritten": "підсумок написано",
+  "summarySaved": "Підсумок збережено"
 }

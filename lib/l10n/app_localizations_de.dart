@@ -1434,5 +1434,31 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get archiveNoSummaries =>
-      'Noch keine Fazits. Das Tagesfazit schreibt man über ⓘ am Tag im Tab „Notizen“.';
+      'Noch keine Fazits. Das Tagesfazit schreibt man über ⓘ am Tag im Tab „Notizen“, Wochen-, Monats- und Jahresfazits mit den Schaltflächen oben.';
+
+  @override
+  String get summaryWeek => 'Wochenfazit';
+
+  @override
+  String get summaryMonth => 'Monatsfazit';
+
+  @override
+  String get summaryYear => 'Jahresfazit';
+
+  @override
+  String summaryWeekLabel(int week, String range) {
+    return 'Woche $week · $range';
+  }
+
+  @override
+  String get summaryPeriodHint => 'Wie dieser Zeitraum war, in eigenen Worten';
+
+  @override
+  String get summaryChoosePeriod => 'Zeitraum wählen';
+
+  @override
+  String get summaryWritten => 'Fazit geschrieben';
+
+  @override
+  String get summarySaved => 'Fazit gespeichert';
 }

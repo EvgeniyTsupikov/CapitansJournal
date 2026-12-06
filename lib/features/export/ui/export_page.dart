@@ -20,6 +20,9 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/facts/models/summary_period.dart';
+import 'package:flutter_test_logger/features/facts/ui/period_summaries.dart';
+import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/export/data/text_export.dart';
 import 'package:flutter_test_logger/features/export/ui/text_export_page.dart';
 import 'package:flutter_test_logger/features/import/data/zip_import.dart';
@@ -208,10 +211,8 @@ class _ExportPageState extends State<ExportPage> {
       notesHeading: l10n.exportNotesHeading,
       summaryHeading: l10n.daySummary,
       layout: _layout,
-      summaries: {
-        for (final day in {for (final f in facts.facts) f.day})
-          if (facts.daySummary(day) case final summary?) day: summary,
-      },
+      summaries: facts.summaries(FactKind.summary),
+      summaryFiles: _summaryFiles(l10n, facts, notes),
       locations: {
         for (final fact in facts.facts)
           if (facts.acceptedLocation(fact.day) case final accepted?)
@@ -221,6 +222,47 @@ class _ExportPageState extends State<ExportPage> {
     final name =
         MarkdownExport.zipFileName(now, periodSuffix: period.fileSuffix);
     return (name, Uint8List.fromList(bytes));
+  }
+
+  /// Файлы итогов недель, месяцев и лет — за периоды, где есть
+  /// экспортируемые записи (при «Все записи» с записями — все итоги).
+  Map<String, String> _summaryFiles(
+    AppLocalizations l10n,
+    FactsStore facts,
+    List<Note> notes,
+  ) {
+    final files = <String, String>{};
+    for (final period in [
+      SummaryPeriod.week,
+      SummaryPeriod.month,
+      SummaryPeriod.year,
+    ]) {
+      facts.summaries(period.kind).forEach((day, text) {
+        final start = DateTime.parse(day);
+        final inExport = _period.isAll
+            ? notes.isNotEmpty
+            : notes.any((n) => period.contains(start, n.createdAt));
+        if (!inExport) return;
+        final name = switch (period) {
+          SummaryPeriod.week =>
+            // Год недели ISO — год её четверга.
+            '${DateTime(start.year, start.month, start.day + 3).year}-W'
+                '${isoWeekNumber(start).toString().padLeft(2, '0')}',
+          SummaryPeriod.month => day.substring(0, 7),
+          _ => day.substring(0, 4),
+        };
+        files['${MarkdownExport.summariesFolder}/$name.md'] =
+            MarkdownExport.buildSummaryFile(
+              period: period.name,
+              start: day,
+              end: dayKey(period.last(start)),
+              title: '${summaryPeriodTitle(l10n, period)} · '
+                  '${summaryPeriodLabel(l10n, period, start)}',
+              text: text,
+            );
+      });
+    }
+    return files;
   }
 
   static Future<(String, Uint8List)?> _pickZipWithDialog() async {

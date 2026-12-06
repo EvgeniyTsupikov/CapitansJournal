@@ -763,5 +763,23 @@
   "archiveAll": "Всё",
   "archiveSummaries": "Итоги",
   "archiveSection": "Раздел",
-  "archiveNoSummaries": "Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки»."
+  "archiveNoSummaries": "Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки», итоги недели, месяца и года — кнопками выше.",
+  "summaryWeek": "Итог недели",
+  "summaryMonth": "Итог месяца",
+  "summaryYear": "Итог года",
+  "summaryWeekLabel": "Неделя {week} · {range}",
+  "@summaryWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryPeriodHint": "Как прошёл этот период — своими словами",
+  "summaryChoosePeriod": "Выберите период",
+  "summaryWritten": "итог написан",
+  "summarySaved": "Итог сохранён"
 }

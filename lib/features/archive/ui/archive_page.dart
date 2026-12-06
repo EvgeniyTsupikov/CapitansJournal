@@ -3,10 +3,11 @@
 // Вкладка «Архив»: другой взгляд на те же данные, в остальных вкладках
 // ничего не пропадает. Раздел выбирается в выпадающем списке (выбор
 // запоминается):
-//  - «Всё»: по дням, новые сверху — итог дня и записи (позже — события
-//    из других приложений).
-//  - «Итоги»: итоги дней, которые вы написали (позже — недели, месяца,
-//    года); нажатие — правка.
+//  - «Всё»: по дням, новые сверху — итоги года, месяца, недели, итог дня
+//    и записи (позже — события из других приложений).
+//  - «Итоги»: итоги дней, недель, месяцев и лет, которые вы написали;
+//    кнопки «Итог недели / месяца / года» — выбрать период и написать;
+//    нажатие на итог — правка.
 //  - «Записи»: все записи деревом год → месяц → день и поиск по тексту.
 //    Долгое нажатие на запись — то же меню, что во вкладке «Заметки».
 //  - «Квесты»: выполненные квесты по папкам, только просмотр.
@@ -24,9 +25,10 @@ import 'package:flutter_test_logger/features/archive/data/archive_notes.dart';
 import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/facts/models/summary_period.dart';
+import 'package:flutter_test_logger/features/facts/ui/period_summaries.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
-import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
@@ -190,65 +192,162 @@ class _ArchivePageState extends State<ArchivePage> {
   // Итоги и «Всё»
   // ─────────────────────────────────────────────
 
-  /// Итоги дней: день → текст.
-  Map<String, String> _summaries() => {
-    for (final day in {
-      for (final f in _facts.facts)
-        if (f.kind == FactKind.summary) f.day,
-    })
-      if (_facts.daySummary(day) case final text?) day: text,
-  };
+  /// Все написанные итоги: (период, первый день, текст).
+  List<(SummaryPeriod, DateTime, String)> _allSummaries() => [
+    for (final period in SummaryPeriod.values)
+      for (final MapEntry(key: day, value: text)
+          in _facts.summaries(period.kind).entries)
+        (period, DateTime.parse(day), text),
+  ];
 
-  /// Правка итога дня (то же окно, что ⓘ на «Заметках»).
-  Future<void> _editSummary(String day) async {
-    final before = _facts.daySummary(day) ?? '';
-    final count = widget.notes.where((n) => dayKey(n.createdAt) == day).length;
-    final summary = await showDayInfoDialog(
-      context,
-      title: formatDayKey(day),
-      notesCount: count,
-      summary: before,
-    );
-    if (summary == null || summary.trim() == before) return;
-    await _facts.setDaySummary(day, summary);
+  /// Порядок «новые сверху»: по последнему дню периода, а в один день —
+  /// сначала год, месяц, неделя, затем день.
+  static int _newestFirst(
+    (SummaryPeriod, DateTime, String) a,
+    (SummaryPeriod, DateTime, String) b,
+  ) {
+    final byEnd = b.$1.last(b.$2).compareTo(a.$1.last(a.$2));
+    return byEnd != 0 ? byEnd : b.$1.index.compareTo(a.$1.index);
   }
 
-  Widget _summaryTile(String day, String text, {bool withDate = true}) {
+  /// Правка итога (то же окно, что ⓘ на «Заметках»).
+  Future<bool> _editSummary(SummaryPeriod period, DateTime start) =>
+      editPeriodSummary(
+        context,
+        period: period,
+        start: start,
+        notes: widget.notes,
+        facts: _facts,
+      );
+
+  /// Новый итог недели, месяца или года: выбрать период — окно правки.
+  Future<void> _newSummary(SummaryPeriod period) async {
+    final start = await pickSummaryPeriod(
+      context,
+      period: period,
+      notes: widget.notes,
+      facts: _facts,
+    );
+    if (start == null || !mounted) return;
+    final changed = await _editSummary(period, start);
+    if (changed && mounted) {
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.summarySaved)));
+    }
+  }
+
+  Widget _summaryTile(
+    SummaryPeriod period,
+    DateTime start,
+    String text, {
+    bool withLabel = true,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final day = dayKey(start);
+    final label = summaryPeriodLabel(l10n, period, start);
     return ListTile(
-      key: Key('archive_summary_$day'),
-      leading: Icon(Icons.summarize_outlined, color: theme.colorScheme.primary),
-      title: withDate ? Text(formatDayKey(day)) : Text(text),
-      subtitle: withDate ? Text(text) : null,
-      onTap: () => _editSummary(day),
+      key: Key(
+        period == SummaryPeriod.day
+            ? 'archive_summary_$day'
+            : 'archive_summary_${period.name}_$day',
+      ),
+      leading: Icon(
+        summaryPeriodIcon(period),
+        color: theme.colorScheme.primary,
+      ),
+      title: Text(
+        withLabel || period != SummaryPeriod.day
+            ? (period == SummaryPeriod.day
+                  ? label
+                  : '${summaryPeriodTitle(l10n, period)} · $label')
+            : text,
+      ),
+      subtitle: withLabel || period != SummaryPeriod.day ? Text(text) : null,
+      onTap: () => _editSummary(period, start),
     );
   }
 
   Widget _summariesView(AppLocalizations l10n) {
-    final summaries = _summaries();
-    if (summaries.isEmpty) return _hint(l10n.archiveNoSummaries);
-    final days = summaries.keys.toList()..sort((a, b) => b.compareTo(a));
-    return ListView.builder(
-      itemCount: days.length,
-      itemBuilder: (context, i) => _summaryTile(days[i], summaries[days[i]]!),
+    final summaries = _allSummaries()..sort(_newestFirst);
+    final buttons = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          for (final period in [
+            SummaryPeriod.week,
+            SummaryPeriod.month,
+            SummaryPeriod.year,
+          ])
+            ActionChip(
+              key: Key('summary_new_${period.name}'),
+              avatar: const Icon(Icons.add, size: 18),
+              label: Text(summaryPeriodTitle(l10n, period)),
+              onPressed: () => _newSummary(period),
+            ),
+        ],
+      ),
+    );
+    return Column(
+      children: [
+        buttons,
+        Expanded(
+          child: summaries.isEmpty
+              ? _hint(l10n.archiveNoSummaries)
+              : ListView.builder(
+                  itemCount: summaries.length,
+                  itemBuilder: (context, i) {
+                    final (period, start, text) = summaries[i];
+                    return _summaryTile(period, start, text);
+                  },
+                ),
+        ),
+      ],
     );
   }
 
-  /// По дням, новые сверху: итог дня, затем записи.
+  /// По дням, новые сверху: итоги года, месяца и недели — перед их
+  /// последним днём с записями, затем итог дня и записи.
   Widget _allView(AppLocalizations l10n) {
-    final summaries = _summaries();
     final byDay = <String, List<Note>>{};
     for (final note in widget.notes) {
       byDay.putIfAbsent(dayKey(note.createdAt), () => []).add(note);
     }
-    final days = {...byDay.keys, ...summaries.keys}.toList()
+    final daySummaries = _facts.summaries(FactKind.summary);
+    final days = {...byDay.keys, ...daySummaries.keys};
+    // Итог периода — к самому новому дню периода, где что-то есть; если
+    // таких нет — к последнему дню периода.
+    final periodAt = <String, List<(SummaryPeriod, DateTime, String)>>{};
+    final periods = [
+      for (final s in _allSummaries())
+        if (s.$1 != SummaryPeriod.day) s,
+    ]..sort(_newestFirst);
+    for (final s in periods) {
+      final (period, start, _) = s;
+      final inside = days.where(
+        (d) => period.contains(start, DateTime.parse(d)),
+      );
+      final anchor = inside.isEmpty
+          ? dayKey(period.last(start))
+          : inside.reduce((a, b) => a.compareTo(b) >= 0 ? a : b);
+      periodAt.putIfAbsent(anchor, () => []).add(s);
+    }
+    final ordered = {...days, ...periodAt.keys}.toList()
       ..sort((a, b) => b.compareTo(a));
-    if (days.isEmpty) return _hint(l10n.archiveEmpty);
-    // Плоский список: заголовок дня, итог, записи (новые сверху).
+    if (ordered.isEmpty) return _hint(l10n.archiveEmpty);
+    // Плоский список: итоги периодов, заголовок дня, итог дня, записи.
     final items = <Object>[];
-    for (final day in days) {
+    for (final day in ordered) {
+      items.addAll(periodAt[day] ?? const []);
+      if (!days.contains(day)) continue;
       items.add(day);
-      if (summaries[day] case final text?) items.add((day, text));
+      if (daySummaries[day] case final text?) {
+        items.add((SummaryPeriod.day, DateTime.parse(day), text));
+      }
       final notes = byDay[day] ?? const <Note>[];
       items.addAll(
         <Note>[...notes]..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
@@ -266,11 +365,8 @@ class _ArchivePageState extends State<ArchivePage> {
             style: TextStyle(fontWeight: FontWeight.w600, color: primary),
           ),
         ),
-        (final String day, final String text) => _summaryTile(
-          day,
-          text,
-          withDate: false,
-        ),
+        (final SummaryPeriod period, final DateTime start, final String text) =>
+          _summaryTile(period, start, text, withLabel: false),
         final Note note => _noteTile(note),
         _ => const SizedBox.shrink(),
       },

@@ -2541,8 +2541,56 @@ abstract class AppLocalizations {
   /// No description provided for @archiveNoSummaries.
   ///
   /// In ru, this message translates to:
-  /// **'Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки».'**
+  /// **'Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки», итоги недели, месяца и года — кнопками выше.'**
   String get archiveNoSummaries;
+
+  /// No description provided for @summaryWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог недели'**
+  String get summaryWeek;
+
+  /// No description provided for @summaryMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог месяца'**
+  String get summaryMonth;
+
+  /// No description provided for @summaryYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог года'**
+  String get summaryYear;
+
+  /// No description provided for @summaryWeekLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неделя {week} · {range}'**
+  String summaryWeekLabel(int week, String range);
+
+  /// No description provided for @summaryPeriodHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как прошёл этот период — своими словами'**
+  String get summaryPeriodHint;
+
+  /// No description provided for @summaryChoosePeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите период'**
+  String get summaryChoosePeriod;
+
+  /// No description provided for @summaryWritten.
+  ///
+  /// In ru, this message translates to:
+  /// **'итог написан'**
+  String get summaryWritten;
+
+  /// No description provided for @summarySaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог сохранён'**
+  String get summarySaved;
 }
 
 class _AppLocalizationsDelegate

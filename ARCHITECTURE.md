@@ -82,7 +82,9 @@ lib/
     │   └── ui/quest_preview_dialog.dart        # Просмотр выполненного квеста (только чтение)
     ├── facts/                                  # Факты о днях — слой выводов над записями с происхождением
     │   ├── models/day_fact.dart                # Факт: значение, источник, уверенность, основания, статус
+    │   ├── models/summary_period.dart          # Периоды итогов: день, неделя (ISO), месяц, год
     │   ├── data/facts_store.dart               # Загрузка, решения, локация дня (факт или #location из текста), итог дня
+    │   ├── ui/period_summaries.dart            # Подпись периода, выбор периода, окно правки итога
     │   └── ui/fact_provenance.dart             # «Предположено правилами v1 · уверенность · по записям · ✓»
     ├── search/                                 # Поиск по записям (лупа в шапке)
     │   ├── data/note_search.dart               # Все слова, без регистра и «ё», места для подсветки, кусок текста
@@ -209,7 +211,7 @@ test/                                           # Повторяет струк�
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
 | Справочник БАДов | `records` / `supplement_categories_json`, `supplements_json` (приёмы не хранятся — находятся в тексте записей) | `features/supplements/data/` |
-| Факты о днях (локация, итог дня) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
+| Факты о днях (локация, итоги дня, недели, месяца, года) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», отпечаток вкл/выкл, попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
