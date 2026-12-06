@@ -36,6 +36,7 @@
 
 - Не коммитить ключи SSH, keystore, `key.properties`, токены, пароли и `.env`-файлы — ни в код, ни в журнал.
 - Перед коммитом проверять `git status` и не использовать вслепую `git add .`.
+- Коммиты и описания PR от ИИ-ассистентов: перед служебными строками (`Co-Authored-By`, `Claude-Session` и т. п.) — строка «Под руководством и управлением EvgeniyTsupikov <https://evgeniy-tsupikov.com/>». Поля `author`/`committer` в git — технические («кто внёс изменение»), правообладатель проекта — Evgeniy Tsupikov.
 - Секреты для CI хранить только в GitHub Secrets.
 
 ## Гигиена журнала
