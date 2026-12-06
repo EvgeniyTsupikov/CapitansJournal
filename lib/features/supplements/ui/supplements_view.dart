@@ -4,25 +4,55 @@
 // умолчанию, сколько раз принималось и когда последний раз (приёмы
 // находятся в тексте записей, см. intake_matcher.dart). Категории и
 // вещества добавляются, переименовываются и удаляются вручную; записи при
-// этом не меняются.
+// этом не меняются. Нажатие на вещество — окно с приёмами (см.
+// supplement_details.dart), долгое нажатие — правка.
 
 import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/supplements/data/intake_matcher.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
+import 'package:flutter_test_logger/features/supplements/ui/supplement_details.dart';
 import 'package:flutter_test_logger/features/supplements/ui/supplement_dialogs.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 enum _CategoryAction { addSupplement, rename, delete }
 
 class SupplementsView extends StatelessWidget {
-  const SupplementsView({super.key, required this.store, required this.notes});
+  const SupplementsView({
+    super.key,
+    required this.store,
+    required this.notes,
+    this.actions,
+  });
 
   final SupplementsStore store;
   final List<Note> notes;
+
+  /// Действия с записью — в окне записи из списка приёмов.
+  final NoteActions? actions;
+
+  /// Окно вещества; «Настройки» в нём — правка.
+  Future<void> _showDetails(
+    BuildContext context,
+    Supplement supplement,
+    List<Intake> intakes,
+  ) async {
+    final category = store.categories
+        .where((c) => c.id == supplement.categoryId)
+        .firstOrNull;
+    final edit = await showSupplementDetails(
+      context,
+      supplement: supplement,
+      categoryName: category?.name,
+      intakes: intakes,
+      actions: actions,
+    );
+    if (edit && context.mounted) await _editSupplement(context, supplement);
+  }
 
   Future<void> _addCategory(BuildContext context) async {
     final name = await showCategoryNameDialog(context);
@@ -206,7 +236,8 @@ class SupplementsView extends StatelessWidget {
                   leading: const Icon(Icons.medication_outlined),
                   title: Text(s.name),
                   subtitle: Text(_subtitle(l10n, s, intakes[s.id])),
-                  onTap: () => _editSupplement(context, s),
+                  onTap: () => _showDetails(context, s, intakes[s.id] ?? []),
+                  onLongPress: () => _editSupplement(context, s),
                 ),
               ListTile(
                 key: Key('supplement_add_${category.name}'),

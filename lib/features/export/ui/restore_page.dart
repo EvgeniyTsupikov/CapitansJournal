@@ -1,7 +1,8 @@
 // lib/features/export/ui/restore_page.dart
 //
 // «Восстановить из копии»: что лежит в полной копии и сколько из этого
-// нового (по разделам), галочка «Также настройки» и кнопка
+// нового — по категориям с галочками (что восстанавливать), галочка
+// «Также настройки» и кнопка
 // «Восстановить». Ничего не удаляется — добавляется только то, чего нет.
 // После восстановления открытые экраны перечитывают данные
 // ([dataRestored]), отчёт (только числа) — в системный журнал.
@@ -12,6 +13,7 @@ import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/export/data/backup_restore.dart';
+import 'package:flutter_test_logger/features/export/data/data_category.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/system_log/data/system_log_store.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -59,6 +61,24 @@ class _RestorePageState extends State<RestorePage> {
   /// телефон); иначе текущие настройки не трогаем.
   late bool _settings = widget.notes.notes.isEmpty;
 
+  /// Какие категории восстанавливать (по умолчанию — все, где есть новое).
+  Set<DataCategory>? _chosen;
+
+  /// В копии / новых — по категориям (папки и квесты вместе и т.п.).
+  (int, int) _counts(RestorePlan plan, DataCategory category) {
+    var all = 0;
+    var added = 0;
+    for (final section in RestoreSection.values) {
+      if (categoryOfSection(section) != category) continue;
+      all += plan.inBackup[section] ?? 0;
+      added += plan.toAdd[section] ?? 0;
+    }
+    return (all, added);
+  }
+
+  bool _anyChosen(RestorePlan plan) =>
+      _settings || (_chosen ?? const {}).any((c) => _counts(plan, c).$2 > 0);
+
   @override
   void initState() {
     super.initState();
@@ -70,14 +90,25 @@ class _RestorePageState extends State<RestorePage> {
       widget.contents,
       currentNotes: widget.notes.notes,
     );
-    if (mounted) setState(() => _plan = plan);
+    if (!mounted) return;
+    setState(() {
+      _plan = plan;
+      _chosen ??= {
+        for (final c in DataCategory.values)
+          if (c != DataCategory.settings && _counts(plan, c).$2 > 0) c,
+      };
+    });
   }
 
   Future<void> _restore() async {
     final plan = _plan;
     if (plan == null || _busy) return;
     setState(() => _busy = true);
-    final done = await plan.apply(notes: widget.notes, settings: _settings);
+    final done = await plan.apply(
+      notes: widget.notes,
+      settings: _settings,
+      only: {...?_chosen, if (_settings) DataCategory.settings},
+    );
     dataRestored.value++;
     try {
       final log = widget.systemLog ?? SystemLogStore();
@@ -135,6 +166,35 @@ class _RestorePageState extends State<RestorePage> {
     await _buildPlan();
   }
 
+  /// Галочка категории: «в копии N · новых M»; нечего добавить —
+  /// неактивна.
+  Widget _categoryTile(
+    AppLocalizations l10n,
+    RestorePlan plan,
+    DataCategory category,
+  ) {
+    final (all, added) = _counts(plan, category);
+    final chosen = _chosen ?? const {};
+    return CheckboxListTile(
+      key: Key('restore_category_${category.name}'),
+      dense: true,
+      value: added > 0 && chosen.contains(category),
+      onChanged: added == 0 || _busy
+          ? null
+          : (v) => setState(() {
+              final next = {...chosen};
+              if (v ?? false) {
+                next.add(category);
+              } else {
+                next.remove(category);
+              }
+              _chosen = next;
+            }),
+      title: Text(dataCategoryName(l10n, category)),
+      subtitle: Text(l10n.restoreCounts(all, added)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -162,19 +222,10 @@ class _RestorePageState extends State<RestorePage> {
               key: const Key('restore_plan'),
               child: Column(
                 children: [
-                  for (final section in RestoreSection.values)
-                    if (section != RestoreSection.settings &&
-                        (plan.inBackup[section] ?? 0) > 0)
-                      ListTile(
-                        dense: true,
-                        title: Text(restoreSectionName(l10n, section)),
-                        trailing: Text(
-                          l10n.restoreCounts(
-                            plan.inBackup[section] ?? 0,
-                            plan.toAdd[section] ?? 0,
-                          ),
-                        ),
-                      ),
+                  for (final category in DataCategory.values)
+                    if (category != DataCategory.settings &&
+                        _counts(plan, category).$1 > 0)
+                      _categoryTile(l10n, plan, category),
                 ],
               ),
             ),
@@ -190,7 +241,7 @@ class _RestorePageState extends State<RestorePage> {
                 subtitle: Text(l10n.restoreSettingsHint),
               ),
             const SizedBox(height: 8),
-            if (!plan.hasData && !_settings)
+            if (!_anyChosen(plan))
               Text(l10n.restoreNothing, key: const Key('restore_nothing'))
             else
               FilledButton.icon(

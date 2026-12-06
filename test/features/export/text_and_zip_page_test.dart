@@ -1,7 +1,10 @@
 // test/features/export/text_and_zip_page_test.dart
 //
 // Экраны «Экспорт текстом» (текст за период и кнопка «Копировать») и
-// «Импорт из ZIP» (архив экспорта → предпросмотр → импорт без повторов).
+// «Импорт из ZIP» (архив экспорта → предпросмотр → импорт без повторов),
+// «Восстановить из копии» (по категориям с галочками).
+
+import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +20,7 @@ import 'package:flutter_test_logger/features/import/ui/zip_import_page.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 
 import '../../helpers/in_memory_notes.dart';
@@ -241,6 +245,61 @@ void main() {
     });
     await tester.pumpAndSettle();
     expect(find.text('in backup 1 · new 0'), findsOneWidget);
+  });
+
+  testWidgets('restore: only the checked categories', (tester) async {
+    final bytes = MarkdownExport.buildZip(
+      notes: const [],
+      backup: {
+        'active_notes': [
+          Note(text: 'Из копии', createdAt: DateTime(2025, 3, 14, 8)).toJson(),
+        ],
+        'supplement_categories_json': jsonEncode([
+          {'id': 'min', 'name': 'Минералы'},
+        ]),
+      },
+      exportedAt: DateTime(2026, 12, 1, 9, 30),
+    );
+    final notes = NotesController(
+      history: ActionLogStore(),
+      trash: TrashStore(),
+    );
+    await tester.runAsync(notes.load);
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          notes: notes,
+          pickZip: () async => ('old-phone.zip', Uint8List.fromList(bytes)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('restore_backup_tile')),
+      find.byKey(const Key('restore_plan')),
+    );
+    final notesTile = find.byKey(const Key('restore_category_notes'));
+    final supplementsTile = find.byKey(
+      const Key('restore_category_supplements'),
+    );
+    expect(tester.widget<CheckboxListTile>(notesTile).value, isTrue);
+    expect(tester.widget<CheckboxListTile>(supplementsTile).value, isTrue);
+    // Квестов в копии нет — галочки нет.
+    expect(find.byKey(const Key('restore_category_quests')), findsNothing);
+
+    await tester.tap(notesTile);
+    await tester.pump();
+    expect(tester.widget<CheckboxListTile>(notesTile).value, isFalse);
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('restore_run')),
+      find.byKey(const Key('restore_report')),
+    );
+    expect(notes.notes, isEmpty);
+    final store = SupplementsStore();
+    await tester.runAsync(store.load);
+    expect(store.categories.map((c) => c.name), ['Минералы']);
   });
 
   testWidgets('restore: a ZIP without a backup is reported', (tester) async {

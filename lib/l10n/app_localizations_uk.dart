@@ -1287,4 +1287,85 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get dataNotes => 'Записи';
+
+  @override
+  String get dataTrash => 'Кошик';
+
+  @override
+  String get dataQuests => 'Квести й теки';
+
+  @override
+  String get dataTemplates => 'Шаблони';
+
+  @override
+  String get dataCommands => 'Команди';
+
+  @override
+  String get dataHistory => 'Історія й журнал';
+
+  @override
+  String get dataPlaces => 'Локації днів';
+
+  @override
+  String get dataSupplements => 'БАДи';
+
+  @override
+  String get dataSettings => 'Налаштування';
+
+  @override
+  String get dataAll => 'Усі дані';
+
+  @override
+  String get exportCategories => 'Що експортувати';
+
+  @override
+  String get exportCategoriesPeriodHint => 'За період — лише записи';
+
+  @override
+  String get exportNothingChosen => 'Нічого не вибрано для експорту';
+
+  @override
+  String get supplementSettings => 'Налаштування';
+
+  @override
+  String supplementCategoryOf(String name) {
+    return 'Категорія: $name';
+  }
+
+  @override
+  String supplementOtherNames(String names) {
+    return 'Інші назви: $names';
+  }
+
+  @override
+  String supplementDefaultDose(String dose) {
+    return 'Доза за замовчуванням: $dose';
+  }
+
+  @override
+  String supplementFirstIntake(String date) {
+    return 'Перший прийом: $date';
+  }
+
+  @override
+  String supplementLastIntake(String date) {
+    return 'Останній прийом: $date';
+  }
+
+  @override
+  String supplementTotal(String amounts) {
+    return 'Усього: $amounts';
+  }
+
+  @override
+  String get supplementShowIntakes => 'Показати дати прийомів';
+
+  @override
+  String get supplementFromDefault => 'доза за замовчуванням';
+
+  @override
+  String get noteActionsTooltip => 'Дії із записом';
 }

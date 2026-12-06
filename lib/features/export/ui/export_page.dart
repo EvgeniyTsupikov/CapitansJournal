@@ -6,6 +6,8 @@
 // из старой версии и из ZIP экспорта. Период экспорта — все записи (с
 // полной копией) или день, месяц, год, промежуток дат (только файлы дней
 // за период). «Экспорт текстом» показывает текст за период и копирует его.
+// «Что экспортировать» — галочки категорий данных (записи, квесты,
+// БАДы, настройки…) для экспорта всех записей; за период — только записи.
 // «Восстановить из копии» — полная копия из ZIP экспорта.
 
 import 'dart:io';
@@ -25,7 +27,9 @@ import 'package:flutter_test_logger/features/import/ui/text_import_page.dart';
 import 'package:flutter_test_logger/features/import/ui/zip_import_page.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
+import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/export/data/backup_data.dart';
+import 'package:flutter_test_logger/features/export/data/data_category.dart';
 import 'package:flutter_test_logger/features/export/data/export_period.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/export/ui/export_period_picker.dart';
@@ -55,6 +59,7 @@ class _ExportPageState extends State<ExportPage> {
   bool _exporting = false;
   ExportLayout _layout = ExportLayout.flat;
   ExportPeriod _period = const ExportPeriod.all();
+  Set<DataCategory> _categories = DataCategory.values.toSet();
 
   @override
   void initState() {
@@ -62,6 +67,75 @@ class _ExportPageState extends State<ExportPage> {
     loadExportLayout().then((value) {
       if (mounted) setState(() => _layout = value);
     });
+    loadExportCategories().then((value) {
+      if (mounted) setState(() => _categories = value);
+    });
+  }
+
+  /// Галочки «Что экспортировать»; выбор запоминается.
+  Future<void> _chooseCategories(AppLocalizations l10n) async {
+    var chosen = {..._categories};
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: Text(l10n.exportCategories),
+          contentPadding: const EdgeInsets.only(top: 12),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CheckboxListTile(
+                  key: const Key('export_category_all'),
+                  value: chosen.length == DataCategory.values.length
+                      ? true
+                      : chosen.isEmpty
+                      ? false
+                      : null,
+                  tristate: true,
+                  title: Text(l10n.dataAll),
+                  onChanged: (_) => setDialogState(() {
+                    chosen = chosen.length == DataCategory.values.length
+                        ? <DataCategory>{}
+                        : DataCategory.values.toSet();
+                  }),
+                ),
+                const Divider(height: 1),
+                for (final c in DataCategory.values)
+                  CheckboxListTile(
+                    key: Key('export_category_${c.name}'),
+                    dense: true,
+                    value: chosen.contains(c),
+                    title: Text(dataCategoryName(l10n, c)),
+                    onChanged: (v) => setDialogState(() {
+                      chosen = {...chosen};
+                      if (v ?? false) {
+                        chosen.add(c);
+                      } else {
+                        chosen.remove(c);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              key: const Key('export_categories_save'),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(l10n.save),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _categories = chosen);
+    await saveExportCategories(chosen);
   }
 
   String _layoutName(AppLocalizations l10n, ExportLayout layout) =>
@@ -112,14 +186,18 @@ class _ExportPageState extends State<ExportPage> {
     setState(() => _period = chosen);
   }
 
-  /// ZIP с файлами дней для Obsidian и копией всех данных (за период —
-  /// только файлы дней); null — записей нет.
+  /// ZIP с файлами дней для Obsidian и копией выбранных данных (за
+  /// период — только файлы дней); null — экспортировать нечего.
   Future<(String, Uint8List)?> _buildZip(AppLocalizations l10n) async {
     final allNotes = await NotesRepository.instance.loadAll();
     final period = _period;
-    final notes = period.filter(allNotes);
-    if (notes.isEmpty) return null;
-    final backup = period.isAll ? await collectBackup(allNotes) : null;
+    final withNotes =
+        !period.isAll || _categories.contains(DataCategory.notes);
+    final notes = withNotes ? period.filter(allNotes) : const <Note>[];
+    final backup = period.isAll && _categories.isNotEmpty
+        ? filterBackup(await collectBackup(allNotes), _categories)
+        : null;
+    if (notes.isEmpty && (backup == null || backup.isEmpty)) return null;
     final facts = FactsStore();
     await facts.load();
     final now = DateTime.now();
@@ -264,7 +342,11 @@ class _ExportPageState extends State<ExportPage> {
       if (zip == null) {
         messenger.showSnackBar(SnackBar(
           content: Text(
-            _period.isAll ? l10n.exportNoNotes : l10n.exportNoNotesInPeriod,
+            !_period.isAll
+                ? l10n.exportNoNotesInPeriod
+                : _categories.isEmpty
+                ? l10n.exportNothingChosen
+                : l10n.exportNoNotes,
           ),
         ));
         return;
@@ -339,6 +421,18 @@ class _ExportPageState extends State<ExportPage> {
                         '${l10n.exportPeriodPartialHint}',
             ),
             onTap: _exporting ? null : _choosePeriod,
+          ),
+          ListTile(
+            key: const Key('export_categories'),
+            leading: const Icon(Icons.checklist),
+            title: Text(l10n.exportCategories),
+            subtitle: Text(
+              _period.isAll
+                  ? dataCategoriesLabel(l10n, _categories)
+                  : l10n.exportCategoriesPeriodHint,
+            ),
+            enabled: _period.isAll && !_exporting,
+            onTap: () => _chooseCategories(l10n),
           ),
           ListTile(
             key: const Key('export_save'),

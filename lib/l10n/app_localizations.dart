@@ -2297,6 +2297,144 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{count, plural, one{{count} приём} few{{count} приёма} other{{count} приёмов}}'**
   String supplementIntakes(num count);
+
+  /// No description provided for @dataNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи'**
+  String get dataNotes;
+
+  /// No description provided for @dataTrash.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина'**
+  String get dataTrash;
+
+  /// No description provided for @dataQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты и папки'**
+  String get dataQuests;
+
+  /// No description provided for @dataTemplates.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаблоны'**
+  String get dataTemplates;
+
+  /// No description provided for @dataCommands.
+  ///
+  /// In ru, this message translates to:
+  /// **'Команды'**
+  String get dataCommands;
+
+  /// No description provided for @dataHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'История и журнал'**
+  String get dataHistory;
+
+  /// No description provided for @dataPlaces.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локации дней'**
+  String get dataPlaces;
+
+  /// No description provided for @dataSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'БАДы'**
+  String get dataSupplements;
+
+  /// No description provided for @dataSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get dataSettings;
+
+  /// No description provided for @dataAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все данные'**
+  String get dataAll;
+
+  /// No description provided for @exportCategories.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что экспортировать'**
+  String get exportCategories;
+
+  /// No description provided for @exportCategoriesPeriodHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'За период — только записи'**
+  String get exportCategoriesPeriodHint;
+
+  /// No description provided for @exportNothingChosen.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не выбрано для экспорта'**
+  String get exportNothingChosen;
+
+  /// No description provided for @supplementSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get supplementSettings;
+
+  /// No description provided for @supplementCategoryOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория: {name}'**
+  String supplementCategoryOf(String name);
+
+  /// No description provided for @supplementOtherNames.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другие названия: {names}'**
+  String supplementOtherNames(String names);
+
+  /// No description provided for @supplementDefaultDose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доза по умолчанию: {dose}'**
+  String supplementDefaultDose(String dose);
+
+  /// No description provided for @supplementFirstIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Первый приём: {date}'**
+  String supplementFirstIntake(String date);
+
+  /// No description provided for @supplementLastIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последний приём: {date}'**
+  String supplementLastIntake(String date);
+
+  /// No description provided for @supplementTotal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всего: {amounts}'**
+  String supplementTotal(String amounts);
+
+  /// No description provided for @supplementShowIntakes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать даты приёмов'**
+  String get supplementShowIntakes;
+
+  /// No description provided for @supplementFromDefault.
+  ///
+  /// In ru, this message translates to:
+  /// **'доза по умолчанию'**
+  String get supplementFromDefault;
+
+  /// No description provided for @noteActionsTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Действия с записью'**
+  String get noteActionsTooltip;
 }
 
 class _AppLocalizationsDelegate

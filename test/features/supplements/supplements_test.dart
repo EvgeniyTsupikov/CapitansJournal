@@ -4,7 +4,8 @@
 // категории убирает её вещества; попадает в резервную копию и
 // восстанавливается из неё (только недостающее). Архив → «БАДы»: пустой
 // справочник с подсказкой, добавить категорию и вещество, число приёмов
-// и последний приём из записей, правка и удаление. «Принял БАД»: выбрать
+// и последний приём из записей, правка (долгое нажатие) и удаление; окно
+// вещества, даты приёмов и сама запись. «Принял БАД»: выбрать
 // вещества и дозу — текст в поле ввода.
 
 import 'dart:convert';
@@ -222,7 +223,7 @@ void main() {
       );
 
       // Неверная доза — подсказка, окно не закрывается.
-      await tester.tap(find.byKey(const Key('supplement_Магний')));
+      await tester.longPress(find.byKey(const Key('supplement_Магний')));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('supplement_dose')), 'много');
       await tester.tap(find.byKey(const Key('supplement_save')));
@@ -239,8 +240,10 @@ void main() {
       expect(store.supplements.single.dose, 1.5);
       expect(find.textContaining('3 приёма'), findsOneWidget);
 
-      // Удалить вещество.
+      // Удалить вещество: окно вещества → «Настройки».
       await tester.tap(find.byKey(const Key('supplement_Магний')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('supplement_settings')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('supplement_delete')));
       await tester.pumpAndSettle();
@@ -248,6 +251,67 @@ void main() {
       await tester.pumpAndSettle();
       expect(store.supplements, isEmpty);
       expect(find.byKey(const Key('supplement_Магний')), findsNothing);
+    });
+
+    testWidgets('tap: details, intake dates and the note itself', (
+      tester,
+    ) async {
+      final store = _prefsStore();
+      await store.load();
+      final c = await store.addCategory('Минералы');
+      await store.addSupplement(
+        categoryId: c.id,
+        name: 'Магний',
+        aliases: ['mg'],
+        dose: 400,
+        unit: 'мг',
+      );
+      final notes = [
+        Note(text: 'магний 300 мг', createdAt: DateTime(2026, 12, 1, 8, 15)),
+        Note(
+          text: 'Вечер.\nМагний перед сном',
+          createdAt: DateTime(2026, 12, 5, 22, 30),
+        ),
+      ];
+      await tester.pumpWidget(
+        localizedApp(
+          Scaffold(
+            body: SupplementsView(store: store, notes: notes),
+          ),
+          locale: const Locale('ru'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('supplement_Магний')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('supplement_details')), findsOneWidget);
+      expect(find.text('Категория: Минералы'), findsOneWidget);
+      expect(find.text('Другие названия: mg'), findsOneWidget);
+      expect(find.text('Доза по умолчанию: 400 мг'), findsOneWidget);
+      expect(find.text('Первый приём: 2026-12-01 08:15'), findsOneWidget);
+      expect(find.text('Последний приём: 2026-12-05 22:30'), findsOneWidget);
+      expect(find.text('Всего: 700 мг'), findsOneWidget);
+      // Окно — не правка.
+      expect(find.byKey(const Key('supplement_name')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('supplement_intakes')));
+      await tester.pumpAndSettle();
+      expect(find.text('2026-12-05 22:30'), findsOneWidget);
+      expect(find.text('400 мг · доза по умолчанию'), findsOneWidget);
+      expect(find.text('2026-12-01 08:15'), findsOneWidget);
+      expect(find.text('300 мг'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('intake_0')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SelectableText>(find.byKey(const Key('note_view_text')))
+            .data,
+        'Вечер.\nМагний перед сном',
+      );
+      // Без действий с записью — без меню.
+      expect(find.byKey(const Key('note_view_actions')), findsNothing);
     });
 
     testWidgets('take sheet builds the note text', (tester) async {

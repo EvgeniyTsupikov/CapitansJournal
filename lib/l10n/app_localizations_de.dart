@@ -1289,4 +1289,85 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get dataNotes => 'Notizen';
+
+  @override
+  String get dataTrash => 'Papierkorb';
+
+  @override
+  String get dataQuests => 'Quests und Ordner';
+
+  @override
+  String get dataTemplates => 'Vorlagen';
+
+  @override
+  String get dataCommands => 'Befehle';
+
+  @override
+  String get dataHistory => 'Verlauf und Protokoll';
+
+  @override
+  String get dataPlaces => 'Orte der Tage';
+
+  @override
+  String get dataSupplements => 'Nahrungsergänzung';
+
+  @override
+  String get dataSettings => 'Einstellungen';
+
+  @override
+  String get dataAll => 'Alle Daten';
+
+  @override
+  String get exportCategories => 'Was exportieren';
+
+  @override
+  String get exportCategoriesPeriodHint => 'Für einen Zeitraum — nur Notizen';
+
+  @override
+  String get exportNothingChosen => 'Nichts zum Exportieren ausgewählt';
+
+  @override
+  String get supplementSettings => 'Einstellungen';
+
+  @override
+  String supplementCategoryOf(String name) {
+    return 'Kategorie: $name';
+  }
+
+  @override
+  String supplementOtherNames(String names) {
+    return 'Andere Namen: $names';
+  }
+
+  @override
+  String supplementDefaultDose(String dose) {
+    return 'Standarddosis: $dose';
+  }
+
+  @override
+  String supplementFirstIntake(String date) {
+    return 'Erste Einnahme: $date';
+  }
+
+  @override
+  String supplementLastIntake(String date) {
+    return 'Letzte Einnahme: $date';
+  }
+
+  @override
+  String supplementTotal(String amounts) {
+    return 'Gesamt: $amounts';
+  }
+
+  @override
+  String get supplementShowIntakes => 'Einnahmedaten anzeigen';
+
+  @override
+  String get supplementFromDefault => 'Standarddosis';
+
+  @override
+  String get noteActionsTooltip => 'Aktionen mit der Notiz';
 }
