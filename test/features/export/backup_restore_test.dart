@@ -3,7 +3,8 @@
 // Восстановление из полной копии: добавляется только то, чего нет; уже
 // перенесённое вручную не задваивается; папки квестов совпадают по имени,
 // команды объединяются по названиям; старые копии (notes_json) читаются;
-// настройки — только по выбору; повтор ничего не добавляет.
+// настройки — только по выбору; только выбранные категории; копия
+// с выбранными категориями; повтор ничего не добавляет.
 
 import 'dart:convert';
 
@@ -13,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/features/commands/data/commands_store.dart';
 import 'package:flutter_test_logger/features/export/data/backup_data.dart';
 import 'package:flutter_test_logger/features/export/data/backup_restore.dart';
+import 'package:flutter_test_logger/features/export/data/data_category.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
@@ -244,6 +246,50 @@ void main() {
     expect(prefs.getString('languageCode'), 'de');
     expect(prefs.getStringList('tab_order'), ['notes', 'calendar']);
     expect(prefs.getString('last_tab'), isNull);
+  });
+
+  test('only the chosen categories are restored', () async {
+    final plan = await RestorePlan.build(_backup(), currentNotes: notes.notes);
+    final done = await plan.apply(
+      notes: notes,
+      settings: false,
+      only: {DataCategory.quests},
+    );
+    expect(done[RestoreSection.quests], 2);
+    expect(done[RestoreSection.questFolders], 1);
+    expect(done[RestoreSection.notes], 0);
+    expect(done[RestoreSection.templates], 0);
+    expect(notes.notes.map((n) => n.text), ['Перенесён руками']);
+    final trash = TrashStore();
+    await trash.load();
+    expect(trash.items, isEmpty);
+    final quests = QuestsStore();
+    await quests.load();
+    expect(quests.folders.map((f) => f.name), contains('Поездки'));
+
+    final again = await RestorePlan.build(_backup(), currentNotes: notes.notes);
+    expect(again.toAdd[RestoreSection.quests], 0);
+    expect(again.toAdd[RestoreSection.notes], 1);
+  });
+
+  test('a backup keeps only the chosen categories', () {
+    final backup = <String, Object?>{
+      'active_notes': [],
+      'deleted_notes_json': '[]',
+      'quests_json': '[]',
+      'quest_folders_json': '[]',
+      'supplements_json': '[]',
+      'system_log_json': '[]',
+      'unknown_list_json': '[]',
+      'isDarkTheme': true,
+    };
+    expect(
+      filterBackup(backup, {DataCategory.quests, DataCategory.settings}).keys,
+      ['quests_json', 'quest_folders_json', 'isDarkTheme'],
+    );
+    expect(filterBackup(backup, {DataCategory.notes}).keys, ['active_notes']);
+    // Неизвестные списки — только в копии «всего».
+    expect(filterBackup(backup, DataCategory.values.toSet()).keys, backup.keys);
   });
 
   test('old backups keep notes in notes_json', () async {

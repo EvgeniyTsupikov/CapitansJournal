@@ -44,6 +44,7 @@ import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
+import 'package:flutter_test_logger/features/export/data/data_category.dart';
 
 /// Разделы копии — в отчёте и на экране восстановления.
 enum RestoreSection {
@@ -357,44 +358,60 @@ class RestorePlan {
   bool get hasData =>
       toAdd.entries.any((e) => e.key != RestoreSection.settings && e.value > 0);
 
-  /// Записывает. [settings] — заменить и настройки. Возвращает, сколько
-  /// добавлено по разделам.
+  /// Записывает. [settings] — заменить и настройки; [only] — только эти
+  /// категории (null — все). Возвращает, сколько добавлено по разделам.
   Future<Map<RestoreSection, int>> apply({
     required NotesController notes,
     required bool settings,
+    Set<DataCategory>? only,
     RestoreStorages storages = const RestoreStorages(),
   }) async {
+    bool chosen(RestoreSection s) =>
+        only == null || only.contains(categoryOfSection(s));
     final done = <RestoreSection, int>{};
-    done[RestoreSection.notes] = await notes.importNotes(_notes);
-    if (_trash case final list?) await storages.trash.save(list);
-    if (_folders case final list?) await storages.questFolders.save(list);
-    if (_quests case final list?) await storages.quests.save(list);
-    if (_templates case final list?) await storages.templates.save(list);
-    if (_commands case final list?) await storages.commands.save(list);
-    if (_history case final list?) await storages.history.save(list);
-    if (_supplementCategories case final list?) {
-      await storages.supplementCategories.save(list);
-    }
-    if (_supplements case final list?) await storages.supplements.save(list);
-    for (final section in [
-      RestoreSection.trash,
-      RestoreSection.questFolders,
-      RestoreSection.quests,
-      RestoreSection.templates,
-      RestoreSection.commands,
-      RestoreSection.history,
-      RestoreSection.supplementCategories,
-      RestoreSection.supplements,
-    ]) {
+    done[RestoreSection.notes] = chosen(RestoreSection.notes)
+        ? await notes.importNotes(_notes)
+        : 0;
+    Future<void> save<T>(
+      RestoreSection section,
+      List<T>? list,
+      JsonListStore<T> storage,
+    ) async {
+      if (!chosen(section)) {
+        done[section] = 0;
+        return;
+      }
+      if (list != null) await storage.save(list);
       done[section] = toAdd[section] ?? 0;
     }
-    if (_facts.isNotEmpty) {
-      final facts = FactsStore();
-      for (final f in _facts) {
-        await facts.add(f);
+
+    await save(RestoreSection.trash, _trash, storages.trash);
+    await save(RestoreSection.questFolders, _folders, storages.questFolders);
+    await save(RestoreSection.quests, _quests, storages.quests);
+    await save(RestoreSection.templates, _templates, storages.templates);
+    await save(RestoreSection.commands, _commands, storages.commands);
+    await save(RestoreSection.history, _history, storages.history);
+    await save(
+      RestoreSection.supplementCategories,
+      _supplementCategories,
+      storages.supplementCategories,
+    );
+    await save(
+      RestoreSection.supplements,
+      _supplements,
+      storages.supplements,
+    );
+    if (chosen(RestoreSection.facts)) {
+      if (_facts.isNotEmpty) {
+        final facts = FactsStore();
+        for (final f in _facts) {
+          await facts.add(f);
+        }
       }
+      done[RestoreSection.facts] = _facts.length;
+    } else {
+      done[RestoreSection.facts] = 0;
     }
-    done[RestoreSection.facts] = _facts.length;
     if (settings) {
       done[RestoreSection.settings] = await _writeSettings(_settings);
     }

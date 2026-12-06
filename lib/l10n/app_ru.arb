@@ -673,5 +673,70 @@
         "type": "num"
       }
     }
-  }
+  },
+  "dataNotes": "Записи",
+  "dataTrash": "Корзина",
+  "dataQuests": "Квесты и папки",
+  "dataTemplates": "Шаблоны",
+  "dataCommands": "Команды",
+  "dataHistory": "История и журнал",
+  "dataPlaces": "Локации дней",
+  "dataSupplements": "БАДы",
+  "dataSettings": "Настройки",
+  "dataAll": "Все данные",
+  "exportCategories": "Что экспортировать",
+  "exportCategoriesPeriodHint": "За период — только записи",
+  "exportNothingChosen": "Ничего не выбрано для экспорта",
+  "supplementSettings": "Настройки",
+  "supplementCategoryOf": "Категория: {name}",
+  "@supplementCategoryOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementOtherNames": "Другие названия: {names}",
+  "@supplementOtherNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementDefaultDose": "Доза по умолчанию: {dose}",
+  "@supplementDefaultDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementFirstIntake": "Первый приём: {date}",
+  "@supplementFirstIntake": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementLastIntake": "Последний приём: {date}",
+  "@supplementLastIntake": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementTotal": "Всего: {amounts}",
+  "@supplementTotal": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementShowIntakes": "Показать даты приёмов",
+  "supplementFromDefault": "доза по умолчанию",
+  "noteActionsTooltip": "Действия с записью"
 }
