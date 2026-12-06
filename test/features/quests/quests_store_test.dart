@@ -71,4 +71,82 @@ void main() {
     expect(saved.questsIn(a).map((q) => q.id), ['q3', 'q4']);
     expect(saved.questsIn(b).map((q) => q.id), ['q2']);
   });
+
+  test('вложенные папки: список, путь, порядок по дереву', () async {
+    final store = await _reloaded();
+    final home = store.folders[0].id;
+    store.addFolder('Repairs', parentId: home);
+    final repairs = store.folders.last.id;
+    store.addFolder('Paint', parentId: repairs);
+    final paint = store.folders.last.id;
+
+    expect(store.foldersIn(null).map((f) => f.name),
+        QuestsStore.defaultFolderNames);
+    expect(store.foldersIn(home).map((f) => f.id), [repairs]);
+    expect(store.folderPath(paint),
+        '${QuestsStore.defaultFolderNames.first} / Repairs / Paint');
+    expect(store.foldersByTree.take(3).map((f) => f.id),
+        [home, repairs, paint]);
+
+    final saved = await _reloaded();
+    expect(saved.foldersIn(repairs).single.name, 'Paint');
+  });
+
+  test('папка, чей родитель пропал, видна на первом экране', () async {
+    final store = await _reloaded();
+    store.addFolder('Orphan', parentId: 'gone');
+    expect(store.foldersIn(null).last.name, 'Orphan');
+    expect(store.folderPath(store.folders.last.id), 'Orphan');
+  });
+
+  test('удаление папки удаляет вложенные папки и их квесты', () async {
+    final store = await _reloaded();
+    final home = store.folders[0].id;
+    final other = store.folders[1].id;
+    store.addFolder('Repairs', parentId: home);
+    final repairs = store.folders.last.id;
+    store.addFolder('Paint', parentId: repairs);
+    final paint = store.folders.last.id;
+    store.addQuest(_quest('q1', paint));
+    store.addQuest(_quest('q2', other));
+    store.addQuest(_quest('q3', Quest.rootFolderId));
+
+    store.deleteFolder(home);
+
+    final saved = await _reloaded();
+    expect(saved.folders.map((f) => f.id), isNot(contains(repairs)));
+    expect(saved.folders.map((f) => f.id), isNot(contains(paint)));
+    expect(saved.quests.map((q) => q.id), ['q2', 'q3']);
+  });
+
+  test('moveFolderIn меняет порядок только среди соседей', () async {
+    final store = await _reloaded();
+    final home = store.folders[0].id;
+    store.addFolder('A', parentId: home);
+    store.addFolder('B', parentId: home);
+    final before = store.foldersIn(null).map((f) => f.id).toList();
+
+    store.moveFolderIn(home, 1, 0);
+
+    final saved = await _reloaded();
+    expect(saved.foldersIn(home).map((f) => f.name), ['B', 'A']);
+    expect(saved.foldersIn(null).map((f) => f.id), before);
+  });
+
+  test('квесты: добавить, изменить, удалить; теги по частоте', () async {
+    final store = await _reloaded();
+    store.addQuest(_quest('q1', Quest.rootFolderId)
+        .copyWith(tags: ['health', 'finance']));
+    store.addQuest(_quest('q2', Quest.rootFolderId).copyWith(tags: ['health']));
+    store.addQuest(_quest('q3', Quest.rootFolderId).copyWith(tags: ['growth']));
+    expect(store.allTags, ['health', 'finance', 'growth']);
+
+    store.updateQuest(store.quests.first.copyWith(title: 'Run'));
+    store.deleteQuest('q3');
+
+    final saved = await _reloaded();
+    expect(saved.questsIn(Quest.rootFolderId).map((q) => q.title),
+        ['Run', 'q2']);
+    expect(saved.quests.first.tags, ['health', 'finance']);
+  });
 }

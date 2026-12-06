@@ -418,5 +418,14 @@
   "supplementCategoryOrder": "Reihenfolge ändern",
   "supplementCategoryOrderHint": "Kategorie ziehen oder Pfeile tippen.",
   "moveUp": "Nach oben",
-  "moveDown": "Nach unten"
+  "moveDown": "Nach unten",
+  "newQuest": "Neue Quest",
+  "folderCount": "{count, plural, one{{count} Ordner} other{{count} Ordner}}",
+  "questsEmpty": "Noch keine Ordner oder Quests",
+  "questTags": "Tags",
+  "questTagHint": "Zum Beispiel: Gesundheit, Finanzen, Entwicklung",
+  "questAddTag": "Tag hinzufügen",
+  "questRemoveTag": "Tag entfernen",
+  "questsWithoutFolder": "Ohne Ordner",
+  "deleteFolderNestedMessage": "Alle Unterordner und ihre Quests werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden."
 }

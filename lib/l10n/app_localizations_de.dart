@@ -1474,4 +1474,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get moveDown => 'Nach unten';
+
+  @override
+  String get newQuest => 'Neue Quest';
+
+  @override
+  String folderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ordner',
+      one: '$count Ordner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsEmpty => 'Noch keine Ordner oder Quests';
+
+  @override
+  String get questTags => 'Tags';
+
+  @override
+  String get questTagHint => 'Zum Beispiel: Gesundheit, Finanzen, Entwicklung';
+
+  @override
+  String get questAddTag => 'Tag hinzufügen';
+
+  @override
+  String get questRemoveTag => 'Tag entfernen';
+
+  @override
+  String get questsWithoutFolder => 'Ohne Ordner';
+
+  @override
+  String get deleteFolderNestedMessage =>
+      'Alle Unterordner und ihre Quests werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.';
 }

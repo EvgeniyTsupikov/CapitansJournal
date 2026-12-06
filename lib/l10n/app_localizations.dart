@@ -2615,6 +2615,60 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Ниже'**
   String get moveDown;
+
+  /// No description provided for @newQuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый квест'**
+  String get newQuest;
+
+  /// No description provided for @folderCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} папка} few{{count} папки} other{{count} папок}}'**
+  String folderCount(int count);
+
+  /// No description provided for @questsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет ни папок, ни квестов'**
+  String get questsEmpty;
+
+  /// No description provided for @questTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Теги'**
+  String get questTags;
+
+  /// No description provided for @questTagHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: здоровье, финансы, развитие'**
+  String get questTagHint;
+
+  /// No description provided for @questAddTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить тег'**
+  String get questAddTag;
+
+  /// No description provided for @questRemoveTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать тег'**
+  String get questRemoveTag;
+
+  /// No description provided for @questsWithoutFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без папки'**
+  String get questsWithoutFolder;
+
+  /// No description provided for @deleteFolderNestedMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить.'**
+  String get deleteFolderNestedMessage;
 }
 
 class _AppLocalizationsDelegate

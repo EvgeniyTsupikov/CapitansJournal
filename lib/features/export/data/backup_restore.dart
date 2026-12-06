@@ -210,26 +210,41 @@ class RestorePlan {
       trashKey,
     );
 
-    // Папки квестов: по id, иначе по имени.
+    // Папки квестов: по id, иначе по имени в той же родительской папке.
     final currentFolders = await storages.questFolders.load() ?? [];
     final backupFolders = _parseAll(
       contents.list(QuestsStore.defaultFolderStorage.key),
       storages.questFolders.fromJson,
     );
-    final folderIds = {for (final f in currentFolders) f.id};
-    final folderByName = {for (final f in currentFolders) f.name: f.id};
+    final currentIds = {for (final f in currentFolders) f.id};
+    String place(String? parentId, String name) => '${parentId ?? ''}|$name';
+    final folderByPlace = {
+      for (final f in currentFolders) place(f.parentId, f.name): f.id,
+    };
+    final backupById = {for (final f in backupFolders) f.id: f};
+    // id папки в копии → id папки здесь (свой же, совпавший или новый).
     final folderMap = <String, String>{};
     final newFolders = <QuestFolder>[];
+    final resolving = <String>{};
+    String? resolve(String? id) {
+      if (id == null) return null;
+      if (folderMap[id] case final known?) return known;
+      if (currentIds.contains(id)) return folderMap[id] = id;
+      final f = backupById[id];
+      // Родителя нет ни здесь, ни в копии, или папки в кольце — наверх.
+      if (f == null || !resolving.add(id)) return null;
+      final parent = resolve(f.parentId);
+      final key = place(parent, f.name);
+      if (folderByPlace[key] case final same?) return folderMap[id] = same;
+      newFolders.add(
+        parent == f.parentId ? f : f.copyWith(parentId: () => parent),
+      );
+      folderByPlace[key] = f.id;
+      return folderMap[id] = f.id;
+    }
+
     for (final f in backupFolders) {
-      if (folderIds.contains(f.id)) continue;
-      final sameName = folderByName[f.name];
-      if (sameName != null) {
-        folderMap[f.id] = sameName;
-      } else {
-        newFolders.add(f);
-        folderIds.add(f.id);
-        folderByName[f.name] = f.id;
-      }
+      resolve(f.id);
     }
     plan._count(
       RestoreSection.questFolders,
@@ -250,12 +265,13 @@ class RestorePlan {
     final newQuests = [
       for (final q in backupQuests)
         if (questIds.add(q.id))
-          folderMap.containsKey(q.folderId)
-              ? Quest.fromJson({
-                  ...storages.quests.toJson(q),
-                  'folderId': folderMap[q.folderId],
-                })
-              : q,
+          switch (folderMap[q.folderId]) {
+            final to? when to != q.folderId => Quest.fromJson({
+                ...storages.quests.toJson(q),
+                'folderId': to,
+              }),
+            _ => q,
+          },
     ];
     plan._count(RestoreSection.quests, backupQuests.length, newQuests.length);
     plan._quests = newQuests.isEmpty ? null : [...currentQuests, ...newQuests];

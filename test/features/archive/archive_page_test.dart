@@ -52,6 +52,7 @@ void main() {
     await folders.save([
       QuestFolder(id: 'f1', name: 'Home', createdAt: created),
       QuestFolder(id: 'f2', name: 'Work', createdAt: created),
+      QuestFolder(id: 'f3', name: 'Repairs', parentId: 'f1', createdAt: created),
     ]);
     await quests.save([
       Quest(
@@ -68,6 +69,21 @@ void main() {
       ),
       Quest(id: 'q2', title: 'Paint', folderId: 'f1', createdAt: created),
       Quest(id: 'q3', title: 'Report', folderId: 'f2', createdAt: created),
+      Quest(
+        id: 'q4',
+        title: 'Glue the chair',
+        folderId: 'f3',
+        createdAt: created,
+        isCompleted: true,
+        tags: ['home'],
+      ),
+      Quest(
+        id: 'q5',
+        title: 'Call the bank',
+        folderId: Quest.rootFolderId,
+        createdAt: created,
+        isCompleted: true,
+      ),
     ]);
     return QuestsStore(folderStorage: folders, questStorage: quests);
   }
@@ -168,6 +184,11 @@ void main() {
     expect(find.text('Fix the door'), findsOneWidget);
     expect(find.text('Paint'), findsNothing);
     expect(find.text('Work'), findsNothing);
+    // Вложенная папка — с путём, квесты без папки — отдельной группой.
+    expect(find.text('Home / Repairs'), findsOneWidget);
+    expect(find.text('Glue the chair'), findsOneWidget);
+    expect(find.text('No folder'), findsOneWidget);
+    expect(find.text('Call the bank'), findsOneWidget);
 
     await tester.tap(find.text('Fix the door'));
     await tester.pumpAndSettle();

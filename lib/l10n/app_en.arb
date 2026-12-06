@@ -418,5 +418,14 @@
   "supplementCategoryOrder": "Change order",
   "supplementCategoryOrderHint": "Drag a category or tap the arrows.",
   "moveUp": "Move up",
-  "moveDown": "Move down"
+  "moveDown": "Move down",
+  "newQuest": "New quest",
+  "folderCount": "{count, plural, one{{count} folder} other{{count} folders}}",
+  "questsEmpty": "No folders or quests yet",
+  "questTags": "Tags",
+  "questTagHint": "For example: health, finance, growth",
+  "questAddTag": "Add tag",
+  "questRemoveTag": "Remove tag",
+  "questsWithoutFolder": "No folder",
+  "deleteFolderNestedMessage": "All nested folders and their quests will be deleted too. This cannot be undone."
 }

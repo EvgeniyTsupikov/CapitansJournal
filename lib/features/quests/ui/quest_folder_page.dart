@@ -1,4 +1,10 @@
 // lib/features/quests/ui/quest_folder_page.dart
+//
+// Содержимое папки квестов: сначала вложенные папки (перетаскиваются),
+// потом квесты. Кнопка «+» — «Новый квест» или «Новая папка».
+// [folder] == null — первый экран вкладки «Квесты» (без своей шапки).
+// Данные — QuestsStore, изменения сохраняются сразу.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
@@ -6,86 +12,170 @@ import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
 
-class QuestFolderPage extends StatefulWidget {
-  final QuestFolder folder;
-  final List<Quest> quests;
-  final Function(List<Quest>) onQuestsChanged;
+class QuestFolderPage extends StatelessWidget {
+  final QuestsStore store;
 
-  const QuestFolderPage({
-    super.key,
-    required this.folder,
-    required this.quests,
-    required this.onQuestsChanged,
-  });
+  /// Открытая папка; null — первый экран.
+  final QuestFolder? folder;
+
+  const QuestFolderPage({super.key, required this.store, this.folder});
+
+  String get _folderId => folder?.id ?? Quest.rootFolderId;
 
   @override
-  State<QuestFolderPage> createState() => _QuestFolderPageState();
-}
-
-class _QuestFolderPageState extends State<QuestFolderPage> {
-  late List<Quest> _quests;
-
-  @override
-  void initState() {
-    super.initState();
-    _quests = List.from(widget.quests);
-  }
-
-  void _saveQuests() {
-    widget.onQuestsChanged(_quests);
-  }
-
-  void _addQuest() async {
-    final newQuest = Quest(
-      id: QuestsStore.generateId(),
-      title: '',
-      folderId: widget.folder.id,
-      createdAt: DateTime.now(),
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: store,
+      builder: (context, _) {
+        final l10n = AppLocalizations.of(context)!;
+        // Папку могли переименовать — берём свежую из хранилища.
+        final current = folder == null ? null : store.folderById(folder!.id);
+        return Scaffold(
+          // На первом экране шапка общая — у приложения.
+          appBar: folder == null
+              ? null
+              : AppBar(title: Text(current?.name ?? folder!.name)),
+          body: _body(context, l10n),
+          floatingActionButton: FloatingActionButton(
+            key: const Key('quest_add'),
+            onPressed: () => _add(context),
+            tooltip: l10n.addQuest,
+            child: const Icon(Icons.add),
+          ),
+        );
+      },
     );
+  }
 
-    final result = await Navigator.push<Quest>(
-      context,
-      MaterialPageRoute(
-        builder: (context) => QuestEditPage(quest: newQuest),
+  Widget _body(BuildContext context, AppLocalizations l10n) {
+    final folders = store.foldersIn(folder?.id);
+    final quests = store.questsIn(_folderId);
+    if (folders.isEmpty && quests.isEmpty) {
+      return Center(
+        child: Text(
+          folder == null ? l10n.questsEmpty : l10n.noQuestsYet,
+          style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
+        ),
+      );
+    }
+    return ReorderableListView.builder(
+      // Отступ снизу, чтобы кнопка «+» не закрывала последний квест.
+      padding: const EdgeInsets.only(bottom: 88),
+      itemCount: folders.length,
+      onReorderItem: (from, to) => store.moveFolderIn(folder?.id, from, to),
+      itemBuilder: (context, index) =>
+          _folderTile(context, l10n, folders[index]),
+      footer: Column(
+        children: [
+          for (final quest in quests) _questCard(context, l10n, quest),
+        ],
       ),
     );
-
-    if (result != null) {
-      setState(() {
-        _quests.add(result);
-      });
-      _saveQuests();
-    }
   }
 
-  void _editQuest(Quest quest) async {
-    final index = _quests.indexWhere((q) => q.id == quest.id);
-    if (index == -1) return;
+  // ─────────────────────────────────────────────
+  // Папки
+  // ─────────────────────────────────────────────
 
-    final result = await Navigator.push<Quest>(
-      context,
-      MaterialPageRoute(
-        builder: (context) => QuestEditPage(quest: quest),
+  Widget _folderTile(
+    BuildContext context,
+    AppLocalizations l10n,
+    QuestFolder child,
+  ) {
+    final questCount = store.questCount(child.id);
+    final doneCount = store.completedCount(child.id);
+    final nested = store.foldersIn(child.id).length;
+    return ListTile(
+      key: ValueKey(child.id),
+      leading: const Icon(Icons.folder),
+      title: Text(child.name),
+      subtitle: Text([
+        if (nested > 0) l10n.folderCount(nested),
+        l10n.questCount(questCount),
+        if (doneCount > 0) l10n.questsDone(doneCount),
+      ].join(' · ')),
+      trailing: PopupMenuButton<String>(
+        key: Key('quest_folder_menu_${child.id}'),
+        onSelected: (value) {
+          switch (value) {
+            case 'edit':
+              _renameFolder(context, child);
+            case 'delete':
+              _deleteFolder(context, child);
+          }
+        },
+        itemBuilder: (context) => [
+          _menuItem('edit', Icons.edit, l10n.edit),
+          _menuItem('delete', Icons.delete, l10n.delete, danger: true),
+        ],
+      ),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => QuestFolderPage(store: store, folder: child),
+        ),
       ),
     );
-
-    if (result != null) {
-      setState(() {
-        _quests[index] = result.copyWith(updatedAt: DateTime.now());
-      });
-      _saveQuests();
-    }
   }
 
-  void _deleteQuest(Quest quest) async {
+  Future<String?> _askName(
+    BuildContext context, {
+    required String title,
+    String initial = '',
+  }) {
     final l10n = AppLocalizations.of(context)!;
+    final controller = TextEditingController(text: initial);
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: TextField(
+          key: const Key('quest_folder_name'),
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(hintText: l10n.folderName),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, controller.text.trim()),
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+  }
 
+  Future<void> _addFolder(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final name = await _askName(context, title: l10n.newFolder);
+    if (name != null && name.isNotEmpty) {
+      store.addFolder(name, parentId: folder?.id);
+    }
+  }
+
+  Future<void> _renameFolder(BuildContext context, QuestFolder child) async {
+    final l10n = AppLocalizations.of(context)!;
+    final name = await _askName(
+      context,
+      title: l10n.editFolder,
+      initial: child.name,
+    );
+    if (name != null && name.isNotEmpty) store.renameFolder(child.id, name);
+  }
+
+  Future<void> _deleteFolder(BuildContext context, QuestFolder child) async {
+    final l10n = AppLocalizations.of(context)!;
+    final hasNested = store.foldersIn(child.id).isNotEmpty;
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.deleteQuestTitle),
+        title: Text(l10n.deleteFolderTitle),
         content: Text(
-          l10n.cannotUndo,
+          hasNested ? l10n.deleteFolderNestedMessage : l10n.deleteFolderMessage,
         ),
         actions: [
           TextButton(
@@ -100,190 +190,234 @@ class _QuestFolderPageState extends State<QuestFolderPage> {
         ],
       ),
     );
+    if (confirm == true) store.deleteFolder(child.id);
+  }
 
-    if (confirm == true) {
-      setState(() {
-        _quests.removeWhere((q) => q.id == quest.id);
-      });
-      _saveQuests();
+  // ─────────────────────────────────────────────
+  // Квесты
+  // ─────────────────────────────────────────────
+
+  /// «+»: новый квест или новая папка здесь же.
+  Future<void> _add(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              key: const Key('quest_new_quest'),
+              leading: const Icon(Icons.task_alt),
+              title: Text(l10n.newQuest),
+              onTap: () => Navigator.pop(sheetContext, 'quest'),
+            ),
+            ListTile(
+              key: const Key('quest_new_folder'),
+              leading: const Icon(Icons.create_new_folder_outlined),
+              title: Text(l10n.newFolder),
+              onTap: () => Navigator.pop(sheetContext, 'folder'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!context.mounted) return;
+    switch (choice) {
+      case 'quest':
+        await _addQuest(context);
+      case 'folder':
+        await _addFolder(context);
     }
+  }
+
+  Future<void> _addQuest(BuildContext context) async {
+    final result = await Navigator.push<Quest>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => QuestEditPage(
+          quest: Quest(
+            id: QuestsStore.generateId(),
+            title: '',
+            folderId: _folderId,
+            createdAt: DateTime.now(),
+          ),
+          knownTags: store.allTags,
+        ),
+      ),
+    );
+    if (result != null) store.addQuest(result);
+  }
+
+  Future<void> _editQuest(BuildContext context, Quest quest) async {
+    final result = await Navigator.push<Quest>(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            QuestEditPage(quest: quest, knownTags: store.allTags),
+      ),
+    );
+    if (result != null) {
+      store.updateQuest(result.copyWith(updatedAt: DateTime.now()));
+    }
+  }
+
+  Future<void> _deleteQuest(BuildContext context, Quest quest) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.deleteQuestTitle),
+        content: Text(l10n.cannotUndo),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true) store.deleteQuest(quest.id);
   }
 
   /// Галочка «Выполнено» прямо в списке — сохраняется сразу.
   void _toggleCompleted(Quest quest) {
-    final index = _quests.indexWhere((q) => q.id == quest.id);
-    if (index == -1) return;
-    setState(() {
-      _quests[index] = quest.copyWith(
-        isCompleted: !quest.isCompleted,
-        updatedAt: DateTime.now(),
-      );
-    });
-    _saveQuests();
+    store.updateQuest(quest.copyWith(
+      isCompleted: !quest.isCompleted,
+      updatedAt: DateTime.now(),
+    ));
   }
 
-  Color _getPriorityColor(QuestPriority priority) {
-    switch (priority) {
-      case QuestPriority.high:
-        return Colors.red;
-      case QuestPriority.medium:
-        return Colors.orange;
-      case QuestPriority.low:
-        return Colors.green;
-    }
-  }
+  static Color _priorityColor(QuestPriority priority) => switch (priority) {
+        QuestPriority.high => Colors.red,
+        QuestPriority.medium => Colors.orange,
+        QuestPriority.low => Colors.green,
+      };
 
-  String _getPriorityText(QuestPriority priority, AppLocalizations l10n) {
-    switch (priority) {
-      case QuestPriority.high:
-        return l10n.priorityHigh;
-      case QuestPriority.medium:
-        return l10n.priorityMedium;
-      case QuestPriority.low:
-        return l10n.priorityLow;
-    }
-  }
+  static String _priorityText(QuestPriority priority, AppLocalizations l10n) =>
+      switch (priority) {
+        QuestPriority.high => l10n.priorityHigh,
+        QuestPriority.medium => l10n.priorityMedium,
+        QuestPriority.low => l10n.priorityLow,
+      };
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.folder.name),
-      ),
-      body: _quests.isEmpty
-          ? Center(
-              child: Text(
-                l10n.noQuestsYet,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey.shade600,
-                ),
-              ),
-            )
-          : ListView.builder(
-              itemCount: _quests.length,
-              itemBuilder: (context, index) {
-                final quest = _quests[index];
-                final priorityColor = _getPriorityColor(quest.priority);
-                final checklistProgress = quest.checklistProgress;
-
-                return Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: ListTile(
-                    leading: Checkbox(
-                      value: quest.isCompleted,
-                      activeColor: priorityColor,
-                      side: BorderSide(color: priorityColor, width: 2),
-                      onChanged: (_) => _toggleCompleted(quest),
-                    ),
-                    title: Text(
-                      quest.title.isEmpty ? l10n.untitled : quest.title,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                        decoration: quest.isCompleted ||
-                                (quest.checklist.isNotEmpty &&
-                                    checklistProgress == 1.0)
-                            ? TextDecoration.lineThrough
-                            : null,
-                        color: quest.isCompleted ? Colors.grey : null,
-                      ),
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: priorityColor.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Text(
-                                _getPriorityText(quest.priority, l10n),
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: priorityColor,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                            if (quest.checklist.isNotEmpty) ...[
-                              const SizedBox(width: 8),
-                              Text(
-                                '${(checklistProgress * 100).toInt()}%',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey.shade600,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        if (quest.notes.isNotEmpty) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            quest.notes,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey.shade600,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                    trailing: PopupMenuButton<String>(
-                      onSelected: (value) {
-                        switch (value) {
-                          case 'edit':
-                            _editQuest(quest);
-                            break;
-                          case 'delete':
-                            _deleteQuest(quest);
-                            break;
-                        }
-                      },
-                      itemBuilder: (context) => [
-                        PopupMenuItem(
-                          value: 'edit',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.edit, size: 20),
-                              const SizedBox(width: 12),
-                              Text(l10n.edit),
-                            ],
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: 'delete',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.delete, size: 20, color: Colors.red),
-                              const SizedBox(width: 12),
-                              Text(
-                                l10n.delete,
-                                style: const TextStyle(color: Colors.red),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    onTap: () => _editQuest(quest),
+  Widget _questCard(BuildContext context, AppLocalizations l10n, Quest quest) {
+    final priorityColor = _priorityColor(quest.priority);
+    final checklistProgress = quest.checklistProgress;
+    final grey = Colors.grey.shade600;
+    return Card(
+      key: Key('quest_${quest.id}'),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: ListTile(
+        leading: Checkbox(
+          value: quest.isCompleted,
+          activeColor: priorityColor,
+          side: BorderSide(color: priorityColor, width: 2),
+          onChanged: (_) => _toggleCompleted(quest),
+        ),
+        title: Text(
+          quest.title.isEmpty ? l10n.untitled : quest.title,
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            decoration: quest.isCompleted ||
+                    (quest.checklist.isNotEmpty && checklistProgress == 1.0)
+                ? TextDecoration.lineThrough
+                : null,
+            color: quest.isCompleted ? Colors.grey : null,
+          ),
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: priorityColor.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(4),
                   ),
-                );
-              },
+                  child: Text(
+                    _priorityText(quest.priority, l10n),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: priorityColor,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                if (quest.checklist.isNotEmpty)
+                  Text(
+                    '${(checklistProgress * 100).toInt()}%',
+                    style: TextStyle(fontSize: 12, color: grey),
+                  ),
+                for (final tag in quest.tags)
+                  Text(
+                    '#$tag',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+              ],
             ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _addQuest,
-        tooltip: l10n.addQuest,
-        child: const Icon(Icons.add),
+            if (quest.notes.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(
+                quest.notes,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12, color: grey),
+              ),
+            ],
+          ],
+        ),
+        trailing: PopupMenuButton<String>(
+          onSelected: (value) {
+            switch (value) {
+              case 'edit':
+                _editQuest(context, quest);
+              case 'delete':
+                _deleteQuest(context, quest);
+            }
+          },
+          itemBuilder: (context) => [
+            _menuItem('edit', Icons.edit, l10n.edit),
+            _menuItem('delete', Icons.delete, l10n.delete, danger: true),
+          ],
+        ),
+        onTap: () => _editQuest(context, quest),
       ),
     );
   }
+
+  static PopupMenuItem<String> _menuItem(
+    String value,
+    IconData icon,
+    String label, {
+    bool danger = false,
+  }) =>
+      PopupMenuItem(
+        value: value,
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: danger ? Colors.red : null),
+            const SizedBox(width: 12),
+            Text(
+              label,
+              style: danger ? const TextStyle(color: Colors.red) : null,
+            ),
+          ],
+        ),
+      );
 }

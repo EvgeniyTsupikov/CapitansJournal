@@ -8,6 +8,9 @@ enum QuestPriority {
 }
 
 class Quest {
+  /// folderId квеста, лежащего на первом экране, а не в папке.
+  static const String rootFolderId = '';
+
   final String id;
   String title;
   QuestPriority priority;
@@ -16,7 +19,12 @@ class Quest {
 
   /// Квест отмечен выполненным.
   bool isCompleted;
-  final String folderId; // ID папки, к которой принадлежит квест
+
+  /// Папка квеста; [rootFolderId] — первый экран «Квестов», без папки.
+  final String folderId;
+
+  /// Теги: «здоровье», «финансы», «развитие».
+  final List<String> tags;
   final DateTime createdAt;
   DateTime? updatedAt;
 
@@ -28,6 +36,7 @@ class Quest {
     this.checklist = const [],
     this.isCompleted = false,
     required this.folderId,
+    this.tags = const [],
     required this.createdAt,
     this.updatedAt,
   });
@@ -40,6 +49,7 @@ class Quest {
         'checklist': checklist.map((e) => e.toJson()).toList(),
         'isCompleted': isCompleted,
         'folderId': folderId,
+        if (tags.isNotEmpty) 'tags': tags,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt?.toIso8601String(),
       };
@@ -70,7 +80,11 @@ class Quest {
               .toList() ??
           [],
       isCompleted: json['isCompleted'] as bool? ?? false,
-      folderId: json['folderId'] as String,
+      folderId: json['folderId'] as String? ?? rootFolderId,
+      tags: [
+        for (final t in json['tags'] as List<dynamic>? ?? const [])
+          if (t is String) t,
+      ],
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: json['updatedAt'] != null
           ? DateTime.parse(json['updatedAt'] as String)
@@ -86,6 +100,7 @@ class Quest {
     List<QuestChecklistItem>? checklist,
     bool? isCompleted,
     String? folderId,
+    List<String>? tags,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -97,6 +112,7 @@ class Quest {
       checklist: checklist ?? this.checklist,
       isCompleted: isCompleted ?? this.isCompleted,
       folderId: folderId ?? this.folderId,
+      tags: tags ?? this.tags,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -109,4 +125,8 @@ class Quest {
     return completed / checklist.length;
   }
 }
+
+/// Тег без лишних пробелов и «#» в начале: « #Здоровье » → «Здоровье».
+String normalizeQuestTag(String tag) =>
+    tag.trim().replaceFirst(RegExp(r'^#+'), '').trim();
 

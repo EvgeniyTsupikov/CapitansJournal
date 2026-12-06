@@ -1474,4 +1474,41 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get moveDown => 'Ниже';
+
+  @override
+  String get newQuest => 'Новый квест';
+
+  @override
+  String folderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count папок',
+      few: '$count папки',
+      one: '$count папка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsEmpty => 'Пока нет ни папок, ни квестов';
+
+  @override
+  String get questTags => 'Теги';
+
+  @override
+  String get questTagHint => 'Например: здоровье, финансы, развитие';
+
+  @override
+  String get questAddTag => 'Добавить тег';
+
+  @override
+  String get questRemoveTag => 'Убрать тег';
+
+  @override
+  String get questsWithoutFolder => 'Без папки';
+
+  @override
+  String get deleteFolderNestedMessage =>
+      'Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить.';
 }

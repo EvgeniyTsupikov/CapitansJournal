@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-06 16:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — квесты: квест на первом экране (`Quest.rootFolderId = ''`), вложенные папки (`QuestFolder.parentId`, `QuestsStore.foldersIn/folderPath/foldersByTree/moveFolderIn`, удаление с вложенными), теги квеста (`Quest.tags`, поле и подсказки в редакторе, `QuestsStore.allTags`). `QuestFolderPage` теперь работает прямо с `QuestsStore` и показывает и первый экран; «+» — «Новый квест» / «Новая папка». Архив группирует по пути папки и «Без папки»; восстановление объединяет папки по имени внутри того же родителя. Версия 1.5.0-beta.9+23.
+- **Затронутые файлы:** `lib/features/quests/**`, `lib/features/archive/ui/{archive_page,quest_preview_dialog}.dart`, `lib/features/export/data/backup_restore.dart`, `lib/l10n/*`, `test/features/{quests,archive,export}/*`, документация
+- **Проблемы, попытки и решения:** у `InputChip` в M3 другая иконка удаления — в тесте крестик ищется по подсказке «Remove tag».
+
 ## 2026-12-06 16:05 CET
 
 - **AI-агент и версия:** Claude Code

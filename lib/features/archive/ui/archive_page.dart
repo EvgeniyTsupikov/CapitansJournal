@@ -536,12 +536,13 @@ class _ArchivePageState extends State<ArchivePage> {
   // ─────────────────────────────────────────────
 
   Widget _questsView(AppLocalizations l10n) {
+    List<Quest> done(String folderId) =>
+        _quests.questsIn(folderId).where((q) => q.isCompleted).toList();
+    // Сначала квесты без папки, потом папки по дереву: «Дом / Ремонт».
     final groups = [
-      for (final folder in _quests.folders)
-        (
-          folder.name,
-          _quests.questsIn(folder.id).where((q) => q.isCompleted).toList(),
-        ),
+      (l10n.questsWithoutFolder, done(Quest.rootFolderId)),
+      for (final folder in _quests.foldersByTree)
+        (_quests.folderPath(folder.id), done(folder.id)),
     ].where((group) => group.$2.isNotEmpty).toList();
 
     if (groups.isEmpty) return _hint(l10n.archiveNoCompletedQuests);

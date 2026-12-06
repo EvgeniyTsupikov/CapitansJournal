@@ -107,12 +107,12 @@ lib/
     │   ├── data/places_repository.dart         # Загрузка словаря и стран из ассетов, формат маршрута
     │   └── ui/places_page.dart                 # Экран: «Записать» / «Изменить» / «Скрыть»
     ├── quests/                                 # Вкладка «Квесты»
-    │   ├── models/quest.dart                   # Квест
-    │   ├── models/quest_folder.dart            # Папка квестов
+    │   ├── models/quest.dart                   # Квест (folderId '' — без папки, теги)
+    │   ├── models/quest_folder.dart            # Папка квестов (parentId — вложенность)
     │   ├── models/quest_checklist_item.dart    # Пункт чек-листа
-    │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, изменения
-    │   ├── ui/quests_page.dart                 # Список папок
-    │   ├── ui/quest_folder_page.dart           # Содержимое папки
+    │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, дерево папок, теги
+    │   ├── ui/quests_page.dart                 # Вкладка: загрузка, первый экран = QuestFolderPage без папки
+    │   ├── ui/quest_folder_page.dart           # Содержимое папки: вложенные папки, квесты, «+»
     │   └── ui/quest_edit_page.dart             # Редактор квеста
     ├── trash/                                  # Корзина (30 дней)
     │   ├── models/deleted_note.dart

@@ -785,5 +785,21 @@
   "supplementCategoryOrder": "Изменить порядок",
   "supplementCategoryOrderHint": "Перетащите категорию или нажмите стрелки.",
   "moveUp": "Выше",
-  "moveDown": "Ниже"
+  "moveDown": "Ниже",
+  "newQuest": "Новый квест",
+  "folderCount": "{count, plural, one{{count} папка} few{{count} папки} other{{count} папок}}",
+  "@folderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questsEmpty": "Пока нет ни папок, ни квестов",
+  "questTags": "Теги",
+  "questTagHint": "Например: здоровье, финансы, развитие",
+  "questAddTag": "Добавить тег",
+  "questRemoveTag": "Убрать тег",
+  "questsWithoutFolder": "Без папки",
+  "deleteFolderNestedMessage": "Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить."
 }

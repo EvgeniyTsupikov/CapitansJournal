@@ -292,6 +292,71 @@ void main() {
     expect(filterBackup(backup, DataCategory.values.toSet()).keys, backup.keys);
   });
 
+  test('nested quest folders map by name inside the same parent', () async {
+    final current = QuestsStore();
+    await current.load();
+    final home = current.folders.firstWhere((f) => f.name == 'Бытовуха');
+    // Здесь уже есть «Бытовуха / Ремонт»; в копии ещё «Ремонт / Краска»
+    // и «Ремонт» верхнего уровня — это другая папка.
+    current.addFolder('Ремонт', parentId: home.id);
+    final repairs = current.folders.last;
+    await Future<void>.delayed(Duration.zero);
+
+    final backup = BackupContents(
+      data: {
+        'quest_folders_json': _list([
+          // Ребёнок раньше родителя — порядок в копии не важен.
+          QuestFolder(
+            id: 'b-paint',
+            name: 'Краска',
+            parentId: 'b-repairs',
+            createdAt: DateTime(2025),
+          ).toJson(),
+          QuestFolder(
+            id: 'b-repairs',
+            name: 'Ремонт',
+            parentId: 'b-home',
+            createdAt: DateTime(2025),
+          ).toJson(),
+          QuestFolder(id: 'b-home', name: 'Бытовуха', createdAt: DateTime(2025))
+              .toJson(),
+          QuestFolder(id: 'b-top', name: 'Ремонт', createdAt: DateTime(2025))
+              .toJson(),
+        ]),
+        'quests_json': _list([
+          Quest(
+            id: 'q-paint',
+            title: 'Купить краску',
+            folderId: 'b-paint',
+            tags: ['финансы'],
+            createdAt: DateTime(2025),
+          ).toJson(),
+          Quest(
+            id: 'q-root',
+            title: 'Без папки',
+            folderId: Quest.rootFolderId,
+            createdAt: DateTime(2025),
+          ).toJson(),
+        ]),
+      },
+    );
+    final plan = await RestorePlan.build(backup, currentNotes: notes.notes);
+    expect(plan.toAdd[RestoreSection.questFolders], 2);
+    await plan.apply(notes: notes, settings: false);
+
+    final quests = QuestsStore();
+    await quests.load();
+    final paint = quests.folders.singleWhere((f) => f.name == 'Краска');
+    expect(paint.parentId, repairs.id);
+    final top = quests.folders.singleWhere((f) => f.id == 'b-top');
+    expect(top.parentId, isNull);
+    expect(quests.quests.firstWhere((q) => q.id == 'q-paint').folderId,
+        paint.id);
+    expect(quests.quests.firstWhere((q) => q.id == 'q-paint').tags,
+        ['финансы']);
+    expect(quests.questsIn(Quest.rootFolderId).map((q) => q.id), ['q-root']);
+  });
+
   test('old backups keep notes in notes_json', () async {
     final old = BackupContents(
       data: {
