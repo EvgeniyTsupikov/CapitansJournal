@@ -280,3 +280,5 @@ flutter test
 ## Автор
 
 Evgeniy Tsupikov — [evgeniy-tsupikov.com](https://evgeniy-tsupikov.com/), [GitHub](https://github.com/EvgeniyTsupikov)
+
+Разработка ведётся с помощью ИИ-ассистента Claude Code под руководством и управлением автора и создателя идеи Evgeniy Tsupikov <https://evgeniy-tsupikov.com/>.
