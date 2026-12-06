@@ -137,6 +137,13 @@ lib/
     │   ├── ui/text_export_page.dart            # Текст за период и кнопка «Копировать»
     │   ├── ui/export_period_picker.dart        # Выбор периода (диалоги)
     │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: период, структура папок, сохранить/отправить ZIP, вход в «Импорт текстом»
+    ├── supplements/                            # БАДы: справочник (Архив → «БАДы») и приёмы из записей
+    │   ├── models/supplement.dart              # Категория и вещество: другие названия, доза по умолчанию
+    │   ├── data/supplements_store.dart         # Справочник в базе (supplement_categories_json, supplements_json)
+    │   ├── data/intake_matcher.dart            # Приёмы из текста записей: окончания, доза, единицы
+    │   ├── ui/supplements_view.dart            # Архив → «БАДы»: категории, вещества, число приёмов
+    │   ├── ui/supplement_dialogs.dart          # Окна категории и вещества
+    │   └── ui/take_supplements_sheet.dart      # «Принял БАД»: выбрать вещества — текст в поле ввода
     ├── security/                               # Блокировка ПИН-кодом
     │   ├── data/pin_hash.dart                  # PBKDF2-HMAC-SHA256, код восстановления
     │   ├── data/app_lock_store.dart            # Хеши, «Блокировать через», попытки и паузы (app_lock_*)
@@ -195,6 +202,7 @@ test/                                           # Повторяет струк�
 | Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
+| Справочник БАДов | `records` / `supplement_categories_json`, `supplements_json` (приёмы не хранятся — находятся в тексте записей) | `features/supplements/data/` |
 | Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
 | Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», отпечаток вкл/выкл, попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |

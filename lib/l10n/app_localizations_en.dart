@@ -1185,4 +1185,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biometricUsePin => 'Use PIN';
+
+  @override
+  String get archiveSupplements => 'Supplements';
+
+  @override
+  String get supplementCategoryNew => 'New category';
+
+  @override
+  String get supplementCategoryRename => 'Rename';
+
+  @override
+  String get supplementCategoryHint => 'For example, “Minerals”';
+
+  @override
+  String get supplementNew => 'Add substance';
+
+  @override
+  String get supplementEdit => 'Substance';
+
+  @override
+  String get supplementName => 'Name';
+
+  @override
+  String get supplementNameHint => 'For example, “Magnesium”';
+
+  @override
+  String get supplementAliases => 'Other names';
+
+  @override
+  String get supplementAliasesHint =>
+      'Comma-separated — used to find the substance in notes: “l-theanine, theanine”';
+
+  @override
+  String get supplementDose => 'Default dose';
+
+  @override
+  String get supplementBadDose => 'A number, e.g. 400 or 1.5';
+
+  @override
+  String get supplementUnit => 'Unit';
+
+  @override
+  String get supplementCategory => 'Category';
+
+  @override
+  String get supplementsEmpty =>
+      'The supplements list is empty. Add a category (e.g. “Minerals”), then substances in it — and the app will find their intakes in your notes.';
+
+  @override
+  String get supplementsHint =>
+      'An intake is found in the note text: “magnesium 400 mg, glycine”. Without a dose, the default dose is used. The “Took supplements” button next to the input inserts such text.';
+
+  @override
+  String get supplementNoIntakes => 'no intakes';
+
+  @override
+  String get supplementTake => 'Took supplements';
+
+  @override
+  String get supplementInsert => 'Insert into note';
+
+  @override
+  String get restoreSectionSupplementCategories => 'Supplement categories';
+
+  @override
+  String get restoreSectionSupplements => 'Supplements';
+
+  @override
+  String supplementDeleteConfirm(String name) {
+    return 'Remove “$name” from the list? Notes won\'t change.';
+  }
+
+  @override
+  String supplementCategoryDeleteConfirm(String name, int count) {
+    return 'Delete the category “$name” and its substances: $count? Notes won\'t change.';
+  }
+
+  @override
+  String supplementLast(String date) {
+    return 'last $date';
+  }
+
+  @override
+  String supplementIntakes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count intakes',
+      one: '$count intake',
+    );
+    return '$_temp0';
+  }
 }

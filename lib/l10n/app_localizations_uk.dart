@@ -1194,4 +1194,97 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get biometricUsePin => 'Ввести ПІН-код';
+
+  @override
+  String get archiveSupplements => 'БАДи';
+
+  @override
+  String get supplementCategoryNew => 'Нова категорія';
+
+  @override
+  String get supplementCategoryRename => 'Перейменувати';
+
+  @override
+  String get supplementCategoryHint => 'Наприклад, «Мінерали»';
+
+  @override
+  String get supplementNew => 'Додати речовину';
+
+  @override
+  String get supplementEdit => 'Речовина';
+
+  @override
+  String get supplementName => 'Назва';
+
+  @override
+  String get supplementNameHint => 'Наприклад, «Магній»';
+
+  @override
+  String get supplementAliases => 'Інші назви';
+
+  @override
+  String get supplementAliasesHint =>
+      'Через кому — за ними речовина впізнається в записах: «л-теанін, теанін»';
+
+  @override
+  String get supplementDose => 'Доза за замовчуванням';
+
+  @override
+  String get supplementBadDose => 'Число, наприклад 400 або 1,5';
+
+  @override
+  String get supplementUnit => 'Одиниця';
+
+  @override
+  String get supplementCategory => 'Категорія';
+
+  @override
+  String get supplementsEmpty =>
+      'Довідник БАДів порожній. Додайте категорію (наприклад, «Мінерали»), потім речовини в ній — і застосунок знаходитиме їх прийоми у ваших записах.';
+
+  @override
+  String get supplementsHint =>
+      'Прийом знаходиться в тексті запису: «магній 400 мг, гліцин». Без дози береться доза за замовчуванням. Кнопка «Прийняв БАД» біля поля введення вставляє такий текст.';
+
+  @override
+  String get supplementNoIntakes => 'прийомів немає';
+
+  @override
+  String get supplementTake => 'Прийняв БАД';
+
+  @override
+  String get supplementInsert => 'Вставити в запис';
+
+  @override
+  String get restoreSectionSupplementCategories => 'Категорії БАДів';
+
+  @override
+  String get restoreSectionSupplements => 'БАДи';
+
+  @override
+  String supplementDeleteConfirm(String name) {
+    return 'Видалити «$name» з довідника? Записи не зміняться.';
+  }
+
+  @override
+  String supplementCategoryDeleteConfirm(String name, int count) {
+    return 'Видалити категорію «$name» і речовин у ній: $count? Записи не зміняться.';
+  }
+
+  @override
+  String supplementLast(String date) {
+    return 'останній $date';
+  }
+
+  @override
+  String supplementIntakes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count прийомів',
+      few: '$count прийоми',
+      one: '$count прийом',
+    );
+    return '$_temp0';
+  }
 }

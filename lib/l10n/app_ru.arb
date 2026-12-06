@@ -617,5 +617,61 @@
   "biometricConfirm": "Подтвердите, чтобы входить по отпечатку или лицу",
   "biometricReason": "Вход в CapitansJournal",
   "biometricUnlock": "Войти по отпечатку или лицу",
-  "biometricUsePin": "Ввести ПИН-код"
+  "biometricUsePin": "Ввести ПИН-код",
+  "archiveSupplements": "БАДы",
+  "supplementCategoryNew": "Новая категория",
+  "supplementCategoryRename": "Переименовать",
+  "supplementCategoryHint": "Например, «Минералы»",
+  "supplementNew": "Добавить вещество",
+  "supplementEdit": "Вещество",
+  "supplementName": "Название",
+  "supplementNameHint": "Например, «Магний»",
+  "supplementAliases": "Другие названия",
+  "supplementAliasesHint": "Через запятую — по ним вещество узнаётся в записях: «л-теанин, теанин»",
+  "supplementDose": "Доза по умолчанию",
+  "supplementBadDose": "Число, например 400 или 1,5",
+  "supplementUnit": "Единица",
+  "supplementCategory": "Категория",
+  "supplementsEmpty": "Справочник БАДов пуст. Добавьте категорию (например, «Минералы»), затем вещества в ней — и приложение будет находить их приёмы в ваших записях.",
+  "supplementsHint": "Приём находится в тексте записи: «магний 400 мг, глицин». Без дозы берётся доза по умолчанию. Кнопка «Принял БАД» у поля ввода вставляет такой текст.",
+  "supplementNoIntakes": "приёмов нет",
+  "supplementTake": "Принял БАД",
+  "supplementInsert": "Вставить в запись",
+  "restoreSectionSupplementCategories": "Категории БАДов",
+  "restoreSectionSupplements": "БАДы",
+  "supplementDeleteConfirm": "Удалить «{name}» из справочника? Записи не изменятся.",
+  "@supplementDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementCategoryDeleteConfirm": "Удалить категорию «{name}» и веществ в ней: {count}? Записи не изменятся.",
+  "@supplementCategoryDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "supplementLast": "последний {date}",
+  "@supplementLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementIntakes": "{count, plural, one{{count} приём} few{{count} приёма} other{{count} приёмов}}",
+  "@supplementIntakes": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  }
 }

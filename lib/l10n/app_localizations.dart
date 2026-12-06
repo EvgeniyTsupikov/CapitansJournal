@@ -2147,6 +2147,156 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Ввести ПИН-код'**
   String get biometricUsePin;
+
+  /// No description provided for @archiveSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'БАДы'**
+  String get archiveSupplements;
+
+  /// No description provided for @supplementCategoryNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая категория'**
+  String get supplementCategoryNew;
+
+  /// No description provided for @supplementCategoryRename.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переименовать'**
+  String get supplementCategoryRename;
+
+  /// No description provided for @supplementCategoryHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, «Минералы»'**
+  String get supplementCategoryHint;
+
+  /// No description provided for @supplementNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить вещество'**
+  String get supplementNew;
+
+  /// No description provided for @supplementEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вещество'**
+  String get supplementEdit;
+
+  /// No description provided for @supplementName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get supplementName;
+
+  /// No description provided for @supplementNameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, «Магний»'**
+  String get supplementNameHint;
+
+  /// No description provided for @supplementAliases.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другие названия'**
+  String get supplementAliases;
+
+  /// No description provided for @supplementAliasesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через запятую — по ним вещество узнаётся в записях: «л-теанин, теанин»'**
+  String get supplementAliasesHint;
+
+  /// No description provided for @supplementDose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доза по умолчанию'**
+  String get supplementDose;
+
+  /// No description provided for @supplementBadDose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Число, например 400 или 1,5'**
+  String get supplementBadDose;
+
+  /// No description provided for @supplementUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Единица'**
+  String get supplementUnit;
+
+  /// No description provided for @supplementCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get supplementCategory;
+
+  /// No description provided for @supplementsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Справочник БАДов пуст. Добавьте категорию (например, «Минералы»), затем вещества в ней — и приложение будет находить их приёмы в ваших записях.'**
+  String get supplementsEmpty;
+
+  /// No description provided for @supplementsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приём находится в тексте записи: «магний 400 мг, глицин». Без дозы берётся доза по умолчанию. Кнопка «Принял БАД» у поля ввода вставляет такой текст.'**
+  String get supplementsHint;
+
+  /// No description provided for @supplementNoIntakes.
+  ///
+  /// In ru, this message translates to:
+  /// **'приёмов нет'**
+  String get supplementNoIntakes;
+
+  /// No description provided for @supplementTake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Принял БАД'**
+  String get supplementTake;
+
+  /// No description provided for @supplementInsert.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставить в запись'**
+  String get supplementInsert;
+
+  /// No description provided for @restoreSectionSupplementCategories.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категории БАДов'**
+  String get restoreSectionSupplementCategories;
+
+  /// No description provided for @restoreSectionSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'БАДы'**
+  String get restoreSectionSupplements;
+
+  /// No description provided for @supplementDeleteConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить «{name}» из справочника? Записи не изменятся.'**
+  String supplementDeleteConfirm(String name);
+
+  /// No description provided for @supplementCategoryDeleteConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить категорию «{name}» и веществ в ней: {count}? Записи не изменятся.'**
+  String supplementCategoryDeleteConfirm(String name, int count);
+
+  /// No description provided for @supplementLast.
+  ///
+  /// In ru, this message translates to:
+  /// **'последний {date}'**
+  String supplementLast(String date);
+
+  /// No description provided for @supplementIntakes.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} приём} few{{count} приёма} other{{count} приёмов}}'**
+  String supplementIntakes(num count);
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,242 @@
+// lib/features/supplements/ui/supplements_view.dart
+//
+// Архив → «БАДы»: справочник по категориям. У вещества — доза по
+// умолчанию, сколько раз принималось и когда последний раз (приёмы
+// находятся в тексте записей, см. intake_matcher.dart). Категории и
+// вещества добавляются, переименовываются и удаляются вручную; записи при
+// этом не меняются.
+
+import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/features/supplements/data/intake_matcher.dart';
+import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
+import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
+import 'package:flutter_test_logger/features/supplements/ui/supplement_dialogs.dart';
+import 'package:flutter_test_logger/l10n/app_localizations.dart';
+
+enum _CategoryAction { addSupplement, rename, delete }
+
+class SupplementsView extends StatelessWidget {
+  const SupplementsView({super.key, required this.store, required this.notes});
+
+  final SupplementsStore store;
+  final List<Note> notes;
+
+  Future<void> _addCategory(BuildContext context) async {
+    final name = await showCategoryNameDialog(context);
+    if (name != null) await store.addCategory(name);
+  }
+
+  Future<void> _addSupplement(
+    BuildContext context,
+    SupplementCategory category,
+  ) async {
+    final result = await showSupplementDialog(
+      context,
+      categories: store.categories,
+      categoryId: category.id,
+    );
+    if (result case SupplementSaved(
+      :final categoryId,
+      :final name,
+      :final aliases,
+      :final dose,
+      :final unit,
+    )) {
+      await store.addSupplement(
+        categoryId: categoryId,
+        name: name,
+        aliases: aliases,
+        dose: dose,
+        unit: unit,
+      );
+    }
+  }
+
+  Future<void> _editSupplement(
+    BuildContext context,
+    Supplement supplement,
+  ) async {
+    final result = await showSupplementDialog(
+      context,
+      categories: store.categories,
+      categoryId: supplement.categoryId,
+      supplement: supplement,
+    );
+    switch (result) {
+      case SupplementSaved(
+        :final categoryId,
+        :final name,
+        :final aliases,
+        :final dose,
+        :final unit,
+      ):
+        await store.updateSupplement(
+          Supplement(
+            id: supplement.id,
+            categoryId: categoryId,
+            name: name,
+            aliases: aliases,
+            dose: dose,
+            unit: unit,
+          ),
+        );
+      case SupplementDeleted():
+        if (!context.mounted) return;
+        final l10n = AppLocalizations.of(context)!;
+        final ok = await _confirm(
+          context,
+          l10n.supplementDeleteConfirm(supplement.name),
+        );
+        if (ok) await store.deleteSupplement(supplement);
+      case null:
+        break;
+    }
+  }
+
+  Future<void> _categoryAction(
+    BuildContext context,
+    SupplementCategory category,
+    _CategoryAction action,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    switch (action) {
+      case _CategoryAction.addSupplement:
+        await _addSupplement(context, category);
+      case _CategoryAction.rename:
+        final name = await showCategoryNameDialog(
+          context,
+          initial: category.name,
+        );
+        if (name != null) await store.renameCategory(category, name);
+      case _CategoryAction.delete:
+        final count = store.inCategory(category.id).length;
+        final ok = await _confirm(
+          context,
+          l10n.supplementCategoryDeleteConfirm(category.name, count),
+        );
+        if (ok) await store.deleteCategory(category);
+    }
+  }
+
+  Future<bool> _confirm(BuildContext context, String text) async {
+    final l10n = AppLocalizations.of(context)!;
+    return await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            content: Text(text),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(l10n.cancel),
+              ),
+              FilledButton(
+                key: const Key('supplement_confirm_delete'),
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(l10n.delete),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: store,
+      builder: (context, _) => _build(context),
+    );
+  }
+
+  Widget _build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final grey = TextStyle(color: Colors.grey.shade600);
+    final intakes = IntakeMatcher(store.supplements).bySupplement(notes);
+    final addCategory = Padding(
+      padding: const EdgeInsets.all(16),
+      child: OutlinedButton.icon(
+        key: const Key('supplement_add_category'),
+        onPressed: () => _addCategory(context),
+        icon: const Icon(Icons.create_new_folder_outlined),
+        label: Text(l10n.supplementCategoryNew),
+      ),
+    );
+    if (store.categories.isEmpty) {
+      return ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(l10n.supplementsEmpty, style: grey),
+          addCategory,
+        ],
+      );
+    }
+    return ListView(
+      children: [
+        for (final category in store.categories)
+          ExpansionTile(
+            key: PageStorageKey('supplement_category_${category.id}'),
+            initiallyExpanded: true,
+            title: Text(category.name),
+            trailing: PopupMenuButton<_CategoryAction>(
+              key: Key('supplement_category_menu_${category.name}'),
+              onSelected: (a) => _categoryAction(context, category, a),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: _CategoryAction.addSupplement,
+                  child: Text(l10n.supplementNew),
+                ),
+                PopupMenuItem(
+                  value: _CategoryAction.rename,
+                  child: Text(l10n.supplementCategoryRename),
+                ),
+                PopupMenuItem(
+                  value: _CategoryAction.delete,
+                  child: Text(l10n.delete),
+                ),
+              ],
+            ),
+            children: [
+              for (final s in store.inCategory(category.id))
+                ListTile(
+                  key: Key('supplement_${s.name}'),
+                  contentPadding: const EdgeInsets.only(left: 32, right: 16),
+                  leading: const Icon(Icons.medication_outlined),
+                  title: Text(s.name),
+                  subtitle: Text(_subtitle(l10n, s, intakes[s.id])),
+                  onTap: () => _editSupplement(context, s),
+                ),
+              ListTile(
+                key: Key('supplement_add_${category.name}'),
+                contentPadding: const EdgeInsets.only(left: 32, right: 16),
+                leading: const Icon(Icons.add),
+                title: Text(l10n.supplementNew, style: grey),
+                onTap: () => _addSupplement(context, category),
+              ),
+            ],
+          ),
+        addCategory,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Text(l10n.supplementsHint, style: grey),
+        ),
+      ],
+    );
+  }
+
+  /// «400 мг · 12 приёмов · последний 2026-12-05».
+  String _subtitle(AppLocalizations l10n, Supplement s, List<Intake>? intakes) {
+    final parts = <String>[
+      if (s.dose != null) '${formatDose(s.dose!)} ${s.unit}'.trim(),
+      if (intakes == null || intakes.isEmpty)
+        l10n.supplementNoIntakes
+      else ...[
+        l10n.supplementIntakes(intakes.length),
+        l10n.supplementLast(formatDate(intakes.first.at)),
+      ],
+    ];
+    return parts.join(' · ');
+  }
+}

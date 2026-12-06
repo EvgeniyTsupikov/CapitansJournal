@@ -1197,4 +1197,96 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biometricUsePin => 'PIN verwenden';
+
+  @override
+  String get archiveSupplements => 'Supplemente';
+
+  @override
+  String get supplementCategoryNew => 'Neue Kategorie';
+
+  @override
+  String get supplementCategoryRename => 'Umbenennen';
+
+  @override
+  String get supplementCategoryHint => 'Zum Beispiel „Mineralstoffe“';
+
+  @override
+  String get supplementNew => 'Wirkstoff hinzufügen';
+
+  @override
+  String get supplementEdit => 'Wirkstoff';
+
+  @override
+  String get supplementName => 'Name';
+
+  @override
+  String get supplementNameHint => 'Zum Beispiel „Magnesium“';
+
+  @override
+  String get supplementAliases => 'Andere Namen';
+
+  @override
+  String get supplementAliasesHint =>
+      'Durch Kommas getrennt – daran wird der Wirkstoff in Einträgen erkannt: „L-Theanin, Theanin“';
+
+  @override
+  String get supplementDose => 'Standarddosis';
+
+  @override
+  String get supplementBadDose => 'Eine Zahl, z. B. 400 oder 1,5';
+
+  @override
+  String get supplementUnit => 'Einheit';
+
+  @override
+  String get supplementCategory => 'Kategorie';
+
+  @override
+  String get supplementsEmpty =>
+      'Die Supplement-Liste ist leer. Legen Sie eine Kategorie an (z. B. „Mineralstoffe“) und darin Wirkstoffe – dann findet die App deren Einnahmen in Ihren Einträgen.';
+
+  @override
+  String get supplementsHint =>
+      'Eine Einnahme wird im Eintragstext erkannt: „Magnesium 400 mg, Glycin“. Ohne Dosis gilt die Standarddosis. Die Schaltfläche „Supplemente genommen“ neben dem Eingabefeld fügt solchen Text ein.';
+
+  @override
+  String get supplementNoIntakes => 'keine Einnahmen';
+
+  @override
+  String get supplementTake => 'Supplemente genommen';
+
+  @override
+  String get supplementInsert => 'In Eintrag einfügen';
+
+  @override
+  String get restoreSectionSupplementCategories => 'Supplement-Kategorien';
+
+  @override
+  String get restoreSectionSupplements => 'Supplemente';
+
+  @override
+  String supplementDeleteConfirm(String name) {
+    return '„$name“ aus der Liste entfernen? Einträge bleiben unverändert.';
+  }
+
+  @override
+  String supplementCategoryDeleteConfirm(String name, int count) {
+    return 'Kategorie „$name“ und ihre Wirkstoffe löschen: $count? Einträge bleiben unverändert.';
+  }
+
+  @override
+  String supplementLast(String date) {
+    return 'zuletzt $date';
+  }
+
+  @override
+  String supplementIntakes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einnahmen',
+      one: '$count Einnahme',
+    );
+    return '$_temp0';
+  }
 }
