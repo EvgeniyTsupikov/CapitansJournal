@@ -44,7 +44,7 @@ void main() {
     flow.moveIn('2026-12-06', 2, 0);
     flow.rename(day[2].id, 'Купить хлеб и молоко');
     flow.delete(day[3].id);
-    await Future<void>.delayed(Duration.zero);
+    await flow.flush();
 
     final saved = prefsFlowStore();
     await saved.load();

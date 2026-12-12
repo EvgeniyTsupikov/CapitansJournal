@@ -489,5 +489,15 @@
   "questOverdue": "Прострочено",
   "questDueToday": "Сьогодні",
   "questCompletedOn": "Виконано {date}",
-  "questOrderDue": "За терміном"
+  "questOrderDue": "За терміном",
+  "questMove": "Перемістити…",
+  "questMoveTitle": "Перемістити в папку",
+  "questFolder": "Папка",
+  "questMoved": "Переміщено: {folder}",
+  "questAllStepsDoneTitle": "Усі підзадачі виконано",
+  "questAllStepsDoneMessage": "Позначити квест виконаним?",
+  "questNotYet": "Поки ні",
+  "questMarkDone": "Виконано",
+  "questStepsProgress": "Підзадачі: {done} з {total}",
+  "questNewStep": "Новий пункт"
 }

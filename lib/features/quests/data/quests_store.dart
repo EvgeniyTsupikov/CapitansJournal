@@ -15,6 +15,7 @@ import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
+import 'package:flutter_test_logger/core/storage/write_queue.dart';
 
 class QuestsStore extends ChangeNotifier {
   QuestsStore({
@@ -53,6 +54,12 @@ class QuestsStore extends ChangeNotifier {
   List<QuestFolder> _folders = [];
   List<Quest> _quests = [];
   int _lastNumber = 0;
+
+  /// Записи в хранилище — строго по порядку.
+  final WriteQueue _writes = WriteQueue();
+
+  /// Ждёт, пока сохранятся все изменения, сделанные до вызова.
+  Future<void> flush() => _writes.idle;
 
   List<QuestFolder> get folders => _folders;
   List<Quest> get quests => _quests;
@@ -105,6 +112,20 @@ class QuestsStore extends ChangeNotifier {
       folder = parent == null ? null : folderById(parent);
     }
     return names.join(' / ');
+  }
+
+  /// Глубина папки: 0 — на первом экране, 1 — внутри такой, и так далее.
+  int folderDepth(String folderId) {
+    var depth = 0;
+    final seen = <String>{};
+    var folder = folderById(folderId);
+    while (folder != null && seen.add(folder.id)) {
+      final parent = _parentOf(folder);
+      if (parent == null) break;
+      depth++;
+      folder = folderById(parent);
+    }
+    return depth;
   }
 
   /// Папка и все вложенные в неё (id).
@@ -164,7 +185,7 @@ class QuestsStore extends ChangeNotifier {
         for (final name in defaultFolderNames)
           QuestFolder(id: generateId(), name: name, createdAt: now),
       ];
-      _folderStorage.save(_folders);
+      _saveFoldersQuietly();
     } else {
       _folders = folders;
     }
@@ -189,8 +210,11 @@ class QuestsStore extends ChangeNotifier {
       (m, q) => q.number != null && q.number! > m ? q.number! : m,
     );
     _lastNumber = max(_lastNumber, biggest) + 1;
-    SharedPreferences.getInstance()
-        .then((p) => p.setInt(lastNumberKey, _lastNumber));
+    final number = _lastNumber;
+    _writes.add(() async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(lastNumberKey, number);
+    });
     return _lastNumber;
   }
 
@@ -308,6 +332,18 @@ class QuestsStore extends ChangeNotifier {
     return quest.copyWith(completedAt: () => DateTime.now());
   }
 
+  /// Переносит квест в другую папку ([Quest.rootFolderId] — без папки).
+  /// Несуществующая папка — ничего не делает.
+  void moveQuest(String questId, String folderId) {
+    final index = _quests.indexWhere((q) => q.id == questId);
+    if (index == -1) return;
+    if (folderId != Quest.rootFolderId && folderById(folderId) == null) return;
+    if (_quests[index].folderId == folderId) return;
+    _quests[index] = _quests[index]
+        .copyWith(folderId: folderId, updatedAt: DateTime.now());
+    _saveQuests();
+  }
+
   void deleteQuest(String questId) {
     _quests.removeWhere((q) => q.id == questId);
     _saveQuests();
@@ -323,11 +359,18 @@ class QuestsStore extends ChangeNotifier {
 
   void _saveFolders() {
     notifyListeners();
-    _folderStorage.save(_folders);
+    _saveFoldersQuietly();
+  }
+
+  /// Копия списка: в очереди сохраняется состояние на момент изменения.
+  void _saveFoldersQuietly() {
+    final snapshot = List.of(_folders);
+    _writes.add(() => _folderStorage.save(snapshot));
   }
 
   void _saveQuests() {
     notifyListeners();
-    _questStorage.save(_quests);
+    final snapshot = List.of(_quests);
+    _writes.add(() => _questStorage.save(snapshot));
   }
 }

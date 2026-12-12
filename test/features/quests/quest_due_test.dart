@@ -111,9 +111,13 @@ void main() {
           _q('Late', due: today.subtract(const Duration(days: 1))));
       store.addQuest(_q('Now', due: today));
       store.addQuest(_q('Plain'));
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await store.flush();
     });
-    await tester.pumpWidget(localizedApp(const QuestsPage()));
+    await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
+    // Экран сам читает хранилище и настройки — по-настоящему асинхронно;
+    // ждём, пока чтение закончится, и только потом рисуем кадры.
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pumpAndSettle();
 
     final late = store.quests.firstWhere((q) => q.title == 'Late');
@@ -154,7 +158,7 @@ void main() {
     // Сохранено: свежее хранилище видит те же сроки.
     final reloaded = QuestsStore();
     await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await store.flush();
       await reloaded.load();
     });
     Quest byId(String id) => reloaded.quests.firstWhere((q) => q.id == id);

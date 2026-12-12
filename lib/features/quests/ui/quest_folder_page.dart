@@ -15,6 +15,8 @@ import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_folder_picker.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_checklist_view.dart';
 
 class QuestFolderPage extends StatelessWidget {
   final QuestsStore store;
@@ -301,6 +303,7 @@ class QuestFolderPage extends StatelessWidget {
             createdAt: DateTime.now(),
           ),
           knownTags: store.allTags,
+          store: store,
         ),
       ),
     );
@@ -312,12 +315,26 @@ class QuestFolderPage extends StatelessWidget {
       context,
       MaterialPageRoute(
         builder: (context) =>
-            QuestEditPage(quest: quest, knownTags: store.allTags),
+            QuestEditPage(quest: quest, knownTags: store.allTags, store: store),
       ),
     );
     if (result != null) {
       store.updateQuest(result.copyWith(updatedAt: DateTime.now()));
     }
+  }
+
+  /// «Переместить…»: выбор папки, перенос и подсказка, куда.
+  Future<void> _moveQuest(BuildContext context, Quest quest) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final target =
+        await pickQuestFolder(context, store, current: quest.folderId);
+    if (target == null || target == quest.folderId) return;
+    store.moveQuest(quest.id, target);
+    final name = target == Quest.rootFolderId
+        ? l10n.questsWithoutFolder
+        : store.folderPath(target);
+    messenger.showSnackBar(SnackBar(content: Text(l10n.questMoved(name))));
   }
 
   Future<void> _deleteQuest(BuildContext context, Quest quest) async {
@@ -366,7 +383,6 @@ class QuestFolderPage extends StatelessWidget {
 
   Widget _questCard(BuildContext context, AppLocalizations l10n, Quest quest) {
     final priorityColor = _priorityColor(quest.priority);
-    final checklistProgress = quest.checklistProgress;
     final grey = Colors.grey.shade600;
     return Card(
       key: Key('quest_${quest.id}'),
@@ -382,10 +398,7 @@ class QuestFolderPage extends StatelessWidget {
           quest.title.isEmpty ? l10n.untitled : quest.title,
           style: TextStyle(
             fontWeight: FontWeight.w500,
-            decoration: quest.isCompleted ||
-                    (quest.checklist.isNotEmpty && checklistProgress == 1.0)
-                ? TextDecoration.lineThrough
-                : null,
+            decoration: quest.isCompleted ? TextDecoration.lineThrough : null,
             color: quest.isCompleted ? Colors.grey : null,
           ),
         ),
@@ -425,11 +438,6 @@ class QuestFolderPage extends StatelessWidget {
                   ),
                 ),
                 if (quest.dueDate != null) _dueChip(context, l10n, quest),
-                if (quest.checklist.isNotEmpty)
-                  Text(
-                    '${(checklistProgress * 100).toInt()}%',
-                    style: TextStyle(fontSize: 12, color: grey),
-                  ),
                 if (_settings.showTags)
                   for (final tag in quest.tags)
                     Text(
@@ -441,6 +449,18 @@ class QuestFolderPage extends StatelessWidget {
                     ),
               ],
             ),
+            if (quest.checklist.isNotEmpty)
+              QuestCardChecklist(
+                key: ValueKey('quest_checklist_${quest.id}'),
+                quest: quest,
+                onChanged: (checklist, complete) => store.updateQuest(
+                  quest.copyWith(
+                    checklist: checklist,
+                    isCompleted: complete ? true : null,
+                    updatedAt: DateTime.now(),
+                  ),
+                ),
+              ),
             if (quest.notes.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(
@@ -457,12 +477,15 @@ class QuestFolderPage extends StatelessWidget {
             switch (value) {
               case 'edit':
                 _editQuest(context, quest);
+              case 'move':
+                _moveQuest(context, quest);
               case 'delete':
                 _deleteQuest(context, quest);
             }
           },
           itemBuilder: (context) => [
             _menuItem('edit', Icons.edit, l10n.edit),
+            _menuItem('move', Icons.drive_file_move_outlined, l10n.questMove),
             _menuItem('delete', Icons.delete, l10n.delete, danger: true),
           ],
         ),

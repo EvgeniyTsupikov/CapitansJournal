@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
+import 'package:flutter_test_logger/core/storage/write_queue.dart';
 
 class RoutinesStore extends ChangeNotifier {
   RoutinesStore({
@@ -284,18 +285,27 @@ class RoutinesStore extends ChangeNotifier {
     if (changed) _saveComplexes();
   }
 
+  /// Записи в хранилище — строго по порядку.
+  final WriteQueue _writes = WriteQueue();
+
+  /// Ждёт, пока сохранятся все изменения, сделанные до вызова.
+  Future<void> flush() => _writes.idle;
+
   void _saveFolders() {
     notifyListeners();
-    _folderStorage.save(_folders);
+    final snapshot = List.of(_folders);
+    _writes.add(() => _folderStorage.save(snapshot));
   }
 
   void _saveRoutines() {
     notifyListeners();
-    _routineStorage.save(_routines);
+    final snapshot = List.of(_routines);
+    _writes.add(() => _routineStorage.save(snapshot));
   }
 
   void _saveComplexes() {
     notifyListeners();
-    _complexStorage.save(_complexes);
+    final snapshot = List.of(_complexes);
+    _writes.add(() => _complexStorage.save(snapshot));
   }
 }

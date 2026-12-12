@@ -150,6 +150,8 @@ void main() {
     expect(find.byKey(const Key('quest_tag_health')), findsOneWidget);
 
     // Крестик убирает тег.
+    await tester.ensureVisible(find.byKey(const Key('quest_tag_work')));
+    await tester.pumpAndSettle();
     await tester.tap(find.descendant(
       of: find.byKey(const Key('quest_tag_work')),
       matching: find.byTooltip('Remove tag'),
