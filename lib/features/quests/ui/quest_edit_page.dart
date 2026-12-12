@@ -1,6 +1,6 @@
 // lib/features/quests/ui/quest_edit_page.dart
 //
-// Редактор квеста: название, «Выполнено», срок, приоритет, теги, заметки,
+// Редактор квеста: название, «Выполнено», срок, папка, приоритет, теги, заметки,
 // чеклист. Теги вводятся в поле (Enter или запятая — новый тег), ниже —
 // подсказки из тегов других квестов.
 import 'package:flutter/foundation.dart';
@@ -9,6 +9,7 @@ import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_folder_picker.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class QuestEditPage extends StatefulWidget {
@@ -17,10 +18,14 @@ class QuestEditPage extends StatefulWidget {
   /// Теги других квестов — подсказки под полем тегов.
   final List<String> knownTags;
 
+  /// Хранилище — для выбора папки; без него строки «Папка» нет.
+  final QuestsStore? store;
+
   const QuestEditPage({
     super.key,
     required this.quest,
     this.knownTags = const [],
+    this.store,
   });
 
   @override
@@ -34,6 +39,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late List<QuestChecklistItem> _checklist;
   late bool _isCompleted;
   DateTime? _dueDate;
+  late String _folderId;
   late List<String> _tags;
   final TextEditingController _tagController = TextEditingController();
 
@@ -46,6 +52,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _checklist = List.from(widget.quest.checklist);
     _isCompleted = widget.quest.isCompleted;
     _dueDate = widget.quest.dueDate;
+    _folderId = widget.quest.folderId;
     _tags = List.of(widget.quest.tags);
   }
 
@@ -57,6 +64,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _priority != q.priority ||
         _isCompleted != q.isCompleted ||
         _dueDate != q.dueDate ||
+        _folderId != q.folderId ||
         _pendingTags.isNotEmpty ||
         !listEquals(_tags, q.tags) ||
         _checklist.length != q.checklist.length) {
@@ -255,6 +263,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
       checklist: _checklist,
       isCompleted: _isCompleted,
       dueDate: () => _dueDate,
+      folderId: _folderId,
       tags: [..._tags, ..._pendingTags],
       updatedAt: DateTime.now(),
     );
@@ -307,6 +316,25 @@ class _QuestEditPageState extends State<QuestEditPage> {
           ),
         ),
     ];
+  }
+
+  /// Папка квеста; нажатие — выбор другой.
+  Widget _folderRow(AppLocalizations l10n, QuestsStore store) {
+    final path = _folderId == Quest.rootFolderId
+        ? ''
+        : store.folderPath(_folderId);
+    return ListTile(
+      key: const Key('quest_folder'),
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.folder_outlined),
+      title: Text(l10n.questFolder),
+      subtitle: Text(path.isEmpty ? l10n.questsWithoutFolder : path),
+      onTap: () async {
+        final picked =
+            await pickQuestFolder(context, store, current: _folderId);
+        if (picked != null && mounted) setState(() => _folderId = picked);
+      },
+    );
   }
 
   Color _getPriorityColor(QuestPriority priority) {
@@ -443,6 +471,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
                     setState(() => _isCompleted = value ?? false),
               ),
               ..._dueSection(l10n),
+              if (widget.store case final store?) _folderRow(l10n, store),
               const SizedBox(height: 8),
 
               // Приоритет

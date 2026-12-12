@@ -1720,4 +1720,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questOrderDue => 'By due date';
+
+  @override
+  String get questMove => 'Move…';
+
+  @override
+  String get questMoveTitle => 'Move to folder';
+
+  @override
+  String get questFolder => 'Folder';
+
+  @override
+  String questMoved(String folder) {
+    return 'Moved to $folder';
+  }
 }

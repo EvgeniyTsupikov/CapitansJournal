@@ -1735,4 +1735,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get questOrderDue => 'За терміном';
+
+  @override
+  String get questMove => 'Перемістити…';
+
+  @override
+  String get questMoveTitle => 'Перемістити в папку';
+
+  @override
+  String get questFolder => 'Папка';
+
+  @override
+  String questMoved(String folder) {
+    return 'Переміщено: $folder';
+  }
 }

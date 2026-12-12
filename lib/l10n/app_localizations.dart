@@ -3041,6 +3041,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'По сроку'**
   String get questOrderDue;
+
+  /// No description provided for @questMove.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переместить…'**
+  String get questMove;
+
+  /// No description provided for @questMoveTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переместить в папку'**
+  String get questMoveTitle;
+
+  /// No description provided for @questFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папка'**
+  String get questFolder;
+
+  /// No description provided for @questMoved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перемещено: {folder}'**
+  String questMoved(String folder);
 }
 
 class _AppLocalizationsDelegate

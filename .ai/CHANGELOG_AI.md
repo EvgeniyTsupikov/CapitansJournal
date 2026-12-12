@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-12 23:55 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — перенос квеста в другую папку: «Переместить…» в меню карточки и строка «Папка» в редакторе (`QuestsStore.moveQuest`, `folderDepth`, `pickQuestFolder`). Версия 1.5.0-beta.14+28.
+- **Затронутые файлы:** `lib/features/quests/{data/quests_store,ui/quest_folder_picker,ui/quest_folder_page,ui/quest_edit_page}.dart`, `lib/l10n/*`, `test/features/quests/quest_move_test.dart`, документация
+- **Проблемы, попытки и решения:** —
+
 ## 2026-12-12 22:45 CET
 
 - **AI-агент и версия:** Claude Code

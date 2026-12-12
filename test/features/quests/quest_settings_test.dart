@@ -89,6 +89,10 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 10));
     });
     await tester.pumpWidget(localizedApp(const QuestsPage()));
+    // Экран сам читает хранилище и настройки — по-настоящему асинхронно;
+    // ждём, пока чтение закончится, и только потом рисуем кадры.
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pumpAndSettle();
     expect(find.text('Done'), findsOneWidget);
     expect(find.text('Q-1'), findsOneWidget);

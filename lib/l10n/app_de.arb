@@ -489,5 +489,9 @@
   "questOverdue": "Überfällig",
   "questDueToday": "Heute",
   "questCompletedOn": "Erledigt am {date}",
-  "questOrderDue": "Nach Frist"
+  "questOrderDue": "Nach Frist",
+  "questMove": "Verschieben…",
+  "questMoveTitle": "In Ordner verschieben",
+  "questFolder": "Ordner",
+  "questMoved": "Verschoben nach {folder}"
 }

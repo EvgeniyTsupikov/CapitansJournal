@@ -15,6 +15,7 @@ import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_folder_picker.dart';
 
 class QuestFolderPage extends StatelessWidget {
   final QuestsStore store;
@@ -301,6 +302,7 @@ class QuestFolderPage extends StatelessWidget {
             createdAt: DateTime.now(),
           ),
           knownTags: store.allTags,
+          store: store,
         ),
       ),
     );
@@ -312,12 +314,26 @@ class QuestFolderPage extends StatelessWidget {
       context,
       MaterialPageRoute(
         builder: (context) =>
-            QuestEditPage(quest: quest, knownTags: store.allTags),
+            QuestEditPage(quest: quest, knownTags: store.allTags, store: store),
       ),
     );
     if (result != null) {
       store.updateQuest(result.copyWith(updatedAt: DateTime.now()));
     }
+  }
+
+  /// «Переместить…»: выбор папки, перенос и подсказка, куда.
+  Future<void> _moveQuest(BuildContext context, Quest quest) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final target =
+        await pickQuestFolder(context, store, current: quest.folderId);
+    if (target == null || target == quest.folderId) return;
+    store.moveQuest(quest.id, target);
+    final name = target == Quest.rootFolderId
+        ? l10n.questsWithoutFolder
+        : store.folderPath(target);
+    messenger.showSnackBar(SnackBar(content: Text(l10n.questMoved(name))));
   }
 
   Future<void> _deleteQuest(BuildContext context, Quest quest) async {
@@ -457,12 +473,15 @@ class QuestFolderPage extends StatelessWidget {
             switch (value) {
               case 'edit':
                 _editQuest(context, quest);
+              case 'move':
+                _moveQuest(context, quest);
               case 'delete':
                 _deleteQuest(context, quest);
             }
           },
           itemBuilder: (context) => [
             _menuItem('edit', Icons.edit, l10n.edit),
+            _menuItem('move', Icons.drive_file_move_outlined, l10n.questMove),
             _menuItem('delete', Icons.delete, l10n.delete, danger: true),
           ],
         ),

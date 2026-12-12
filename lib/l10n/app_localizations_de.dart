@@ -1732,4 +1732,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questOrderDue => 'Nach Frist';
+
+  @override
+  String get questMove => 'Verschieben…';
+
+  @override
+  String get questMoveTitle => 'In Ordner verschieben';
+
+  @override
+  String get questFolder => 'Ordner';
+
+  @override
+  String questMoved(String folder) {
+    return 'Verschoben nach $folder';
+  }
 }

@@ -901,5 +901,16 @@
       }
     }
   },
-  "questOrderDue": "По сроку"
+  "questOrderDue": "По сроку",
+  "questMove": "Переместить…",
+  "questMoveTitle": "Переместить в папку",
+  "questFolder": "Папка",
+  "questMoved": "Перемещено: {folder}",
+  "@questMoved": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  }
 }

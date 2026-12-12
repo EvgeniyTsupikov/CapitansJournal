@@ -107,6 +107,20 @@ class QuestsStore extends ChangeNotifier {
     return names.join(' / ');
   }
 
+  /// Глубина папки: 0 — на первом экране, 1 — внутри такой, и так далее.
+  int folderDepth(String folderId) {
+    var depth = 0;
+    final seen = <String>{};
+    var folder = folderById(folderId);
+    while (folder != null && seen.add(folder.id)) {
+      final parent = _parentOf(folder);
+      if (parent == null) break;
+      depth++;
+      folder = folderById(parent);
+    }
+    return depth;
+  }
+
   /// Папка и все вложенные в неё (id).
   Set<String> _withNested(String folderId) {
     final ids = {folderId};
@@ -306,6 +320,18 @@ class QuestsStore extends ChangeNotifier {
     }
     if (quest.completedAt != null || wasCompleted) return quest;
     return quest.copyWith(completedAt: () => DateTime.now());
+  }
+
+  /// Переносит квест в другую папку ([Quest.rootFolderId] — без папки).
+  /// Несуществующая папка — ничего не делает.
+  void moveQuest(String questId, String folderId) {
+    final index = _quests.indexWhere((q) => q.id == questId);
+    if (index == -1) return;
+    if (folderId != Quest.rootFolderId && folderById(folderId) == null) return;
+    if (_quests[index].folderId == folderId) return;
+    _quests[index] = _quests[index]
+        .copyWith(folderId: folderId, updatedAt: DateTime.now());
+    _saveQuests();
   }
 
   void deleteQuest(String questId) {

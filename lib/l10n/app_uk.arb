@@ -489,5 +489,9 @@
   "questOverdue": "Прострочено",
   "questDueToday": "Сьогодні",
   "questCompletedOn": "Виконано {date}",
-  "questOrderDue": "За терміном"
+  "questOrderDue": "За терміном",
+  "questMove": "Перемістити…",
+  "questMoveTitle": "Перемістити в папку",
+  "questFolder": "Папка",
+  "questMoved": "Переміщено: {folder}"
 }

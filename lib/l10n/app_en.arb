@@ -489,5 +489,9 @@
   "questOverdue": "Overdue",
   "questDueToday": "Today",
   "questCompletedOn": "Completed {date}",
-  "questOrderDue": "By due date"
+  "questOrderDue": "By due date",
+  "questMove": "Move…",
+  "questMoveTitle": "Move to folder",
+  "questFolder": "Folder",
+  "questMoved": "Moved to {folder}"
 }
