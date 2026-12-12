@@ -32,6 +32,14 @@ class Quest {
 
   /// «Q-12»; пусто, пока номер не выдан.
   String get code => number == null ? '' : 'Q-$number';
+
+  /// Срок — день, к которому квест нужно выполнить (без времени);
+  /// null — без срока.
+  final DateTime? dueDate;
+
+  /// Когда квест отметили выполненным. Ставит хранилище; у квестов,
+  /// выполненных до появления поля, остаётся null — время неизвестно.
+  final DateTime? completedAt;
   final DateTime createdAt;
   DateTime? updatedAt;
 
@@ -45,9 +53,23 @@ class Quest {
     required this.folderId,
     this.tags = const [],
     this.number,
+    DateTime? dueDate,
+    this.completedAt,
     required this.createdAt,
     this.updatedAt,
-  });
+  }) : dueDate = dueDate == null ? null : questDay(dueDate);
+
+  /// Срок прошёл, а квест не выполнен. [today] — для тестов.
+  bool isOverdue([DateTime? today]) =>
+      !isCompleted &&
+      dueDate != null &&
+      dueDate!.isBefore(questDay(today ?? DateTime.now()));
+
+  /// Срок — сегодня, и квест не выполнен.
+  bool isDueToday([DateTime? today]) =>
+      !isCompleted &&
+      dueDate != null &&
+      dueDate == questDay(today ?? DateTime.now());
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -59,6 +81,8 @@ class Quest {
         'folderId': folderId,
         if (tags.isNotEmpty) 'tags': tags,
         if (number != null) 'number': number,
+        if (dueDate != null) 'dueDate': questDayKey(dueDate!),
+        if (completedAt != null) 'completedAt': completedAt!.toIso8601String(),
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt?.toIso8601String(),
       };
@@ -95,6 +119,8 @@ class Quest {
           if (t is String) t,
       ],
       number: (json['number'] as num?)?.toInt(),
+      dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
+      completedAt: DateTime.tryParse(json['completedAt'] as String? ?? ''),
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: json['updatedAt'] != null
           ? DateTime.parse(json['updatedAt'] as String)
@@ -112,6 +138,8 @@ class Quest {
     String? folderId,
     List<String>? tags,
     int? number,
+    DateTime? Function()? dueDate,
+    DateTime? Function()? completedAt,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -125,6 +153,8 @@ class Quest {
       folderId: folderId ?? this.folderId,
       tags: tags ?? this.tags,
       number: number ?? this.number,
+      dueDate: dueDate == null ? this.dueDate : dueDate(),
+      completedAt: completedAt == null ? this.completedAt : completedAt(),
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -142,3 +172,12 @@ class Quest {
 String normalizeQuestTag(String tag) =>
     tag.trim().replaceFirst(RegExp(r'^#+'), '').trim();
 
+
+/// День без времени: срок квеста хранится и сравнивается днями.
+DateTime questDay(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// «2026-12-05» — срок в JSON, без часового пояса.
+String questDayKey(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-'
+    '${d.month.toString().padLeft(2, '0')}-'
+    '${d.day.toString().padLeft(2, '0')}';

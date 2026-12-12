@@ -19,6 +19,11 @@ void main() {
   useInMemoryNotes();
 
   Future<void> launch(WidgetTester tester) async {
+    // Высокое окно: строка сегодняшнего дня (до 31-го) должна попасть
+    // в ленивый список, иначе тест зависит от даты запуска.
+    tester.view.physicalSize = const Size(800, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       const MyApp(initialDark: false, initialLocale: Locale('ru')),
     );

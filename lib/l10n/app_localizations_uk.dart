@@ -1666,4 +1666,73 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get aboutLicense => 'Open source, ліцензія GNU AGPL-3.0';
+
+  @override
+  String get questSettings => 'Налаштування квестів';
+
+  @override
+  String get questShowCompleted => 'Показувати виконані';
+
+  @override
+  String get questShowCompletedHint =>
+      'Виконані квести завжди видно в Архіві → «Квести»';
+
+  @override
+  String get questCompletedLast => 'Виконані — в кінці списку';
+
+  @override
+  String get questOrder => 'Порядок квестів';
+
+  @override
+  String get questOrderAdded => 'Як додавали';
+
+  @override
+  String get questOrderNewest => 'Спочатку нові';
+
+  @override
+  String get questOrderPriority => 'За пріоритетом';
+
+  @override
+  String get questShowNumber => 'Показувати номер (Q-12)';
+
+  @override
+  String get questShowTags => 'Показувати теги';
+
+  @override
+  String get questDefaultPriority => 'Пріоритет нового квесту';
+
+  @override
+  String questsCompletedHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Приховано $count виконаних квестів',
+      few: 'Приховано $count виконані квести',
+      one: 'Приховано $count виконаний квест',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questDue => 'Термін';
+
+  @override
+  String get questNoDue => 'Без терміну';
+
+  @override
+  String get questDueClear => 'Прибрати термін';
+
+  @override
+  String get questOverdue => 'Прострочено';
+
+  @override
+  String get questDueToday => 'Сьогодні';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Виконано $date';
+  }
+
+  @override
+  String get questOrderDue => 'За терміном';
 }

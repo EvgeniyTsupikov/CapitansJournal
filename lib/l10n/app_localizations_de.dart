@@ -1664,4 +1664,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutLicense => 'Open Source, Lizenz GNU AGPL-3.0';
+
+  @override
+  String get questSettings => 'Quest-Einstellungen';
+
+  @override
+  String get questShowCompleted => 'Erledigte anzeigen';
+
+  @override
+  String get questShowCompletedHint =>
+      'Erledigte Quests sind immer unter Archiv → „Quests“';
+
+  @override
+  String get questCompletedLast => 'Erledigte ans Ende der Liste';
+
+  @override
+  String get questOrder => 'Reihenfolge der Quests';
+
+  @override
+  String get questOrderAdded => 'Wie hinzugefügt';
+
+  @override
+  String get questOrderNewest => 'Neueste zuerst';
+
+  @override
+  String get questOrderPriority => 'Nach Priorität';
+
+  @override
+  String get questShowNumber => 'Nummer anzeigen (Q-12)';
+
+  @override
+  String get questShowTags => 'Tags anzeigen';
+
+  @override
+  String get questDefaultPriority => 'Priorität einer neuen Quest';
+
+  @override
+  String questsCompletedHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count erledigte Quests ausgeblendet',
+      one: '$count erledigte Quest ausgeblendet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questDue => 'Frist';
+
+  @override
+  String get questNoDue => 'Keine Frist';
+
+  @override
+  String get questDueClear => 'Frist entfernen';
+
+  @override
+  String get questOverdue => 'Überfällig';
+
+  @override
+  String get questDueToday => 'Heute';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Erledigt am $date';
+  }
+
+  @override
+  String get questOrderDue => 'Nach Frist';
 }
