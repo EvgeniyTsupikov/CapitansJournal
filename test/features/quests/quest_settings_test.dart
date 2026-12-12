@@ -106,7 +106,11 @@ void main() {
     await tester.tap(find.byKey(const Key('quest_settings_show_number')));
     await tester.tap(find.byKey(const Key('quest_settings_show_tags')));
     // Выбор приоритета — внизу списка.
-    await tester.ensureVisible(find.byKey(const Key('quest_settings_priority')));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('quest_settings_priority')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('High'));
     await tester.pumpAndSettle();

@@ -2999,6 +2999,48 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{count, plural, one{Скрыт {count} выполненный квест} few{Скрыто {count} выполненных квеста} other{Скрыто {count} выполненных квестов}}'**
   String questsCompletedHidden(int count);
+
+  /// No description provided for @questDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок'**
+  String get questDue;
+
+  /// No description provided for @questNoDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без срока'**
+  String get questNoDue;
+
+  /// No description provided for @questDueClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать срок'**
+  String get questDueClear;
+
+  /// No description provided for @questOverdue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Просрочен'**
+  String get questOverdue;
+
+  /// No description provided for @questDueToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get questDueToday;
+
+  /// No description provided for @questCompletedOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнен {date}'**
+  String questCompletedOn(String date);
+
+  /// No description provided for @questOrderDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'По сроку'**
+  String get questOrderDue;
 }
 
 class _AppLocalizationsDelegate

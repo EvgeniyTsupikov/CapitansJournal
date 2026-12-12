@@ -23,6 +23,9 @@ enum QuestOrder {
 
   /// Сначала высокий приоритет, внутри — как добавляли.
   priority,
+
+  /// Ближайший срок сверху, квесты без срока — после.
+  due,
 }
 
 class QuestSettings extends ChangeNotifier {
@@ -99,9 +102,17 @@ class QuestSettings extends ChangeNotifier {
         QuestOrder.newest => b.$1.compareTo(a.$1),
         QuestOrder.priority =>
           rank(a.$2.priority).compareTo(rank(b.$2.priority)),
+        QuestOrder.due => _compareDue(a.$2.dueDate, b.$2.dueDate),
       };
       return byOrder != 0 ? byOrder : a.$1.compareTo(b.$1);
     });
     return [for (final (_, q) in indexed) q];
+  }
+
+  static int _compareDue(DateTime? a, DateTime? b) {
+    if (a == null || b == null) {
+      return a == b ? 0 : (a == null ? 1 : -1);
+    }
+    return a.compareTo(b);
   }
 }

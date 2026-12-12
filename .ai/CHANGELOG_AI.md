@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-12 22:45 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — срок квеста (`Quest.dueDate`, выбор в редакторе, подсветка «Просрочен»/«Сегодня» на карточке, порядок «по сроку» в настройках) и время выполнения (`Quest.completedAt`, ставит хранилище). Тот же PR, что и настройки квестов, версия 1.5.0-beta.13+27.
+- **Затронутые файлы:** `lib/features/quests/{models/quest,data/quests_store,data/quest_settings,ui/quest_dates,ui/quest_edit_page,ui/quest_folder_page,ui/quest_settings_page}.dart`, `lib/features/archive/ui/quest_preview_dialog.dart`, `lib/l10n/*`, `test/features/quests/quest_due_test.dart`, документация
+- **Проблемы, попытки и решения:** старым выполненным квестам время не ставится (неизвестно) — отметка только при переходе «не выполнен → выполнен».
+
 ## 2026-12-12 22:10 CET
 
 - **AI-агент и версия:** Claude Code

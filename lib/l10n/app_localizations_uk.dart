@@ -1712,4 +1712,27 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get questDue => 'Термін';
+
+  @override
+  String get questNoDue => 'Без терміну';
+
+  @override
+  String get questDueClear => 'Прибрати термін';
+
+  @override
+  String get questOverdue => 'Прострочено';
+
+  @override
+  String get questDueToday => 'Сьогодні';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Виконано $date';
+  }
+
+  @override
+  String get questOrderDue => 'За терміном';
 }

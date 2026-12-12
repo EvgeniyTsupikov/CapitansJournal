@@ -14,6 +14,7 @@ import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
 
 class QuestFolderPage extends StatelessWidget {
   final QuestsStore store;
@@ -423,6 +424,7 @@ class QuestFolderPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (quest.dueDate != null) _dueChip(context, l10n, quest),
                 if (quest.checklist.isNotEmpty)
                   Text(
                     '${(checklistProgress * 100).toInt()}%',
@@ -466,6 +468,39 @@ class QuestFolderPage extends StatelessWidget {
         ),
         onTap: () => _editQuest(context, quest),
       ),
+    );
+  }
+
+  /// Срок в карточке: красный — просрочен, оранжевый — сегодня.
+  Widget _dueChip(BuildContext context, AppLocalizations l10n, Quest quest) {
+    final overdue = quest.isOverdue();
+    final today = quest.isDueToday();
+    final color = overdue
+        ? Colors.red
+        : today
+            ? Colors.orange
+            : Colors.grey.shade600;
+    final date = formatQuestDay(quest.dueDate!, l10n.localeName);
+    final text = overdue
+        ? '$date · ${l10n.questOverdue}'
+        : today
+            ? l10n.questDueToday
+            : date;
+    return Row(
+      key: Key('quest_due_${quest.id}'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.event_outlined, size: 14, color: color),
+        const SizedBox(width: 2),
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: 12,
+            color: color,
+            fontWeight: overdue || today ? FontWeight.w600 : null,
+          ),
+        ),
+      ],
     );
   }
 

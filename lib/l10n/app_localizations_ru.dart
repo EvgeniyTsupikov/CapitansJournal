@@ -1713,4 +1713,27 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get questDue => 'Срок';
+
+  @override
+  String get questNoDue => 'Без срока';
+
+  @override
+  String get questDueClear => 'Убрать срок';
+
+  @override
+  String get questOverdue => 'Просрочен';
+
+  @override
+  String get questDueToday => 'Сегодня';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Выполнен $date';
+  }
+
+  @override
+  String get questOrderDue => 'По сроку';
 }

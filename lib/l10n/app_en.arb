@@ -482,5 +482,12 @@
   "questShowNumber": "Show number (Q-12)",
   "questShowTags": "Show tags",
   "questDefaultPriority": "Priority of a new quest",
-  "questsCompletedHidden": "{count, plural, one{{count} completed quest hidden} other{{count} completed quests hidden}}"
+  "questsCompletedHidden": "{count, plural, one{{count} completed quest hidden} other{{count} completed quests hidden}}",
+  "questDue": "Due date",
+  "questNoDue": "No due date",
+  "questDueClear": "Remove due date",
+  "questOverdue": "Overdue",
+  "questDueToday": "Today",
+  "questCompletedOn": "Completed {date}",
+  "questOrderDue": "By due date"
 }

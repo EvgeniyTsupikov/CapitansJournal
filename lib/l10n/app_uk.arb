@@ -482,5 +482,12 @@
   "questShowNumber": "Показувати номер (Q-12)",
   "questShowTags": "Показувати теги",
   "questDefaultPriority": "Пріоритет нового квесту",
-  "questsCompletedHidden": "{count, plural, one{Приховано {count} виконаний квест} few{Приховано {count} виконані квести} other{Приховано {count} виконаних квестів}}"
+  "questsCompletedHidden": "{count, plural, one{Приховано {count} виконаний квест} few{Приховано {count} виконані квести} other{Приховано {count} виконаних квестів}}",
+  "questDue": "Термін",
+  "questNoDue": "Без терміну",
+  "questDueClear": "Прибрати термін",
+  "questOverdue": "Прострочено",
+  "questDueToday": "Сьогодні",
+  "questCompletedOn": "Виконано {date}",
+  "questOrderDue": "За терміном"
 }

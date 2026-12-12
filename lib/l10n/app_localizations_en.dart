@@ -1697,4 +1697,27 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get questDue => 'Due date';
+
+  @override
+  String get questNoDue => 'No due date';
+
+  @override
+  String get questDueClear => 'Remove due date';
+
+  @override
+  String get questOverdue => 'Overdue';
+
+  @override
+  String get questDueToday => 'Today';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String get questOrderDue => 'By due date';
 }

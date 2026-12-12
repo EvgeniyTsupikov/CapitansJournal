@@ -482,5 +482,12 @@
   "questShowNumber": "Nummer anzeigen (Q-12)",
   "questShowTags": "Tags anzeigen",
   "questDefaultPriority": "Priorität einer neuen Quest",
-  "questsCompletedHidden": "{count, plural, one{{count} erledigte Quest ausgeblendet} other{{count} erledigte Quests ausgeblendet}}"
+  "questsCompletedHidden": "{count, plural, one{{count} erledigte Quest ausgeblendet} other{{count} erledigte Quests ausgeblendet}}",
+  "questDue": "Frist",
+  "questNoDue": "Keine Frist",
+  "questDueClear": "Frist entfernen",
+  "questOverdue": "Überfällig",
+  "questDueToday": "Heute",
+  "questCompletedOn": "Erledigt am {date}",
+  "questOrderDue": "Nach Frist"
 }

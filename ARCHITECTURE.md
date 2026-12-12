@@ -117,6 +117,7 @@ lib/
     │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, дерево папок, теги
     │   ├── data/quest_settings.dart            # Настройки квестов: что и в каком порядке показывать
     │   ├── ui/quest_settings_page.dart         # Экран «Настройки квестов»
+    │   ├── ui/quest_dates.dart                 # Даты квестов в интерфейсе (срок, выполнен)
     │   ├── ui/quests_page.dart                 # Вкладка: загрузка, первый экран = QuestFolderPage без папки
     │   ├── ui/quest_folder_page.dart           # Содержимое папки: вложенные папки, квесты, «+»
     │   └── ui/quest_edit_page.dart             # Редактор квеста

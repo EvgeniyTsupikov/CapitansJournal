@@ -887,5 +887,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "questDue": "Срок",
+  "questNoDue": "Без срока",
+  "questDueClear": "Убрать срок",
+  "questOverdue": "Просрочен",
+  "questDueToday": "Сегодня",
+  "questCompletedOn": "Выполнен {date}",
+  "@questCompletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "questOrderDue": "По сроку"
 }

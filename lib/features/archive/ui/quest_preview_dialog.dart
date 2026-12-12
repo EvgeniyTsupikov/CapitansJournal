@@ -5,6 +5,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 Future<void> showQuestPreview(BuildContext context, Quest quest) {
@@ -34,9 +35,19 @@ Future<void> showQuestPreview(BuildContext context, Quest quest) {
               children: [
                 const Icon(Icons.check_circle, color: Colors.green, size: 18),
                 const SizedBox(width: 8),
-                Text(l10n.questDone),
+                Text(
+                  quest.completedAt == null
+                      ? l10n.questDone
+                      : l10n.questCompletedOn(
+                          formatQuestDay(quest.completedAt!, l10n.localeName)),
+                ),
               ],
             ),
+            if (quest.dueDate != null) ...[
+              const SizedBox(height: 12),
+              Text(l10n.questDue, style: label),
+              Text(formatQuestDay(quest.dueDate!, l10n.localeName)),
+            ],
             const SizedBox(height: 12),
             Text(l10n.priority, style: label),
             Text(priorityText(quest.priority)),

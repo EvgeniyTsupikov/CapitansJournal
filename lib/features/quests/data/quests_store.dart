@@ -277,7 +277,8 @@ class QuestsStore extends ChangeNotifier {
   void addQuest(Quest quest) {
     final n = quest.number;
     final free = n != null && n > 0 && byNumber(n) == null;
-    _quests.add(free ? quest : quest.copyWith(number: _takeNumber()));
+    final stamped = _stampCompletion(quest, wasCompleted: false);
+    _quests.add(free ? stamped : stamped.copyWith(number: _takeNumber()));
     _saveQuests();
   }
 
@@ -285,11 +286,26 @@ class QuestsStore extends ChangeNotifier {
   void updateQuest(Quest quest) {
     final index = _quests.indexWhere((q) => q.id == quest.id);
     if (index == -1) return;
+    final old = _quests[index];
+    final stamped = _stampCompletion(quest, wasCompleted: old.isCompleted);
     // Номер не теряется, даже если правка пришла без него.
-    _quests[index] = quest.number == null
-        ? quest.copyWith(number: _quests[index].number)
-        : quest;
+    _quests[index] = stamped.number == null
+        ? stamped.copyWith(number: old.number)
+        : stamped;
     _saveQuests();
+  }
+
+  /// Время выполнения: ставится, когда квест только что отметили,
+  /// и снимается, когда отметку убрали. Квест, выполненный раньше
+  /// (до появления поля), не получает выдуманного времени.
+  static Quest _stampCompletion(Quest quest, {required bool wasCompleted}) {
+    if (!quest.isCompleted) {
+      return quest.completedAt == null
+          ? quest
+          : quest.copyWith(completedAt: () => null);
+    }
+    if (quest.completedAt != null || wasCompleted) return quest;
+    return quest.copyWith(completedAt: () => DateTime.now());
   }
 
   void deleteQuest(String questId) {

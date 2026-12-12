@@ -1,6 +1,6 @@
 // lib/features/quests/ui/quest_edit_page.dart
 //
-// Редактор квеста: название, «Выполнено», приоритет, теги, заметки,
+// Редактор квеста: название, «Выполнено», срок, приоритет, теги, заметки,
 // чеклист. Теги вводятся в поле (Enter или запятая — новый тег), ниже —
 // подсказки из тегов других квестов.
 import 'package:flutter/foundation.dart';
@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class QuestEditPage extends StatefulWidget {
@@ -32,6 +33,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late QuestPriority _priority;
   late List<QuestChecklistItem> _checklist;
   late bool _isCompleted;
+  DateTime? _dueDate;
   late List<String> _tags;
   final TextEditingController _tagController = TextEditingController();
 
@@ -43,6 +45,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _priority = widget.quest.priority;
     _checklist = List.from(widget.quest.checklist);
     _isCompleted = widget.quest.isCompleted;
+    _dueDate = widget.quest.dueDate;
     _tags = List.of(widget.quest.tags);
   }
 
@@ -53,6 +56,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _notesController.text.trim() != q.notes.trim() ||
         _priority != q.priority ||
         _isCompleted != q.isCompleted ||
+        _dueDate != q.dueDate ||
         _pendingTags.isNotEmpty ||
         !listEquals(_tags, q.tags) ||
         _checklist.length != q.checklist.length) {
@@ -250,11 +254,59 @@ class _QuestEditPageState extends State<QuestEditPage> {
       priority: _priority,
       checklist: _checklist,
       isCompleted: _isCompleted,
+      dueDate: () => _dueDate,
       tags: [..._tags, ..._pendingTags],
       updatedAt: DateTime.now(),
     );
 
     Navigator.pop(context, updatedQuest);
+  }
+
+  Future<void> _pickDueDate() async {
+    final today = questDay(DateTime.now());
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _dueDate ?? today,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null && mounted) setState(() => _dueDate = questDay(picked));
+  }
+
+  /// Срок и, у выполненного квеста, когда его выполнили.
+  List<Widget> _dueSection(AppLocalizations l10n) {
+    final locale = l10n.localeName;
+    final due = _dueDate;
+    final done = widget.quest.completedAt;
+    return [
+      ListTile(
+        key: const Key('quest_due'),
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.event_outlined),
+        title: Text(l10n.questDue),
+        subtitle: Text(
+          due == null ? l10n.questNoDue : formatQuestDay(due, locale),
+        ),
+        trailing: due == null
+            ? null
+            : IconButton(
+                key: const Key('quest_due_clear'),
+                tooltip: l10n.questDueClear,
+                icon: const Icon(Icons.close),
+                onPressed: () => setState(() => _dueDate = null),
+              ),
+        onTap: _pickDueDate,
+      ),
+      if (_isCompleted && widget.quest.isCompleted && done != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            l10n.questCompletedOn(formatQuestDay(done, locale)),
+            key: const Key('quest_completed_at'),
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+        ),
+    ];
   }
 
   Color _getPriorityColor(QuestPriority priority) {
@@ -390,6 +442,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
                 onChanged: (value) =>
                     setState(() => _isCompleted = value ?? false),
               ),
+              ..._dueSection(l10n),
               const SizedBox(height: 8),
 
               // Приоритет

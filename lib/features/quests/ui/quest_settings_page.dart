@@ -59,6 +59,7 @@ class QuestSettingsPage extends StatelessWidget {
                         QuestOrder.added => l10n.questOrderAdded,
                         QuestOrder.newest => l10n.questOrderNewest,
                         QuestOrder.priority => l10n.questOrderPriority,
+                        QuestOrder.due => l10n.questOrderDue,
                       }),
                     ),
                 ],
