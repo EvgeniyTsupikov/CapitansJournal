@@ -912,5 +912,21 @@
         "type": "String"
       }
     }
-  }
+  },
+  "questAllStepsDoneTitle": "Все подзадачи выполнены",
+  "questAllStepsDoneMessage": "Отметить квест выполненным?",
+  "questNotYet": "Пока нет",
+  "questMarkDone": "Выполнен",
+  "questStepsProgress": "Подзадачи: {done} из {total}",
+  "@questStepsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questNewStep": "Новый пункт"
 }

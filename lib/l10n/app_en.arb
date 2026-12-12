@@ -493,5 +493,11 @@
   "questMove": "Move…",
   "questMoveTitle": "Move to folder",
   "questFolder": "Folder",
-  "questMoved": "Moved to {folder}"
+  "questMoved": "Moved to {folder}",
+  "questAllStepsDoneTitle": "All steps done",
+  "questAllStepsDoneMessage": "Mark the quest as completed?",
+  "questNotYet": "Not yet",
+  "questMarkDone": "Completed",
+  "questStepsProgress": "Steps: {done} of {total}",
+  "questNewStep": "New step"
 }

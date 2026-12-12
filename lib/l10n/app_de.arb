@@ -493,5 +493,11 @@
   "questMove": "Verschieben…",
   "questMoveTitle": "In Ordner verschieben",
   "questFolder": "Ordner",
-  "questMoved": "Verschoben nach {folder}"
+  "questMoved": "Verschoben nach {folder}",
+  "questAllStepsDoneTitle": "Alle Schritte erledigt",
+  "questAllStepsDoneMessage": "Quest als erledigt markieren?",
+  "questNotYet": "Noch nicht",
+  "questMarkDone": "Erledigt",
+  "questStepsProgress": "Schritte: {done} von {total}",
+  "questNewStep": "Neuer Schritt"
 }

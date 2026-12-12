@@ -3065,6 +3065,42 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Перемещено: {folder}'**
   String questMoved(String folder);
+
+  /// No description provided for @questAllStepsDoneTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все подзадачи выполнены'**
+  String get questAllStepsDoneTitle;
+
+  /// No description provided for @questAllStepsDoneMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметить квест выполненным?'**
+  String get questAllStepsDoneMessage;
+
+  /// No description provided for @questNotYet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет'**
+  String get questNotYet;
+
+  /// No description provided for @questMarkDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнен'**
+  String get questMarkDone;
+
+  /// No description provided for @questStepsProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подзадачи: {done} из {total}'**
+  String questStepsProgress(int done, int total);
+
+  /// No description provided for @questNewStep.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый пункт'**
+  String get questNewStep;
 }
 
 class _AppLocalizationsDelegate

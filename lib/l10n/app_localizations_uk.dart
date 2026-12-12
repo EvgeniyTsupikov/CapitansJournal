@@ -1749,4 +1749,24 @@ class AppLocalizationsUk extends AppLocalizations {
   String questMoved(String folder) {
     return 'Переміщено: $folder';
   }
+
+  @override
+  String get questAllStepsDoneTitle => 'Усі підзадачі виконано';
+
+  @override
+  String get questAllStepsDoneMessage => 'Позначити квест виконаним?';
+
+  @override
+  String get questNotYet => 'Поки ні';
+
+  @override
+  String get questMarkDone => 'Виконано';
+
+  @override
+  String questStepsProgress(int done, int total) {
+    return 'Підзадачі: $done з $total';
+  }
+
+  @override
+  String get questNewStep => 'Новий пункт';
 }

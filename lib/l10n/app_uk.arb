@@ -493,5 +493,11 @@
   "questMove": "Перемістити…",
   "questMoveTitle": "Перемістити в папку",
   "questFolder": "Папка",
-  "questMoved": "Переміщено: {folder}"
+  "questMoved": "Переміщено: {folder}",
+  "questAllStepsDoneTitle": "Усі підзадачі виконано",
+  "questAllStepsDoneMessage": "Позначити квест виконаним?",
+  "questNotYet": "Поки ні",
+  "questMarkDone": "Виконано",
+  "questStepsProgress": "Підзадачі: {done} з {total}",
+  "questNewStep": "Новий пункт"
 }

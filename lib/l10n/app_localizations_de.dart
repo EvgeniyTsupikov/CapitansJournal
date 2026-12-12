@@ -1746,4 +1746,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String questMoved(String folder) {
     return 'Verschoben nach $folder';
   }
+
+  @override
+  String get questAllStepsDoneTitle => 'Alle Schritte erledigt';
+
+  @override
+  String get questAllStepsDoneMessage => 'Quest als erledigt markieren?';
+
+  @override
+  String get questNotYet => 'Noch nicht';
+
+  @override
+  String get questMarkDone => 'Erledigt';
+
+  @override
+  String questStepsProgress(int done, int total) {
+    return 'Schritte: $done von $total';
+  }
+
+  @override
+  String get questNewStep => 'Neuer Schritt';
 }
