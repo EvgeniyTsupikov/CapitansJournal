@@ -1,12 +1,15 @@
 // lib/features/quests/ui/quest_folder_page.dart
 //
 // Содержимое папки квестов: сначала вложенные папки (перетаскиваются),
-// потом квесты. Кнопка «+» — «Новый квест» или «Новая папка».
+// потом квесты. Кнопка «+» — «Новый квест» или «Новая папка», кнопка
+// внизу слева — «Настройки квестов» (что и в каком порядке показывать).
 // [folder] == null — первый экран вкладки «Квесты» (без своей шапки).
 // Данные — QuestsStore, изменения сохраняются сразу.
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test_logger/features/quests/data/quest_settings.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_settings_page.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -18,14 +21,26 @@ class QuestFolderPage extends StatelessWidget {
   /// Открытая папка; null — первый экран.
   final QuestFolder? folder;
 
-  const QuestFolderPage({super.key, required this.store, this.folder});
+  /// Настройки квестов; по умолчанию — значения по умолчанию.
+  final QuestSettings? settings;
+
+  const QuestFolderPage({
+    super.key,
+    required this.store,
+    this.folder,
+    this.settings,
+  });
+
+  static final QuestSettings _defaults = QuestSettings();
+
+  QuestSettings get _settings => settings ?? _defaults;
 
   String get _folderId => folder?.id ?? Quest.rootFolderId;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: store,
+      listenable: Listenable.merge([store, _settings]),
       builder: (context, _) {
         final l10n = AppLocalizations.of(context)!;
         // Папку могли переименовать — берём свежую из хранилища.
@@ -36,11 +51,37 @@ class QuestFolderPage extends StatelessWidget {
               ? null
               : AppBar(title: Text(current?.name ?? folder!.name)),
           body: _body(context, l10n),
-          floatingActionButton: FloatingActionButton(
-            key: const Key('quest_add'),
-            onPressed: () => _add(context),
-            tooltip: l10n.addQuest,
-            child: const Icon(Icons.add),
+          // Слева — настройки квестов, справа — «+».
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerFloat,
+          floatingActionButton: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                FloatingActionButton.small(
+                  key: const Key('quest_settings'),
+                  heroTag: null,
+                  tooltip: l10n.questSettings,
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          QuestSettingsPage(settings: _settings),
+                    ),
+                  ),
+                  child: const Icon(Icons.tune),
+                ),
+                FloatingActionButton(
+                  key: const Key('quest_add'),
+                  heroTag: null,
+                  onPressed: () => _add(context),
+                  tooltip: l10n.addQuest,
+                  child: const Icon(Icons.add),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -49,8 +90,10 @@ class QuestFolderPage extends StatelessWidget {
 
   Widget _body(BuildContext context, AppLocalizations l10n) {
     final folders = store.foldersIn(folder?.id);
-    final quests = store.questsIn(_folderId);
-    if (folders.isEmpty && quests.isEmpty) {
+    final all = store.questsIn(_folderId);
+    final quests = _settings.arrange(all);
+    final hidden = all.length - quests.length;
+    if (folders.isEmpty && all.isEmpty) {
       return Center(
         child: Text(
           folder == null ? l10n.questsEmpty : l10n.noQuestsYet,
@@ -68,6 +111,15 @@ class QuestFolderPage extends StatelessWidget {
       footer: Column(
         children: [
           for (final quest in quests) _questCard(context, l10n, quest),
+          if (hidden > 0)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                l10n.questsCompletedHidden(hidden),
+                key: const Key('quests_hidden'),
+                style: TextStyle(color: Colors.grey.shade600),
+              ),
+            ),
         ],
       ),
     );
@@ -112,7 +164,11 @@ class QuestFolderPage extends StatelessWidget {
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => QuestFolderPage(store: store, folder: child),
+          builder: (_) => QuestFolderPage(
+            store: store,
+            folder: child,
+            settings: settings,
+          ),
         ),
       ),
     );
@@ -240,6 +296,7 @@ class QuestFolderPage extends StatelessWidget {
             id: QuestsStore.generateId(),
             title: '',
             folderId: _folderId,
+            priority: _settings.defaultPriority,
             createdAt: DateTime.now(),
           ),
           knownTags: store.allTags,
@@ -340,7 +397,7 @@ class QuestFolderPage extends StatelessWidget {
               runSpacing: 4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                if (quest.number != null)
+                if (_settings.showNumber && quest.number != null)
                   Text(
                     quest.code,
                     key: Key('quest_code_${quest.id}'),
@@ -371,14 +428,15 @@ class QuestFolderPage extends StatelessWidget {
                     '${(checklistProgress * 100).toInt()}%',
                     style: TextStyle(fontSize: 12, color: grey),
                   ),
-                for (final tag in quest.tags)
-                  Text(
-                    '#$tag',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Theme.of(context).colorScheme.primary,
+                if (_settings.showTags)
+                  for (final tag in quest.tags)
+                    Text(
+                      '#$tag',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                     ),
-                  ),
               ],
             ),
             if (quest.notes.isNotEmpty) ...[

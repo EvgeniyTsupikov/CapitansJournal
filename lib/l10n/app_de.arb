@@ -470,5 +470,17 @@
   "restoreSectionRoutines": "Routinen",
   "restoreSectionRoutineComplexes": "Routine-Komplexe",
   "restoreSectionFlow": "Flow (Tagesplan)",
-  "aboutLicense": "Open Source, Lizenz GNU AGPL-3.0"
+  "aboutLicense": "Open Source, Lizenz GNU AGPL-3.0",
+  "questSettings": "Quest-Einstellungen",
+  "questShowCompleted": "Erledigte anzeigen",
+  "questShowCompletedHint": "Erledigte Quests sind immer unter Archiv → „Quests“",
+  "questCompletedLast": "Erledigte ans Ende der Liste",
+  "questOrder": "Reihenfolge der Quests",
+  "questOrderAdded": "Wie hinzugefügt",
+  "questOrderNewest": "Neueste zuerst",
+  "questOrderPriority": "Nach Priorität",
+  "questShowNumber": "Nummer anzeigen (Q-12)",
+  "questShowTags": "Tags anzeigen",
+  "questDefaultPriority": "Priorität einer neuen Quest",
+  "questsCompletedHidden": "{count, plural, one{{count} erledigte Quest ausgeblendet} other{{count} erledigte Quests ausgeblendet}}"
 }

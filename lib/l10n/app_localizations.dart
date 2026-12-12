@@ -2927,6 +2927,78 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Open source, лицензия GNU AGPL-3.0'**
   String get aboutLicense;
+
+  /// No description provided for @questSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки квестов'**
+  String get questSettings;
+
+  /// No description provided for @questShowCompleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать выполненные'**
+  String get questShowCompleted;
+
+  /// No description provided for @questShowCompletedHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполненные квесты всегда видны в Архиве → «Квесты»'**
+  String get questShowCompletedHint;
+
+  /// No description provided for @questCompletedLast.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполненные — в конце списка'**
+  String get questCompletedLast;
+
+  /// No description provided for @questOrder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Порядок квестов'**
+  String get questOrder;
+
+  /// No description provided for @questOrderAdded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как добавляли'**
+  String get questOrderAdded;
+
+  /// No description provided for @questOrderNewest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала новые'**
+  String get questOrderNewest;
+
+  /// No description provided for @questOrderPriority.
+  ///
+  /// In ru, this message translates to:
+  /// **'По приоритету'**
+  String get questOrderPriority;
+
+  /// No description provided for @questShowNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать номер (Q-12)'**
+  String get questShowNumber;
+
+  /// No description provided for @questShowTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать теги'**
+  String get questShowTags;
+
+  /// No description provided for @questDefaultPriority.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приоритет нового квеста'**
+  String get questDefaultPriority;
+
+  /// No description provided for @questsCompletedHidden.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{Скрыт {count} выполненный квест} few{Скрыто {count} выполненных квеста} other{Скрыто {count} выполненных квестов}}'**
+  String questsCompletedHidden(int count);
 }
 
 class _AppLocalizationsDelegate

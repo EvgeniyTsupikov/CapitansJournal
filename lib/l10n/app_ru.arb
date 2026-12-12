@@ -868,5 +868,24 @@
   "restoreSectionRoutines": "Рутины",
   "restoreSectionRoutineComplexes": "Комплексы рутин",
   "restoreSectionFlow": "Поток (план дня)",
-  "aboutLicense": "Open source, лицензия GNU AGPL-3.0"
+  "aboutLicense": "Open source, лицензия GNU AGPL-3.0",
+  "questSettings": "Настройки квестов",
+  "questShowCompleted": "Показывать выполненные",
+  "questShowCompletedHint": "Выполненные квесты всегда видны в Архиве → «Квесты»",
+  "questCompletedLast": "Выполненные — в конце списка",
+  "questOrder": "Порядок квестов",
+  "questOrderAdded": "Как добавляли",
+  "questOrderNewest": "Сначала новые",
+  "questOrderPriority": "По приоритету",
+  "questShowNumber": "Показывать номер (Q-12)",
+  "questShowTags": "Показывать теги",
+  "questDefaultPriority": "Приоритет нового квеста",
+  "questsCompletedHidden": "{count, plural, one{Скрыт {count} выполненный квест} few{Скрыто {count} выполненных квеста} other{Скрыто {count} выполненных квестов}}",
+  "@questsCompletedHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

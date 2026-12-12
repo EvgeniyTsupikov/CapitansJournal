@@ -470,5 +470,17 @@
   "restoreSectionRoutines": "Рутини",
   "restoreSectionRoutineComplexes": "Комплекси рутин",
   "restoreSectionFlow": "Потік (план дня)",
-  "aboutLicense": "Open source, ліцензія GNU AGPL-3.0"
+  "aboutLicense": "Open source, ліцензія GNU AGPL-3.0",
+  "questSettings": "Налаштування квестів",
+  "questShowCompleted": "Показувати виконані",
+  "questShowCompletedHint": "Виконані квести завжди видно в Архіві → «Квести»",
+  "questCompletedLast": "Виконані — в кінці списку",
+  "questOrder": "Порядок квестів",
+  "questOrderAdded": "Як додавали",
+  "questOrderNewest": "Спочатку нові",
+  "questOrderPriority": "За пріоритетом",
+  "questShowNumber": "Показувати номер (Q-12)",
+  "questShowTags": "Показувати теги",
+  "questDefaultPriority": "Пріоритет нового квесту",
+  "questsCompletedHidden": "{count, plural, one{Приховано {count} виконаний квест} few{Приховано {count} виконані квести} other{Приховано {count} виконаних квестів}}"
 }

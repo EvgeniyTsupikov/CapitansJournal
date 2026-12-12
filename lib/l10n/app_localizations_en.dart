@@ -1652,4 +1652,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutLicense => 'Open source, licensed under GNU AGPL-3.0';
+
+  @override
+  String get questSettings => 'Quest settings';
+
+  @override
+  String get questShowCompleted => 'Show completed';
+
+  @override
+  String get questShowCompletedHint =>
+      'Completed quests are always in Archive → “Quests”';
+
+  @override
+  String get questCompletedLast => 'Completed at the end of the list';
+
+  @override
+  String get questOrder => 'Quest order';
+
+  @override
+  String get questOrderAdded => 'As added';
+
+  @override
+  String get questOrderNewest => 'Newest first';
+
+  @override
+  String get questOrderPriority => 'By priority';
+
+  @override
+  String get questShowNumber => 'Show number (Q-12)';
+
+  @override
+  String get questShowTags => 'Show tags';
+
+  @override
+  String get questDefaultPriority => 'Priority of a new quest';
+
+  @override
+  String questsCompletedHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completed quests hidden',
+      one: '$count completed quest hidden',
+    );
+    return '$_temp0';
+  }
 }

@@ -23,7 +23,7 @@ void main() {
     expect(find.text('0 quests'), findsNWidgets(4));
     expect(find.byType(AppBar), findsNothing);
 
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byKey(const Key('quest_add')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('quest_new_folder')));
     await tester.pumpAndSettle();
@@ -44,7 +44,7 @@ void main() {
     await tester.pumpWidget(localizedApp(const QuestsPage()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byKey(const Key('quest_add')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('quest_new_quest')));
     await tester.pumpAndSettle();
@@ -72,7 +72,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, parent), findsOneWidget);
 
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byKey(const Key('quest_add')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('quest_new_folder')));
     await tester.pumpAndSettle();

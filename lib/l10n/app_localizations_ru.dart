@@ -1667,4 +1667,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aboutLicense => 'Open source, лицензия GNU AGPL-3.0';
+
+  @override
+  String get questSettings => 'Настройки квестов';
+
+  @override
+  String get questShowCompleted => 'Показывать выполненные';
+
+  @override
+  String get questShowCompletedHint =>
+      'Выполненные квесты всегда видны в Архиве → «Квесты»';
+
+  @override
+  String get questCompletedLast => 'Выполненные — в конце списка';
+
+  @override
+  String get questOrder => 'Порядок квестов';
+
+  @override
+  String get questOrderAdded => 'Как добавляли';
+
+  @override
+  String get questOrderNewest => 'Сначала новые';
+
+  @override
+  String get questOrderPriority => 'По приоритету';
+
+  @override
+  String get questShowNumber => 'Показывать номер (Q-12)';
+
+  @override
+  String get questShowTags => 'Показывать теги';
+
+  @override
+  String get questDefaultPriority => 'Приоритет нового квеста';
+
+  @override
+  String questsCompletedHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Скрыто $count выполненных квестов',
+      few: 'Скрыто $count выполненных квеста',
+      one: 'Скрыт $count выполненный квест',
+    );
+    return '$_temp0';
+  }
 }
