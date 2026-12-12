@@ -165,7 +165,10 @@ void main() {
     await notes.importNotes([
       Note(text: 'Перенесён руками', createdAt: DateTime(2025, 3, 14, 8)),
     ]);
-    await QuestsStore().load();
+    final quests = QuestsStore();
+    await quests.load();
+    // Папки по умолчанию записываются в фоне — ждём записи.
+    await quests.flush();
     await TemplatesStore().load();
     await CommandsStore().load();
   });
@@ -304,7 +307,7 @@ void main() {
     // и «Ремонт» верхнего уровня — это другая папка.
     current.addFolder('Ремонт', parentId: home.id);
     final repairs = current.folders.last;
-    await Future<void>.delayed(Duration.zero);
+    await current.flush();
 
     final backup = BackupContents(
       data: {

@@ -15,6 +15,7 @@ import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
+import 'package:flutter_test_logger/core/storage/write_queue.dart';
 
 class QuestsStore extends ChangeNotifier {
   QuestsStore({
@@ -53,6 +54,12 @@ class QuestsStore extends ChangeNotifier {
   List<QuestFolder> _folders = [];
   List<Quest> _quests = [];
   int _lastNumber = 0;
+
+  /// Записи в хранилище — строго по порядку.
+  final WriteQueue _writes = WriteQueue();
+
+  /// Ждёт, пока сохранятся все изменения, сделанные до вызова.
+  Future<void> flush() => _writes.idle;
 
   List<QuestFolder> get folders => _folders;
   List<Quest> get quests => _quests;
@@ -178,7 +185,7 @@ class QuestsStore extends ChangeNotifier {
         for (final name in defaultFolderNames)
           QuestFolder(id: generateId(), name: name, createdAt: now),
       ];
-      _folderStorage.save(_folders);
+      _saveFoldersQuietly();
     } else {
       _folders = folders;
     }
@@ -203,8 +210,11 @@ class QuestsStore extends ChangeNotifier {
       (m, q) => q.number != null && q.number! > m ? q.number! : m,
     );
     _lastNumber = max(_lastNumber, biggest) + 1;
-    SharedPreferences.getInstance()
-        .then((p) => p.setInt(lastNumberKey, _lastNumber));
+    final number = _lastNumber;
+    _writes.add(() async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(lastNumberKey, number);
+    });
     return _lastNumber;
   }
 
@@ -349,11 +359,18 @@ class QuestsStore extends ChangeNotifier {
 
   void _saveFolders() {
     notifyListeners();
-    _folderStorage.save(_folders);
+    _saveFoldersQuietly();
+  }
+
+  /// Копия списка: в очереди сохраняется состояние на момент изменения.
+  void _saveFoldersQuietly() {
+    final snapshot = List.of(_folders);
+    _writes.add(() => _folderStorage.save(snapshot));
   }
 
   void _saveQuests() {
     notifyListeners();
-    _questStorage.save(_quests);
+    final snapshot = List.of(_quests);
+    _writes.add(() => _questStorage.save(snapshot));
   }
 }

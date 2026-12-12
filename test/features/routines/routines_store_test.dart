@@ -42,7 +42,7 @@ void main() {
     final exercise = store.routinesIn(sport).single;
     final surya = store.routinesIn(yoga).single;
     store.addComplex('Утренняя рутина', [exercise.id, surya.id]);
-    await Future<void>.delayed(Duration.zero);
+    await store.flush();
 
     final saved = await _reloaded();
     expect(saved.foldersIn(null).map((f) => f.name), ['Спорт']);

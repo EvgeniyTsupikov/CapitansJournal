@@ -15,14 +15,26 @@ Quest _quest(String id, String folderId) => Quest(
       createdAt: DateTime(2025, 1, 1),
     );
 
+/// Хранилища, открытые в текущем тесте.
+final _opened = <QuestsStore>[];
+
+/// Новое хранилище, прочитанное заново, — после того как все прежние
+/// дописали свои изменения.
 Future<QuestsStore> _reloaded() async {
+  for (final previous in _opened) {
+    await previous.flush();
+  }
   final store = QuestsStore();
+  _opened.add(store);
   await store.load();
   return store;
 }
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    _opened.clear();
+  });
 
   test('первый запуск создаёт папки-примеры и сохраняет их', () async {
     final store = await _reloaded();
@@ -167,7 +179,6 @@ void main() {
     store.updateQuest(_quest('q1', Quest.rootFolderId).copyWith(title: 'X'));
     expect(store.byNumber(1)?.title, 'X');
 
-    await Future<void>.delayed(Duration.zero);
     final saved = await _reloaded();
     expect(saved.quests.map((q) => q.number), [1, 3]);
     saved.addQuest(_quest('q4', Quest.rootFolderId));

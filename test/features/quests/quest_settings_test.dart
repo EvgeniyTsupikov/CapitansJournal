@@ -86,9 +86,9 @@ void main() {
       await store.load();
       store.addQuest(_q('Open').copyWith(tags: ['health']));
       store.addQuest(_q('Done', done: true));
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await store.flush();
     });
-    await tester.pumpWidget(localizedApp(const QuestsPage()));
+    await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
     // Экран сам читает хранилище и настройки — по-настоящему асинхронно;
     // ждём, пока чтение закончится, и только потом рисуем кадры.
     await tester.runAsync(

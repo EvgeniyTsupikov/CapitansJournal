@@ -46,7 +46,8 @@ lib/
 │   ├── storage/
 │   │   ├── json_list_store.dart                # Список объектов одной JSON-строкой в SharedPreferences
 │   │   ├── records_database.dart               # Интерфейс таблицы `records` и откуда взять базу
-│   │   └── db_list_store.dart                  # Список в SQLite с разовым переносом из JSON
+│   │   ├── db_list_store.dart                  # Список в SQLite с разовым переносом из JSON
+│   │   └── write_queue.dart                    # Очередь записей: по порядку, flush() ждёт
 │   └── utils/
 │       └── date_format.dart                    # Ключ дня ГГГГ-ММ-ДД, форматы ДД.ММ.ГГГГ и ЧЧ:ММ
 ├── l10n/
@@ -232,7 +233,7 @@ test/                                           # Повторяет струк�
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
-Таблица `records` — общая для списков функций: строка на объект (`collection`, `position`, `data` = JSON объекта). Имя коллекции совпадает со старым ключом в SharedPreferences. Хранилища работают через `core/storage/db_list_store.dart`: при первом обращении список один раз копируется из JSON в базу (отметки `records_migrated:<ключ>` и `records_saved:<ключ>` в `app_metadata`), сам JSON не удаляется. Если базы нет (запасной режим записей) или чтение из неё упало — до перезапуска используется старый JSON. База подключается в `main.dart` через `RecordsDatabase.provider`.
+Таблица `records` — общая для списков функций: строка на объект (`collection`, `position`, `data` = JSON объекта). Имя коллекции совпадает со старым ключом в SharedPreferences. Хранилища работают через `core/storage/db_list_store.dart` (записи квестов, рутин и «Потока» идут через очередь `core/storage/write_queue.dart` — строго по порядку, `flush()` ждёт их окончания): при первом обращении список один раз копируется из JSON в базу (отметки `records_migrated:<ключ>` и `records_saved:<ключ>` в `app_metadata`), сам JSON не удаляется. Если базы нет (запасной режим записей) или чтение из неё упало — до перезапуска используется старый JSON. База подключается в `main.dart` через `RecordsDatabase.provider`.
 
 ### Слои данных
 

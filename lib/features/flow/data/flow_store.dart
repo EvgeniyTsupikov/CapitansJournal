@@ -11,6 +11,7 @@ import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
+import 'package:flutter_test_logger/core/storage/write_queue.dart';
 
 class FlowStore extends ChangeNotifier {
   FlowStore({JsonListStore<FlowItem>? storage})
@@ -110,8 +111,15 @@ class FlowStore extends ChangeNotifier {
     _save();
   }
 
+  /// Записи в хранилище — строго по порядку.
+  final WriteQueue _writes = WriteQueue();
+
+  /// Ждёт, пока сохранятся все изменения, сделанные до вызова.
+  Future<void> flush() => _writes.idle;
+
   void _save() {
     notifyListeners();
-    _storage.save(_items);
+    final snapshot = List.of(_items);
+    _writes.add(() => _storage.save(snapshot));
   }
 }

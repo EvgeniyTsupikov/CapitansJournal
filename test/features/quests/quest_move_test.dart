@@ -52,10 +52,10 @@ void main() {
       await store.load();
       store.addFolder('Work');
       store.addQuest(_q('Task'));
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await store.flush();
     });
     final work = store.folders.last;
-    await tester.pumpWidget(localizedApp(const QuestsPage()));
+    await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
     // Экран сам читает хранилище и настройки — по-настоящему асинхронно;
     // ждём, пока чтение закончится, и только потом рисуем кадры.
     await tester.runAsync(
@@ -107,7 +107,7 @@ void main() {
 
     final reloaded = QuestsStore();
     await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await store.flush();
       await reloaded.load();
     });
     expect(reloaded.quests.single.folderId, Quest.rootFolderId);
