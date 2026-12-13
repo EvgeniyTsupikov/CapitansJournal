@@ -561,7 +561,11 @@ class _HomePageState extends State<HomePage>
   /// только что появился на экране, прокручиваем к сохранённому месту.
   void _onTabChanged() {
     final controller = _tabController;
-    if (controller == null || controller.indexIsChanging) return;
+    if (controller == null) return;
+    // Клавиатура нужна только на «Записях» — уходим с них сразу, ещё во
+    // время анимации перехода.
+    if (!inputTabShown) leaveInputTab();
+    if (controller.indexIsChanging) return;
     final tabs = _tabs.visibleTabs;
     if (controller.index < tabs.length) {
       _session.saveLastTab(tabs[controller.index]);
