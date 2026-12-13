@@ -928,5 +928,6 @@
       }
     }
   },
-  "questNewStep": "Новый пункт"
+  "questNewStep": "Новый пункт",
+  "questMoveFolderTitle": "Переместить папку"
 }

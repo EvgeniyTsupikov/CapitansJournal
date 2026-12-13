@@ -1766,4 +1766,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questNewStep => 'Neuer Schritt';
+
+  @override
+  String get questMoveFolderTitle => 'Ordner verschieben';
 }

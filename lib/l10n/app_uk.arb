@@ -499,5 +499,6 @@
   "questNotYet": "Поки ні",
   "questMarkDone": "Виконано",
   "questStepsProgress": "Підзадачі: {done} з {total}",
-  "questNewStep": "Новий пункт"
+  "questNewStep": "Новий пункт",
+  "questMoveFolderTitle": "Перемістити папку"
 }

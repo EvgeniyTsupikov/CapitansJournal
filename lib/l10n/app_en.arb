@@ -499,5 +499,6 @@
   "questNotYet": "Not yet",
   "questMarkDone": "Completed",
   "questStepsProgress": "Steps: {done} of {total}",
-  "questNewStep": "New step"
+  "questNewStep": "New step",
+  "questMoveFolderTitle": "Move folder"
 }

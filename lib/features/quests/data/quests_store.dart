@@ -129,6 +129,8 @@ class QuestsStore extends ChangeNotifier {
   }
 
   /// Папка и все вложенные в неё (id).
+  Set<String> folderWithNested(String folderId) => _withNested(folderId);
+
   Set<String> _withNested(String folderId) {
     final ids = {folderId};
     var grew = true;
@@ -338,6 +340,31 @@ class QuestsStore extends ChangeNotifier {
     }
     if (quest.completedAt != null || wasCompleted) return quest;
     return quest.copyWith(completedAt: () => DateTime.now());
+  }
+
+  /// Можно ли перенести папку [folderId] в [parentId] (null — первый
+  /// экран): нельзя в саму себя и во вложенные в неё — получилось бы кольцо.
+  bool canMoveFolder(String folderId, String? parentId) =>
+      folderById(folderId) != null &&
+      (parentId == null ||
+          (folderById(parentId) != null &&
+              !_withNested(folderId).contains(parentId)));
+
+  /// Переносит папку со всем содержимым (вложенные папки и квесты идут
+  /// следом сами) в [parentId]; null — на первый экран. Среди новых
+  /// соседей папка встаёт последней. Недопустимый перенос — ничего.
+  void moveFolderTo(String folderId, String? parentId) {
+    if (!canMoveFolder(folderId, parentId)) return;
+    final index = _folders.indexWhere((f) => f.id == folderId);
+    final folder = _folders[index];
+    if (_parentOf(folder) == parentId) return;
+    _folders
+      ..removeAt(index)
+      ..add(folder.copyWith(
+        parentId: () => parentId,
+        updatedAt: DateTime.now(),
+      ));
+    _saveFolders();
   }
 
   /// Переносит квест в другую папку ([Quest.rootFolderId] — без папки).

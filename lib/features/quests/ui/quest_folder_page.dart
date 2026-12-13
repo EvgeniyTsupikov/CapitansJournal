@@ -155,12 +155,15 @@ class QuestFolderPage extends StatelessWidget {
           switch (value) {
             case 'edit':
               _renameFolder(context, child);
+            case 'move':
+              _moveFolder(context, child);
             case 'delete':
               _deleteFolder(context, child);
           }
         },
         itemBuilder: (context) => [
           _menuItem('edit', Icons.edit, l10n.edit),
+          _menuItem('move', Icons.drive_file_move_outlined, l10n.questMove),
           _menuItem('delete', Icons.delete, l10n.delete, danger: true),
         ],
       ),
@@ -321,6 +324,28 @@ class QuestFolderPage extends StatelessWidget {
     if (result != null) {
       store.updateQuest(result.copyWith(updatedAt: DateTime.now()));
     }
+  }
+
+  /// «Переместить…» у папки: куда угодно, кроме неё самой и вложенных.
+  /// Вложенные папки и квесты переезжают вместе с ней.
+  Future<void> _moveFolder(BuildContext context, QuestFolder child) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final current = store.folderById(child.id)?.parentId ?? Quest.rootFolderId;
+    final target = await pickQuestFolder(
+      context,
+      store,
+      current: current,
+      exclude: store.folderWithNested(child.id),
+      title: l10n.questMoveFolderTitle,
+    );
+    if (target == null || target == current) return;
+    store.moveFolderTo(
+        child.id, target == Quest.rootFolderId ? null : target);
+    final name = target == Quest.rootFolderId
+        ? l10n.questsWithoutFolder
+        : store.folderPath(target);
+    messenger.showSnackBar(SnackBar(content: Text(l10n.questMoved(name))));
   }
 
   /// «Переместить…»: выбор папки, перенос и подсказка, куда.

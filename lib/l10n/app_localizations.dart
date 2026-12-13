@@ -3101,6 +3101,12 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Новый пункт'**
   String get questNewStep;
+
+  /// No description provided for @questMoveFolderTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переместить папку'**
+  String get questMoveFolderTitle;
 }
 
 class _AppLocalizationsDelegate

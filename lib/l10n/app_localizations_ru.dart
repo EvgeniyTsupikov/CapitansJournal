@@ -1770,4 +1770,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questNewStep => 'Новый пункт';
+
+  @override
+  String get questMoveFolderTitle => 'Переместить папку';
 }

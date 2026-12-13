@@ -499,5 +499,6 @@
   "questNotYet": "Noch nicht",
   "questMarkDone": "Erledigt",
   "questStepsProgress": "Schritte: {done} von {total}",
-  "questNewStep": "Neuer Schritt"
+  "questNewStep": "Neuer Schritt",
+  "questMoveFolderTitle": "Ordner verschieben"
 }

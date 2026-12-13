@@ -1754,4 +1754,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questNewStep => 'New step';
+
+  @override
+  String get questMoveFolderTitle => 'Move folder';
 }
