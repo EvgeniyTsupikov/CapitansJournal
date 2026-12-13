@@ -1021,5 +1021,9 @@
   "slangNotIntakeWords": "Слова «не приём»",
   "slangNotIntakeNote": "Если слово есть во фразе, упоминание не считается приёмом.",
   "slangKindNotIntake": "Не приём",
-  "slangPhraseNotIntakeHint": "кончился, купил"
+  "slangPhraseNotIntakeHint": "кончился, купил",
+  "logsSearchHint": "Поиск по тексту",
+  "logsFilterAll": "Все",
+  "logKindNote": "Заметка",
+  "logsNothingFound": "Ничего не найдено"
 }

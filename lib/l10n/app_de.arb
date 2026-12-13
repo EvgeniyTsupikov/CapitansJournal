@@ -564,5 +564,9 @@
   "slangNotIntakeWords": "Wörter „keine Einnahme“",
   "slangNotIntakeNote": "Steht ein solches Wort im Satz, zählt die Erwähnung nicht als Einnahme.",
   "slangKindNotIntake": "Keine Einnahme",
-  "slangPhraseNotIntakeHint": "alle, gekauft"
+  "slangPhraseNotIntakeHint": "alle, gekauft",
+  "logsSearchHint": "Textsuche",
+  "logsFilterAll": "Alle",
+  "logKindNote": "Notiz",
+  "logsNothingFound": "Nichts gefunden"
 }

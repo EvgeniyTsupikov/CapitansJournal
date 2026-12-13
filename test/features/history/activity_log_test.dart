@@ -1,4 +1,5 @@
 // test/features/history/activity_log_test.dart
+import 'package:material_ui/material_ui.dart';
 //
 // Квесты, задачи и рутины пишут в журнал действий: создание, правка,
 // выполнение и снятие отметки, удаление — в том же формате, что и заметки.
@@ -17,18 +18,18 @@ import '../../helpers/localized_app.dart';
 import '../../helpers/routine_stores.dart';
 
 ActionLogStore _history() => ActionLogStore(
-      storage: JsonListStore<ActionLog>(
-        key: 'test_action_logs',
-        fromJson: ActionLog.fromJson,
-        toJson: (l) => l.toJson(),
-      ),
-    );
+  storage: JsonListStore<ActionLog>(
+    key: 'test_action_logs',
+    fromJson: ActionLog.fromJson,
+    toJson: (l) => l.toJson(),
+  ),
+);
 
 /// Журнал от старых записей к новым: «действие вид название».
 List<String> _lines(ActionLogStore history) => [
-      for (final l in history.logs.reversed)
-        '${l.action} ${l.metadata?['kind']} ${l.noteText}',
-    ];
+  for (final l in history.logs.reversed)
+    '${l.action} ${l.metadata?['kind']} ${l.noteText}',
+];
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -37,12 +38,14 @@ void main() {
     final history = _history();
     final store = QuestsStore(history: history);
     await store.load();
-    store.addQuest(Quest(
-      id: 'q',
-      title: 'Ремонт',
-      folderId: Quest.rootFolderId,
-      createdAt: DateTime(2026, 1, 1),
-    ));
+    store.addQuest(
+      Quest(
+        id: 'q',
+        title: 'Ремонт',
+        folderId: Quest.rootFolderId,
+        createdAt: DateTime(2026, 1, 1),
+      ),
+    );
     final quest = store.quests.single;
     store.updateQuest(quest.copyWith(title: 'Ремонт кухни'));
     store.updateQuest(store.quests.single.copyWith(isCompleted: true));
@@ -98,23 +101,36 @@ void main() {
   });
 
   testWidgets('журнал показывает, что именно изменилось', (tester) async {
-    await tester.pumpWidget(localizedApp(LogsPage(actionLogs: [
-      ActionLog(
-        id: '1',
-        action: 'complete',
-        noteText: 'Ремонт',
-        timestamp: DateTime(2026, 12, 13, 10),
-        metadata: {'kind': 'quest', 'id': 'q'},
+    await tester.pumpWidget(
+      localizedApp(
+        LogsPage(
+          actionLogs: [
+            ActionLog(
+              id: '1',
+              action: 'complete',
+              noteText: 'Ремонт',
+              timestamp: DateTime(2026, 12, 13, 10),
+              metadata: {'kind': 'quest', 'id': 'q'},
+            ),
+            ActionLog(
+              id: '2',
+              action: 'create',
+              noteText: 'Заметка',
+              timestamp: DateTime(2026, 12, 13, 9),
+            ),
+          ],
+        ),
       ),
-      ActionLog(
-        id: '2',
-        action: 'create',
-        noteText: 'Заметка',
-        timestamp: DateTime(2026, 12, 13, 9),
-      ),
-    ])));
+    );
     await tester.pumpAndSettle();
     expect(find.text('Completed · Quest'), findsOneWidget);
-    expect(find.text('Created'), findsOneWidget);
+    // «Created» есть и в фильтре-чипе, и в заголовке записи.
+    expect(
+      find.descendant(
+        of: find.byType(ListTile),
+        matching: find.text('Created'),
+      ),
+      findsOneWidget,
+    );
   });
 }

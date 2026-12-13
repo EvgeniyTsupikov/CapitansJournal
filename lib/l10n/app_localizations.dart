@@ -3491,6 +3491,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'кончился, купил'**
   String get slangPhraseNotIntakeHint;
+
+  /// No description provided for @logsSearchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по тексту'**
+  String get logsSearchHint;
+
+  /// No description provided for @logsFilterAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get logsFilterAll;
+
+  /// No description provided for @logKindNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка'**
+  String get logKindNote;
+
+  /// No description provided for @logsNothingFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get logsNothingFound;
 }
 
 class _AppLocalizationsDelegate

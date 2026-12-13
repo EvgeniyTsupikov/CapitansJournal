@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 21:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `LogsPage` стал StatefulWidget: поиск, чипы действия и вида; чистая функция `filterLogs`.
+- **Затронутые файлы:** `lib/features/history/ui/logs_page.dart`, l10n, `test/features/history/{logs_filter,activity_log}_test.dart`
+- **Проблемы, попытки и решения:** чип «Created» дублировал заголовок записи в старом тесте — тест ищет внутри ListTile.
+
 ## 2026-12-13 20:30 CET
 
 - **AI-агент и версия:** Claude Code

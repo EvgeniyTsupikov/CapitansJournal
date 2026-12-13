@@ -1972,4 +1972,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get slangPhraseNotIntakeHint => 'ran out, bought';
+
+  @override
+  String get logsSearchHint => 'Search text';
+
+  @override
+  String get logsFilterAll => 'All';
+
+  @override
+  String get logKindNote => 'Note';
+
+  @override
+  String get logsNothingFound => 'Nothing found';
 }

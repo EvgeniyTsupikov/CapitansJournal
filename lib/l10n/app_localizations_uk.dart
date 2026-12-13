@@ -1989,4 +1989,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get slangPhraseNotIntakeHint => 'закінчився, купив';
+
+  @override
+  String get logsSearchHint => 'Пошук за текстом';
+
+  @override
+  String get logsFilterAll => 'Усі';
+
+  @override
+  String get logKindNote => 'Нотатка';
+
+  @override
+  String get logsNothingFound => 'Нічого не знайдено';
 }

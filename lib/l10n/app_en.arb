@@ -564,5 +564,9 @@
   "slangNotIntakeWords": "Not-an-intake words",
   "slangNotIntakeNote": "If such a word is in the phrase, the mention isn't counted as an intake.",
   "slangKindNotIntake": "Not an intake",
-  "slangPhraseNotIntakeHint": "ran out, bought"
+  "slangPhraseNotIntakeHint": "ran out, bought",
+  "logsSearchHint": "Search text",
+  "logsFilterAll": "All",
+  "logKindNote": "Note",
+  "logsNothingFound": "Nothing found"
 }

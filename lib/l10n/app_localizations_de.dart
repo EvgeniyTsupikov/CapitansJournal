@@ -1987,4 +1987,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get slangPhraseNotIntakeHint => 'alle, gekauft';
+
+  @override
+  String get logsSearchHint => 'Textsuche';
+
+  @override
+  String get logsFilterAll => 'Alle';
+
+  @override
+  String get logKindNote => 'Notiz';
+
+  @override
+  String get logsNothingFound => 'Nichts gefunden';
 }

@@ -1990,4 +1990,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get slangPhraseNotIntakeHint => 'кончился, купил';
+
+  @override
+  String get logsSearchHint => 'Поиск по тексту';
+
+  @override
+  String get logsFilterAll => 'Все';
+
+  @override
+  String get logKindNote => 'Заметка';
+
+  @override
+  String get logsNothingFound => 'Ничего не найдено';
 }
