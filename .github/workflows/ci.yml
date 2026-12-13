@@ -19,6 +19,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          # Кэш Gradle (~/.gradle/caches и wrapper): библиотеки не качаются
+          # заново с Maven Central каждый раз — быстрее и реже падает на 429.
+          # Ключ — по файлам *.gradle* и gradle-wrapper.properties.
+          cache: gradle
 
       - uses: subosito/flutter-action@v2
         with:
