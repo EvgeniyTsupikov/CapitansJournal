@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 19:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** шифрование БД (SQLCipher + ключ в Keystore), переключатель в «Безопасности», зачистка открытых копий в SharedPreferences, ZIP с паролем (экспорт/импорт).
+- **Затронутые файлы:** `pubspec.yaml`, `lib/core/storage/db_key_store.dart`, `lib/features/notes/data/{database_encryption,journal_database_opener,journal_database,notes_repository}.dart`, `lib/features/security/ui/security_settings_page.dart`, `lib/features/export/…`, `lib/features/import/data/zip_import.dart`, l10n, тесты.
+- **Проблемы, попытки и решения:** `ATTACH` нового файла падал с «unable to open» — режим открытия был `readWrite` без создания; нужен `readWriteCreate`. Ошибки расшифровки ZIP всплывают при чтении записей, поэтому ловятся на верхнем уровне `parseZipImport`.
+
 ## 2026-12-13 18:00 CET
 
 - **AI-агент и версия:** Claude Code

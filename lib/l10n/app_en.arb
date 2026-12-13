@@ -549,5 +549,13 @@
   "slangNoSupplements": "Add a substance to the catalog first",
   "slangShortNote": "only with a dose or an intake word",
   "slangShortHint": "Short: counts only next to a dose with a unit (“m 400 mg”) or when the same sentence has an intake word (“took m”).",
-  "restoreSectionSlang": "Supplement slang dictionary"
+  "restoreSectionSlang": "Supplement slang dictionary",
+  "dbEncryption": "Encrypt data",
+  "dbEncryptionSubtitle": "The database is encrypted with a key from the phone's Keystore. Make a backup first; applies after restart.",
+  "dbEncryptionRestart": "Encryption will change after the app restarts.",
+  "zipPassword": "Archive password",
+  "zipPasswordHint": "Optional: the ZIP is AES-encrypted and can't be opened without it",
+  "zipPasswordPrompt": "The archive is encrypted — enter the password",
+  "zipPasswordWrong": "Wrong password",
+  "zipPasswordField": "Password"
 }

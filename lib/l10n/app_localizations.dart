@@ -3401,6 +3401,54 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Словарь сленга БАДов'**
   String get restoreSectionSlang;
+
+  /// No description provided for @dbEncryption.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шифровать данные'**
+  String get dbEncryption;
+
+  /// No description provided for @dbEncryptionSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'База шифруется ключом из Keystore телефона. Сделайте копию перед включением; применится после перезапуска.'**
+  String get dbEncryptionSubtitle;
+
+  /// No description provided for @dbEncryptionRestart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шифрование изменится после перезапуска приложения.'**
+  String get dbEncryptionRestart;
+
+  /// No description provided for @zipPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль для архива'**
+  String get zipPassword;
+
+  /// No description provided for @zipPasswordHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Необязательно: ZIP шифруется AES, без пароля его не открыть'**
+  String get zipPasswordHint;
+
+  /// No description provided for @zipPasswordPrompt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив зашифрован — введите пароль'**
+  String get zipPasswordPrompt;
+
+  /// No description provided for @zipPasswordWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный пароль'**
+  String get zipPasswordWrong;
+
+  /// No description provided for @zipPasswordField.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль'**
+  String get zipPasswordField;
 }
 
 class _AppLocalizationsDelegate

@@ -1937,4 +1937,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get restoreSectionSlang => 'Slang-Wörterbuch für Nahrungsergänzung';
+
+  @override
+  String get dbEncryption => 'Daten verschlüsseln';
+
+  @override
+  String get dbEncryptionSubtitle =>
+      'Die Datenbank wird mit einem Schlüssel aus dem Keystore des Telefons verschlüsselt. Vorher sichern; gilt nach Neustart.';
+
+  @override
+  String get dbEncryptionRestart =>
+      'Die Verschlüsselung ändert sich nach dem Neustart der App.';
+
+  @override
+  String get zipPassword => 'Archiv-Passwort';
+
+  @override
+  String get zipPasswordHint =>
+      'Optional: Das ZIP wird mit AES verschlüsselt und ist ohne Passwort nicht zu öffnen';
+
+  @override
+  String get zipPasswordPrompt =>
+      'Das Archiv ist verschlüsselt — Passwort eingeben';
+
+  @override
+  String get zipPasswordWrong => 'Falsches Passwort';
+
+  @override
+  String get zipPasswordField => 'Passwort';
 }

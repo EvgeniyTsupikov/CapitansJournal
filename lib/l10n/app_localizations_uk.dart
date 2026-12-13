@@ -1940,4 +1940,31 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get restoreSectionSlang => 'Словник сленгу БАДів';
+
+  @override
+  String get dbEncryption => 'Шифрувати дані';
+
+  @override
+  String get dbEncryptionSubtitle =>
+      'База шифрується ключем із Keystore телефона. Зробіть копію перед вмиканням; застосується після перезапуску.';
+
+  @override
+  String get dbEncryptionRestart =>
+      'Шифрування зміниться після перезапуску застосунку.';
+
+  @override
+  String get zipPassword => 'Пароль для архіву';
+
+  @override
+  String get zipPasswordHint =>
+      'Необов\'язково: ZIP шифрується AES, без пароля його не відкрити';
+
+  @override
+  String get zipPasswordPrompt => 'Архів зашифровано — введіть пароль';
+
+  @override
+  String get zipPasswordWrong => 'Невірний пароль';
+
+  @override
+  String get zipPasswordField => 'Пароль';
 }

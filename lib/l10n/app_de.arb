@@ -549,5 +549,13 @@
   "slangNoSupplements": "Füge zuerst einen Stoff zum Verzeichnis hinzu",
   "slangShortNote": "nur mit Dosis oder Einnahmewort",
   "slangShortHint": "Kurz: zählt nur neben einer Dosis mit Einheit („m 400 mg“) oder wenn im selben Satz ein Einnahmewort steht („genommen m“).",
-  "restoreSectionSlang": "Slang-Wörterbuch für Nahrungsergänzung"
+  "restoreSectionSlang": "Slang-Wörterbuch für Nahrungsergänzung",
+  "dbEncryption": "Daten verschlüsseln",
+  "dbEncryptionSubtitle": "Die Datenbank wird mit einem Schlüssel aus dem Keystore des Telefons verschlüsselt. Vorher sichern; gilt nach Neustart.",
+  "dbEncryptionRestart": "Die Verschlüsselung ändert sich nach dem Neustart der App.",
+  "zipPassword": "Archiv-Passwort",
+  "zipPasswordHint": "Optional: Das ZIP wird mit AES verschlüsselt und ist ohne Passwort nicht zu öffnen",
+  "zipPasswordPrompt": "Das Archiv ist verschlüsselt — Passwort eingeben",
+  "zipPasswordWrong": "Falsches Passwort",
+  "zipPasswordField": "Passwort"
 }

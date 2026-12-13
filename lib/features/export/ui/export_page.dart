@@ -63,6 +63,13 @@ class _ExportPageState extends State<ExportPage> {
   ExportLayout _layout = ExportLayout.flat;
   ExportPeriod _period = const ExportPeriod.all();
   Set<DataCategory> _categories = DataCategory.values.toSet();
+  final _zipPassword = TextEditingController();
+
+  @override
+  void dispose() {
+    _zipPassword.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -194,8 +201,7 @@ class _ExportPageState extends State<ExportPage> {
   Future<(String, Uint8List)?> _buildZip(AppLocalizations l10n) async {
     final allNotes = await NotesRepository.instance.loadAll();
     final period = _period;
-    final withNotes =
-        !period.isAll || _categories.contains(DataCategory.notes);
+    final withNotes = !period.isAll || _categories.contains(DataCategory.notes);
     final notes = withNotes ? period.filter(allNotes) : const <Note>[];
     final backup = period.isAll && _categories.isNotEmpty
         ? filterBackup(await collectBackup(allNotes), _categories)
@@ -211,6 +217,7 @@ class _ExportPageState extends State<ExportPage> {
       notesHeading: l10n.exportNotesHeading,
       summaryHeading: l10n.daySummary,
       layout: _layout,
+      password: _zipPassword.text,
       summaries: facts.summaries(FactKind.summary),
       summaryFiles: _summaryFiles(l10n, facts, notes),
       locations: {
@@ -219,8 +226,10 @@ class _ExportPageState extends State<ExportPage> {
             fact.day: FactLocation.fromJson(accepted.value).text,
       },
     );
-    final name =
-        MarkdownExport.zipFileName(now, periodSuffix: period.fileSuffix);
+    final name = MarkdownExport.zipFileName(
+      now,
+      periodSuffix: period.fileSuffix,
+    );
     return (name, Uint8List.fromList(bytes));
   }
 
@@ -256,7 +265,8 @@ class _ExportPageState extends State<ExportPage> {
               period: period.name,
               start: day,
               end: dayKey(period.last(start)),
-              title: '${summaryPeriodTitle(l10n, period)} · '
+              title:
+                  '${summaryPeriodTitle(l10n, period)} · '
                   '${summaryPeriodLabel(l10n, period, start)}',
               text: text,
             );
@@ -284,11 +294,13 @@ class _ExportPageState extends State<ExportPage> {
     final notes = period.filter(await NotesRepository.instance.loadAll());
     if (!mounted) return;
     if (notes.isEmpty) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(
-          period.isAll ? l10n.exportNoNotes : l10n.exportNoNotesInPeriod,
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            period.isAll ? l10n.exportNoNotes : l10n.exportNoNotesInPeriod,
+          ),
         ),
-      ));
+      );
       return;
     }
     final days = {for (final n in notes) MarkdownExport.dayKey(n.createdAt)};
@@ -296,7 +308,8 @@ class _ExportPageState extends State<ExportPage> {
       MaterialPageRoute<void>(
         builder: (_) => TextExportPage(
           text: buildExportText(notes),
-          summary: '${exportPeriodLabel(l10n, period)} · '
+          summary:
+              '${exportPeriodLabel(l10n, period)} · '
               '${l10n.importTextSummary(days.length, notes.length)}',
         ),
       ),
@@ -311,11 +324,13 @@ class _ExportPageState extends State<ExportPage> {
     final (name, result) = picked;
     final backup = result.backup;
     if (backup == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-          result.backupDamaged ? l10n.restoreBadBackup : l10n.restoreNoBackup,
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            result.backupDamaged ? l10n.restoreBadBackup : l10n.restoreNoBackup,
+          ),
         ),
-      ));
+      );
       return;
     }
     await Navigator.of(context).push(
@@ -335,16 +350,60 @@ class _ExportPageState extends State<ExportPage> {
     try {
       picked = await (widget.pickZip ?? _pickZipWithDialog)();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('${l10n.importZipBad}: $e')));
+      messenger.showSnackBar(
+        SnackBar(content: Text('${l10n.importZipBad}: $e')),
+      );
       return null;
     }
     if (picked == null) return null;
-    try {
-      return (picked.$1, parseZipImport(picked.$2));
-    } on FormatException {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.importZipBad)));
-      return null;
+    String? password;
+    var wrong = false;
+    while (true) {
+      try {
+        return (picked.$1, parseZipImport(picked.$2, password: password));
+      } on ZipPasswordException catch (e) {
+        wrong = e.wrong;
+        if (!mounted) return null;
+        password = await _askZipPassword(l10n, wrong: wrong);
+        if (password == null) return null;
+      } on FormatException {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.importZipBad)));
+        return null;
+      }
     }
+  }
+
+  Future<String?> _askZipPassword(
+    AppLocalizations l10n, {
+    required bool wrong,
+  }) {
+    final controller = TextEditingController();
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: TextField(
+          key: const Key('zip_password_input'),
+          controller: controller,
+          obscureText: true,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: l10n.zipPasswordField,
+            helperText: wrong ? l10n.zipPasswordWrong : l10n.zipPasswordPrompt,
+          ),
+          onSubmitted: (v) => Navigator.pop(context, v),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, controller.text),
+            child: Text(l10n.ok),
+          ),
+        ],
+      ),
+    );
   }
 
   /// Импорт из ZIP: выбрать архив, разобрать и показать, что найдено.
@@ -355,11 +414,8 @@ class _ExportPageState extends State<ExportPage> {
     final (name, result) = picked;
     await navigator.push(
       MaterialPageRoute<void>(
-        builder: (_) => ZipImportPage(
-          notes: notes,
-          fileName: name,
-          result: result,
-        ),
+        builder: (_) =>
+            ZipImportPage(notes: notes, fileName: name, result: result),
       ),
     );
   }
@@ -387,15 +443,17 @@ class _ExportPageState extends State<ExportPage> {
     try {
       final zip = await _buildZip(l10n);
       if (zip == null) {
-        messenger.showSnackBar(SnackBar(
-          content: Text(
-            !_period.isAll
-                ? l10n.exportNoNotesInPeriod
-                : _categories.isEmpty
-                ? l10n.exportNothingChosen
-                : l10n.exportNoNotes,
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              !_period.isAll
+                  ? l10n.exportNoNotesInPeriod
+                  : _categories.isEmpty
+                  ? l10n.exportNothingChosen
+                  : l10n.exportNoNotes,
+            ),
           ),
-        ));
+        );
         return;
       }
       await deliver(zip.$1, zip.$2);
@@ -445,6 +503,19 @@ class _ExportPageState extends State<ExportPage> {
       body: ListView(
         children: [
           _SectionHeader(l10n.importExportSectionExport),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: TextField(
+              key: const Key('export_zip_password'),
+              controller: _zipPassword,
+              obscureText: true,
+              decoration: InputDecoration(
+                labelText: l10n.zipPassword,
+                helperText: l10n.zipPasswordHint,
+                prefixIcon: const Icon(Icons.lock_outline),
+              ),
+            ),
+          ),
           ListTile(
             key: const Key('export_layout'),
             leading: const Icon(Icons.account_tree_outlined),

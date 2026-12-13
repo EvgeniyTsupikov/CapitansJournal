@@ -1922,4 +1922,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreSectionSlang => 'Supplement slang dictionary';
+
+  @override
+  String get dbEncryption => 'Encrypt data';
+
+  @override
+  String get dbEncryptionSubtitle =>
+      'The database is encrypted with a key from the phone\'s Keystore. Make a backup first; applies after restart.';
+
+  @override
+  String get dbEncryptionRestart =>
+      'Encryption will change after the app restarts.';
+
+  @override
+  String get zipPassword => 'Archive password';
+
+  @override
+  String get zipPasswordHint =>
+      'Optional: the ZIP is AES-encrypted and can\'t be opened without it';
+
+  @override
+  String get zipPasswordPrompt =>
+      'The archive is encrypted — enter the password';
+
+  @override
+  String get zipPasswordWrong => 'Wrong password';
+
+  @override
+  String get zipPasswordField => 'Password';
 }
