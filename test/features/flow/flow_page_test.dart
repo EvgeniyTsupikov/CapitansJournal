@@ -175,4 +175,41 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('«шапки» соседних дней: нажатие и протяжка за край',
+      (tester) async {
+    await tester.pumpWidget(localizedApp(FlowPage(
+      flow: flow,
+      routines: routines,
+      now: () => DateTime(2026, 12, 6, 9),
+    )));
+    await tester.pumpAndSettle();
+    final date = find.byKey(const Key('flow_date'));
+    expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
+        findsOneWidget);
+
+    // Нажатие на «Следующий день» внизу.
+    await tester.tap(find.byKey(const Key('flow_next_edge')));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: date, matching: find.text('Monday, December 7')),
+        findsOneWidget);
+
+    // Нажатие на «Предыдущий день» вверху — обратно.
+    await tester.tap(find.byKey(const Key('flow_prev_edge')));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
+        findsOneWidget);
+
+    // Протяжка снизу вверх за край списка — следующий день.
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: date, matching: find.text('Monday, December 7')),
+        findsOneWidget);
+
+    // Протяжка сверху вниз — предыдущий.
+    await tester.drag(find.byType(ListView), const Offset(0, 300));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
+        findsOneWidget);
+  });
 }

@@ -2,6 +2,10 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 — «Поток»: шапки соседних дней; анимации в «Интерфейс»
+- `FlowPage`: `_dayEdge` (header/footer списка, ключи `flow_prev_edge`/`flow_next_edge`), `_onScroll` — протяжка за край ≥72 px при касании листает день (инерция не считается).
+- Переключатель анимаций (`animations_switch`) перенесён в раздел «Интерфейс»; отдельная секция убрана.
+
 ## 2026-12-13 — Порядок вкладок долгим нажатием
 - `TabSettings.longPressReorder` (pref `tab_long_press_reorder`, по умолчанию вкл.), `reorderVisible` (скрытые вкладки остаются на местах). Переключатель `tab_long_press_switch` в `TabOrderSettingsPage`; окно `_reorderTabsDialog` в `home_page.dart` (долгое нажатие на `Tab`, ключи `tab_<id>`).
 

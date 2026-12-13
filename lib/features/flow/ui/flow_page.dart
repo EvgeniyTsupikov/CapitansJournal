@@ -98,6 +98,63 @@ class _FlowPageState extends State<FlowPage> {
     _schedule();
   });
 
+  /// Сколько пикселей надо дотянуть за край списка, чтобы сменился день.
+  static const double _pullToShift = 72;
+
+  /// Накопленная «протяжка» за край в текущем жесте: >0 — за нижний,
+  /// <0 — за верхний.
+  double _pull = 0;
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
+    if (n is ScrollStartNotification) {
+      _pull = 0;
+    } else if (n is OverscrollNotification) {
+      // Только пока палец на экране: инерция списка день не листает.
+      if (n.dragDetails != null) _pull += n.overscroll;
+    } else if (n is ScrollEndNotification) {
+      final pull = _pull;
+      _pull = 0;
+      if (pull >= _pullToShift) {
+        _shift(1);
+      } else if (pull <= -_pullToShift) {
+        _shift(-1);
+      }
+    }
+    return false;
+  }
+
+  /// «Шапка» соседнего дня: внизу списка — следующий, вверху — предыдущий.
+  Widget _dayEdge(
+    BuildContext context,
+    AppLocalizations l10n, {
+    required bool next,
+  }) {
+    final day = DateTime(_day.year, _day.month, _day.day + (next ? 1 : -1));
+    final date = DateFormat.MMMMEEEEd(l10n.localeName).format(day);
+    final grey = Colors.grey.shade600;
+    return InkWell(
+      key: Key(next ? 'flow_next_edge' : 'flow_prev_edge'),
+      onTap: () => _shift(next ? 1 : -1),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, next ? 32 : 4, 16, next ? 8 : 4),
+        child: Column(
+          children: [
+            Icon(
+              next ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+              color: grey,
+            ),
+            Text(
+              next ? l10n.flowNextDay : l10n.flowPrevDay,
+              style: TextStyle(fontSize: 12, color: grey),
+            ),
+            Text(date, style: Theme.of(context).textTheme.titleSmall),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<void> _pickDay() async {
     final picked = await showDatePicker(
       context: context,
@@ -147,23 +204,39 @@ class _FlowPageState extends State<FlowPage> {
                   ),
                 ),
               Expanded(
-                child: items.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(
-                          l10n.flowEmpty,
-                          key: const Key('flow_empty'),
-                          style: TextStyle(color: Colors.grey.shade600),
+                // Потянули список за край и отпустили — следующий/предыдущий
+                // день; то же — нажатием на «шапку» дня внизу/вверху.
+                child: NotificationListener<ScrollNotification>(
+                  onNotification: _onScroll,
+                  child: items.isEmpty
+                      ? ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: const EdgeInsets.only(bottom: 88),
+                          children: [
+                            _dayEdge(context, l10n, next: false),
+                            Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Text(
+                                l10n.flowEmpty,
+                                key: const Key('flow_empty'),
+                                style: TextStyle(color: Colors.grey.shade600),
+                              ),
+                            ),
+                            _dayEdge(context, l10n, next: true),
+                          ],
+                        )
+                      : ReorderableListView.builder(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: const EdgeInsets.only(bottom: 88),
+                          header: _dayEdge(context, l10n, next: false),
+                          footer: _dayEdge(context, l10n, next: true),
+                          itemCount: items.length,
+                          onReorderItem: (from, to) =>
+                              widget.flow.moveIn(_key, from, to),
+                          itemBuilder: (context, i) =>
+                              _itemTile(context, l10n, items, i),
                         ),
-                      )
-                    : ReorderableListView.builder(
-                        padding: const EdgeInsets.only(bottom: 88),
-                        itemCount: items.length,
-                        onReorderItem: (from, to) =>
-                            widget.flow.moveIn(_key, from, to),
-                        itemBuilder: (context, i) =>
-                            _itemTile(context, l10n, items, i),
-                      ),
+                ),
               ),
             ],
           ),
