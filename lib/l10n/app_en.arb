@@ -575,5 +575,11 @@
   "scheduleHint": "The routine appears in Flow on the chosen days. An item you delete by hand doesn't come back.",
   "exerciseAddResult": "Log a result",
   "exerciseResults": "Results history",
-  "exerciseResultHint": "For example: 20, 3×15, 40 kg"
+  "exerciseResultHint": "For example: 20, 3×15, 40 kg",
+  "statsStreak": "Streak, days",
+  "statsBestStreak": "Best streak",
+  "statsPercent": "Last 30 days",
+  "statsDays": "Days in 30",
+  "statsLastDays": "Last {n} days",
+  "statsTitle": "Statistics"
 }

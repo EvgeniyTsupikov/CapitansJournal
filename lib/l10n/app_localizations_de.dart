@@ -2021,4 +2021,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exerciseResultHint => 'Zum Beispiel: 20, 3×15, 40 kg';
+
+  @override
+  String get statsStreak => 'Serie, Tage';
+
+  @override
+  String get statsBestStreak => 'Beste Serie';
+
+  @override
+  String get statsPercent => 'Letzte 30 Tage';
+
+  @override
+  String get statsDays => 'Tage in 30';
+
+  @override
+  String statsLastDays(int n) {
+    return 'Letzte $n Tage';
+  }
+
+  @override
+  String get statsTitle => 'Statistik';
 }

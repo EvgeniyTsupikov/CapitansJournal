@@ -13,6 +13,7 @@ import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/routines/ui/complexes_page.dart';
 import 'package:flutter_test_logger/features/routines/ui/routine_dialogs.dart';
 import 'package:flutter_test_logger/features/routines/ui/routine_schedule.dart';
+import 'package:flutter_test_logger/features/stats/ui/routine_stats_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class RoutineLibraryPage extends StatelessWidget {
@@ -201,6 +202,13 @@ class RoutineLibraryPage extends StatelessWidget {
           switch (v) {
             case 'edit':
               await _edit(context, r);
+            case 'stats':
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => RoutineStatsPage(routine: r),
+                ),
+              );
             case 'schedule':
               final days = await showScheduleDialog(context, r.weekdays);
               if (days != null) store.updateRoutine(r.copyWith(weekdays: days));
@@ -220,6 +228,7 @@ class RoutineLibraryPage extends StatelessWidget {
         },
         itemBuilder: (_) => [
           PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
+          PopupMenuItem(value: 'stats', child: Text(l10n.statsTitle)),
           PopupMenuItem(value: 'schedule', child: Text(l10n.scheduleTitle)),
           if (index > 0) PopupMenuItem(value: 'up', child: Text(l10n.moveUp)),
           if (index < routines.length - 1)

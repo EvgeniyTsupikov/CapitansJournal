@@ -575,5 +575,11 @@
   "scheduleHint": "Die Routine erscheint an den gewählten Tagen im Ablauf. Von Hand gelöschte Einträge kommen nicht zurück.",
   "exerciseAddResult": "Ergebnis eintragen",
   "exerciseResults": "Ergebnisverlauf",
-  "exerciseResultHint": "Zum Beispiel: 20, 3×15, 40 kg"
+  "exerciseResultHint": "Zum Beispiel: 20, 3×15, 40 kg",
+  "statsStreak": "Serie, Tage",
+  "statsBestStreak": "Beste Serie",
+  "statsPercent": "Letzte 30 Tage",
+  "statsDays": "Tage in 30",
+  "statsLastDays": "Letzte {n} Tage",
+  "statsTitle": "Statistik"
 }

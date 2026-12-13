@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 22:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `lib/features/stats/` — `computeDayStats` (серии, доля, окно 30 дней), `DayStatsView`, `RoutineStatsPage`; подключено к меню рутины и окну вещества.
+- **Затронутые файлы:** `lib/features/stats/…`, `routines/ui/routine_library_page.dart`, `supplements/ui/supplement_details.dart`, l10n, `test/features/stats/day_stats_test.dart`
+- **Проблемы, попытки и решения:** график — простая полоса из ячеек без новых зависимостей. Для БАДов процента нет (плана приёма нет) — показано число дней.
+
 ## 2026-12-13 22:10 CET
 
 - **AI-агент и версия:** Claude Code

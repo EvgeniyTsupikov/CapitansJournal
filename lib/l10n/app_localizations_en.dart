@@ -2006,4 +2006,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseResultHint => 'For example: 20, 3×15, 40 kg';
+
+  @override
+  String get statsStreak => 'Streak, days';
+
+  @override
+  String get statsBestStreak => 'Best streak';
+
+  @override
+  String get statsPercent => 'Last 30 days';
+
+  @override
+  String get statsDays => 'Days in 30';
+
+  @override
+  String statsLastDays(int n) {
+    return 'Last $n days';
+  }
+
+  @override
+  String get statsTitle => 'Statistics';
 }

@@ -2024,4 +2024,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exerciseResultHint => 'Например: 20, 3×15, 40 кг';
+
+  @override
+  String get statsStreak => 'Серия, дней';
+
+  @override
+  String get statsBestStreak => 'Лучшая серия';
+
+  @override
+  String get statsPercent => 'За 30 дней';
+
+  @override
+  String get statsDays => 'Дней за 30';
+
+  @override
+  String statsLastDays(int n) {
+    return 'За последние $n дней';
+  }
+
+  @override
+  String get statsTitle => 'Статистика';
 }

@@ -3557,6 +3557,42 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Например: 20, 3×15, 40 кг'**
   String get exerciseResultHint;
+
+  /// No description provided for @statsStreak.
+  ///
+  /// In ru, this message translates to:
+  /// **'Серия, дней'**
+  String get statsStreak;
+
+  /// No description provided for @statsBestStreak.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лучшая серия'**
+  String get statsBestStreak;
+
+  /// No description provided for @statsPercent.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 30 дней'**
+  String get statsPercent;
+
+  /// No description provided for @statsDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дней за 30'**
+  String get statsDays;
+
+  /// No description provided for @statsLastDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'За последние {n} дней'**
+  String statsLastDays(int n);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Статистика'**
+  String get statsTitle;
 }
 
 class _AppLocalizationsDelegate

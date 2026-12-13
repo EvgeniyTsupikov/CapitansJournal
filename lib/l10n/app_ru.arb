@@ -1032,5 +1032,18 @@
   "scheduleHint": "Рутина сама появится в «Потоке» в выбранные дни. Удалённый вручную пункт не возвращается.",
   "exerciseAddResult": "Записать результат",
   "exerciseResults": "История результатов",
-  "exerciseResultHint": "Например: 20, 3×15, 40 кг"
+  "exerciseResultHint": "Например: 20, 3×15, 40 кг",
+  "statsStreak": "Серия, дней",
+  "statsBestStreak": "Лучшая серия",
+  "statsPercent": "За 30 дней",
+  "statsDays": "Дней за 30",
+  "statsLastDays": "За последние {n} дней",
+  "statsTitle": "Статистика",
+  "@statsLastDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }
