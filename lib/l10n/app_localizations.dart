@@ -1194,7 +1194,7 @@ abstract class AppLocalizations {
   /// **'Записи'**
   String get archiveNotes;
 
-  /// Раздел вкладки «Архив» с выполненными квестами
+  /// Раздел вкладки «Архив» со всеми квестами: выполненными и активными
   ///
   /// In ru, this message translates to:
   /// **'Квесты'**
@@ -3653,6 +3653,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Зажмите вкладку и перетащите на нужное место'**
   String get tabLongPressReorderHint;
+
+  /// No description provided for @questCreatedOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создан {date}'**
+  String questCreatedOn(String date);
+
+  /// No description provided for @questActive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активен'**
+  String get questActive;
+
+  /// No description provided for @archiveNoQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квестов пока нет'**
+  String get archiveNoQuests;
 }
 
 class _AppLocalizationsDelegate

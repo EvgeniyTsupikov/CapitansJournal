@@ -591,5 +591,8 @@
   "questEncryptPhotos": "Neue Fotos verschlüsseln",
   "questEncryptPhotosHint": "Fotos werden mit einem Schlüssel aus dem sicheren Speicher des Telefons verschlüsselt gespeichert. Bereits gespeicherte Fotos bleiben unverändert. Fotos sind nicht in Backups enthalten.",
   "tabLongPressReorder": "Reihenfolge per langem Drücken ändern",
-  "tabLongPressReorderHint": "Tab gedrückt halten und an die gewünschte Stelle ziehen"
+  "tabLongPressReorderHint": "Tab gedrückt halten und an die gewünschte Stelle ziehen",
+  "questCreatedOn": "Erstellt {date}",
+  "questActive": "Aktiv",
+  "archiveNoQuests": "Noch keine Quests"
 }

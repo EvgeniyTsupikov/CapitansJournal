@@ -706,6 +706,25 @@ class _QuestEditPageState extends State<QuestEditPage> {
               ..._tagsSection(l10n),
               const SizedBox(height: 24),
 
+              // Даты создания и завершения (только чтение).
+              Text(
+                [
+                  l10n.questCreatedOn(
+                    formatQuestDay(widget.quest.createdAt, l10n.localeName),
+                  ),
+                  if (_isCompleted && widget.quest.completedAt != null)
+                    l10n.questCompletedOn(
+                      formatQuestDay(
+                        widget.quest.completedAt!,
+                        l10n.localeName,
+                      ),
+                    ),
+                ].join(' · '),
+                key: const Key('quest_dates_info'),
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+              ),
+              const SizedBox(height: 16),
+
               // Заметки
               Text(
                 l10n.questNotes,

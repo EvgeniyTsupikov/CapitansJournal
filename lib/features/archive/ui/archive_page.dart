@@ -39,7 +39,15 @@ import 'package:flutter_test_logger/features/supplements/data/supplements_store.
 import 'package:flutter_test_logger/features/supplements/ui/supplements_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-enum _Section { all, notes, summaries, quests, routines, exercises, supplements }
+enum _Section {
+  all,
+  notes,
+  summaries,
+  quests,
+  routines,
+  exercises,
+  supplements,
+}
 
 /// Выбранный раздел архива.
 const String _sectionKey = 'archive_section';
@@ -562,12 +570,19 @@ class _ArchivePageState extends State<ArchivePage> {
   }
 
   // ─────────────────────────────────────────────
-  // Выполненные квесты
+  // Квесты: выполненные и ещё активные
   // ─────────────────────────────────────────────
 
   Widget _questsView(AppLocalizations l10n) {
-    List<Quest> done(String folderId) =>
-        _quests.questsIn(folderId).where((q) => q.isCompleted).toList();
+    // В папке сначала активные, потом выполненные (порядок внутри сохраняется).
+    List<Quest> done(String folderId) {
+      final all = _quests.questsIn(folderId);
+      return [
+        ...all.where((q) => !q.isCompleted),
+        ...all.where((q) => q.isCompleted),
+      ];
+    }
+
     // Сначала квесты без папки, потом папки по дереву: «Дом / Ремонт».
     final groups = [
       (l10n.questsWithoutFolder, done(Quest.rootFolderId)),
@@ -575,7 +590,7 @@ class _ArchivePageState extends State<ArchivePage> {
         (_quests.folderPath(folder.id), done(folder.id)),
     ].where((group) => group.$2.isNotEmpty).toList();
 
-    if (groups.isEmpty) return _hint(l10n.archiveNoCompletedQuests);
+    if (groups.isEmpty) return _hint(l10n.archiveNoQuests);
 
     return ListView(
       children: [
@@ -597,7 +612,9 @@ class _ArchivePageState extends State<ArchivePage> {
   Widget _questTile(AppLocalizations l10n, Quest quest) {
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 32, right: 16),
-      leading: const Icon(Icons.check_circle, color: Colors.green),
+      leading: quest.isCompleted
+          ? const Icon(Icons.check_circle, color: Colors.green)
+          : const Icon(Icons.radio_button_unchecked, color: Colors.grey),
       title: Text(quest.title.isEmpty ? l10n.untitled : quest.title),
       subtitle: quest.notes.isEmpty
           ? null

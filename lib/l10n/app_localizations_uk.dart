@@ -2075,4 +2075,15 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tabLongPressReorderHint =>
       'Затисніть вкладку й перетягніть на потрібне місце';
+
+  @override
+  String questCreatedOn(String date) {
+    return 'Створено $date';
+  }
+
+  @override
+  String get questActive => 'Активний';
+
+  @override
+  String get archiveNoQuests => 'Квестів поки немає';
 }

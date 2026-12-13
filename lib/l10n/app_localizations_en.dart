@@ -2058,4 +2058,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tabLongPressReorderHint =>
       'Press and hold a tab, then drag it to the place you want';
+
+  @override
+  String questCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get questActive => 'Active';
+
+  @override
+  String get archiveNoQuests => 'No quests yet';
 }

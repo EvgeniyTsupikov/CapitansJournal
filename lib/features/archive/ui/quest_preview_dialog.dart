@@ -1,6 +1,7 @@
 // lib/features/archive/ui/quest_preview_dialog.dart
 //
-// Просмотр выполненного квеста из архива: приоритет, заметки и чеклист.
+// Просмотр квеста из архива (выполненного или ещё активного): даты создания
+// и завершения, приоритет, заметки и чеклист.
 // Только чтение — изменить квест можно во вкладке «Квесты».
 
 import 'package:material_ui/material_ui.dart';
@@ -33,15 +34,30 @@ Future<void> showQuestPreview(BuildContext context, Quest quest) {
             ],
             Row(
               children: [
-                const Icon(Icons.check_circle, color: Colors.green, size: 18),
+                Icon(
+                  quest.isCompleted
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: quest.isCompleted ? Colors.green : Colors.grey,
+                  size: 18,
+                ),
                 const SizedBox(width: 8),
                 Text(
-                  quest.completedAt == null
+                  !quest.isCompleted
+                      ? l10n.questActive
+                      : quest.completedAt == null
                       ? l10n.questDone
                       : l10n.questCompletedOn(
-                          formatQuestDay(quest.completedAt!, l10n.localeName)),
+                          formatQuestDay(quest.completedAt!, l10n.localeName),
+                        ),
                 ),
               ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.questCreatedOn(
+                formatQuestDay(quest.createdAt, l10n.localeName),
+              ),
             ),
             if (quest.dueDate != null) ...[
               const SizedBox(height: 12),
