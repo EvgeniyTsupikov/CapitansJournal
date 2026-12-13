@@ -2050,4 +2050,30 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flowTasksFolder => 'Задачи из «Потока»';
+
+  @override
+  String get questPhotos => 'Фото';
+
+  @override
+  String get questPhotoAdd => 'Добавить фото';
+
+  @override
+  String get questPhotoRemove => 'Убрать фото';
+
+  @override
+  String get questPhotoError => 'Не удалось добавить фото';
+
+  @override
+  String get questEncryptPhotos => 'Шифровать новые фото';
+
+  @override
+  String get questEncryptPhotosHint =>
+      'Фото сохраняются зашифрованными ключом из защищённого хранилища телефона. Уже сохранённые фото не меняются. Фото не входят в резервные копии.';
+
+  @override
+  String get tabLongPressReorder => 'Менять порядок долгим нажатием';
+
+  @override
+  String get tabLongPressReorderHint =>
+      'Долгое нажатие на вкладку открывает окно, где вкладки можно переставить';
 }

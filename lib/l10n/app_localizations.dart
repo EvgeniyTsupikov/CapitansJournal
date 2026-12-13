@@ -3605,6 +3605,54 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Задачи из «Потока»'**
   String get flowTasksFolder;
+
+  /// No description provided for @questPhotos.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото'**
+  String get questPhotos;
+
+  /// No description provided for @questPhotoAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить фото'**
+  String get questPhotoAdd;
+
+  /// No description provided for @questPhotoRemove.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать фото'**
+  String get questPhotoRemove;
+
+  /// No description provided for @questPhotoError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось добавить фото'**
+  String get questPhotoError;
+
+  /// No description provided for @questEncryptPhotos.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шифровать новые фото'**
+  String get questEncryptPhotos;
+
+  /// No description provided for @questEncryptPhotosHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото сохраняются зашифрованными ключом из защищённого хранилища телефона. Уже сохранённые фото не меняются. Фото не входят в резервные копии.'**
+  String get questEncryptPhotosHint;
+
+  /// No description provided for @tabLongPressReorder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Менять порядок долгим нажатием'**
+  String get tabLongPressReorder;
+
+  /// No description provided for @tabLongPressReorderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Долгое нажатие на вкладку открывает окно, где вкладки можно переставить'**
+  String get tabLongPressReorderHint;
 }
 
 class _AppLocalizationsDelegate

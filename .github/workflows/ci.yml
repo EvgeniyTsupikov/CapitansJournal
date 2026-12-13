@@ -12,6 +12,12 @@ on:
 permissions:
   contents: read
 
+# Новый пуш в PR отменяет устаревший прогон — меньше очередь и запросов к Maven.
+# На main и beta ничего не отменяем: каждый коммит проверяется до конца.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -57,7 +63,14 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           CJ_BETA: ${{ github.ref_name == 'beta' }}
-        run: flutter build apk --release
+        # Проверочная сборка только под arm64 (как телефоны): быстрее. Полную
+        # сборку всех архитектур делает release.yml. 429 от Maven — повтор.
+        run: |
+          for attempt in 1 2 3; do
+            flutter build apk --release --target-platform android-arm64 && exit 0
+            echo "Попытка $attempt не удалась, повтор через 30 с"; sleep 30
+          done
+          exit 1
 
       # В PR — тестовое приложение «Test CapitansJournal» (своё applicationId и данные,
       # не секретный ключ из android/test-signing), его можно поставить на телефон до слияния.
@@ -72,8 +85,12 @@ jobs:
           RUN_NUMBER: ${{ github.run_number }}
         run: |
           version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
-          flutter build apk --release --target-platform android-arm64 \
-            --build-name "$version-pr$PR_NUMBER" --build-number "$RUN_NUMBER"
+          for attempt in 1 2 3; do
+            flutter build apk --release --target-platform android-arm64 \
+              --build-name "$version-pr$PR_NUMBER" --build-number "$RUN_NUMBER" && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "Попытка $attempt не удалась, повтор через 30 с"; sleep 30
+          done
           name="captains-journal-test-$version-pr$PR_NUMBER"
           mv build/app/outputs/flutter-apk/app-release.apk \
             "build/app/outputs/flutter-apk/$name.apk"
@@ -105,7 +122,13 @@ jobs:
           cache: true
 
       - run: flutter pub get
-      - run: flutter build apk --debug
+      # Повтор: Maven Central иногда отвечает 429.
+      - run: |
+          for attempt in 1 2 3; do
+            flutter build apk --debug && exit 0
+            echo "Попытка $attempt не удалась, повтор через 30 с"; sleep 30
+          done
+          exit 1
 
   # Итог: зелёная, только когда прошли тесты и обе сборки. В PR — выкладывает
   # тестовый APK в постоянный пре-релиз test-build.

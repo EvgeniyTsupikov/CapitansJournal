@@ -78,6 +78,13 @@ class QuestSettingsPage extends StatelessWidget {
               value: settings.showTags,
               onChanged: (v) => settings.update((s) => s.showTags = v),
             ),
+            SwitchListTile(
+              key: const Key('quest_settings_encrypt_photos'),
+              title: Text(l10n.questEncryptPhotos),
+              subtitle: Text(l10n.questEncryptPhotosHint),
+              value: settings.encryptPhotos,
+              onChanged: (v) => settings.update((s) => s.encryptPhotos = v),
+            ),
             const Divider(),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),

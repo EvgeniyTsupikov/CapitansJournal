@@ -3,7 +3,11 @@
 // Редактор квеста: название, «Выполнено», срок, папка, приоритет, теги, заметки,
 // чеклист. Теги вводятся в поле (Enter или запятая — новый тег), ниже —
 // подсказки из тегов других квестов.
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
@@ -11,6 +15,10 @@ import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.
 import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_folder_picker.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_checklist_view.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock.dart';
+import 'package:flutter_test_logger/features/quests/data/quest_photos.dart';
+import 'package:flutter_test_logger/features/quests/data/quest_settings.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_photo_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class QuestEditPage extends StatefulWidget {
@@ -42,6 +50,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
   DateTime? _dueDate;
   late String _folderId;
   late List<String> _tags;
+  late List<String> _photos;
+
+  /// Фото, добавленные на этом экране: при выходе без сохранения удаляются.
+  final List<String> _addedPhotos = [];
+  bool _saved = false;
   final TextEditingController _tagController = TextEditingController();
   final TextEditingController _newItemController = TextEditingController();
   final FocusNode _newItemFocus = FocusNode();
@@ -57,6 +70,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _dueDate = widget.quest.dueDate;
     _folderId = widget.quest.folderId;
     _tags = List.of(widget.quest.tags);
+    _photos = List.of(widget.quest.photos);
   }
 
   /// Есть ли изменения относительно открытого квеста.
@@ -71,6 +85,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _pendingTags.isNotEmpty ||
         _newItemController.text.trim().isNotEmpty ||
         !listEquals(_tags, q.tags) ||
+        !listEquals(_photos, q.photos) ||
         _checklist.length != q.checklist.length) {
       return true;
     }
@@ -123,6 +138,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
 
   @override
   void dispose() {
+    if (!_saved) QuestPhotos.instance.deleteAll(_addedPhotos);
     _titleController.dispose();
     _notesController.dispose();
     _tagController.dispose();
@@ -133,11 +149,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
 
   /// Теги, набранные в поле, но ещё не добавленные: «здоровье, спорт».
   List<String> get _pendingTags => [
-        for (final part in _tagController.text.split(','))
-          if (normalizeQuestTag(part) case final tag
-              when tag.isNotEmpty && !_hasTag(tag))
-            tag,
-      ];
+    for (final part in _tagController.text.split(','))
+      if (normalizeQuestTag(part) case final tag
+          when tag.isNotEmpty && !_hasTag(tag))
+        tag,
+  ];
 
   bool _hasTag(String tag) =>
       _tags.any((t) => t.toLowerCase() == tag.toLowerCase());
@@ -253,18 +269,112 @@ class _QuestEditPageState extends State<QuestEditPage> {
       priority: _priority,
       checklist: [
         ..._checklist,
-        if (_newItemController.text.trim() case final text
-            when text.isNotEmpty)
+        if (_newItemController.text.trim() case final text when text.isNotEmpty)
           QuestChecklistItem(id: QuestsStore.generateId(), text: text),
       ],
       isCompleted: _isCompleted,
       dueDate: () => _dueDate,
       folderId: _folderId,
       tags: [..._tags, ..._pendingTags],
+      photos: _photos,
       updatedAt: DateTime.now(),
     );
 
+    // Убранные с квеста фото удаляем с диска, добавленные — остаются.
+    _saved = true;
+    QuestPhotos.instance.deleteAll(
+      widget.quest.photos.where((p) => !_photos.contains(p)),
+    );
     Navigator.pop(context, updatedQuest);
+  }
+
+  Future<void> _addPhoto() async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final file = await AppLock.instance.whileAway(
+        () => FilePicker.pickFile(type: FileType.image),
+      );
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      final prefs = await SharedPreferences.getInstance();
+      final settings = QuestSettings();
+      final raw = prefs.getString(QuestSettings.prefsKey);
+      if (raw != null) {
+        try {
+          settings.applyJson(jsonDecode(raw) as Map<String, dynamic>);
+        } on Object {
+          // Испорченная строка — настройки по умолчанию (шифровать).
+        }
+      }
+      final name = await QuestPhotos.instance.add(
+        bytes,
+        encrypt: settings.encryptPhotos,
+        extension: file.name.contains('.') ? file.name.split('.').last : 'jpg',
+      );
+      if (!mounted) {
+        await QuestPhotos.instance.delete(name);
+        return;
+      }
+      setState(() {
+        _photos.add(name);
+        _addedPhotos.add(name);
+      });
+    } on Object {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.questPhotoError)));
+    }
+  }
+
+  Future<void> _openPhoto(String name) async {
+    final remove = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => QuestPhotoViewer(name: name)),
+    );
+    if (remove == true && mounted) setState(() => _photos.remove(name));
+  }
+
+  Widget _photosSection(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.questPhotos,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final name in _photos)
+              InkWell(
+                key: Key('quest_photo_$name'),
+                onTap: () => _openPhoto(name),
+                child: SizedBox(
+                  width: 88,
+                  height: 88,
+                  child: QuestPhotoImage(name: name, thumbnail: true),
+                ),
+              ),
+            InkWell(
+              key: const Key('quest_photo_add'),
+              onTap: _addPhoto,
+              child: Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Tooltip(
+                  message: l10n.questPhotoAdd,
+                  child: const Icon(Icons.add_a_photo_outlined),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 
   Future<void> _pickDueDate() async {
@@ -326,8 +436,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
       title: Text(l10n.questFolder),
       subtitle: Text(path.isEmpty ? l10n.questsWithoutFolder : path),
       onTap: () async {
-        final picked =
-            await pickQuestFolder(context, store, current: _folderId);
+        final picked = await pickQuestFolder(
+          context,
+          store,
+          current: _folderId,
+        );
         if (picked != null && mounted) setState(() => _folderId = picked);
       },
     );
@@ -610,6 +723,9 @@ class _QuestEditPageState extends State<QuestEditPage> {
                   border: const OutlineInputBorder(),
                 ),
               ),
+              const SizedBox(height: 24),
+
+              _photosSection(l10n),
               const SizedBox(height: 24),
 
               // Чеклист

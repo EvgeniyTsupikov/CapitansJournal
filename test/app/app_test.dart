@@ -17,6 +17,8 @@ import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_input.dart';
 
+import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
+
 import '../helpers/in_memory_notes.dart';
 
 void main() {
@@ -571,5 +573,49 @@ void main() {
     expect(isNewNoteUri(Uri.parse('captainsjournal://other')), isFalse);
     expect(isNewNoteUri(Uri.parse('https://new-note')), isFalse);
     expect(isNewNoteUri(null), isFalse);
+  });
+
+  testWidgets('долгое нажатие на вкладку меняет порядок вкладок', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.longPress(find.byKey(const Key('tab_quests')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tab_reorder_list')), findsOneWidget);
+
+    // Перетаскиваем «Квесты» (третья) на первое место.
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byIcon(Icons.drag_handle).at(2)),
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    await gesture.moveBy(const Offset(0, -300));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    final tabs = await TabSettings.load();
+    expect(tabs.visibleTabs.first, 'quests');
+  });
+
+  testWidgets('опция выключена — долгое нажатие ничего не открывает', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      TabSettings.longPressReorderKey: false,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.longPress(find.byKey(const Key('tab_quests')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tab_reorder_list')), findsNothing);
   });
 }
