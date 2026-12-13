@@ -113,8 +113,28 @@ void main() {
     await _tapKey(tester, 'pick_complex_Morning');
     expect(find.text('Morning'), findsOneWidget);
     expect(find.text('Exercises'), findsOneWidget);
-    expect(find.text('Push-ups, Squats'), findsOneWidget);
+    expect(find.text('• Push-ups'), findsOneWidget);
+    expect(find.text('• Squats'), findsOneWidget);
     expect(find.text('Done 0 of 2'), findsOneWidget);
+
+    // Нажатие на рутину сворачивает шаги (галочку не ставит), ещё одно —
+    // разворачивает.
+    await _tapKey(tester, 'flow_item_0');
+    expect(find.text('• Push-ups'), findsNothing);
+    expect(find.text('2 steps'), findsOneWidget);
+    expect(find.text('Done 0 of 2'), findsOneWidget);
+    // Свёрнутое остаётся свёрнутым после смены дня.
+    await _tapKey(tester, 'flow_next');
+    await _tapKey(tester, 'flow_today');
+    expect(find.text('• Push-ups'), findsNothing);
+    await _tapKey(tester, 'flow_item_0');
+    expect(find.text('• Push-ups'), findsOneWidget);
+    // Нажатие на сам список шагов тоже сворачивает.
+    expect(find.byKey(const Key('flow_steps_0')), findsOneWidget);
+    await tester.tap(find.text('• Push-ups'));
+    await tester.pumpAndSettle();
+    expect(find.text('• Squats'), findsNothing);
+    await _tapKey(tester, 'flow_item_0');
 
     await _tapKey(tester, 'flow_add');
     await _tapKey(tester, 'flow_add_task');

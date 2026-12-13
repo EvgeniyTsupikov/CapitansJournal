@@ -500,5 +500,6 @@
   "questMarkDone": "Erledigt",
   "questStepsProgress": "Schritte: {done} von {total}",
   "questNewStep": "Neuer Schritt",
-  "questMoveFolderTitle": "Ordner verschieben"
+  "questMoveFolderTitle": "Ordner verschieben",
+  "flowStepsCount": "{count, plural, one{{count} Schritt} other{{count} Schritte}}"
 }

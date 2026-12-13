@@ -3107,6 +3107,12 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Переместить папку'**
   String get questMoveFolderTitle;
+
+  /// No description provided for @flowStepsCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} шаг} few{{count} шага} many{{count} шагов} other{{count} шага}}'**
+  String flowStepsCount(int count);
 }
 
 class _AppLocalizationsDelegate

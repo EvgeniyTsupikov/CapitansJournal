@@ -1769,4 +1769,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questMoveFolderTitle => 'Ordner verschieben';
+
+  @override
+  String flowStepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Schritte',
+      one: '$count Schritt',
+    );
+    return '$_temp0';
+  }
 }

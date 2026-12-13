@@ -1773,4 +1773,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questMoveFolderTitle => 'Переместить папку';
+
+  @override
+  String flowStepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count шага',
+      many: '$count шагов',
+      few: '$count шага',
+      one: '$count шаг',
+    );
+    return '$_temp0';
+  }
 }

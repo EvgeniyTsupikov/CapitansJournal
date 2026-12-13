@@ -500,5 +500,6 @@
   "questMarkDone": "Виконано",
   "questStepsProgress": "Підзадачі: {done} з {total}",
   "questNewStep": "Новий пункт",
-  "questMoveFolderTitle": "Перемістити папку"
+  "questMoveFolderTitle": "Перемістити папку",
+  "flowStepsCount": "{count, plural, one{{count} крок} few{{count} кроки} many{{count} кроків} other{{count} кроку}}"
 }

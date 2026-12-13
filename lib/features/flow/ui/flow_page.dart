@@ -45,9 +45,8 @@ class _FlowPageState extends State<FlowPage> {
 
   String get _key => dayKey(_day);
 
-  void _shift(int days) => setState(
-        () => _day = DateTime(_day.year, _day.month, _day.day + days),
-      );
+  void _shift(int days) =>
+      setState(() => _day = DateTime(_day.year, _day.month, _day.day + days));
 
   Future<void> _pickDay() async {
     final picked = await showDatePicker(
@@ -202,14 +201,16 @@ class _FlowPageState extends State<FlowPage> {
     final item = items[index];
     final theme = Theme.of(context);
     // Название комплекса — над первой его рутиной подряд.
-    final startsComplex = item.complexId != null &&
+    final startsComplex =
+        item.complexId != null &&
         (index == 0 ||
             items[index - 1].complexId != item.complexId ||
             items[index - 1].complexName != item.complexName);
     final grey = Colors.grey.shade600;
-    // Шаги и время отметки.
+    final hasSteps = item.steps.isNotEmpty;
+    // Под названием — время отметки; у свёрнутой рутины ещё и число шагов.
     final details = [
-      if (item.steps.isNotEmpty) item.steps.join(', '),
+      if (hasSteps && item.collapsed) l10n.flowStepsCount(item.steps.length),
       if (item.doneAt case final at?) '✓ ${formatTime(at)}',
     ];
     return Column(
@@ -251,49 +252,90 @@ class _FlowPageState extends State<FlowPage> {
           title: Text(
             item.title,
             style: item.done
-                ? TextStyle(
-                    color: grey,
-                    decoration: TextDecoration.lineThrough,
-                  )
+                ? TextStyle(color: grey, decoration: TextDecoration.lineThrough)
                 : null,
           ),
-          subtitle: details.isEmpty
+          // Подзаголовок: время отметки, а у рутины — шаги списком
+          // (у свёрнутой — только их число).
+          subtitle: details.isEmpty && !hasSteps
               ? null
-              : Text(
-                  details.join(' · '),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (details.isNotEmpty)
+                      Text(
+                        details.join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    if (hasSteps && !item.collapsed)
+                      Column(
+                        key: Key('flow_steps_$index'),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final step in item.steps)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Text(
+                                '• $step',
+                                style: TextStyle(color: grey),
+                              ),
+                            ),
+                        ],
+                      ),
+                  ],
                 ),
-          onTap: () => widget.flow.toggle(item.id),
-          trailing: PopupMenuButton<String>(
-            key: Key('flow_menu_$index'),
-            onSelected: (v) async {
-              switch (v) {
-                case 'edit':
-                  final title = await askText(
-                    context,
-                    title: l10n.flowEditTask,
-                    initial: item.title,
-                  );
-                  if (title != null) widget.flow.rename(item.id, title);
-                case 'delete':
-                  widget.flow.delete(item.id);
-              }
-            },
-            itemBuilder: (_) => [
-              if (item.isTask)
-                PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
-              PopupMenuItem(
-                key: const Key('flow_delete'),
-                value: 'delete',
-                child: Text(l10n.delete),
-              ),
+          // У рутины с шагами нажатие сворачивает и разворачивает шаги,
+          // у остальных — отмечает пункт.
+          onTap: hasSteps
+              ? () => widget.flow.setCollapsed(item.id, !item.collapsed)
+              : () => widget.flow.toggle(item.id),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (hasSteps)
+                Icon(
+                  item.collapsed ? Icons.expand_more : Icons.expand_less,
+                  key: Key('flow_fold_$index'),
+                  color: grey,
+                ),
+              _menu(context, l10n, item, index),
             ],
           ),
         ),
       ],
     );
   }
+
+  Widget _menu(
+    BuildContext context,
+    AppLocalizations l10n,
+    FlowItem item,
+    int index,
+  ) => PopupMenuButton<String>(
+    key: Key('flow_menu_$index'),
+    onSelected: (v) async {
+      switch (v) {
+        case 'edit':
+          final title = await askText(
+            context,
+            title: l10n.flowEditTask,
+            initial: item.title,
+          );
+          if (title != null) widget.flow.rename(item.id, title);
+        case 'delete':
+          widget.flow.delete(item.id);
+      }
+    },
+    itemBuilder: (_) => [
+      if (item.isTask) PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
+      PopupMenuItem(
+        key: const Key('flow_delete'),
+        value: 'delete',
+        child: Text(l10n.delete),
+      ),
+    ],
+  );
 
   Future<void> _add() async {
     final l10n = AppLocalizations.of(context)!;

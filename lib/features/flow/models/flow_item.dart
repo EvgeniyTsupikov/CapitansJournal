@@ -21,6 +21,9 @@ class FlowItem {
 
   final bool done;
   final DateTime? doneAt;
+
+  /// Шаги свёрнуты (нажатие на пункт сворачивает и разворачивает их).
+  final bool collapsed;
   final DateTime createdAt;
 
   const FlowItem({
@@ -33,6 +36,7 @@ class FlowItem {
     this.complexName,
     this.done = false,
     this.doneAt,
+    this.collapsed = false,
     required this.createdAt,
   });
 
@@ -48,6 +52,7 @@ class FlowItem {
         if (complexName != null) 'complexName': complexName,
         'done': done,
         if (doneAt != null) 'doneAt': doneAt!.toIso8601String(),
+        if (collapsed) 'collapsed': true,
         'createdAt': createdAt.toIso8601String(),
       };
 
@@ -66,33 +71,36 @@ class FlowItem {
         doneAt: json['doneAt'] is String
             ? DateTime.tryParse(json['doneAt'] as String)
             : null,
+        collapsed: json['collapsed'] as bool? ?? false,
         createdAt: DateTime.parse(json['createdAt'] as String),
       );
 
   /// Отмечен / снят: время отметки ставится или убирается.
-  FlowItem toggled(DateTime now) => FlowItem(
-        id: id,
-        day: day,
-        title: title,
-        steps: steps,
-        routineId: routineId,
-        complexId: complexId,
-        complexName: complexName,
-        done: !done,
-        doneAt: done ? null : now,
-        createdAt: createdAt,
-      );
+  FlowItem toggled(DateTime now) =>
+      _copy(done: !done, doneAt: () => done ? null : now);
 
-  FlowItem withTitle(String title) => FlowItem(
+  FlowItem withTitle(String title) => _copy(title: title);
+
+  /// Шаги свёрнуты / развёрнуты.
+  FlowItem withCollapsed(bool collapsed) => _copy(collapsed: collapsed);
+
+  FlowItem _copy({
+    String? title,
+    bool? done,
+    DateTime? Function()? doneAt,
+    bool? collapsed,
+  }) =>
+      FlowItem(
         id: id,
         day: day,
-        title: title,
+        title: title ?? this.title,
         steps: steps,
         routineId: routineId,
         complexId: complexId,
         complexName: complexName,
-        done: done,
-        doneAt: doneAt,
+        done: done ?? this.done,
+        doneAt: doneAt == null ? this.doneAt : doneAt(),
+        collapsed: collapsed ?? this.collapsed,
         createdAt: createdAt,
       );
 }

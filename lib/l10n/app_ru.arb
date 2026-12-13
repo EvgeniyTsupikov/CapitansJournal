@@ -929,5 +929,13 @@
     }
   },
   "questNewStep": "Новый пункт",
-  "questMoveFolderTitle": "Переместить папку"
+  "questMoveFolderTitle": "Переместить папку",
+  "flowStepsCount": "{count, plural, one{{count} шаг} few{{count} шага} many{{count} шагов} other{{count} шага}}",
+  "@flowStepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -87,6 +87,10 @@ class FlowStore extends ChangeNotifier {
 
   void rename(String id, String title) => _replace(id, (i) => i.withTitle(title));
 
+  /// Свернуть или развернуть шаги пункта.
+  void setCollapsed(String id, bool collapsed) =>
+      _replace(id, (i) => i.withCollapsed(collapsed));
+
   void delete(String id) {
     _items.removeWhere((i) => i.id == id);
     _save();
