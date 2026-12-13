@@ -581,5 +581,7 @@
   "statsPercent": "Last 30 days",
   "statsDays": "Days in 30",
   "statsLastDays": "Last {n} days",
-  "statsTitle": "Statistics"
+  "statsTitle": "Statistics",
+  "flowAddTaskAdvanced": "Advanced settings",
+  "flowTasksFolder": "Tasks from Flow"
 }

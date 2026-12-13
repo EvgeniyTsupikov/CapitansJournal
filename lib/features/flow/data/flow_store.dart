@@ -13,13 +13,43 @@ import 'package:flutter_test_logger/features/history/data/action_log_store.dart'
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
+import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/core/storage/write_queue.dart';
 
 class FlowStore extends ChangeNotifier {
-  FlowStore({JsonListStore<FlowItem>? storage, this.history, this.exercises})
-    : _storage = storage ?? defaultStorage;
+  FlowStore({
+    JsonListStore<FlowItem>? storage,
+    this.history,
+    this.exercises,
+    this.quests,
+  }) : _storage = storage ?? defaultStorage;
+
+  /// Квесты: задача из «Потока» — это квест в папке по умолчанию.
+  /// Без них (в тестах) задача остаётся обычным пунктом дня.
+  final QuestsStore? quests;
+
+  Quest? _questOf(FlowItem item) {
+    final id = item.questId;
+    if (id == null) return null;
+    for (final q in quests?.quests ?? const <Quest>[]) {
+      if (q.id == id) return q;
+    }
+    return null;
+  }
+
+  /// Название пункта: у задачи-квеста — из квеста.
+  String titleOf(FlowItem item) => _questOf(item)?.title ?? item.title;
+
+  /// Выполнен ли пункт: у задачи-квеста — отметка квеста (её могли
+  /// поставить на вкладке «Квесты»).
+  bool isDone(FlowItem item) => _questOf(item)?.isCompleted ?? item.done;
+
+  /// Время отметки пункта.
+  DateTime? doneAtOf(FlowItem item) =>
+      _questOf(item) != null ? _questOf(item)!.completedAt : item.doneAt;
 
   /// Журнал действий: задачи (создание, правка, удаление) и отметки
   /// выполнения задач и рутин.
@@ -158,24 +188,87 @@ class FlowStore extends ChangeNotifier {
     _save();
   }
 
-  void addTask(String day, String title) {
-    final task = FlowItem(
+  /// Быстрая задача: квест в папке по умолчанию со сроком на этот день
+  /// (если хранилище квестов есть) и пункт дня, связанный с ним.
+  /// Возвращает созданный пункт.
+  FlowItem addTask(String day, String title, {String folderName = 'Задачи'}) {
+    var task = FlowItem(
       id: RoutinesStore.generateId(),
       day: day,
       title: title,
       createdAt: DateTime.now(),
     );
+    final store = quests;
+    if (store != null && store.isLoaded) {
+      final quest = _newQuest(store, title, day, folderName);
+      store.addQuest(quest);
+      task = task.withQuest(quest.id);
+    }
     _items.add(task);
     _save();
-    _log('create', task);
+    if (task.questId == null) _log('create', task);
+    return task;
+  }
+
+  Quest _newQuest(
+    QuestsStore store,
+    String title,
+    String day,
+    String folderName,
+  ) => Quest(
+    id: QuestsStore.generateId(),
+    title: title,
+    folderId: store.ensureFlowFolder(folderName),
+    dueDate: DateTime.parse(day),
+    createdAt: DateTime.now(),
+  );
+
+  /// Старые задачи «Потока» (без квеста) становятся квестами в папке по
+  /// умолчанию: название, срок (день пункта) и отметка сохраняются.
+  /// Безопасно вызывать повторно. Возвращает, сколько перенесено.
+  int migrateTasks(String folderName) {
+    final store = quests;
+    if (store == null || !store.isLoaded || !_loaded) return 0;
+    var moved = 0;
+    for (var i = 0; i < _items.length; i++) {
+      final item = _items[i];
+      if (!item.isTask || item.questId != null || item.title.trim().isEmpty) {
+        continue;
+      }
+      final base = _newQuest(store, item.title, item.day, folderName);
+      final quest = item.done
+          ? base.copyWith(isCompleted: true, completedAt: () => item.doneAt)
+          : base;
+      store.addQuest(quest, log: false);
+      _items[i] = item.withQuest(quest.id);
+      moved++;
+    }
+    if (moved > 0) _save();
+    return moved;
   }
 
   void toggle(String id) {
+    final current = _items.where((i) => i.id == id).firstOrNull;
+    final quest = current == null ? null : _questOf(current);
+    if (quest != null) {
+      // Отметка живёт в квесте (он сам пишет в журнал); пункт дня — следом.
+      final done = !quest.isCompleted;
+      quests!.updateQuest(quest.copyWith(isCompleted: done));
+      _replace(id, (i) => i.toggled(DateTime.now()).withDoneSameAs(done));
+      return;
+    }
     final item = _replace(id, (i) => i.toggled(DateTime.now()));
     if (item != null) _log(item.done ? 'complete' : 'uncomplete', item);
   }
 
   void rename(String id, String title) {
+    final current = _items.where((i) => i.id == id).firstOrNull;
+    final quest = current == null ? null : _questOf(current);
+    if (quest != null) {
+      quests!.updateQuest(quest.copyWith(title: title));
+      _replace(id, (i) => i.withTitle(title));
+      return;
+    }
     final item = _replace(id, (i) => i.withTitle(title));
     if (item != null) _log('edit', item);
   }
@@ -189,6 +282,15 @@ class FlowStore extends ChangeNotifier {
     if (index == -1) return;
     final removed = _items.removeAt(index);
     _save();
+    final quest = _questOf(removed);
+    if (quest != null) {
+      // Нетронутый квест (только название) уходит вместе с пунктом;
+      // с заметками, чек-листом или тегами — остаётся в «Квестах».
+      final untouched =
+          quest.notes.isEmpty && quest.checklist.isEmpty && quest.tags.isEmpty;
+      if (untouched) quests!.deleteQuest(quest.id);
+      return;
+    }
     if (removed.isTask) _log('delete', removed);
   }
 

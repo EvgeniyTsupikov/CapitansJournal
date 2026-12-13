@@ -581,5 +581,7 @@
   "statsPercent": "За 30 днів",
   "statsDays": "Днів за 30",
   "statsLastDays": "За останні {n} днів",
-  "statsTitle": "Статистика"
+  "statsTitle": "Статистика",
+  "flowAddTaskAdvanced": "Розширені налаштування",
+  "flowTasksFolder": "Задачі з «Потоку»"
 }

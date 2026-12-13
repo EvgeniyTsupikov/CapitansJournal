@@ -1045,5 +1045,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "flowAddTaskAdvanced": "Расширенные настройки",
+  "flowTasksFolder": "Задачи из «Потока»"
 }

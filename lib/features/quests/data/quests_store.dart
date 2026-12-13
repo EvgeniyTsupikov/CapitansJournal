@@ -84,6 +84,26 @@ class QuestsStore extends ChangeNotifier {
   /// Ждёт, пока сохранятся все изменения, сделанные до вызова.
   Future<void> flush() => _writes.idle;
 
+  /// Загружено ли хранилище (до этого папки и квесты пусты).
+  bool get isLoaded => _loaded;
+  bool _loaded = false;
+
+  /// Папка по умолчанию для задач из «Потока» (id постоянный: переименовали
+  /// её — задачи всё равно попадают сюда).
+  static const String flowFolderId = 'flow-tasks';
+
+  /// Создаёт папку для задач из «Потока», если её нет (названием [name]).
+  /// Возвращает id папки.
+  String ensureFlowFolder(String name) {
+    if (folderById(flowFolderId) == null) {
+      _folders.add(
+        QuestFolder(id: flowFolderId, name: name, createdAt: DateTime.now()),
+      );
+      _saveFolders();
+    }
+    return flowFolderId;
+  }
+
   List<QuestFolder> get folders => _folders;
   List<Quest> get quests => _quests;
 
@@ -236,6 +256,7 @@ class QuestsStore extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     _lastNumber = prefs.getInt(lastNumberKey) ?? 0;
     if (_ensureNumbers()) _saveQuests();
+    _loaded = true;
     notifyListeners();
   }
 
@@ -345,14 +366,14 @@ class QuestsStore extends ChangeNotifier {
   // ─────────────────────────────────────────────
 
   /// Новый квест; номер выдаётся, если его ещё нет.
-  void addQuest(Quest quest) {
+  void addQuest(Quest quest, {bool log = true}) {
     final n = quest.number;
     final free = n != null && n > 0 && byNumber(n) == null;
     final stamped = _stampCompletion(quest, wasCompleted: false);
     final added = free ? stamped : stamped.copyWith(number: _takeNumber());
     _quests.add(added);
     _saveQuests();
-    _log('create', added);
+    if (log) _log('create', added);
   }
 
   /// Заменяет квест с тем же id; если такого нет — ничего не делает.

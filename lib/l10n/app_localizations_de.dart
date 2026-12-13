@@ -2041,4 +2041,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get statsTitle => 'Statistik';
+
+  @override
+  String get flowAddTaskAdvanced => 'Erweiterte Einstellungen';
+
+  @override
+  String get flowTasksFolder => 'Aufgaben aus dem Ablauf';
 }

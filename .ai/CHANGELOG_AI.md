@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 23:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** релиз 1.5.1 (версия, CHANGELOG, README). Задачи «Потока» стали квестами: `FlowItem.questId`, `QuestsStore.ensureFlowFolder/isLoaded`, `FlowStore.addTask/migrateTasks/titleOf/isDone`, диалог быстрой задачи с «Расширенными настройками», общий `QuestsStore` в `HomePage`.
+- **Затронутые файлы:** `pubspec.yaml`, `CHANGELOG.md`, `README.md`, `lib/features/flow/…`, `lib/features/quests/data/quests_store.dart`, `lib/app/home_page.dart`, l10n, `test/features/flow/flow_tasks_as_quests_test.dart`
+- **Проблемы, попытки и решения:** задача и квест — одно и то же (решение Мастера Евгения): отметка и название живут в квесте, пункт дня — ссылка. Ключи диалога (`ask_text_field`, `ask_text_save`) сохранены, чтобы не ломать тесты.
+
 ## 2026-12-13 22:50 CET
 
 - **AI-агент и версия:** Claude Code

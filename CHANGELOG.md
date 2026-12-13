@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-13
+
 ### Добавлено
 
 - **Статистика рутин и БАДов:** серия дней подряд, лучшая серия, процент выполненного за 30 дней (рутины — пункт меню «Статистика») и полоса «дни с отметкой» за месяц; у БАДов — в окне вещества.
@@ -227,7 +229,8 @@
 - Журнал действий (последние 1000 операций).
 - Светлая и тёмная тема, русский и английский язык, статистика.
 
-[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.2.0...v1.3.0

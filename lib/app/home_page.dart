@@ -33,6 +33,7 @@ import 'package:flutter_test_logger/features/supplements/data/supplements_store.
 import 'package:flutter_test_logger/features/supplements/ui/take_supplements_sheet.dart';
 import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/flow/ui/flow_page.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
@@ -85,9 +86,12 @@ class _HomePageState extends State<HomePage>
   final SupplementsStore _supplements = SupplementsStore();
   late final RoutinesStore _routines = RoutinesStore(history: _history);
   late final ExercisesStore _exercises = ExercisesStore(history: _history);
+  // Квесты общие для вкладок «Квесты» и «Поток»: задача «Потока» — квест.
+  late final QuestsStore _quests = QuestsStore(history: _history);
   late final FlowStore _flow = FlowStore(
     history: _history,
     exercises: _exercises,
+    quests: _quests,
   );
   final TemplatesStore _templates = TemplatesStore();
   final NotesSessionStore _session = NotesSessionStore();
@@ -181,6 +185,7 @@ class _HomePageState extends State<HomePage>
     _supplements.load();
     _routines.load();
     _exercises.load();
+    _quests.load();
     _flow.load();
     dataRestored.addListener(_reloadRestored);
     AppLock.instance.quickNoteSaver = _saveQuickNote;
@@ -217,6 +222,7 @@ class _HomePageState extends State<HomePage>
       _supplements.load(),
       _routines.load(),
       _exercises.load(),
+      _quests.load(),
       _flow.load(),
     ]);
     if (mounted) setState(() {});
@@ -792,12 +798,13 @@ class _HomePageState extends State<HomePage>
           onMonthChanged: _onCalendarMonthChanged,
         );
       case 'quests':
-        return QuestsPage(history: _history);
+        return QuestsPage(store: _quests);
       case 'flow':
         return FlowPage(
           flow: _flow,
           routines: _routines,
           exercises: _exercises,
+          quests: _quests,
         );
       case 'archive':
         return ArchivePage(
@@ -807,6 +814,7 @@ class _HomePageState extends State<HomePage>
           facts: _facts,
           routines: _routines,
           exercises: _exercises,
+          questsStore: _quests,
         );
       case 'places':
         return PlacesPage(notes: _notes.notes, facts: _facts);

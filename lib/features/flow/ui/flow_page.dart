@@ -15,6 +15,9 @@ import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart
 import 'package:flutter_test_logger/features/exercises/ui/exercise_dialogs.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
+import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/ui/routine_dialogs.dart';
 import 'package:flutter_test_logger/features/routines/ui/routine_library_page.dart';
@@ -26,11 +29,16 @@ class FlowPage extends StatefulWidget {
     required this.flow,
     required this.routines,
     this.exercises,
+    this.quests,
     this.now,
   });
 
   final FlowStore flow;
   final RoutinesStore routines;
+
+  /// Квесты: быстрая задача — квест в папке по умолчанию; null — задача
+  /// остаётся пунктом дня.
+  final QuestsStore? quests;
 
   /// Каталог упражнений; null — пункта «Упражнение» в «+» нет.
   final ExercisesStore? exercises;
@@ -57,6 +65,7 @@ class _FlowPageState extends State<FlowPage> {
     super.initState();
     widget.flow.addListener(_schedule);
     widget.routines.addListener(_schedule);
+    widget.quests?.addListener(_schedule);
     _schedule();
   }
 
@@ -64,11 +73,21 @@ class _FlowPageState extends State<FlowPage> {
   void dispose() {
     widget.flow.removeListener(_schedule);
     widget.routines.removeListener(_schedule);
+    widget.quests?.removeListener(_schedule);
     super.dispose();
   }
 
   /// Рутины по расписанию попадают в день, когда его открывают.
-  void _schedule() => widget.flow.applySchedule(
+  void _schedule() {
+    // Старые задачи «Потока» становятся квестами (один раз, когда всё загружено).
+    widget.flow.migrateTasks(_tasksFolder);
+    _applySchedule();
+  }
+
+  /// Название папки для задач из «Потока» (на языке приложения).
+  String _tasksFolder = 'Задачи из «Потока»';
+
+  void _applySchedule() => widget.flow.applySchedule(
     _key,
     widget.routines.routines,
     today: dayKey(_today()),
@@ -98,10 +117,11 @@ class _FlowPageState extends State<FlowPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return ListenableBuilder(
-      listenable: widget.flow,
+      listenable: Listenable.merge([widget.flow, widget.quests]),
       builder: (context, _) {
+        _tasksFolder = l10n.flowTasksFolder;
         final items = widget.flow.itemsOn(_key);
-        final done = items.where((i) => i.done).length;
+        final done = items.where(widget.flow.isDone).length;
         return Scaffold(
           body: Column(
             children: [
@@ -234,6 +254,73 @@ class _FlowPageState extends State<FlowPage> {
     );
   }
 
+  /// Быстрая задача: одна строка. «Расширенные настройки» — создаёт её и
+  /// открывает полную правку квеста (папка, срок, теги, заметки, чек-лист).
+  Future<(String, bool)?> _askTask(AppLocalizations l10n) {
+    final controller = TextEditingController();
+    return showDialog<(String, bool)>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (dialog, setState) {
+          final text = controller.text.trim();
+          return AlertDialog(
+            title: Text(l10n.flowAddTask),
+            content: TextField(
+              key: const Key('ask_text_field'),
+              controller: controller,
+              autofocus: true,
+              decoration: InputDecoration(hintText: l10n.flowTaskHint),
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (v) => v.trim().isEmpty
+                  ? null
+                  : Navigator.pop(dialog, (v.trim(), false)),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog),
+                child: Text(l10n.cancel),
+              ),
+              if (widget.quests != null)
+                TextButton(
+                  key: const Key('flow_task_advanced'),
+                  onPressed: text.isEmpty
+                      ? null
+                      : () => Navigator.pop(dialog, (text, true)),
+                  child: Text(l10n.flowAddTaskAdvanced),
+                ),
+              TextButton(
+                key: const Key('ask_text_save'),
+                onPressed: text.isEmpty
+                    ? null
+                    : () => Navigator.pop(dialog, (text, false)),
+                child: Text(l10n.save),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// Полная правка квеста, на который ссылается задача.
+  Future<void> _openQuest(FlowItem task) async {
+    final store = widget.quests;
+    final id = task.questId;
+    if (store == null || id == null) return;
+    final quest = store.quests.where((q) => q.id == id).firstOrNull;
+    if (quest == null) return;
+    final result = await Navigator.push<Quest>(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            QuestEditPage(quest: quest, knownTags: store.allTags, store: store),
+      ),
+    );
+    if (result != null) {
+      store.updateQuest(result.copyWith(updatedAt: DateTime.now()));
+    }
+  }
+
   Widget _itemTile(
     BuildContext context,
     AppLocalizations l10n,
@@ -253,7 +340,7 @@ class _FlowPageState extends State<FlowPage> {
     // Под названием — время отметки; у свёрнутой рутины ещё и число шагов.
     final details = [
       if (hasSteps && item.collapsed) l10n.flowStepsCount(item.steps.length),
-      if (item.doneAt case final at?) '✓ ${formatTime(at)}',
+      if (widget.flow.doneAtOf(item) case final at?) '✓ ${formatTime(at)}',
     ];
     return Column(
       key: ValueKey(item.id),
@@ -288,12 +375,12 @@ class _FlowPageState extends State<FlowPage> {
           ),
           leading: Checkbox(
             key: Key('flow_check_$index'),
-            value: item.done,
+            value: widget.flow.isDone(item),
             onChanged: (_) => widget.flow.toggle(item.id),
           ),
           title: Text(
-            item.title,
-            style: item.done
+            widget.flow.titleOf(item),
+            style: widget.flow.isDone(item)
                 ? TextStyle(color: grey, decoration: TextDecoration.lineThrough)
                 : null,
           ),
@@ -362,15 +449,23 @@ class _FlowPageState extends State<FlowPage> {
           final title = await askText(
             context,
             title: l10n.flowEditTask,
-            initial: item.title,
+            initial: widget.flow.titleOf(item),
           );
           if (title != null) widget.flow.rename(item.id, title);
+        case 'quest':
+          await _openQuest(item);
         case 'delete':
           widget.flow.delete(item.id);
       }
     },
     itemBuilder: (_) => [
       if (item.isTask) PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
+      if (item.questId != null)
+        PopupMenuItem(
+          key: const Key('flow_quest_open'),
+          value: 'quest',
+          child: Text(l10n.flowAddTaskAdvanced),
+        ),
       PopupMenuItem(
         key: const Key('flow_delete'),
         value: 'delete',
@@ -439,12 +534,14 @@ class _FlowPageState extends State<FlowPage> {
           widget.flow.addExercise(day, e);
         }
       case 'task':
-        final title = await askText(
-          context,
-          title: l10n.flowAddTask,
-          hint: l10n.flowTaskHint,
+        final result = await _askTask(l10n);
+        if (result == null) return;
+        final task = widget.flow.addTask(
+          day,
+          result.$1,
+          folderName: l10n.flowTasksFolder,
         );
-        if (title != null) widget.flow.addTask(day, title);
+        if (result.$2) await _openQuest(task);
     }
   }
 }

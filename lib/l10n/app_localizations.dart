@@ -3593,6 +3593,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Статистика'**
   String get statsTitle;
+
+  /// No description provided for @flowAddTaskAdvanced.
+  ///
+  /// In ru, this message translates to:
+  /// **'Расширенные настройки'**
+  String get flowAddTaskAdvanced;
+
+  /// No description provided for @flowTasksFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задачи из «Потока»'**
+  String get flowTasksFolder;
 }
 
 class _AppLocalizationsDelegate

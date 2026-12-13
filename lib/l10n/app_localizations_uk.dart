@@ -2043,4 +2043,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get statsTitle => 'Статистика';
+
+  @override
+  String get flowAddTaskAdvanced => 'Розширені налаштування';
+
+  @override
+  String get flowTasksFolder => 'Задачі з «Потоку»';
 }
