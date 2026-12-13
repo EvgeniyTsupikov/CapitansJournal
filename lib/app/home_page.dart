@@ -14,6 +14,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/app/keep_alive_tab.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
 import 'package:flutter_test_logger/features/places/ui/places_page.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
@@ -411,6 +412,9 @@ class _HomePageState extends State<HomePage>
     });
   }
 
+  /// Растёт после возврата из настроек: вкладки пересобираются с нуля.
+  int _tabsEpoch = 0;
+
   /// Ключи вкладок — чтобы при перетаскивании узнать, над какой вкладкой палец.
   final Map<String, GlobalKey> _tabKeys = {};
 
@@ -472,6 +476,7 @@ class _HomePageState extends State<HomePage>
     _showVersion = await loadShowVersionInTitle();
     await _loadAnimationsSetting();
     await _loadTabSettings();
+    if (mounted) setState(() => _tabsEpoch++);
     final visibleCount = _tabs.visibleTabs.length;
     if (_tabController == null || _tabController!.length != visibleCount) {
       await _initializeTabs();
@@ -950,7 +955,15 @@ class _HomePageState extends State<HomePage>
             )
           : TabBarView(
               controller: _tabController!,
-              children: [for (final id in visibleTabs) _tabWidget(id)],
+              // Вкладки не уничтожаются при уходе (KeepAliveTab); после настроек
+              // строятся заново (epoch), чтобы подхватить изменённые настройки.
+              children: [
+                for (final id in visibleTabs)
+                  KeepAliveTab(
+                    key: ValueKey('$id-$_tabsEpoch'),
+                    child: _tabWidget(id),
+                  ),
+              ],
             ),
     );
   }
