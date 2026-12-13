@@ -12,17 +12,18 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 const String welcomeShownKey = 'welcome_shown';
 
-/// Показывает приветствие, если оно ещё не показывалось.
-Future<void> showWelcomeOnFirstLaunch(
+/// Показывает приветствие, если оно ещё не показывалось. true — показано
+/// сейчас (это первый запуск).
+Future<bool> showWelcomeOnFirstLaunch(
   BuildContext context, {
   void Function(bool isDark)? onThemeChanged,
   void Function(Locale locale)? onLanguageChanged,
   void Function(bool show)? onShowVersionChanged,
 }) async {
   final prefs = await SharedPreferences.getInstance();
-  if (prefs.getBool(welcomeShownKey) ?? false) return;
+  if (prefs.getBool(welcomeShownKey) ?? false) return false;
   var showVersion = await loadShowVersionInTitle();
-  if (!context.mounted) return;
+  if (!context.mounted) return false;
   await showDialog<void>(
     context: context,
     barrierDismissible: false,
@@ -98,4 +99,5 @@ Future<void> showWelcomeOnFirstLaunch(
     ),
   );
   await prefs.setBool(welcomeShownKey, true);
+  return true;
 }

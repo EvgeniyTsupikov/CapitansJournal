@@ -2,6 +2,17 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 — «Поток»: раскладка шапок дней; гайд
+- `FlowPage`: `CustomScrollView` (`SliverReorderableList` + `SliverFillRemaining`) — `FlowDayEdge` «Следующий день» внизу экрана; верхняя шапка убрана (жест протяжки остался). `FlowDayEdge` вынесен в `flow/ui/flow_day_edge.dart`.
+- `GuidePage` (`onboarding/ui/guide_page.dart`, флаг `guide_shown`): после приветствия при первом запуске (`showWelcomeOnFirstLaunch` теперь возвращает bool) и из настроек (`guide_tile`).
+
+## 2026-12-13 — Подробности квеста/элемента «Потока»
+- `showQuestPreview(..., onEdit:)` — кнопка «Править» (`quest_preview_edit`). Архив: кнопки `archive_quest_info_<id>`/`archive_quest_edit_<id>`. «Поток»: пункт `flow_details` → `_showDetails` (карточка квеста или `showFlowItemInfo` из `flow/ui/flow_item_info.dart`).
+
+## 2026-12-13 — Даты квестов; активные квесты в архиве
+- `showQuestPreview`: статус (выполнен/«Активен») и «Создан {date}»; `QuestEditPage`: строка `quest_dates_info` (создан · завершён).
+- Архив → «Квесты» (`_questsView`): все квесты, активные перед выполненными; ключ `archiveNoQuests` вместо `archiveNoCompletedQuests`.
+
 ## 2026-12-13 — Плавность вкладок
 - `KeepAliveTab` (`app/keep_alive_tab.dart`) оборачивает вкладки в `TabBarView`; после возврата из настроек вкладки пересобираются (`_tabsEpoch`, ключ `<id>-<epoch>`).
 - `QuestsPage`/`ArchivePage` вызывают `load()` только если общее `QuestsStore` ещё не загружено (`isLoaded`); данные обновляются через слушателей.

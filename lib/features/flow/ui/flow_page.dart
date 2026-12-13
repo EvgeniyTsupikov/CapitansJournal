@@ -13,7 +13,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/exercises/ui/exercise_dialogs.dart';
+import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/ui/flow_day_edge.dart';
+import 'package:flutter_test_logger/features/flow/ui/flow_item_info.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
@@ -124,36 +127,15 @@ class _FlowPageState extends State<FlowPage> {
     return false;
   }
 
-  /// «Шапка» соседнего дня: внизу списка — следующий, вверху — предыдущий.
-  Widget _dayEdge(
-    BuildContext context,
-    AppLocalizations l10n, {
-    required bool next,
-  }) {
-    final day = DateTime(_day.year, _day.month, _day.day + (next ? 1 : -1));
-    final date = DateFormat.MMMMEEEEd(l10n.localeName).format(day);
-    final grey = Colors.grey.shade600;
-    return InkWell(
-      key: Key(next ? 'flow_next_edge' : 'flow_prev_edge'),
-      onTap: () => _shift(next ? 1 : -1),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(16, next ? 32 : 4, 16, next ? 8 : 4),
-        child: Column(
-          children: [
-            Icon(
-              next ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-              color: grey,
-            ),
-            Text(
-              next ? l10n.flowNextDay : l10n.flowPrevDay,
-              style: TextStyle(fontSize: 12, color: grey),
-            ),
-            Text(date, style: Theme.of(context).textTheme.titleSmall),
-          ],
-        ),
-      ),
-    );
-  }
+  /// «Шапка» следующего дня — в самом низу экрана (если задач мало) или
+  /// сразу под последней задачей. Предыдущий день — только протяжкой
+  /// сверху вниз, без надписи на экране (она показана в гайде).
+  Widget _nextDayEdge() => FlowDayEdge(
+    key: const Key('flow_next_edge'),
+    day: DateTime(_day.year, _day.month, _day.day + 1),
+    next: true,
+    onTap: () => _shift(1),
+  );
 
   Future<void> _pickDay() async {
     final picked = await showDatePicker(
@@ -205,37 +187,45 @@ class _FlowPageState extends State<FlowPage> {
                 ),
               Expanded(
                 // Потянули список за край и отпустили — следующий/предыдущий
-                // день; то же — нажатием на «шапку» дня внизу/вверху.
+                // день; следующий — ещё и нажатием на «шапку» внизу.
                 child: NotificationListener<ScrollNotification>(
                   onNotification: _onScroll,
-                  child: items.isEmpty
-                      ? ListView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.only(bottom: 88),
-                          children: [
-                            _dayEdge(context, l10n, next: false),
-                            Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: Text(
-                                l10n.flowEmpty,
-                                key: const Key('flow_empty'),
-                                style: TextStyle(color: Colors.grey.shade600),
-                              ),
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      if (items.isEmpty)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              l10n.flowEmpty,
+                              key: const Key('flow_empty'),
+                              style: TextStyle(color: Colors.grey.shade600),
                             ),
-                            _dayEdge(context, l10n, next: true),
-                          ],
+                          ),
                         )
-                      : ReorderableListView.builder(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.only(bottom: 88),
-                          header: _dayEdge(context, l10n, next: false),
-                          footer: _dayEdge(context, l10n, next: true),
+                      else
+                        SliverReorderableList(
                           itemCount: items.length,
                           onReorderItem: (from, to) =>
                               widget.flow.moveIn(_key, from, to),
                           itemBuilder: (context, i) =>
-                              _itemTile(context, l10n, items, i),
+                              ReorderableDelayedDragStartListener(
+                                key: ValueKey(items[i].id),
+                                index: i,
+                                child: _itemTile(context, l10n, items, i),
+                              ),
                         ),
+                      // Заполняет остаток экрана: «Следующий день» — внизу.
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: _nextDayEdge(),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -376,6 +366,20 @@ class _FlowPageState extends State<FlowPage> {
   }
 
   /// Полная правка квеста, на который ссылается задача.
+  /// Подробности: у задачи-квеста — карточка квеста (с кнопкой «Править»),
+  /// у остальных элементов — краткая справка.
+  void _showDetails(FlowItem item) {
+    final store = widget.quests;
+    final quest = item.questId == null
+        ? null
+        : store?.quests.where((q) => q.id == item.questId).firstOrNull;
+    if (quest != null) {
+      showQuestPreview(context, quest, onEdit: () => _openQuest(item));
+    } else {
+      showFlowItemInfo(context, widget.flow, item);
+    }
+  }
+
   Future<void> _openQuest(FlowItem task) async {
     final store = widget.quests;
     final id = task.questId;
@@ -525,6 +529,8 @@ class _FlowPageState extends State<FlowPage> {
             initial: widget.flow.titleOf(item),
           );
           if (title != null) widget.flow.rename(item.id, title);
+        case 'details':
+          _showDetails(item);
         case 'quest':
           await _openQuest(item);
         case 'delete':
@@ -532,6 +538,11 @@ class _FlowPageState extends State<FlowPage> {
       }
     },
     itemBuilder: (_) => [
+      PopupMenuItem(
+        key: const Key('flow_details'),
+        value: 'details',
+        child: Text(l10n.details),
+      ),
       if (item.isTask) PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
       if (item.questId != null)
         PopupMenuItem(

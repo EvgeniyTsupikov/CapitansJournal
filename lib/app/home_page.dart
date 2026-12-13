@@ -41,6 +41,7 @@ import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_tab.dart';
+import 'package:flutter_test_logger/features/onboarding/ui/guide_page.dart';
 import 'package:flutter_test_logger/features/onboarding/ui/welcome_dialog.dart';
 import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
@@ -292,7 +293,7 @@ class _HomePageState extends State<HomePage>
   /// клавиатуры при «Запоминать вкладку и положение» вкладка не меняется:
   /// клавиатура открывается, только если запомнена вкладка с полем.
   Future<void> _onLaunch() async {
-    await showWelcomeOnFirstLaunch(
+    final firstLaunch = await showWelcomeOnFirstLaunch(
       context,
       onThemeChanged: widget.onThemeChanged,
       onLanguageChanged: widget.onLanguageChanged,
@@ -300,6 +301,9 @@ class _HomePageState extends State<HomePage>
         if (mounted) setState(() => _showVersion = value);
       },
     );
+    // Гайд «Как это работает» — только при первом запуске, после приветствия
+    // (тем, кто уже пользуется приложением, он доступен в настройках).
+    if (firstLaunch && mounted) await showGuideOnFirstLaunch(context);
     final keyboardOnLaunch = await keyboardOnLaunchEnabled();
     var fromWidget = await launchedFromNoteWidget();
     _widgetClicks = listenNoteWidgetClicks(_onNoteWidget);

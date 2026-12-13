@@ -1194,7 +1194,7 @@ abstract class AppLocalizations {
   /// **'Записи'**
   String get archiveNotes;
 
-  /// Раздел вкладки «Архив» с выполненными квестами
+  /// Раздел вкладки «Архив» со всеми квестами: выполненными и активными
   ///
   /// In ru, this message translates to:
   /// **'Квесты'**
@@ -3653,6 +3653,126 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Зажмите вкладку и перетащите на нужное место'**
   String get tabLongPressReorderHint;
+
+  /// No description provided for @questCreatedOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создан {date}'**
+  String questCreatedOn(String date);
+
+  /// No description provided for @questActive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активен'**
+  String get questActive;
+
+  /// No description provided for @archiveNoQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квестов пока нет'**
+  String get archiveNoQuests;
+
+  /// No description provided for @details.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подробности'**
+  String get details;
+
+  /// No description provided for @flowKindTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задача'**
+  String get flowKindTask;
+
+  /// No description provided for @flowKindRoutine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина'**
+  String get flowKindRoutine;
+
+  /// No description provided for @flowKindComplex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплекс'**
+  String get flowKindComplex;
+
+  /// No description provided for @flowKindExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнение'**
+  String get flowKindExercise;
+
+  /// No description provided for @flowInfoDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'День: {day}'**
+  String flowInfoDay(String day);
+
+  /// No description provided for @flowInfoDoneAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнено в {time}'**
+  String flowInfoDoneAt(String time);
+
+  /// No description provided for @flowInfoNotDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не выполнено'**
+  String get flowInfoNotDone;
+
+  /// No description provided for @flowInfoSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаги'**
+  String get flowInfoSteps;
+
+  /// No description provided for @guideTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как это работает'**
+  String get guideTitle;
+
+  /// No description provided for @guideSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Жесты и подсказки: «Поток», вкладки, квесты'**
+  String get guideSubtitle;
+
+  /// No description provided for @guideFlowTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'«Поток»: смена дней'**
+  String get guideFlowTitle;
+
+  /// No description provided for @guideFlowText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дни переключаются стрелками вверху. Жестами: потяните список снизу вверх и отпустите — следующий день, сверху вниз — предыдущий. Нажатие на «Следующий день» внизу делает то же. Так выглядят шапки соседних дней:'**
+  String get guideFlowText;
+
+  /// No description provided for @guideTabsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вкладки: порядок'**
+  String get guideTabsTitle;
+
+  /// No description provided for @guideTabsText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чтобы поменять порядок вкладок, зажмите вкладку и потащите на нужное место, отпустите — она там и останется. Отключить жест можно в настройках: «Порядок вкладок».'**
+  String get guideTabsText;
+
+  /// No description provided for @guideQuestsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты и задачи'**
+  String get guideQuestsTitle;
+
+  /// No description provided for @guideQuestsText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задачи «Потока» — это квесты в папке по умолчанию. В меню «⋮» элемента «Потока» есть «Подробности». В «Архиве» у каждого квеста кнопки (i) — подробности и карандаш — правка; в архиве видны и выполненные, и ещё активные квесты.'**
+  String get guideQuestsText;
 }
 
 class _AppLocalizationsDelegate

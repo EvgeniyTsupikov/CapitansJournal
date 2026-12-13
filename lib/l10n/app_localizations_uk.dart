@@ -2075,4 +2075,73 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tabLongPressReorderHint =>
       'Затисніть вкладку й перетягніть на потрібне місце';
+
+  @override
+  String questCreatedOn(String date) {
+    return 'Створено $date';
+  }
+
+  @override
+  String get questActive => 'Активний';
+
+  @override
+  String get archiveNoQuests => 'Квестів поки немає';
+
+  @override
+  String get details => 'Подробиці';
+
+  @override
+  String get flowKindTask => 'Завдання';
+
+  @override
+  String get flowKindRoutine => 'Рутина';
+
+  @override
+  String get flowKindComplex => 'Комплекс';
+
+  @override
+  String get flowKindExercise => 'Вправа';
+
+  @override
+  String flowInfoDay(String day) {
+    return 'День: $day';
+  }
+
+  @override
+  String flowInfoDoneAt(String time) {
+    return 'Виконано о $time';
+  }
+
+  @override
+  String get flowInfoNotDone => 'Не виконано';
+
+  @override
+  String get flowInfoSteps => 'Кроки';
+
+  @override
+  String get guideTitle => 'Як це працює';
+
+  @override
+  String get guideSubtitle => 'Жести й підказки: «Потік», вкладки, квести';
+
+  @override
+  String get guideFlowTitle => '«Потік»: зміна днів';
+
+  @override
+  String get guideFlowText =>
+      'Дні перемикаються стрілками вгорі. Жестами: потягніть список знизу вгору й відпустіть — наступний день, згори вниз — попередній. Натискання на «Наступний день» унизу робить те саме. Так виглядають шапки сусідніх днів:';
+
+  @override
+  String get guideTabsTitle => 'Вкладки: порядок';
+
+  @override
+  String get guideTabsText =>
+      'Щоб змінити порядок вкладок, затисніть вкладку й перетягніть на потрібне місце, відпустіть — вона там і залишиться. Жест можна вимкнути в налаштуваннях: «Порядок вкладок».';
+
+  @override
+  String get guideQuestsTitle => 'Квести й завдання';
+
+  @override
+  String get guideQuestsText =>
+      'Завдання «Потоку» — це квести в папці за замовчуванням. У меню «⋮» елемента «Потоку» є «Подробиці». В «Архіві» в кожного квесту кнопки (i) — подробиці й олівець — правка; в архіві видно і виконані, і ще активні квести.';
 }

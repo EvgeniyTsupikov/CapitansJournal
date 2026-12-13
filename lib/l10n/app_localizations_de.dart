@@ -2073,4 +2073,73 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tabLongPressReorderHint =>
       'Tab gedrückt halten und an die gewünschte Stelle ziehen';
+
+  @override
+  String questCreatedOn(String date) {
+    return 'Erstellt $date';
+  }
+
+  @override
+  String get questActive => 'Aktiv';
+
+  @override
+  String get archiveNoQuests => 'Noch keine Quests';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get flowKindTask => 'Aufgabe';
+
+  @override
+  String get flowKindRoutine => 'Routine';
+
+  @override
+  String get flowKindComplex => 'Komplex';
+
+  @override
+  String get flowKindExercise => 'Übung';
+
+  @override
+  String flowInfoDay(String day) {
+    return 'Tag: $day';
+  }
+
+  @override
+  String flowInfoDoneAt(String time) {
+    return 'Erledigt um $time';
+  }
+
+  @override
+  String get flowInfoNotDone => 'Nicht erledigt';
+
+  @override
+  String get flowInfoSteps => 'Schritte';
+
+  @override
+  String get guideTitle => 'So funktioniert es';
+
+  @override
+  String get guideSubtitle => 'Gesten und Tipps: Ablauf, Tabs, Quests';
+
+  @override
+  String get guideFlowTitle => 'Ablauf: Tage wechseln';
+
+  @override
+  String get guideFlowText =>
+      'Tage wechseln Sie mit den Pfeilen oben. Oder per Geste: Liste von unten nach oben ziehen und loslassen für den nächsten Tag, von oben nach unten für den vorherigen. Tippen auf „Nächster Tag“ unten macht dasselbe. So sehen die Kopfzeilen der Nachbartage aus:';
+
+  @override
+  String get guideTabsTitle => 'Tabs: Reihenfolge';
+
+  @override
+  String get guideTabsText =>
+      'Zum Umsortieren der Tabs einen Tab gedrückt halten, an die gewünschte Stelle ziehen und loslassen. Die Geste lässt sich in den Einstellungen abschalten: „Tab-Reihenfolge“.';
+
+  @override
+  String get guideQuestsTitle => 'Quests und Aufgaben';
+
+  @override
+  String get guideQuestsText =>
+      'Aufgaben im Ablauf sind Quests im Standardordner. Im „⋮“-Menü eines Ablauf-Elements gibt es „Details“. Im Archiv hat jede Quest einen (i)-Knopf für Details und einen Stift zum Bearbeiten; das Archiv zeigt erledigte und noch aktive Quests.';
 }

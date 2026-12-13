@@ -196,7 +196,7 @@ void main() {
     expect(find.text('No notes yet'), findsOneWidget);
   });
 
-  testWidgets('квесты: только выполненные, по папкам, просмотр', (
+  testWidgets('квесты: выполненные и активные, по папкам, просмотр', (
     tester,
   ) async {
     await pump(tester);
@@ -204,8 +204,9 @@ void main() {
 
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Fix the door'), findsOneWidget);
-    expect(find.text('Paint'), findsNothing);
-    expect(find.text('Work'), findsNothing);
+    // Ещё активные квесты тоже в архиве (с пустым кружком).
+    expect(find.text('Paint'), findsOneWidget);
+    expect(find.text('Work'), findsOneWidget);
     // Вложенная папка — с путём, квесты без папки — отдельной группой.
     expect(find.text('Home / Repairs'), findsOneWidget);
     expect(find.text('Glue the chair'), findsOneWidget);
@@ -227,6 +228,39 @@ void main() {
       findsNothing,
     );
     expect(find.text('Save'), findsNothing);
+    // Дата создания в просмотре; выполненный квест — не «Active».
+    expect(find.textContaining('Created'), findsOneWidget);
+    expect(find.text('Active'), findsNothing);
+
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Paint'));
+    await tester.pumpAndSettle();
+    expect(find.text('Active'), findsOneWidget);
+    expect(find.textContaining('Created'), findsOneWidget);
+  });
+
+  testWidgets('квест в архиве: (i) — подробности, кнопка — правка', (
+    tester,
+  ) async {
+    await pump(tester);
+    await openSection(tester, 'quests');
+
+    final info = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('archive_quest_info_'),
+    );
+    expect(info, findsWidgets);
+    await tester.tap(info.first);
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byKey(const Key('quest_preview_edit')), findsOneWidget);
+
+    // Из окна — к правке квеста.
+    await tester.tap(find.byKey(const Key('quest_preview_edit')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quest_dates_info')), findsOneWidget);
   });
 
   testWidgets('счётчики: порядок и скрытые — из настроек', (tester) async {

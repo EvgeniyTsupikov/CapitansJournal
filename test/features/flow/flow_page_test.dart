@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/flow/ui/flow_page.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
@@ -188,28 +189,59 @@ void main() {
     expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
         findsOneWidget);
 
+    // «Следующий день» — в самом низу экрана, а не сразу под подсказкой.
+    final edgeBottom = tester.getBottomLeft(
+      find.byKey(const Key('flow_next_edge')),
+    );
+    final scrollBottom = tester.getBottomLeft(find.byType(CustomScrollView));
+    expect(scrollBottom.dy - edgeBottom.dy, lessThan(1));
+
     // Нажатие на «Следующий день» внизу.
     await tester.tap(find.byKey(const Key('flow_next_edge')));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Monday, December 7')),
         findsOneWidget);
 
-    // Нажатие на «Предыдущий день» вверху — обратно.
-    await tester.tap(find.byKey(const Key('flow_prev_edge')));
+    // Вернулись назад стрелкой: верхней «шапки» с надписью на экране нет.
+    expect(find.byKey(const Key('flow_prev_edge')), findsNothing);
+    await tester.tap(find.byKey(const Key('flow_prev')));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
         findsOneWidget);
 
     // Протяжка снизу вверх за край списка — следующий день.
-    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Monday, December 7')),
         findsOneWidget);
 
     // Протяжка сверху вниз — предыдущий.
-    await tester.drag(find.byType(ListView), const Offset(0, 300));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 300));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
         findsOneWidget);
+  });
+
+  testWidgets('меню «⋮»: подробности задачи', (tester) async {
+    final quests = QuestsStore();
+    await tester.runAsync(quests.load);
+    final flowWithQuests = prefsFlowStore(quests: quests);
+    await tester.runAsync(flowWithQuests.load);
+    flowWithQuests.addTask('2026-12-06', 'Позвонить маме');
+    await tester.pumpWidget(localizedApp(FlowPage(
+      flow: flowWithQuests,
+      routines: routines,
+      quests: quests,
+      now: () => DateTime(2026, 12, 6, 9),
+    )));
+    await tester.pumpAndSettle();
+
+    await _tapKey(tester, 'flow_menu_0');
+    await _tapKey(tester, 'flow_details');
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('Позвонить маме'), findsWidgets);
+    expect(find.textContaining('Created'), findsOneWidget);
+    // Из карточки можно перейти к правке квеста.
+    expect(find.byKey(const Key('quest_preview_edit')), findsOneWidget);
   });
 }
