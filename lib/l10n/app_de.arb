@@ -589,5 +589,7 @@
   "questPhotoRemove": "Foto entfernen",
   "questPhotoError": "Foto konnte nicht hinzugefügt werden",
   "questEncryptPhotos": "Neue Fotos verschlüsseln",
-  "questEncryptPhotosHint": "Fotos werden mit einem Schlüssel aus dem sicheren Speicher des Telefons verschlüsselt gespeichert. Bereits gespeicherte Fotos bleiben unverändert. Fotos sind nicht in Backups enthalten."
+  "questEncryptPhotosHint": "Fotos werden mit einem Schlüssel aus dem sicheren Speicher des Telefons verschlüsselt gespeichert. Bereits gespeicherte Fotos bleiben unverändert. Fotos sind nicht in Backups enthalten.",
+  "tabLongPressReorder": "Reihenfolge per langem Drücken ändern",
+  "tabLongPressReorderHint": "Langes Drücken auf einen Tab öffnet ein Fenster zum Umsortieren der Tabs"
 }

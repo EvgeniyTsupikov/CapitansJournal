@@ -2051,4 +2051,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get questEncryptPhotosHint =>
       'Photos are stored encrypted with a key from the phone\'s secure storage. Photos already saved are not changed. Photos are not included in backups.';
+
+  @override
+  String get tabLongPressReorder => 'Reorder by long press';
+
+  @override
+  String get tabLongPressReorderHint =>
+      'Long-pressing a tab opens a window where you can rearrange the tabs';
 }

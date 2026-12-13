@@ -3641,6 +3641,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Фото сохраняются зашифрованными ключом из защищённого хранилища телефона. Уже сохранённые фото не меняются. Фото не входят в резервные копии.'**
   String get questEncryptPhotosHint;
+
+  /// No description provided for @tabLongPressReorder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Менять порядок долгим нажатием'**
+  String get tabLongPressReorder;
+
+  /// No description provided for @tabLongPressReorderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Долгое нажатие на вкладку открывает окно, где вкладки можно переставить'**
+  String get tabLongPressReorderHint;
 }
 
 class _AppLocalizationsDelegate

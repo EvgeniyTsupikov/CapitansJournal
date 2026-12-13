@@ -2068,4 +2068,11 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get questEncryptPhotosHint =>
       'Фото зберігаються зашифрованими ключем із захищеного сховища телефона. Уже збережені фото не змінюються. Фото не входять до резервних копій.';
+
+  @override
+  String get tabLongPressReorder => 'Змінювати порядок довгим натисканням';
+
+  @override
+  String get tabLongPressReorderHint =>
+      'Довге натискання на вкладку відкриває вікно, де вкладки можна переставити';
 }

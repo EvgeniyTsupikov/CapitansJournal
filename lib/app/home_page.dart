@@ -411,6 +411,60 @@ class _HomePageState extends State<HomePage>
     });
   }
 
+  /// Окно смены порядка видимых вкладок: перетаскиванием; сохраняется сразу.
+  Future<void> _reorderTabsDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+    final visible = List.of(_tabs.visibleTabs);
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(l10n.tabOrder),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: ReorderableListView(
+              key: const Key('tab_reorder_list'),
+              shrinkWrap: true,
+              onReorderItem: (from, to) {
+                setDialogState(
+                  () => visible.insert(to, visible.removeAt(from)),
+                );
+                _applyTabOrder(visible);
+              },
+              children: [
+                for (final id in visible)
+                  ListTile(
+                    key: ValueKey(id),
+                    title: Text(tabName(l10n, id)),
+                    trailing: const Icon(Icons.drag_handle),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(l10n.close),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Применяет новый порядок видимых вкладок, оставаясь на текущей вкладке.
+  void _applyTabOrder(List<String> visible) {
+    final controller = _tabController;
+    final currentId =
+        controller == null || controller.index >= _tabs.visibleTabs.length
+        ? null
+        : _tabs.visibleTabs[controller.index];
+    setState(() => _tabs.reorderVisible(visible));
+    _tabs.save();
+    final index = currentId == null ? -1 : visible.indexOf(currentId);
+    if (controller != null && index >= 0) controller.index = index;
+  }
+
   Future<void> _openSettings() async {
     await Navigator.push(
       context,
@@ -846,7 +900,17 @@ class _HomePageState extends State<HomePage>
             : TabBar(
                 controller: _tabController!,
                 tabs: [
-                  for (final id in visibleTabs) Tab(text: tabName(l10n, id)),
+                  for (final id in visibleTabs)
+                    // Долгое нажатие — окно смены порядка (можно выключить
+                    // в «Порядке вкладок»).
+                    GestureDetector(
+                      key: Key('tab_$id'),
+                      behavior: HitTestBehavior.opaque,
+                      onLongPress: _tabs.longPressReorder
+                          ? _reorderTabsDialog
+                          : null,
+                      child: Tab(text: tabName(l10n, id)),
+                    ),
                 ],
               ),
         actions: [

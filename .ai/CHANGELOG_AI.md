@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 — Порядок вкладок долгим нажатием
+- `TabSettings.longPressReorder` (pref `tab_long_press_reorder`, по умолчанию вкл.), `reorderVisible` (скрытые вкладки остаются на местах). Переключатель `tab_long_press_switch` в `TabOrderSettingsPage`; окно `_reorderTabsDialog` в `home_page.dart` (долгое нажатие на `Tab`, ключи `tab_<id>`).
+
 ## 2026-12-13 — Фото в квестах; CI
 - `QuestPhotos` (`quests/data/quest_photos.dart`): файлы в `quest_photos/`, `.enc` = AES-256-GCM (пакет `cryptography`, Apache-2.0), ключ в Keystore (`quest_photos_key`). Чтение — по расширению, поэтому переключатель `encryptPhotos` касается только новых фото.
 - `Quest.photos` (имена файлов), блок «Фото» в `QuestEditPage`, просмотр `QuestPhotoViewer`; фото в резервные копии не входят.
