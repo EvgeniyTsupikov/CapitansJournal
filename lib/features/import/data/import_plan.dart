@@ -42,7 +42,7 @@ ImportPlan planImport(TextImportResult parsed, Iterable<Note> existing) {
 }
 
 /// Откуда текст.
-enum ImportSource { paste, file }
+enum ImportSource { paste, file, zip }
 
 class ImportReport {
   const ImportReport({
@@ -105,7 +105,7 @@ class ImportReport {
     'warnings': warnings.length,
     'warning_lines': [
       for (final w in warnings.take(50))
-        {'line': w.line, 'issue': w.issue.name},
+        {'line': w.line, 'issue': w.issue.name, 'file': ?w.file},
     ],
   };
 }

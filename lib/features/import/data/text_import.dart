@@ -51,14 +51,20 @@ enum ImportIssue {
 
   /// Запись под неверной датой (или до первой даты) — пропущена.
   noDate,
+
+  /// Строка не похожа ни на запись, ни на её продолжение (файл дня из ZIP).
+  unrecognized,
 }
 
 class ImportWarning {
-  const ImportWarning(this.line, this.issue);
+  const ImportWarning(this.line, this.issue, {this.file});
 
-  /// Номер строки с 1.
+  /// Номер строки с 1 (в своём файле, если [file] задан).
   final int line;
   final ImportIssue issue;
+
+  /// Файл в архиве — при импорте из ZIP.
+  final String? file;
 }
 
 class TextImportResult {

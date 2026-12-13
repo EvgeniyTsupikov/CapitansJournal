@@ -145,21 +145,60 @@ Future<DateTime?> pickNoteTime(BuildContext context, DateTime current) async {
       picked.minute, current.second, current.millisecond);
 }
 
-/// Сведения о дне: сколько записей.
-Future<void> showDayInfoDialog(BuildContext context,
-    {required String title, required int notesCount}) {
+/// Сведения о дне: сколько записей и «Итог дня» своими словами (то же
+/// окно — для итогов недели, месяца и года: [fieldLabel], [fieldHint]).
+/// Возвращает новый итог, если нажали «Сохранить» (пустой — стереть),
+/// иначе null.
+Future<String?> showDayInfoDialog(
+  BuildContext context, {
+  required String title,
+  required int notesCount,
+  String? summary,
+  String? fieldLabel,
+  String? fieldHint,
+}) async {
   final l10n = AppLocalizations.of(context)!;
-  return showDialog<void>(
+  final controller = TextEditingController(text: summary ?? '');
+  final result = await showDialog<String>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: Text(title),
-      content: Text('${l10n.notesCount}: $notesCount'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${l10n.notesCount}: $notesCount'),
+            const SizedBox(height: 16),
+            TextField(
+              key: const Key('day_summary_field'),
+              controller: controller,
+              minLines: 3,
+              maxLines: 8,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: fieldLabel ?? l10n.daySummary,
+                hintText: fieldHint ?? l10n.daySummaryHint,
+                alignLabelWithHint: true,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext),
           child: Text(l10n.close),
         ),
+        FilledButton(
+          key: const Key('day_summary_save'),
+          onPressed: () => Navigator.pop(dialogContext, controller.text),
+          child: Text(l10n.save),
+        ),
       ],
     ),
   );
+  WidgetsBinding.instance.addPostFrameCallback((_) => controller.dispose());
+  return result;
 }

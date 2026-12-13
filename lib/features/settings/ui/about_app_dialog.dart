@@ -1,6 +1,7 @@
 // lib/features/settings/ui/about_app_dialog.dart
 //
-// Окно «О приложении»: описание, версия, ссылки на код и автора.
+// Окно «О приложении»: описание, версия, лицензия (open source,
+// GNU AGPL-3.0), ссылки на код и автора.
 
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -8,6 +9,9 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 const String _repositoryUrl =
     'https://github.com/EvgeniyTsupikov/CapitansJournal';
+
+/// Текст лицензии GNU AGPL-3.0 на сайте GNU.
+const String _licenseUrl = 'https://www.gnu.org/licenses/agpl-3.0.html';
 
 /// Источник словаря городов для вкладки «Локации» (CC BY 4.0).
 const String _geoNamesUrl = 'https://www.geonames.org/';
@@ -37,6 +41,11 @@ void showAboutAppDialog(BuildContext context, {required String appVersion}) {
             if (appVersion.isNotEmpty) Text('${l10n.version} $appVersion'),
             const SizedBox(height: 4),
             _Link(text: l10n.sourceCode, url: _repositoryUrl),
+            _Link(
+              key: const Key('about_license'),
+              text: l10n.aboutLicense,
+              url: _licenseUrl,
+            ),
             const Divider(height: 24),
             const Text(
               'Created by $_authorName',
@@ -61,7 +70,7 @@ void showAboutAppDialog(BuildContext context, {required String appVersion}) {
 /// Подчёркнутая ссылка; открывается во внешнем браузере.
 /// Если открыть не удалось — адрес показывается внизу экрана.
 class _Link extends StatelessWidget {
-  const _Link({required this.text, required this.url});
+  const _Link({super.key, required this.text, required this.url});
 
   final String text;
   final String url;

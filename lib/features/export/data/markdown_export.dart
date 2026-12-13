@@ -32,6 +32,33 @@ class MarkdownExport {
   /// Папка с файлами дней внутри архива — её можно целиком положить в хранилище.
   static const String vaultFolder = "CapitansJournal";
 
+  /// Итоги недель, месяцев и лет: `CapitansJournal/summaries/2026-W49.md`,
+  /// `…/2026-12.md`, `…/2026.md`. Импорт из ZIP эту папку пропускает.
+  static const String summariesFolder = '$vaultFolder/summaries';
+
+  /// Файл итога периода: свойства (вид, первый и последний день),
+  /// заголовок и текст.
+  static String buildSummaryFile({
+    required String period,
+    required String start,
+    required String end,
+    required String title,
+    required String text,
+  }) {
+    return (StringBuffer()
+          ..writeln('---')
+          ..writeln('period: $period')
+          ..writeln('start: $start')
+          ..writeln('end: $end')
+          ..writeln('source: captains-journal')
+          ..writeln('---')
+          ..writeln()
+          ..writeln('# $title')
+          ..writeln()
+          ..writeln(text.trim()))
+        .toString();
+  }
+
   /// Полная копия SharedPreferences (записи, корзина, журнал, квесты, настройки).
   static const String backupPath = 'backup/shared_preferences.json';
 
@@ -49,11 +76,14 @@ class MarkdownExport {
   /// Файлы дней: путь в архиве → содержимое. Дни по возрастанию.
   ///
   /// [locations] — локации дней из фактов (ключ дня → текст); если для
-  /// дня её нет, берётся `#location:` из текста записей.
+  /// дня её нет, берётся `#location:` из текста записей. [summaries] —
+  /// «Итог дня» (ключ дня → текст): раздел перед записями.
   static Map<String, String> buildDayFiles(
     List<Note> notes, {
     String notesHeading = 'Записи',
+    String summaryHeading = 'Итог дня',
     Map<String, String> locations = const {},
+    Map<String, String> summaries = const {},
     ExportLayout layout = ExportLayout.flat,
   }) {
     final byDay = <String, List<Note>>{};
@@ -75,6 +105,8 @@ class MarkdownExport {
               byDay[day]!,
               notesHeading: notesHeading,
               location: locations[day],
+              summaryHeading: summaryHeading,
+              summary: summaries[day],
             ),
     };
   }
@@ -106,6 +138,8 @@ class MarkdownExport {
     List<Note> notes, {
     String notesHeading = 'Записи',
     String? location,
+    String summaryHeading = 'Итог дня',
+    String? summary,
   }) {
     final sorted = [...notes]
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
@@ -130,7 +164,15 @@ class MarkdownExport {
     out
       ..writeln('source: captains-journal')
       ..writeln('---')
-      ..writeln()
+      ..writeln();
+    if (summary != null && summary.trim().isNotEmpty) {
+      out
+        ..writeln('## $summaryHeading')
+        ..writeln()
+        ..writeln(summary.trim())
+        ..writeln();
+    }
+    out
       ..writeln('## $notesHeading')
       ..writeln();
 
@@ -152,14 +194,23 @@ class MarkdownExport {
     required Map<String, Object?>? backup,
     required DateTime exportedAt,
     String notesHeading = 'Записи',
+    String summaryHeading = 'Итог дня',
     Map<String, String> locations = const {},
+    Map<String, String> summaries = const {},
+    Map<String, String> summaryFiles = const {},
     ExportLayout layout = ExportLayout.flat,
   }) {
     final archive = Archive();
+    // Итоги периодов: путь → содержимое (см. [buildSummaryFile]).
+    summaryFiles.forEach((path, content) {
+      archive.addFile(ArchiveFile.string(path, content));
+    });
     buildDayFiles(
       notes,
       notesHeading: notesHeading,
+      summaryHeading: summaryHeading,
       locations: locations,
+      summaries: summaries,
       layout: layout,
     ).forEach((path, content) {
       archive.addFile(ArchiveFile.string(path, content));

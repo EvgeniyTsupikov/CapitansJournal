@@ -46,7 +46,8 @@ lib/
 │   ├── storage/
 │   │   ├── json_list_store.dart                # Список объектов одной JSON-строкой в SharedPreferences
 │   │   ├── records_database.dart               # Интерфейс таблицы `records` и откуда взять базу
-│   │   └── db_list_store.dart                  # Список в SQLite с разовым переносом из JSON
+│   │   ├── db_list_store.dart                  # Список в SQLite с разовым переносом из JSON
+│   │   └── write_queue.dart                    # Очередь записей: по порядку, flush() ждёт
 │   └── utils/
 │       └── date_format.dart                    # Ключ дня ГГГГ-ММ-ДД, форматы ДД.ММ.ГГГГ и ЧЧ:ММ
 ├── l10n/
@@ -61,7 +62,8 @@ lib/
     │   ├── data/notes_session_store.dart       # Черновик ввода, незаконченная правка, прокрутка, последняя вкладка и месяц календаря
     │   ├── ui/notes_tab.dart                   # Вкладка «Заметки»: поле ввода + дни
     │   ├── ui/day_section.dart                 # День: заголовок, записи, меню долгого нажатия
-    │   ├── ui/note_dialogs.dart                # Диалоги: правка, удаление, дата, время, сведения о дне
+    │   ├── ui/note_dialogs.dart                # Диалоги: правка, удаление, дата, время, сведения о дне и «Итог дня»
+    │   ├── ui/note_view_page.dart              # Запись целиком (из поиска и приёмов БАДа), подсветка, меню действий
     │   ├── ui/note_input.dart                  # Поле ввода новой записи
     │   ├── ui/capitalize_new_line_formatter.dart # Заглавная буква в начале каждой строки
     │   └── ui/launch_keyboard.dart             # Клавиатура при запуске и возврате из фона (mixin)
@@ -77,16 +79,24 @@ lib/
     ├── archive/                                # Вкладка «Архив»: другой взгляд на те же данные
     │   ├── data/archive_notes.dart             # Дерево год → месяц → день, поиск по записям
     │   ├── data/archive_counters.dart          # Счётчики года и месяца: какие показывать и в каком порядке
-    │   ├── ui/archive_page.dart                # Экран: «Записи» (дерево, поиск, меню записи) и «Квесты» (выполненные)
+    │   ├── ui/archive_page.dart                # Экран: выпадающий список разделов — «Всё», «Записи» (дерево, поиск), «Итоги», «Квесты», «БАДы»
     │   └── ui/quest_preview_dialog.dart        # Просмотр выполненного квеста (только чтение)
     ├── facts/                                  # Факты о днях — слой выводов над записями с происхождением
     │   ├── models/day_fact.dart                # Факт: значение, источник, уверенность, основания, статус
-    │   ├── data/facts_store.dart               # Загрузка, решения, локация дня (факт или #location из текста)
+    │   ├── models/summary_period.dart          # Периоды итогов: день, неделя (ISO), месяц, год
+    │   ├── data/facts_store.dart               # Загрузка, решения, локация дня (факт или #location из текста), итог дня
+    │   ├── ui/period_summaries.dart            # Подпись периода, выбор периода, окно правки итога
     │   └── ui/fact_provenance.dart             # «Предположено правилами v1 · уверенность · по записям · ✓»
-    ├── import/                                 # «Импорт текстом»: текст из старой версии → записи
+    ├── search/                                 # Поиск по записям (лупа в шапке)
+    │   ├── data/note_search.dart               # Все слова, без регистра и «ё», места для подсветки, кусок текста
+    │   └── ui/search_page.dart                 # Строка поиска, список, переход к записи
+    ├── import/                                 # Импорт текстом и из ZIP экспорта → записи
     │   ├── data/text_import.dart               # Разбор: «ДД.ММ.ГГГГ» — день, «ЧЧ:ММ: текст» — запись
+    │   ├── data/zip_import.dart                # ZIP: файлы дней обеих структур папок, копия пропускается
     │   ├── data/import_plan.dart               # Повторы (дата + время + текст), отчёт без текста записей
-    │   └── ui/text_import_page.dart            # Экран: вставка, предпросмотр, импорт, отчёт
+    │   ├── ui/import_plan_view.dart            # Общее: предпросмотр, «Импортировать», отчёт в системный журнал
+    │   ├── ui/text_import_page.dart            # Экран: вставка текста
+    │   └── ui/zip_import_page.dart             # Экран: что прочитано из архива
     ├── system_log/                             # Системный журнал: отчёты служебных операций (импорт, позже — другие)
     │   ├── data/system_log_store.dart          # События: вид, время, данные-отчёт; новые сверху, не больше 500
     │   └── ui/system_log_page.dart             # Настройки → Для разработчиков → «Системный журнал»
@@ -97,14 +107,29 @@ lib/
     │   ├── data/place_suggestions.dart         # Предположения по дням и принятые/скрытые решения
     │   ├── data/places_repository.dart         # Загрузка словаря и стран из ассетов, формат маршрута
     │   └── ui/places_page.dart                 # Экран: «Записать» / «Изменить» / «Скрыть»
+    ├── flow/                                   # Вкладка «Поток» — план на день
+    │   ├── models/flow_item.dart               # Пункт дня (рутина, рутина из комплекса, задача)
+    │   ├── data/flow_store.dart                # Пункты по дням: добавить, отметить, порядок
+    │   └── ui/flow_page.dart                   # Экран: день, прогресс, пункты, «+»
     ├── quests/                                 # Вкладка «Квесты»
-    │   ├── models/quest.dart                   # Квест
-    │   ├── models/quest_folder.dart            # Папка квестов
+    │   ├── models/quest.dart                   # Квест (folderId '' — без папки, теги)
+    │   ├── models/quest_folder.dart            # Папка квестов (parentId — вложенность)
     │   ├── models/quest_checklist_item.dart    # Пункт чек-листа
-    │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, изменения
-    │   ├── ui/quests_page.dart                 # Список папок
-    │   ├── ui/quest_folder_page.dart           # Содержимое папки
+    │   ├── data/quests_store.dart              # Папки и квесты: загрузка, сохранение, дерево папок, теги
+    │   ├── data/quest_settings.dart            # Настройки квестов: что и в каком порядке показывать
+    │   ├── ui/quest_settings_page.dart         # Экран «Настройки квестов»
+    │   ├── ui/quest_dates.dart                 # Даты квестов в интерфейсе (срок, выполнен)
+    │   ├── ui/quest_folder_picker.dart         # Выбор папки для переноса квеста
+    │   ├── ui/quest_checklist_view.dart        # Подзадачи в карточке, вопрос «закрыть квест?»
+    │   ├── ui/quests_page.dart                 # Вкладка: загрузка, первый экран = QuestFolderPage без папки
+    │   ├── ui/quest_folder_page.dart           # Содержимое папки: вложенные папки, квесты, «+»
     │   └── ui/quest_edit_page.dart             # Редактор квеста
+    ├── routines/                               # Рутины: библиотека для «Потока»
+    │   ├── models/routine.dart                 # Папка (parentId), рутина (шаги), комплекс
+    │   ├── data/routines_store.dart            # Папки, рутины, комплексы: хранение и изменения
+    │   ├── ui/routine_library_page.dart        # Библиотека: «Комплексы», папки, рутины (и в Архиве)
+    │   ├── ui/complexes_page.dart              # Комплексы и их редактор
+    │   └── ui/routine_dialogs.dart             # Окна: текст, рутина, удаление, выбор рутин/комплекса
     ├── trash/                                  # Корзина (30 дней)
     │   ├── models/deleted_note.dart
     │   ├── data/trash_store.dart               # Список корзины, сохранение, очистка старше 30 дней
@@ -128,8 +153,32 @@ lib/
     │   ├── data/markdown_export.dart           # Markdown для Obsidian + ZIP с копией данных
     │   ├── data/backup_data.dart               # Данные копии: настройки + актуальные списки из базы
     │   ├── data/export_period.dart             # Период экспорта: все / день / месяц / год / промежуток
+    │   ├── data/text_export.dart               # Экспорт текстом в формате «Импорта текстом»
+    │   ├── data/backup_restore.dart            # Восстановление из полной копии: только недостающее
+    │   ├── data/data_category.dart             # Категории данных для галочек экспорта и восстановления
+    │   ├── ui/restore_page.dart                # Что в копии и сколько нового по категориям (галочки), «Восстановить», отчёт
+    │   ├── ui/text_export_page.dart            # Текст за период и кнопка «Копировать»
     │   ├── ui/export_period_picker.dart        # Выбор периода (диалоги)
-    │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: период, структура папок, сохранить/отправить ZIP, вход в «Импорт текстом»
+    │   └── ui/export_page.dart                 # Меню «Импорт и экспорт»: период, структура папок, «Что экспортировать», сохранить/отправить ZIP, вход в «Импорт текстом»
+    ├── supplements/                            # БАДы: справочник (Архив → «БАДы») и приёмы из записей
+    │   ├── models/supplement.dart              # Категория и вещество: другие названия, доза по умолчанию
+    │   ├── data/supplements_store.dart         # Справочник в базе (supplement_categories_json, supplements_json)
+    │   ├── data/intake_matcher.dart            # Приёмы из текста записей: окончания, доза, единицы
+    │   ├── ui/supplements_view.dart            # Архив → «БАДы»: категории, вещества, число приёмов
+    │   ├── ui/supplement_dialogs.dart          # Окна категории и вещества
+    │   ├── ui/supplement_details.dart          # Окно вещества, даты приёмов, запись целиком
+    │   └── ui/take_supplements_sheet.dart      # «Принял БАД»: выбрать вещества — текст в поле ввода
+    ├── security/                               # Блокировка ПИН-кодом
+    │   ├── data/pin_hash.dart                  # PBKDF2-HMAC-SHA256, код восстановления
+    │   ├── data/app_lock_store.dart            # Хеши, «Блокировать через», попытки и паузы (app_lock_*)
+    │   ├── data/app_lock.dart                  # AppLock: когда блокировать, экран блокировки в навигаторе, «Быстрая запись»
+    │   ├── data/biometric_auth.dart            # Отпечаток/лицо (local_auth): доступно ли, системное окно
+    │   ├── data/secure_window.dart             # FLAG_SECURE и «свернуть» через канал captainsjournal/security
+    │   ├── ui/lock_page.dart                   # Экран блокировки, «Забыли ПИН-код?», «Быстрая запись»
+    │   ├── ui/pin_pad.dart                     # Точки и цифровая панель
+    │   ├── ui/pin_verifier.dart                # Проверка ПИН-кода с паузами; VerifyPinPage для настроек
+    │   ├── ui/pin_setup_page.dart              # Новый ПИН (дважды), окно кода восстановления
+    │   └── ui/security_settings_page.dart      # Настройки → «Вход по ПИН-коду»
     ├── settings/
     │   ├── data/tab_settings.dart              # Порядок, видимость и вкладка по умолчанию
     │   ├── data/ui_preferences.dart            # Анимации вкл/выкл
@@ -154,7 +203,7 @@ test/                                           # Повторяет струк�
 
 | Путь | Назначение |
 |---|---|
-| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`) |
+| `android/` | Android-проект: сборка, подпись, бета-суффикс, виджет главного экрана (`NoteInputWidgetProvider.kt`, `res/layout/note_input_widget.xml`), канал блокировки в `MainActivity.kt` (`FlutterFragmentActivity` — для local_auth, темы AppCompat); `allowBackup=false` |
 | `linux/`, `windows/`, `web/` | Остальные платформы (не поддерживаются, не собираются в CI) |
 | `.github/workflows/` | `ci.yml` — проверки PR, `release.yml` — публикация релизов |
 | `tool/release_notes.sh` | Достаёт раздел версии из `CHANGELOG.md` для текста релиза |
@@ -177,12 +226,14 @@ test/                                           # Повторяет струк�
 | Черновик, незаконченная правка, прокрутка | SharedPreferences | `features/notes/data/notes_session_store.dart` |
 | Вкладки | SharedPreferences (`tab_order`, `tab_visibility`, `default_tab`) | `features/settings/data/tab_settings.dart` |
 | Квесты | `records` / `quests_json`, `quest_folders_json` | `features/quests/data/quests_store.dart` |
-| Факты о днях (локация) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
+| Справочник БАДов | `records` / `supplement_categories_json`, `supplements_json` (приёмы не хранятся — находятся в тексте записей) | `features/supplements/data/` |
+| Факты о днях (локация, итоги дня, недели, месяца, года) | SQLite, таблица `day_facts` | `features/facts/data/facts_store.dart` |
 | Прочие настройки (тема, язык, анимации, клавиатура, приветствие, версия в заголовке, счётчики архива) | SharedPreferences | `app/app.dart`, `features/settings/data/ui_preferences.dart`, `notes/ui/launch_keyboard.dart`, `onboarding/` |
+| Блокировка: хеши ПИН-кода и кода восстановления, «Блокировать через», отпечаток вкл/выкл, попытки | SharedPreferences (`app_lock_*`, не попадают в копию) | `features/security/data/app_lock_store.dart` |
 | Системный журнал (отчёты импорта) | `records` / `system_log_json` | `features/system_log/data/system_log_store.dart` |
 | Журнал отладки | файл `debug_log.txt` | `core/debug/debug_log.dart` |
 
-Таблица `records` — общая для списков функций: строка на объект (`collection`, `position`, `data` = JSON объекта). Имя коллекции совпадает со старым ключом в SharedPreferences. Хранилища работают через `core/storage/db_list_store.dart`: при первом обращении список один раз копируется из JSON в базу (отметки `records_migrated:<ключ>` и `records_saved:<ключ>` в `app_metadata`), сам JSON не удаляется. Если базы нет (запасной режим записей) или чтение из неё упало — до перезапуска используется старый JSON. База подключается в `main.dart` через `RecordsDatabase.provider`.
+Таблица `records` — общая для списков функций: строка на объект (`collection`, `position`, `data` = JSON объекта). Имя коллекции совпадает со старым ключом в SharedPreferences. Хранилища работают через `core/storage/db_list_store.dart` (записи квестов, рутин и «Потока» идут через очередь `core/storage/write_queue.dart` — строго по порядку, `flush()` ждёт их окончания): при первом обращении список один раз копируется из JSON в базу (отметки `records_migrated:<ключ>` и `records_saved:<ключ>` в `app_metadata`), сам JSON не удаляется. Если базы нет (запасной режим записей) или чтение из неё упало — до перезапуска используется старый JSON. База подключается в `main.dart` через `RecordsDatabase.provider`.
 
 ### Слои данных
 

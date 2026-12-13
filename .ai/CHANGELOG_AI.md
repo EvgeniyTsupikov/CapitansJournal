@@ -2,6 +2,254 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 01:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — подготовка стабильного релиза 1.5.0: раздел `[Unreleased]` перенесён в `## [1.5.0] - 2026-12-13`, ссылки сравнения обновлены, версия 1.5.0+29, статус в README.
+- **Затронутые файлы:** `CHANGELOG.md`, `pubspec.yaml`, `README.md`
+- **Проблемы, попытки и решения:** бета-релиз v1.5.0-beta.12 (12.12, 20:53 UTC) не вышел — упал тест календаря, зависевший от даты (исправлен в PR #49).
+
+## 2026-12-13 01:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — нестабильные тесты хранилища квестов. Причина: записи «выстрелил и забыл», тест перечитывал данные раньше, чем запись закончилась. Добавлена очередь `WriteQueue` (записи по порядку, `flush()`), подключена к квестам, рутинам и «Потоку»; тесты ждут `flush()` вместо фиксированных задержек.
+- **Затронутые файлы:** `lib/core/storage/write_queue.dart`, `lib/features/{quests,routines,flow}/data/*_store.dart`, `test/core/storage/write_queue_test.dart`, тесты квестов, рутин, «Потока», восстановления, документация
+- **Проблемы, попытки и решения:** первая версия очереди хранила готовый `Future.value()`, созданный в зоне ненастоящего времени виджет-теста, — `flush()` внутри `runAsync` зависал. Теперь пустая очередь не держит Future, первая запись начинается сразу. Полный набор — 6 прогонов подряд зелёные; в одном из 9 прогонов части тестов один раз упал тест переноса квеста, подробности поймать не удалось.
+
+## 2026-12-13 00:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — подзадачи: «3/5» и полоска в карточке, отметка пунктов без редактора, вопрос «закрыть квест?» после последнего пункта, поле «Новый пункт», перестановка пунктов. Тот же PR, что и перенос квеста (версия 1.5.0-beta.14+28).
+- **Затронутые файлы:** `lib/features/quests/ui/{quest_checklist_view,quest_folder_page,quest_edit_page}.dart`, `lib/l10n/*`, `test/features/quests/quest_steps_test.dart`, документация
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-12 23:55 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — перенос квеста в другую папку: «Переместить…» в меню карточки и строка «Папка» в редакторе (`QuestsStore.moveQuest`, `folderDepth`, `pickQuestFolder`). Версия 1.5.0-beta.14+28.
+- **Затронутые файлы:** `lib/features/quests/{data/quests_store,ui/quest_folder_picker,ui/quest_folder_page,ui/quest_edit_page}.dart`, `lib/l10n/*`, `test/features/quests/quest_move_test.dart`, документация
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-12 22:45 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — срок квеста (`Quest.dueDate`, выбор в редакторе, подсветка «Просрочен»/«Сегодня» на карточке, порядок «по сроку» в настройках) и время выполнения (`Quest.completedAt`, ставит хранилище). Тот же PR, что и настройки квестов, версия 1.5.0-beta.13+27.
+- **Затронутые файлы:** `lib/features/quests/{models/quest,data/quests_store,data/quest_settings,ui/quest_dates,ui/quest_edit_page,ui/quest_folder_page,ui/quest_settings_page}.dart`, `lib/features/archive/ui/quest_preview_dialog.dart`, `lib/l10n/*`, `test/features/quests/quest_due_test.dart`, документация
+- **Проблемы, попытки и решения:** старым выполненным квестам время не ставится (неизвестно) — отметка только при переходе «не выполнен → выполнен».
+
+## 2026-12-12 22:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя (скриншот вкладки «Квесты») — кнопка «Настройки квестов» внизу слева: показ и место выполненных, порядок (как добавляли, новые, по приоритету), показ номера и тегов, приоритет нового квеста (`QuestSettings`, `QuestSettingsPage`). Версия 1.5.0-beta.13+27.
+- **Затронутые файлы:** `lib/features/quests/{data/quest_settings,ui/quest_settings_page,ui/quest_folder_page,ui/quests_page}.dart`, `lib/l10n/*`, `test/features/quests/*`, документация
+- **Проблемы, попытки и решения:** в тестах «+» теперь ищется по ключу `quest_add` — кнопок внизу две.
+
+## 2026-12-06 19:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — «Open source, лицензия GNU AGPL-3.0» в начале README и в окне «О приложении» (ссылка на текст лицензии на gnu.org, строка `aboutLicense` на 4 языках). Версия 1.5.0-beta.12+26.
+- **Затронутые файлы:** `README.md`, `lib/features/settings/ui/about_app_dialog.dart`, `lib/l10n/*`, `test/features/settings/settings_about_test.dart`, `pubspec.yaml`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 18:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по решению владельца лицензия сменена с MIT на GNU AGPL-3.0 (официальный текст, сверен по двум источникам: choosealicense.com и SPDX). README: раздел «Лицензия» — что можно, что обязательно, другие условия — по согласию автора, прошлые версии остаются под MIT. Зависимости — BSD/MIT/Apache-2.0/MPL-2.0, с AGPL-3.0 совместимы.
+- **Затронутые файлы:** `LICENSE`, `README.md`, `CHANGELOG.md`, `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:** gnu.org закрыт сетью окружения — текст взят из репозитория choosealicense.com и сверен по словам с SPDX.
+
+## 2026-12-06 18:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — в коммитах и описаниях PR от ИИ-ассистентов теперь строка «Под руководством и управлением EvgeniyTsupikov <https://evgeniy-tsupikov.com/>» (правило в `.ai/CONTEXT.md`). Старая история не переписывается.
+- **Затронутые файлы:** `.ai/CONTEXT.md`, `.ai/CHANGELOG_AI.md`
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 17:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — уникальный номер квеста «Q-N» (`Quest.number`): выдаётся по порядку, не повторяется после удаления (prefs `quest_last_number`), старые квесты нумеруются при загрузке, повторы после восстановления перенумеровываются. Показ в списке, редакторе и Архиве. Версия 1.5.0-beta.11+25.
+- **Затронутые файлы:** `lib/features/quests/{models/quest,data/quests_store,ui/quest_folder_page,ui/quest_edit_page}.dart`, `lib/features/archive/ui/{archive_page,quest_preview_dialog}.dart`, тесты квестов, документация
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 17:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — вкладка «Поток» (план на день: рутины, комплексы, задачи, галочки, листание дней, прогресс) и библиотека рутин (вложенные папки, рутины с шагами без папки и в папках, «Комплексы»), раздел «Рутины» в Архиве, категория «Рутины и поток» в копии и восстановлении. Синхронизация с Google Календарём — в дорожной карте. Версия 1.5.0-beta.10+24.
+- **Затронутые файлы:** `lib/features/{flow,routines}/**`, `lib/app/home_page.dart`, `lib/features/archive/ui/archive_page.dart`, `lib/features/export/{data/backup_restore,data/data_category,ui/restore_page}.dart`, `lib/features/settings/{data/tab_settings,ui/tab_names}.dart`, `lib/l10n/*`, тесты, документация
+- **Проблемы, попытки и решения:** контроллеры полей в окнах закрывались до конца анимации закрытия («used after being disposed») — убран ручной `dispose`, как в остальных окнах. Сохранённый выбор «Что экспортировать» не знал новой категории — добавлен `export_categories_known`.
+
+## 2026-12-06 16:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — квесты: квест на первом экране (`Quest.rootFolderId = ''`), вложенные папки (`QuestFolder.parentId`, `QuestsStore.foldersIn/folderPath/foldersByTree/moveFolderIn`, удаление с вложенными), теги квеста (`Quest.tags`, поле и подсказки в редакторе, `QuestsStore.allTags`). `QuestFolderPage` теперь работает прямо с `QuestsStore` и показывает и первый экран; «+» — «Новый квест» / «Новая папка». Архив группирует по пути папки и «Без папки»; восстановление объединяет папки по имени внутри того же родителя. Версия 1.5.0-beta.9+23.
+- **Затронутые файлы:** `lib/features/quests/**`, `lib/features/archive/ui/{archive_page,quest_preview_dialog}.dart`, `lib/features/export/data/backup_restore.dart`, `lib/l10n/*`, `test/features/{quests,archive,export}/*`, документация
+- **Проблемы, попытки и решения:** у `InputChip` в M3 другая иконка удаления — в тесте крестик ищется по подсказке «Remove tag».
+
+## 2026-12-06 16:05 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — порядок категорий БАДов: пункт «Изменить порядок» в «⋮» категории, окно с перетаскиванием (`ReorderableListView`, `onReorderItem`) и стрелками; `SupplementsStore.reorderCategories`. Версия 1.5.0-beta.8+22.
+- **Затронутые файлы:** `lib/features/supplements/{data/supplements_store,ui/supplement_dialogs,ui/supplements_view}.dart`, `lib/l10n/*`, `test/features/supplements/supplements_test.dart`, документация
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 15:45 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя тестовый APK называется по версии — `captains-journal-test-X.Y.Z-prN.apk` (артефакт CI и файл в пре-релизе `test-build`). Копия `captains-journal-test.apk` с постоянной ссылкой осталась рядом.
+- **Затронутые файлы:** `.github/workflows/ci.yml`, `README.md`
+- **Проблемы, попытки и решения:** —
+
+## 2026-12-06 15:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** итоги недели, месяца и года по просьбе пользователя.
+  - Хранение — факты новых видов о первом дне периода (без новой таблицы и раздела копии); итог дня переведён на те же общие методы.
+  - «Архив» → «Итоги»: кнопки периодов, выбор периода (текущий и с записями), окно правки — то же, что ⓘ у дня; в «Всё» итог периода — над его последним днём.
+  - Экспорт для Obsidian — файлы итогов в `CapitansJournal/summaries/`; импорт из ZIP их пропускает и больше не помечает текст итога дня в файле дня как нераспознанный.
+  - Версия 1.5.0-beta.7+21.
+- **Затронутые файлы:** `lib/features/facts/**`, `lib/features/archive/ui/archive_page.dart`, `lib/features/notes/ui/note_dialogs.dart`, `lib/features/export/{data/markdown_export,ui/export_page}.dart`, `lib/features/import/data/zip_import.dart`, `lib/l10n/*`, тесты, документация
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `dart format` по папке переформатировал чужие файлы; номер недели в имени файла брал год конца недели, а не год ISO.
+  - *Что пробовал:* —
+  - *Решение:* откат и точечные правки без форматирования; год недели — год её четверга.
+
+## 2026-12-06 14:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — поиск по записям, итог дня, «не приём» в БАДах, выпадающий список разделов «Архива» (по скриншоту) с «Всё» и «Итоги».
+  - Поиск: лупа в шапке, все слова без регистра и «ё», подсветка, запись целиком (`NoteViewPage` вынесен из БАДов в `notes/ui`).
+  - Итог дня — факт `summary` (не новая таблица): копия и восстановление уже были; в Obsidian — раздел «Итог дня».
+  - «Не приём» хранится у вещества (`notIntakes`), без нового раздела копии.
+  - «Архив»: `DropdownButtonFormField` вместо `SegmentedButton`, выбор в prefs.
+  - Категория копии «Локации дней» переименована в «Локации и итоги дней».
+- **Затронутые файлы:** `lib/features/search/**`, `lib/features/notes/ui/{note_view_page,note_dialogs,day_section,notes_tab}.dart`, `lib/features/facts/**`, `lib/features/archive/ui/archive_page.dart`, `lib/features/supplements/**`, `lib/features/export/{data/markdown_export,ui/export_page}.dart`, `lib/app/home_page.dart`, `lib/l10n/*`, тесты, документация
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `pageBack` не находит кнопку «Назад» на экранах из `material_ui`; нажатие на пункт выпадающего списка в тесте даёт предупреждение о промахе (его ловит InkWell меню).
+  - *Что пробовал:* `ensureVisible` — не помогло.
+  - *Решение:* `Navigator.pop` в тесте; `warnIfMissed: false` с пояснением.
+
+## 2026-12-06 13:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** две правки по просьбе пользователя.
+  - Импорт и экспорт по категориям: `DataCategory` (записи, корзина, квесты с папками, шаблоны, команды, история и журнал, локации дней, БАДы, настройки).
+    - «Что экспортировать» — галочки в диалоге, выбор в prefs `export_categories`; `filterBackup` оставляет в копии только выбранное; без записей — без файлов дней. За период — только записи, как раньше.
+    - «Восстановить из копии» — галочка у каждой категории с числами; `RestorePlan.apply(only:)` пропускает невыбранное.
+  - БАДы: нажатие — окно вещества (первый и последний приём, всего по единицам), число приёмов — список дат, дата — запись целиком (`NoteViewPage`, меню действий из «Архива»); правка — долгое нажатие или «Настройки».
+  - Версия 1.5.0-beta.5+19.
+- **Затронутые файлы:** `lib/features/export/{data/data_category,data/backup_restore,ui/export_page,ui/restore_page}.dart`, `lib/features/supplements/ui/{supplement_details,supplements_view}.dart`, `lib/features/archive/ui/archive_page.dart`, `lib/l10n/*`, `test/features/{export,supplements,import}/*`, `pubspec.yaml`, документация
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* новая строка в меню сдвинула «Импорт текстом» за край экрана теста; снэкбар «Сохранено» мешал следующему сообщению в тесте.
+  - *Что пробовал:* —
+  - *Решение:* `ensureVisible` перед нажатием; `clearSnackBars` между сохранениями.
+
+## 2026-12-06 13:14 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** БАДы по просьбе пользователя (выбран вариант «из текста + кнопка»).
+  - Справочник категорий и веществ в `records` (`supplement_categories_json`, `supplements_json`).
+  - Приёмы не хранятся: `IntakeMatcher` находит их в тексте записей, поэтому правка записи и новые названия сразу учитываются.
+    - Русские окончания: стем + до 3 букв.
+    - Дефис и пробел в названии равнозначны; длинное совпадение важнее короткого; одно вещество в записи — один приём.
+    - Доза после названия или перед ним (только с единицей); время не доза; без дозы — доза по умолчанию.
+  - Архив → «БАДы»: справочник, число приёмов и последний приём.
+  - «Принял БАД» у поля ввода (если справочник не пуст) вставляет «Магний 400 мг, …».
+  - Восстановление из копии — новые разделы, по id.
+  - История вещества — следующим шагом.
+- **Затронутые файлы:** `lib/features/supplements/**`, `lib/features/archive/ui/archive_page.dart`, `lib/app/home_page.dart`, `lib/features/notes/ui/{note_input,notes_tab}.dart`, `lib/features/export/{data/backup_restore,ui/restore_page}.dart`, `lib/l10n/*`, `test/features/supplements/*`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* запятая в «0,5 г» обрезала дозу; заполнение базы через `runAsync` в тесте главного экрана зависало.
+  - *Что пробовал:* —
+  - *Решение:* граница фрагмента — запятая не между цифрами; в тесте справочник задан старым JSON в prefs, база переносит его при первом чтении.
+
+## 2026-12-06 12:52 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** безопасность, ступень 2 — вход по отпечатку пальца или лицу; по просьбе пользователя — по желанию (выключено по умолчанию).
+  - `BiometricAuth` (local_auth 3, `biometricOnly: true`, подписи окна на языке приложения); результат — успех, не вышло (ПИН-код), недоступно.
+  - `AppLock.checkBiometric` — через `whileAway` (окно не считается выходом), без двух окон сразу; `app_lock_biometric` в prefs, сбрасывается при выключении ПИН-кода.
+  - `LockPage` открывает окно сам один раз, когда приложение на экране (`AppLifecycleListener`), не в «Быстрой записи»; кнопка — открыть снова.
+  - В настройках переключатель включается только после удачной проверки; без отпечатка на телефоне — недоступен.
+  - Android: `FlutterFragmentActivity`, темы `Theme.AppCompat.*` (+ `androidx.appcompat`), `USE_BIOMETRIC`.
+  - Версия 1.5.0-beta.4+18.
+- **Затронутые файлы:** `lib/features/security/**`, `android/app/{build.gradle.kts,src/main/AndroidManifest.xml,src/main/kotlin/.../MainActivity.kt,src/main/res/values*/styles.xml}`, `lib/l10n/*`, `test/features/security/app_lock_test.dart`, `pubspec.yaml`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* при запуске экран блокировки строится раньше, чем приложение на экране, — окно отпечатка тогда не откроется.
+  - *Что пробовал:* —
+  - *Решение:* окно открывается после кадра, а если приложение ещё не активно — по `onResume`.
+
+## 2026-12-06 12:26 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** безопасность, ступень 1 — вход по ПИН-коду (по просьбе пользователя; решения: ключ не привязан к ПИН-коду, автокопию Android отключить, виджет без ПИН-кода).
+  - ПИН 4–6 цифр, хранится только PBKDF2-HMAC-SHA256 (20000 итераций, соль 16 байт); код восстановления 12 символов, тоже только хеш.
+  - Паузы после 5 неверных попыток (30 с → 1 ч), хранятся в prefs и переживают перезапуск.
+  - `AppLock`: блокирует при запуске и после «Блокировать через» в фоне; `whileAway` — выбор файла и «Поделиться» не блокируют.
+  - Экран блокировки — маршрут навигатора (`PopScope`, «Назад» сворачивает); после разблокировки `unlocks` — `LaunchKeyboard` открывает клавиатуру; недописанная правка ждёт `whenUnlocked`.
+  - Виджет при блокировке — «Быстрая запись» (`quickNoteSaver` из `HomePage`).
+  - FLAG_SECURE и moveTaskToBack — канал `captainsjournal/security` в `MainActivity.kt`; `allowBackup=false`.
+  - `app_lock_*` исключены из `collectBackup` и из восстанавливаемых настроек.
+  - Версия 1.5.0-beta.3+17.
+- **Затронутые файлы:** `lib/features/security/**`, `lib/main.dart`, `lib/app/{app,home_page}.dart`, `lib/features/notes/ui/launch_keyboard.dart`, `lib/features/settings/ui/settings_page.dart`, `lib/features/export/{data/backup_data,data/backup_restore,ui/export_page}.dart`, `lib/features/developers/ui/debug_log_page.dart`, `android/app/src/main/{AndroidManifest.xml,kotlin/.../MainActivity.kt}`, `lib/l10n/*`, `test/features/security/*`, `pubspec.yaml`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `home` и `onGenerateInitialRoutes` нельзя задать вместе; вызов канала без обработчика в тесте зависал (ответ платформы приходит вне fake async).
+  - *Что пробовал:* —
+  - *Решение:* главный экран — через `onGenerateRoute`/`initialRoutes` с построением по текущим теме и языку; канал вызывается только на Android.
+
+## 2026-12-05 23:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** «Восстановить из копии» по просьбе пользователя (он час переносил данные вручную).
+  - `BackupContents` читает `backup/shared_preferences.json` из ZIP (новые копии: списки JSON-строками, `active_notes`, `day_facts`; старые: `notes_json`).
+  - `RestorePlan.build` сравнивает с текущими данными, `apply` пишет. Только добавление:
+    - записи — по `importKey` (через `NotesController.importNotes`);
+    - корзина — по времени записи, тексту и времени удаления;
+    - папки квестов — по id, иначе по имени, с переносом `folderId` у квестов;
+    - квесты, история, факты — по id; история сортируется и обрезается до 1000;
+    - шаблоны — по id, пустой шаблон по умолчанию заполняется;
+    - команды — объединение по `name` на всех уровнях (`values`/`children`).
+  - Настройки — по галочке: всё, кроме `*_json`, данных и положения на экране; по умолчанию включено только на пустом приложении.
+  - После восстановления `dataRestored` — `HomePage`, `QuestsPage`, `ArchivePage` перечитывают хранилища, иначе старый список в памяти затёр бы восстановленный при следующем сохранении.
+  - Отчёт (только числа) — в системный журнал, вид `backup_restore`.
+  - Вход: пункт «Восстановить из копии» и кнопка в «Импорте из ZIP», если в архиве есть копия.
+  - Версия 1.5.0-beta.2+16 (1.5.0-beta.1 выпущена).
+- **Затронутые файлы:** `lib/features/export/{data/backup_restore,ui/restore_page,ui/export_page}.dart`, `lib/core/storage/data_restored.dart`, `lib/app/home_page.dart`, `lib/features/{quests/ui/quests_page,archive/ui/archive_page}.dart`, `lib/features/import/{data/zip_import,ui/zip_import_page}.dart`, `lib/features/system_log/**`, `lib/l10n/*`, `test/features/export/{backup_restore_test,text_and_zip_page_test}.dart`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`, `pubspec.yaml`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* папки квестов по умолчанию создаются с новыми id — при сопоставлении только по id папки бы задвоились; пустые шаблоны по умолчанию с теми же id не дали бы восстановить заполненные; спиннер на кнопке крутился под диалогом отчёта.
+  - *Что пробовал:* —
+  - *Что сработало:* сопоставление папок по имени, правило «пустой заполняется», сброс `_busy` до диалога.
+
+---
+
+## 2026-12-05 22:20 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** баг от пользователя: в «Импорте текстом» период показывался как `12/3/2026` (английский `yMd` — месяц/день/год). Добавлены `formatDate` (`ГГГГ-ММ-ДД`) и `formatDateTime` (`ГГГГ-ММ-ДД ЧЧ:ММ`) в `core/utils/date_format.dart`; ими заменены все `DateFormat.yMd`: предпросмотр и отчёт импорта, системный журнал, история фактов о днях.
+- **Затронутые файлы:** `lib/core/utils/date_format.dart`, `lib/features/import/ui/import_plan_view.dart`, `lib/features/system_log/ui/system_log_page.dart`, `lib/features/facts/ui/fact_provenance.dart`, `test/features/import/text_import_page_test.dart`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* —
+  - *Что пробовал:* —
+  - *Что сработало:* проверка периода в тесте падает на старом коде; `flutter test`: 203 из 203.
+
+---
+
+## 2026-12-05 22:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя:
+  - «Экспорт текстом»: `buildExportText` (формат «Импорта текстом», дни через пустую строку) и экран `TextExportPage` — выделяемый текст и кнопка «Копировать» в нижней панели; учитывает выбранный «Период»;
+  - «Импорт из ZIP»: `parseZipImport` — `…/ГГГГ-ММ-ДД.md` с frontmatter разбирается `parseObsidianDayFile` (записи `- ЧЧ:ММ текст`, продолжение с отступом 2 пробела), остальные `.md` — `parseTextImport`; `backup/`, не-`.md`, `__MACOSX`, скрытые файлы пропускаются; не-ZIP (нет «PK») — `FormatException`. У `ImportWarning` появилось `file`, у `ImportIssue` — `unrecognized`, у `ImportSource` — `zip`, системный журнал — вид `zip_import`;
+  - предпросмотр, кнопка импорта и отчёт вынесены из `TextImportPage` в общий `ImportPlanView`.
+  - Версия 1.5.0-beta.1+15 (1.4.0 выпущена).
+- **Затронутые файлы:** `lib/features/export/{data/text_export,ui/text_export_page,ui/export_page}.dart`, `lib/features/import/{data/zip_import,data/text_import,data/import_plan,ui/import_plan_view,ui/text_import_page,ui/zip_import_page}.dart`, `lib/features/system_log/**`, `lib/l10n/*`, тесты `test/features/import/zip_import_test.dart`, `test/features/export/text_and_zip_page_test.dart`, `test/features/import/text_import_page_test.dart`, `README.md`, `ARCHITECTURE.md`, `.ai/CONTEXT.md`, `CHANGELOG.md`, `pubspec.yaml`
+- **Проблемы, попытки и решения:**
+  - *Проблемы:* `ZipDecoder` на произвольных байтах не бросает ошибку, а возвращает пустой архив; после переноса предпросмотра в один блок `scrollUntilVisible` находил кнопку построенной, но за экраном.
+  - *Что пробовал:* —
+  - *Что сработало:* проверка сигнатуры «PK»; в тесте — `ensureVisible` после `scrollUntilVisible`. Полный круг «экспорт → импорт» проверен для обеих структур папок и для текста.
+
+---
+
 ## 2026-12-05 21:45 CET
 
 - **AI-агент и версия:** Claude Code

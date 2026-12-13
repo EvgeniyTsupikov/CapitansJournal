@@ -486,5 +486,447 @@
   "exportPeriodYear": "Год",
   "exportPeriodRange": "Промежуток дат",
   "exportPeriodPartialHint": "Только записи за период, без полной копии",
-  "exportNoNotesInPeriod": "Нет записей за выбранный период"
+  "exportNoNotesInPeriod": "Нет записей за выбранный период",
+  "exportText": "Экспорт текстом",
+  "exportTextSubtitle": "Посмотреть и скопировать — в формате «Импорта текстом»",
+  "exportTextCopy": "Копировать",
+  "exportTextCopied": "Текст скопирован",
+  "importZip": "Импорт из ZIP",
+  "importZipSubtitle": "Архив экспорта: файлы дней в любой структуре папок",
+  "importZipBad": "Не удалось прочитать архив",
+  "importZipFiles": "Файлов с записями: {read} · других файлов пропущено: {skipped}",
+  "@importZipFiles": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "importTextIssueUnrecognized": "Строка {line}: не распознана — пропущена",
+  "@importTextIssueUnrecognized": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreBackup": "Восстановить из копии",
+  "restoreBackupSubtitle": "Полная копия из ZIP экспорта: записи, корзина, квесты, шаблоны, команды, история, локации",
+  "restoreBackupHint": "Из копии добавляется то, чего нет в приложении. Ничего не удаляется и не заменяется, а то, что уже есть, пропускается — восстановление можно повторять.",
+  "restoreNoBackup": "В архиве нет полной копии. Она есть в ZIP, сохранённом с периодом «Все записи».",
+  "restoreBadBackup": "Полная копия в архиве повреждена",
+  "restoreSectionNotes": "Записи",
+  "restoreSectionTrash": "Корзина",
+  "restoreSectionQuestFolders": "Папки квестов",
+  "restoreSectionQuests": "Квесты",
+  "restoreSectionTemplates": "Шаблоны",
+  "restoreSectionCommands": "Команды",
+  "restoreSectionHistory": "История действий",
+  "restoreSectionFacts": "Локации дней",
+  "restoreSectionSettings": "Настройки",
+  "restoreSettings": "Также настройки",
+  "restoreSettingsHint": "Тема, язык, вкладки и другие — заменят текущие. Полностью применятся после перезапуска приложения.",
+  "restoreRun": "Восстановить",
+  "restoreNothing": "Всё из копии уже есть в приложении",
+  "restoreDone": "Восстановление завершено",
+  "restoreRestart": "Перезапустите приложение, чтобы настройки применились полностью.",
+  "restoreFromArchive": "Восстановить из полной копии",
+  "restoreArchiveHasBackup": "В архиве есть полная копия: она вернёт не только записи, но и корзину, квесты, шаблоны, команды, историю и локации.",
+  "restoreFrom": "Копия от {date}",
+  "@restoreFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreCounts": "в копии {all} · новых {added}",
+  "@restoreCounts": {
+    "placeholders": {
+      "all": {
+        "type": "int"
+      },
+      "added": {
+        "type": "int"
+      }
+    }
+  },
+  "security": "Безопасность",
+  "securitySubtitle": "ПИН-код на вход, скрытие в недавних",
+  "appLock": "Вход по ПИН-коду",
+  "appLockSubtitle": "Приложение открывается только после ввода ПИН-кода",
+  "appLockNote": "ПИН-код защищает от тех, кто возьмёт телефон в руки. Сами записи пока хранятся без шифрования — оно будет следующим шагом. С виджета можно добавить запись и без ПИН-кода: остальные записи при этом не видны. Автокопия Android в Google Drive отключена — переносите данные экспортом в ZIP.",
+  "pinEnter": "Введите ПИН-код",
+  "pinEnterCurrent": "Введите текущий ПИН-код",
+  "pinCreate": "Придумайте ПИН-код",
+  "pinCreateHint": "От 4 до 6 цифр, затем «OK»",
+  "pinRepeat": "Повторите ПИН-код",
+  "pinMismatch": "ПИН-коды не совпали — ещё раз",
+  "pinChange": "Сменить ПИН-код",
+  "pinChanged": "ПИН-код изменён",
+  "pinForgot": "Забыли ПИН-код?",
+  "lockAfter": "Блокировать",
+  "lockImmediately": "Сразу после выхода",
+  "lockAfter1": "Через 1 минуту в фоне",
+  "lockAfter5": "Через 5 минут в фоне",
+  "lockAfter15": "Через 15 минут в фоне",
+  "hideContent": "Скрывать содержимое",
+  "hideContentSubtitle": "В списке недавних приложений — пустой экран; скриншоты запрещены",
+  "recoveryCodeTitle": "Код восстановления",
+  "recoveryCodeHint": "Если забудете ПИН-код, этот код позволит задать новый, не потеряв записи. Запишите его и храните отдельно от телефона — больше он показан не будет.",
+  "recoveryCodeSaved": "Я записал код",
+  "recoveryCodeDone": "Готово",
+  "recoveryCodeNew": "Новый код восстановления",
+  "recoveryCodeNewSubtitle": "Старый код перестанет подходить",
+  "recoveryEnterHint": "Введите код восстановления, который был показан при включении ПИН-кода.",
+  "recoveryCheck": "Проверить",
+  "quickNote": "Быстрая запись",
+  "quickNoteHint": "Запись добавится без ПИН-кода; остальные записи не видны.",
+  "quickNoteUnlock": "Войти по ПИН-коду",
+  "quickNoteSaved": "Запись сохранена",
+  "pinWrong": "Неверный ПИН-код. Осталось попыток: {count}",
+  "@pinWrong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryCodeWrong": "Неверный код. Осталось попыток: {count}",
+  "@recoveryCodeWrong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinBlocked": "Слишком много попыток. Повторите через {wait}",
+  "@pinBlocked": {
+    "placeholders": {
+      "wait": {
+        "type": "String"
+      }
+    }
+  },
+  "biometric": "Отпечаток пальца или лицо",
+  "biometricSubtitle": "Входить без ПИН-кода; ПИН-код остаётся запасным",
+  "biometricUnavailable": "На телефоне не настроен отпечаток пальца или лицо",
+  "biometricConfirm": "Подтвердите, чтобы входить по отпечатку или лицу",
+  "biometricReason": "Вход в CapitansJournal",
+  "biometricUnlock": "Войти по отпечатку или лицу",
+  "biometricUsePin": "Ввести ПИН-код",
+  "archiveSupplements": "БАДы",
+  "supplementCategoryNew": "Новая категория",
+  "supplementCategoryRename": "Переименовать",
+  "supplementCategoryHint": "Например, «Минералы»",
+  "supplementNew": "Добавить вещество",
+  "supplementEdit": "Вещество",
+  "supplementName": "Название",
+  "supplementNameHint": "Например, «Магний»",
+  "supplementAliases": "Другие названия",
+  "supplementAliasesHint": "Через запятую — по ним вещество узнаётся в записях: «л-теанин, теанин»",
+  "supplementDose": "Доза по умолчанию",
+  "supplementBadDose": "Число, например 400 или 1,5",
+  "supplementUnit": "Единица",
+  "supplementCategory": "Категория",
+  "supplementsEmpty": "Справочник БАДов пуст. Добавьте категорию (например, «Минералы»), затем вещества в ней — и приложение будет находить их приёмы в ваших записях.",
+  "supplementsHint": "Приём находится в тексте записи: «магний 400 мг, глицин». Без дозы берётся доза по умолчанию. Кнопка «Принял БАД» у поля ввода вставляет такой текст.",
+  "supplementNoIntakes": "приёмов нет",
+  "supplementTake": "Принял БАД",
+  "supplementInsert": "Вставить в запись",
+  "restoreSectionSupplementCategories": "Категории БАДов",
+  "restoreSectionSupplements": "БАДы",
+  "supplementDeleteConfirm": "Удалить «{name}» из справочника? Записи не изменятся.",
+  "@supplementDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementCategoryDeleteConfirm": "Удалить категорию «{name}» и веществ в ней: {count}? Записи не изменятся.",
+  "@supplementCategoryDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "supplementLast": "последний {date}",
+  "@supplementLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementIntakes": "{count, plural, one{{count} приём} few{{count} приёма} other{{count} приёмов}}",
+  "@supplementIntakes": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dataNotes": "Записи",
+  "dataTrash": "Корзина",
+  "dataQuests": "Квесты и папки",
+  "dataTemplates": "Шаблоны",
+  "dataCommands": "Команды",
+  "dataHistory": "История и журнал",
+  "dataPlaces": "Локации и итоги дней",
+  "dataSupplements": "БАДы",
+  "dataSettings": "Настройки",
+  "dataAll": "Все данные",
+  "exportCategories": "Что экспортировать",
+  "exportCategoriesPeriodHint": "За период — только записи",
+  "exportNothingChosen": "Ничего не выбрано для экспорта",
+  "supplementSettings": "Настройки",
+  "supplementCategoryOf": "Категория: {name}",
+  "@supplementCategoryOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementOtherNames": "Другие названия: {names}",
+  "@supplementOtherNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementDefaultDose": "Доза по умолчанию: {dose}",
+  "@supplementDefaultDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementFirstIntake": "Первый приём: {date}",
+  "@supplementFirstIntake": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementLastIntake": "Последний приём: {date}",
+  "@supplementLastIntake": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementTotal": "Всего: {amounts}",
+  "@supplementTotal": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "supplementShowIntakes": "Показать даты приёмов",
+  "supplementFromDefault": "доза по умолчанию",
+  "noteActionsTooltip": "Действия с записью",
+  "searchTooltip": "Поиск",
+  "searchHint": "Поиск по записям",
+  "searchClear": "Очистить",
+  "searchStart": "Введите слово или несколько — найдутся записи, где есть все. Регистр и «ё» не важны.",
+  "searchNothing": "Ничего не найдено",
+  "searchFound": "{count, plural, one{Найдена {count} запись} few{Найдено {count} записи} other{Найдено {count} записей}}",
+  "@searchFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noteViewRemoved": "Запись удалена",
+  "daySummary": "Итог дня",
+  "daySummaryHint": "Как прошёл день — своими словами",
+  "daySummarySaved": "Итог дня сохранён",
+  "supplementNotIntake": "Это не приём",
+  "supplementIsIntake": "Это приём",
+  "supplementExcluded": "не приём",
+  "supplementIntakesHint": "Долгое нажатие — отметить «не приём» («кончился магний»)",
+  "archiveAll": "Всё",
+  "archiveSummaries": "Итоги",
+  "archiveSection": "Раздел",
+  "archiveNoSummaries": "Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки», итоги недели, месяца и года — кнопками выше.",
+  "summaryWeek": "Итог недели",
+  "summaryMonth": "Итог месяца",
+  "summaryYear": "Итог года",
+  "summaryWeekLabel": "Неделя {week} · {range}",
+  "@summaryWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryPeriodHint": "Как прошёл этот период — своими словами",
+  "summaryChoosePeriod": "Выберите период",
+  "summaryWritten": "итог написан",
+  "summarySaved": "Итог сохранён",
+  "supplementCategoryOrder": "Изменить порядок",
+  "supplementCategoryOrderHint": "Перетащите категорию или нажмите стрелки.",
+  "moveUp": "Выше",
+  "moveDown": "Ниже",
+  "newQuest": "Новый квест",
+  "folderCount": "{count, plural, one{{count} папка} few{{count} папки} other{{count} папок}}",
+  "@folderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questsEmpty": "Пока нет ни папок, ни квестов",
+  "questTags": "Теги",
+  "questTagHint": "Например: здоровье, финансы, развитие",
+  "questAddTag": "Добавить тег",
+  "questRemoveTag": "Убрать тег",
+  "questsWithoutFolder": "Без папки",
+  "deleteFolderNestedMessage": "Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить.",
+  "tabFlow": "Поток",
+  "archiveRoutines": "Рутины",
+  "routineNew": "Новая рутина",
+  "routineEdit": "Изменить рутину",
+  "routineName": "Название",
+  "routineSteps": "Шаги — по одному в строке",
+  "routineStepsHint": "Отжимания\nПриседания\nНаклоны",
+  "routineStepCount": "{count, plural, one{{count} шаг} few{{count} шага} other{{count} шагов}}",
+  "@routineStepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineCount": "{count, plural, one{{count} рутина} few{{count} рутины} other{{count} рутин}}",
+  "@routineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routinesEmpty": "Пока нет рутин. Нажмите «+», чтобы создать рутину или папку.",
+  "routineFolderEmpty": "В папке пока нет рутин",
+  "routineDeleteTitle": "Удалить рутину?",
+  "routineDeleteMessage": "Из комплексов она тоже уберётся. Уже добавленное в поток не изменится.",
+  "routineFolderDeleteMessage": "Вложенные папки и рутины в них тоже будут удалены. Уже добавленное в поток не изменится.",
+  "complexes": "Комплексы",
+  "complexNew": "Новый комплекс",
+  "complexEdit": "Изменить комплекс",
+  "complexName": "Название комплекса",
+  "complexesEmpty": "Пока нет комплексов. Соберите комплекс из рутин: например, «Утренняя рутина».",
+  "complexAddRoutines": "Добавить рутины",
+  "complexNoRoutines": "В комплексе пока нет рутин",
+  "complexDeleteTitle": "Удалить комплекс?",
+  "flowAdd": "Добавить в поток",
+  "flowAddRoutine": "Рутина",
+  "flowAddComplex": "Комплекс",
+  "flowAddTask": "Задача",
+  "flowTaskHint": "Что сделать?",
+  "flowEditTask": "Изменить задачу",
+  "flowEmpty": "На этот день пока ничего. Нажмите «+», чтобы добавить рутину, комплекс или задачу.",
+  "flowProgress": "Выполнено {done} из {total}",
+  "@flowProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "flowToday": "Сегодня",
+  "flowPrevDay": "Предыдущий день",
+  "flowNextDay": "Следующий день",
+  "flowNoRoutines": "Пока нет рутин. Создайте их в «Рутинах» (кнопка вверху).",
+  "flowNoComplexes": "Пока нет комплексов. Соберите их в «Рутинах» → «Комплексы».",
+  "flowPickRoutines": "Выберите рутины",
+  "flowPickComplex": "Выберите комплекс",
+  "dataRoutines": "Рутины и поток",
+  "restoreSectionRoutineFolders": "Папки рутин",
+  "restoreSectionRoutines": "Рутины",
+  "restoreSectionRoutineComplexes": "Комплексы рутин",
+  "restoreSectionFlow": "Поток (план дня)",
+  "aboutLicense": "Open source, лицензия GNU AGPL-3.0",
+  "questSettings": "Настройки квестов",
+  "questShowCompleted": "Показывать выполненные",
+  "questShowCompletedHint": "Выполненные квесты всегда видны в Архиве → «Квесты»",
+  "questCompletedLast": "Выполненные — в конце списка",
+  "questOrder": "Порядок квестов",
+  "questOrderAdded": "Как добавляли",
+  "questOrderNewest": "Сначала новые",
+  "questOrderPriority": "По приоритету",
+  "questShowNumber": "Показывать номер (Q-12)",
+  "questShowTags": "Показывать теги",
+  "questDefaultPriority": "Приоритет нового квеста",
+  "questsCompletedHidden": "{count, plural, one{Скрыт {count} выполненный квест} few{Скрыто {count} выполненных квеста} other{Скрыто {count} выполненных квестов}}",
+  "@questsCompletedHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questDue": "Срок",
+  "questNoDue": "Без срока",
+  "questDueClear": "Убрать срок",
+  "questOverdue": "Просрочен",
+  "questDueToday": "Сегодня",
+  "questCompletedOn": "Выполнен {date}",
+  "@questCompletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "questOrderDue": "По сроку",
+  "questMove": "Переместить…",
+  "questMoveTitle": "Переместить в папку",
+  "questFolder": "Папка",
+  "questMoved": "Перемещено: {folder}",
+  "@questMoved": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "questAllStepsDoneTitle": "Все подзадачи выполнены",
+  "questAllStepsDoneMessage": "Отметить квест выполненным?",
+  "questNotYet": "Пока нет",
+  "questMarkDone": "Выполнен",
+  "questStepsProgress": "Подзадачи: {done} из {total}",
+  "@questStepsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questNewStep": "Новый пункт"
 }

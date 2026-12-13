@@ -62,6 +62,10 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // Предпросмотр — один блок: кнопка может быть уже построена, но
+    // ещё за краем экрана.
+    await tester.ensureVisible(find.byKey(const Key('import_run')));
+    await tester.pumpAndSettle();
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const Key('import_run')));
       // Сохранение в базу идёт по-настоящему асинхронно.
@@ -85,6 +89,8 @@ void main() {
 
     expect(find.byKey(const Key('import_preview')), findsOneWidget);
     expect(find.text('Days: 2 · notes: 3'), findsWidgets);
+    // Даты цифрами — год, месяц, день, на любом языке.
+    expect(find.text('Period: 2025-12-01 — 2025-12-02'), findsOneWidget);
     expect(find.text('New: 3'), findsOneWidget);
     expect(find.text('Already there, skipped: 0'), findsOneWidget);
 
@@ -161,6 +167,8 @@ void main() {
     await tester.pumpWidget(localizedApp(ExportPage(notes: notes)));
     await tester.pumpAndSettle();
     expect(find.text('Save ZIP to device'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('text_import_tile')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('text_import_tile')));
     await tester.pumpAndSettle();
     expect(find.byType(TextImportPage), findsOneWidget);

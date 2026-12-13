@@ -40,6 +40,7 @@ jobs:
       # В PR — тестовое приложение «Test CapitansJournal» (своё applicationId и данные,
       # не секретный ключ из android/test-signing), его можно поставить на телефон до слияния.
       # Номер сборки — номер запуска CI, чтобы каждая новая ставилась поверх предыдущей.
+      # Файл называется по версии: captains-journal-test-1.5.0-beta.7-pr47.apk.
       - name: Собрать тестовый APK
         if: github.event_name == 'pull_request'
         env:
@@ -50,19 +51,22 @@ jobs:
           version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
           flutter build apk --release --target-platform android-arm64 \
             --build-name "$version-pr$PR_NUMBER" --build-number "$RUN_NUMBER"
+          name="captains-journal-test-$version-pr$PR_NUMBER"
           mv build/app/outputs/flutter-apk/app-release.apk \
-            "build/app/outputs/flutter-apk/captains-journal-test-pr$PR_NUMBER.apk"
+            "build/app/outputs/flutter-apk/$name.apk"
+          echo "TEST_APK=$name" >> "$GITHUB_ENV"
 
       - name: Сохранить тестовый APK
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: captains-journal-test-pr${{ github.event.pull_request.number }}
-          path: build/app/outputs/flutter-apk/captains-journal-test-pr${{ github.event.pull_request.number }}.apk
+          name: ${{ env.TEST_APK }}
+          path: build/app/outputs/flutter-apk/${{ env.TEST_APK }}.apk
           retention-days: 14
 
-      # Тот же APK — в постоянный пре-релиз test-build: ссылка не меняется и ведёт
-      # прямо на .apk, без zip и без входа в GitHub. Каждый PR заменяет его своим.
+      # Тот же APK — в постоянный пре-релиз test-build: с версией в имени и копией
+      # captains-journal-test.apk, чья ссылка не меняется и ведёт прямо на .apk, без
+      # zip и без входа в GitHub. Каждый PR заменяет оба своими.
       # PR из форков сюда не пишут (у них нет прав на релизы).
       - name: Выложить тестовый APK в пре-релиз test-build
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
@@ -72,12 +76,14 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          cp "build/app/outputs/flutter-apk/captains-journal-test-pr$PR_NUMBER.apk" \
+          cp "build/app/outputs/flutter-apk/$TEST_APK.apk" \
             build/app/outputs/flutter-apk/captains-journal-test.apk
           gh release delete test-build --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
           printf 'Тестовая сборка из PR #%s: %s\n\nОтдельное приложение «Test CapitansJournal» со своими данными. Заменяется сборкой следующего PR.\n' \
             "$PR_NUMBER" "$PR_TITLE" > "$RUNNER_TEMP/notes.md"
-          gh release create test-build build/app/outputs/flutter-apk/captains-journal-test.apk \
+          gh release create test-build \
+            "build/app/outputs/flutter-apk/$TEST_APK.apk" \
+            build/app/outputs/flutter-apk/captains-journal-test.apk \
             --repo "$GITHUB_REPOSITORY" --prerelease --target "$HEAD_SHA" \
             --title "Тестовая сборка (PR #$PR_NUMBER)" --notes-file "$RUNNER_TEMP/notes.md"
 

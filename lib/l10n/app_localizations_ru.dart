@@ -936,4 +936,838 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exportNoNotesInPeriod => 'Нет записей за выбранный период';
+
+  @override
+  String get exportText => 'Экспорт текстом';
+
+  @override
+  String get exportTextSubtitle =>
+      'Посмотреть и скопировать — в формате «Импорта текстом»';
+
+  @override
+  String get exportTextCopy => 'Копировать';
+
+  @override
+  String get exportTextCopied => 'Текст скопирован';
+
+  @override
+  String get importZip => 'Импорт из ZIP';
+
+  @override
+  String get importZipSubtitle =>
+      'Архив экспорта: файлы дней в любой структуре папок';
+
+  @override
+  String get importZipBad => 'Не удалось прочитать архив';
+
+  @override
+  String importZipFiles(int read, int skipped) {
+    return 'Файлов с записями: $read · других файлов пропущено: $skipped';
+  }
+
+  @override
+  String importTextIssueUnrecognized(int line) {
+    return 'Строка $line: не распознана — пропущена';
+  }
+
+  @override
+  String get restoreBackup => 'Восстановить из копии';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'Полная копия из ZIP экспорта: записи, корзина, квесты, шаблоны, команды, история, локации';
+
+  @override
+  String get restoreBackupHint =>
+      'Из копии добавляется то, чего нет в приложении. Ничего не удаляется и не заменяется, а то, что уже есть, пропускается — восстановление можно повторять.';
+
+  @override
+  String get restoreNoBackup =>
+      'В архиве нет полной копии. Она есть в ZIP, сохранённом с периодом «Все записи».';
+
+  @override
+  String get restoreBadBackup => 'Полная копия в архиве повреждена';
+
+  @override
+  String get restoreSectionNotes => 'Записи';
+
+  @override
+  String get restoreSectionTrash => 'Корзина';
+
+  @override
+  String get restoreSectionQuestFolders => 'Папки квестов';
+
+  @override
+  String get restoreSectionQuests => 'Квесты';
+
+  @override
+  String get restoreSectionTemplates => 'Шаблоны';
+
+  @override
+  String get restoreSectionCommands => 'Команды';
+
+  @override
+  String get restoreSectionHistory => 'История действий';
+
+  @override
+  String get restoreSectionFacts => 'Локации дней';
+
+  @override
+  String get restoreSectionSettings => 'Настройки';
+
+  @override
+  String get restoreSettings => 'Также настройки';
+
+  @override
+  String get restoreSettingsHint =>
+      'Тема, язык, вкладки и другие — заменят текущие. Полностью применятся после перезапуска приложения.';
+
+  @override
+  String get restoreRun => 'Восстановить';
+
+  @override
+  String get restoreNothing => 'Всё из копии уже есть в приложении';
+
+  @override
+  String get restoreDone => 'Восстановление завершено';
+
+  @override
+  String get restoreRestart =>
+      'Перезапустите приложение, чтобы настройки применились полностью.';
+
+  @override
+  String get restoreFromArchive => 'Восстановить из полной копии';
+
+  @override
+  String get restoreArchiveHasBackup =>
+      'В архиве есть полная копия: она вернёт не только записи, но и корзину, квесты, шаблоны, команды, историю и локации.';
+
+  @override
+  String restoreFrom(String date) {
+    return 'Копия от $date';
+  }
+
+  @override
+  String restoreCounts(int all, int added) {
+    return 'в копии $all · новых $added';
+  }
+
+  @override
+  String get security => 'Безопасность';
+
+  @override
+  String get securitySubtitle => 'ПИН-код на вход, скрытие в недавних';
+
+  @override
+  String get appLock => 'Вход по ПИН-коду';
+
+  @override
+  String get appLockSubtitle =>
+      'Приложение открывается только после ввода ПИН-кода';
+
+  @override
+  String get appLockNote =>
+      'ПИН-код защищает от тех, кто возьмёт телефон в руки. Сами записи пока хранятся без шифрования — оно будет следующим шагом. С виджета можно добавить запись и без ПИН-кода: остальные записи при этом не видны. Автокопия Android в Google Drive отключена — переносите данные экспортом в ZIP.';
+
+  @override
+  String get pinEnter => 'Введите ПИН-код';
+
+  @override
+  String get pinEnterCurrent => 'Введите текущий ПИН-код';
+
+  @override
+  String get pinCreate => 'Придумайте ПИН-код';
+
+  @override
+  String get pinCreateHint => 'От 4 до 6 цифр, затем «OK»';
+
+  @override
+  String get pinRepeat => 'Повторите ПИН-код';
+
+  @override
+  String get pinMismatch => 'ПИН-коды не совпали — ещё раз';
+
+  @override
+  String get pinChange => 'Сменить ПИН-код';
+
+  @override
+  String get pinChanged => 'ПИН-код изменён';
+
+  @override
+  String get pinForgot => 'Забыли ПИН-код?';
+
+  @override
+  String get lockAfter => 'Блокировать';
+
+  @override
+  String get lockImmediately => 'Сразу после выхода';
+
+  @override
+  String get lockAfter1 => 'Через 1 минуту в фоне';
+
+  @override
+  String get lockAfter5 => 'Через 5 минут в фоне';
+
+  @override
+  String get lockAfter15 => 'Через 15 минут в фоне';
+
+  @override
+  String get hideContent => 'Скрывать содержимое';
+
+  @override
+  String get hideContentSubtitle =>
+      'В списке недавних приложений — пустой экран; скриншоты запрещены';
+
+  @override
+  String get recoveryCodeTitle => 'Код восстановления';
+
+  @override
+  String get recoveryCodeHint =>
+      'Если забудете ПИН-код, этот код позволит задать новый, не потеряв записи. Запишите его и храните отдельно от телефона — больше он показан не будет.';
+
+  @override
+  String get recoveryCodeSaved => 'Я записал код';
+
+  @override
+  String get recoveryCodeDone => 'Готово';
+
+  @override
+  String get recoveryCodeNew => 'Новый код восстановления';
+
+  @override
+  String get recoveryCodeNewSubtitle => 'Старый код перестанет подходить';
+
+  @override
+  String get recoveryEnterHint =>
+      'Введите код восстановления, который был показан при включении ПИН-кода.';
+
+  @override
+  String get recoveryCheck => 'Проверить';
+
+  @override
+  String get quickNote => 'Быстрая запись';
+
+  @override
+  String get quickNoteHint =>
+      'Запись добавится без ПИН-кода; остальные записи не видны.';
+
+  @override
+  String get quickNoteUnlock => 'Войти по ПИН-коду';
+
+  @override
+  String get quickNoteSaved => 'Запись сохранена';
+
+  @override
+  String pinWrong(int count) {
+    return 'Неверный ПИН-код. Осталось попыток: $count';
+  }
+
+  @override
+  String recoveryCodeWrong(int count) {
+    return 'Неверный код. Осталось попыток: $count';
+  }
+
+  @override
+  String pinBlocked(String wait) {
+    return 'Слишком много попыток. Повторите через $wait';
+  }
+
+  @override
+  String get biometric => 'Отпечаток пальца или лицо';
+
+  @override
+  String get biometricSubtitle =>
+      'Входить без ПИН-кода; ПИН-код остаётся запасным';
+
+  @override
+  String get biometricUnavailable =>
+      'На телефоне не настроен отпечаток пальца или лицо';
+
+  @override
+  String get biometricConfirm =>
+      'Подтвердите, чтобы входить по отпечатку или лицу';
+
+  @override
+  String get biometricReason => 'Вход в CapitansJournal';
+
+  @override
+  String get biometricUnlock => 'Войти по отпечатку или лицу';
+
+  @override
+  String get biometricUsePin => 'Ввести ПИН-код';
+
+  @override
+  String get archiveSupplements => 'БАДы';
+
+  @override
+  String get supplementCategoryNew => 'Новая категория';
+
+  @override
+  String get supplementCategoryRename => 'Переименовать';
+
+  @override
+  String get supplementCategoryHint => 'Например, «Минералы»';
+
+  @override
+  String get supplementNew => 'Добавить вещество';
+
+  @override
+  String get supplementEdit => 'Вещество';
+
+  @override
+  String get supplementName => 'Название';
+
+  @override
+  String get supplementNameHint => 'Например, «Магний»';
+
+  @override
+  String get supplementAliases => 'Другие названия';
+
+  @override
+  String get supplementAliasesHint =>
+      'Через запятую — по ним вещество узнаётся в записях: «л-теанин, теанин»';
+
+  @override
+  String get supplementDose => 'Доза по умолчанию';
+
+  @override
+  String get supplementBadDose => 'Число, например 400 или 1,5';
+
+  @override
+  String get supplementUnit => 'Единица';
+
+  @override
+  String get supplementCategory => 'Категория';
+
+  @override
+  String get supplementsEmpty =>
+      'Справочник БАДов пуст. Добавьте категорию (например, «Минералы»), затем вещества в ней — и приложение будет находить их приёмы в ваших записях.';
+
+  @override
+  String get supplementsHint =>
+      'Приём находится в тексте записи: «магний 400 мг, глицин». Без дозы берётся доза по умолчанию. Кнопка «Принял БАД» у поля ввода вставляет такой текст.';
+
+  @override
+  String get supplementNoIntakes => 'приёмов нет';
+
+  @override
+  String get supplementTake => 'Принял БАД';
+
+  @override
+  String get supplementInsert => 'Вставить в запись';
+
+  @override
+  String get restoreSectionSupplementCategories => 'Категории БАДов';
+
+  @override
+  String get restoreSectionSupplements => 'БАДы';
+
+  @override
+  String supplementDeleteConfirm(String name) {
+    return 'Удалить «$name» из справочника? Записи не изменятся.';
+  }
+
+  @override
+  String supplementCategoryDeleteConfirm(String name, int count) {
+    return 'Удалить категорию «$name» и веществ в ней: $count? Записи не изменятся.';
+  }
+
+  @override
+  String supplementLast(String date) {
+    return 'последний $date';
+  }
+
+  @override
+  String supplementIntakes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count приёмов',
+      few: '$count приёма',
+      one: '$count приём',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataNotes => 'Записи';
+
+  @override
+  String get dataTrash => 'Корзина';
+
+  @override
+  String get dataQuests => 'Квесты и папки';
+
+  @override
+  String get dataTemplates => 'Шаблоны';
+
+  @override
+  String get dataCommands => 'Команды';
+
+  @override
+  String get dataHistory => 'История и журнал';
+
+  @override
+  String get dataPlaces => 'Локации и итоги дней';
+
+  @override
+  String get dataSupplements => 'БАДы';
+
+  @override
+  String get dataSettings => 'Настройки';
+
+  @override
+  String get dataAll => 'Все данные';
+
+  @override
+  String get exportCategories => 'Что экспортировать';
+
+  @override
+  String get exportCategoriesPeriodHint => 'За период — только записи';
+
+  @override
+  String get exportNothingChosen => 'Ничего не выбрано для экспорта';
+
+  @override
+  String get supplementSettings => 'Настройки';
+
+  @override
+  String supplementCategoryOf(String name) {
+    return 'Категория: $name';
+  }
+
+  @override
+  String supplementOtherNames(String names) {
+    return 'Другие названия: $names';
+  }
+
+  @override
+  String supplementDefaultDose(String dose) {
+    return 'Доза по умолчанию: $dose';
+  }
+
+  @override
+  String supplementFirstIntake(String date) {
+    return 'Первый приём: $date';
+  }
+
+  @override
+  String supplementLastIntake(String date) {
+    return 'Последний приём: $date';
+  }
+
+  @override
+  String supplementTotal(String amounts) {
+    return 'Всего: $amounts';
+  }
+
+  @override
+  String get supplementShowIntakes => 'Показать даты приёмов';
+
+  @override
+  String get supplementFromDefault => 'доза по умолчанию';
+
+  @override
+  String get noteActionsTooltip => 'Действия с записью';
+
+  @override
+  String get searchTooltip => 'Поиск';
+
+  @override
+  String get searchHint => 'Поиск по записям';
+
+  @override
+  String get searchClear => 'Очистить';
+
+  @override
+  String get searchStart =>
+      'Введите слово или несколько — найдутся записи, где есть все. Регистр и «ё» не важны.';
+
+  @override
+  String get searchNothing => 'Ничего не найдено';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Найдено $count записей',
+      few: 'Найдено $count записи',
+      one: 'Найдена $count запись',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteViewRemoved => 'Запись удалена';
+
+  @override
+  String get daySummary => 'Итог дня';
+
+  @override
+  String get daySummaryHint => 'Как прошёл день — своими словами';
+
+  @override
+  String get daySummarySaved => 'Итог дня сохранён';
+
+  @override
+  String get supplementNotIntake => 'Это не приём';
+
+  @override
+  String get supplementIsIntake => 'Это приём';
+
+  @override
+  String get supplementExcluded => 'не приём';
+
+  @override
+  String get supplementIntakesHint =>
+      'Долгое нажатие — отметить «не приём» («кончился магний»)';
+
+  @override
+  String get archiveAll => 'Всё';
+
+  @override
+  String get archiveSummaries => 'Итоги';
+
+  @override
+  String get archiveSection => 'Раздел';
+
+  @override
+  String get archiveNoSummaries =>
+      'Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки», итоги недели, месяца и года — кнопками выше.';
+
+  @override
+  String get summaryWeek => 'Итог недели';
+
+  @override
+  String get summaryMonth => 'Итог месяца';
+
+  @override
+  String get summaryYear => 'Итог года';
+
+  @override
+  String summaryWeekLabel(int week, String range) {
+    return 'Неделя $week · $range';
+  }
+
+  @override
+  String get summaryPeriodHint => 'Как прошёл этот период — своими словами';
+
+  @override
+  String get summaryChoosePeriod => 'Выберите период';
+
+  @override
+  String get summaryWritten => 'итог написан';
+
+  @override
+  String get summarySaved => 'Итог сохранён';
+
+  @override
+  String get supplementCategoryOrder => 'Изменить порядок';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Перетащите категорию или нажмите стрелки.';
+
+  @override
+  String get moveUp => 'Выше';
+
+  @override
+  String get moveDown => 'Ниже';
+
+  @override
+  String get newQuest => 'Новый квест';
+
+  @override
+  String folderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count папок',
+      few: '$count папки',
+      one: '$count папка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsEmpty => 'Пока нет ни папок, ни квестов';
+
+  @override
+  String get questTags => 'Теги';
+
+  @override
+  String get questTagHint => 'Например: здоровье, финансы, развитие';
+
+  @override
+  String get questAddTag => 'Добавить тег';
+
+  @override
+  String get questRemoveTag => 'Убрать тег';
+
+  @override
+  String get questsWithoutFolder => 'Без папки';
+
+  @override
+  String get deleteFolderNestedMessage =>
+      'Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить.';
+
+  @override
+  String get tabFlow => 'Поток';
+
+  @override
+  String get archiveRoutines => 'Рутины';
+
+  @override
+  String get routineNew => 'Новая рутина';
+
+  @override
+  String get routineEdit => 'Изменить рутину';
+
+  @override
+  String get routineName => 'Название';
+
+  @override
+  String get routineSteps => 'Шаги — по одному в строке';
+
+  @override
+  String get routineStepsHint => 'Отжимания\nПриседания\nНаклоны';
+
+  @override
+  String routineStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count шагов',
+      few: '$count шага',
+      one: '$count шаг',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count рутин',
+      few: '$count рутины',
+      one: '$count рутина',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesEmpty =>
+      'Пока нет рутин. Нажмите «+», чтобы создать рутину или папку.';
+
+  @override
+  String get routineFolderEmpty => 'В папке пока нет рутин';
+
+  @override
+  String get routineDeleteTitle => 'Удалить рутину?';
+
+  @override
+  String get routineDeleteMessage =>
+      'Из комплексов она тоже уберётся. Уже добавленное в поток не изменится.';
+
+  @override
+  String get routineFolderDeleteMessage =>
+      'Вложенные папки и рутины в них тоже будут удалены. Уже добавленное в поток не изменится.';
+
+  @override
+  String get complexes => 'Комплексы';
+
+  @override
+  String get complexNew => 'Новый комплекс';
+
+  @override
+  String get complexEdit => 'Изменить комплекс';
+
+  @override
+  String get complexName => 'Название комплекса';
+
+  @override
+  String get complexesEmpty =>
+      'Пока нет комплексов. Соберите комплекс из рутин: например, «Утренняя рутина».';
+
+  @override
+  String get complexAddRoutines => 'Добавить рутины';
+
+  @override
+  String get complexNoRoutines => 'В комплексе пока нет рутин';
+
+  @override
+  String get complexDeleteTitle => 'Удалить комплекс?';
+
+  @override
+  String get flowAdd => 'Добавить в поток';
+
+  @override
+  String get flowAddRoutine => 'Рутина';
+
+  @override
+  String get flowAddComplex => 'Комплекс';
+
+  @override
+  String get flowAddTask => 'Задача';
+
+  @override
+  String get flowTaskHint => 'Что сделать?';
+
+  @override
+  String get flowEditTask => 'Изменить задачу';
+
+  @override
+  String get flowEmpty =>
+      'На этот день пока ничего. Нажмите «+», чтобы добавить рутину, комплекс или задачу.';
+
+  @override
+  String flowProgress(int done, int total) {
+    return 'Выполнено $done из $total';
+  }
+
+  @override
+  String get flowToday => 'Сегодня';
+
+  @override
+  String get flowPrevDay => 'Предыдущий день';
+
+  @override
+  String get flowNextDay => 'Следующий день';
+
+  @override
+  String get flowNoRoutines =>
+      'Пока нет рутин. Создайте их в «Рутинах» (кнопка вверху).';
+
+  @override
+  String get flowNoComplexes =>
+      'Пока нет комплексов. Соберите их в «Рутинах» → «Комплексы».';
+
+  @override
+  String get flowPickRoutines => 'Выберите рутины';
+
+  @override
+  String get flowPickComplex => 'Выберите комплекс';
+
+  @override
+  String get dataRoutines => 'Рутины и поток';
+
+  @override
+  String get restoreSectionRoutineFolders => 'Папки рутин';
+
+  @override
+  String get restoreSectionRoutines => 'Рутины';
+
+  @override
+  String get restoreSectionRoutineComplexes => 'Комплексы рутин';
+
+  @override
+  String get restoreSectionFlow => 'Поток (план дня)';
+
+  @override
+  String get aboutLicense => 'Open source, лицензия GNU AGPL-3.0';
+
+  @override
+  String get questSettings => 'Настройки квестов';
+
+  @override
+  String get questShowCompleted => 'Показывать выполненные';
+
+  @override
+  String get questShowCompletedHint =>
+      'Выполненные квесты всегда видны в Архиве → «Квесты»';
+
+  @override
+  String get questCompletedLast => 'Выполненные — в конце списка';
+
+  @override
+  String get questOrder => 'Порядок квестов';
+
+  @override
+  String get questOrderAdded => 'Как добавляли';
+
+  @override
+  String get questOrderNewest => 'Сначала новые';
+
+  @override
+  String get questOrderPriority => 'По приоритету';
+
+  @override
+  String get questShowNumber => 'Показывать номер (Q-12)';
+
+  @override
+  String get questShowTags => 'Показывать теги';
+
+  @override
+  String get questDefaultPriority => 'Приоритет нового квеста';
+
+  @override
+  String questsCompletedHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Скрыто $count выполненных квестов',
+      few: 'Скрыто $count выполненных квеста',
+      one: 'Скрыт $count выполненный квест',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questDue => 'Срок';
+
+  @override
+  String get questNoDue => 'Без срока';
+
+  @override
+  String get questDueClear => 'Убрать срок';
+
+  @override
+  String get questOverdue => 'Просрочен';
+
+  @override
+  String get questDueToday => 'Сегодня';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Выполнен $date';
+  }
+
+  @override
+  String get questOrderDue => 'По сроку';
+
+  @override
+  String get questMove => 'Переместить…';
+
+  @override
+  String get questMoveTitle => 'Переместить в папку';
+
+  @override
+  String get questFolder => 'Папка';
+
+  @override
+  String questMoved(String folder) {
+    return 'Перемещено: $folder';
+  }
+
+  @override
+  String get questAllStepsDoneTitle => 'Все подзадачи выполнены';
+
+  @override
+  String get questAllStepsDoneMessage => 'Отметить квест выполненным?';
+
+  @override
+  String get questNotYet => 'Пока нет';
+
+  @override
+  String get questMarkDone => 'Выполнен';
+
+  @override
+  String questStepsProgress(int done, int total) {
+    return 'Подзадачи: $done из $total';
+  }
+
+  @override
+  String get questNewStep => 'Новый пункт';
 }

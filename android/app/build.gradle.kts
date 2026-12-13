@@ -102,3 +102,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Тема AppCompat для окна отпечатка/лица (local_auth) на Android 8 и старше.
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}

@@ -1691,6 +1691,1416 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Нет записей за выбранный период'**
   String get exportNoNotesInPeriod;
+
+  /// No description provided for @exportText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт текстом'**
+  String get exportText;
+
+  /// No description provided for @exportTextSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Посмотреть и скопировать — в формате «Импорта текстом»'**
+  String get exportTextSubtitle;
+
+  /// No description provided for @exportTextCopy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать'**
+  String get exportTextCopy;
+
+  /// No description provided for @exportTextCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текст скопирован'**
+  String get exportTextCopied;
+
+  /// No description provided for @importZip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт из ZIP'**
+  String get importZip;
+
+  /// No description provided for @importZipSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив экспорта: файлы дней в любой структуре папок'**
+  String get importZipSubtitle;
+
+  /// No description provided for @importZipBad.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось прочитать архив'**
+  String get importZipBad;
+
+  /// No description provided for @importZipFiles.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файлов с записями: {read} · других файлов пропущено: {skipped}'**
+  String importZipFiles(int read, int skipped);
+
+  /// No description provided for @importTextIssueUnrecognized.
+  ///
+  /// In ru, this message translates to:
+  /// **'Строка {line}: не распознана — пропущена'**
+  String importTextIssueUnrecognized(int line);
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить из копии'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полная копия из ZIP экспорта: записи, корзина, квесты, шаблоны, команды, история, локации'**
+  String get restoreBackupSubtitle;
+
+  /// No description provided for @restoreBackupHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Из копии добавляется то, чего нет в приложении. Ничего не удаляется и не заменяется, а то, что уже есть, пропускается — восстановление можно повторять.'**
+  String get restoreBackupHint;
+
+  /// No description provided for @restoreNoBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архиве нет полной копии. Она есть в ZIP, сохранённом с периодом «Все записи».'**
+  String get restoreNoBackup;
+
+  /// No description provided for @restoreBadBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полная копия в архиве повреждена'**
+  String get restoreBadBackup;
+
+  /// No description provided for @restoreSectionNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи'**
+  String get restoreSectionNotes;
+
+  /// No description provided for @restoreSectionTrash.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина'**
+  String get restoreSectionTrash;
+
+  /// No description provided for @restoreSectionQuestFolders.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папки квестов'**
+  String get restoreSectionQuestFolders;
+
+  /// No description provided for @restoreSectionQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты'**
+  String get restoreSectionQuests;
+
+  /// No description provided for @restoreSectionTemplates.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаблоны'**
+  String get restoreSectionTemplates;
+
+  /// No description provided for @restoreSectionCommands.
+  ///
+  /// In ru, this message translates to:
+  /// **'Команды'**
+  String get restoreSectionCommands;
+
+  /// No description provided for @restoreSectionHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'История действий'**
+  String get restoreSectionHistory;
+
+  /// No description provided for @restoreSectionFacts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локации дней'**
+  String get restoreSectionFacts;
+
+  /// No description provided for @restoreSectionSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get restoreSectionSettings;
+
+  /// No description provided for @restoreSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Также настройки'**
+  String get restoreSettings;
+
+  /// No description provided for @restoreSettingsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тема, язык, вкладки и другие — заменят текущие. Полностью применятся после перезапуска приложения.'**
+  String get restoreSettingsHint;
+
+  /// No description provided for @restoreRun.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить'**
+  String get restoreRun;
+
+  /// No description provided for @restoreNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё из копии уже есть в приложении'**
+  String get restoreNothing;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановление завершено'**
+  String get restoreDone;
+
+  /// No description provided for @restoreRestart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перезапустите приложение, чтобы настройки применились полностью.'**
+  String get restoreRestart;
+
+  /// No description provided for @restoreFromArchive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить из полной копии'**
+  String get restoreFromArchive;
+
+  /// No description provided for @restoreArchiveHasBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'В архиве есть полная копия: она вернёт не только записи, но и корзину, квесты, шаблоны, команды, историю и локации.'**
+  String get restoreArchiveHasBackup;
+
+  /// No description provided for @restoreFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия от {date}'**
+  String restoreFrom(String date);
+
+  /// No description provided for @restoreCounts.
+  ///
+  /// In ru, this message translates to:
+  /// **'в копии {all} · новых {added}'**
+  String restoreCounts(int all, int added);
+
+  /// No description provided for @security.
+  ///
+  /// In ru, this message translates to:
+  /// **'Безопасность'**
+  String get security;
+
+  /// No description provided for @securitySubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-код на вход, скрытие в недавних'**
+  String get securitySubtitle;
+
+  /// No description provided for @appLock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход по ПИН-коду'**
+  String get appLock;
+
+  /// No description provided for @appLockSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение открывается только после ввода ПИН-кода'**
+  String get appLockSubtitle;
+
+  /// No description provided for @appLockNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-код защищает от тех, кто возьмёт телефон в руки. Сами записи пока хранятся без шифрования — оно будет следующим шагом. С виджета можно добавить запись и без ПИН-кода: остальные записи при этом не видны. Автокопия Android в Google Drive отключена — переносите данные экспортом в ZIP.'**
+  String get appLockNote;
+
+  /// No description provided for @pinEnter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите ПИН-код'**
+  String get pinEnter;
+
+  /// No description provided for @pinEnterCurrent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите текущий ПИН-код'**
+  String get pinEnterCurrent;
+
+  /// No description provided for @pinCreate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Придумайте ПИН-код'**
+  String get pinCreate;
+
+  /// No description provided for @pinCreateHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'От 4 до 6 цифр, затем «OK»'**
+  String get pinCreateHint;
+
+  /// No description provided for @pinRepeat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторите ПИН-код'**
+  String get pinRepeat;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-коды не совпали — ещё раз'**
+  String get pinMismatch;
+
+  /// No description provided for @pinChange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сменить ПИН-код'**
+  String get pinChange;
+
+  /// No description provided for @pinChanged.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПИН-код изменён'**
+  String get pinChanged;
+
+  /// No description provided for @pinForgot.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забыли ПИН-код?'**
+  String get pinForgot;
+
+  /// No description provided for @lockAfter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блокировать'**
+  String get lockAfter;
+
+  /// No description provided for @lockImmediately.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сразу после выхода'**
+  String get lockImmediately;
+
+  /// No description provided for @lockAfter1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 1 минуту в фоне'**
+  String get lockAfter1;
+
+  /// No description provided for @lockAfter5.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 5 минут в фоне'**
+  String get lockAfter5;
+
+  /// No description provided for @lockAfter15.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 15 минут в фоне'**
+  String get lockAfter15;
+
+  /// No description provided for @hideContent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрывать содержимое'**
+  String get hideContent;
+
+  /// No description provided for @hideContentSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'В списке недавних приложений — пустой экран; скриншоты запрещены'**
+  String get hideContentSubtitle;
+
+  /// No description provided for @recoveryCodeTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код восстановления'**
+  String get recoveryCodeTitle;
+
+  /// No description provided for @recoveryCodeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если забудете ПИН-код, этот код позволит задать новый, не потеряв записи. Запишите его и храните отдельно от телефона — больше он показан не будет.'**
+  String get recoveryCodeHint;
+
+  /// No description provided for @recoveryCodeSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Я записал код'**
+  String get recoveryCodeSaved;
+
+  /// No description provided for @recoveryCodeDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get recoveryCodeDone;
+
+  /// No description provided for @recoveryCodeNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый код восстановления'**
+  String get recoveryCodeNew;
+
+  /// No description provided for @recoveryCodeNewSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Старый код перестанет подходить'**
+  String get recoveryCodeNewSubtitle;
+
+  /// No description provided for @recoveryEnterHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите код восстановления, который был показан при включении ПИН-кода.'**
+  String get recoveryEnterHint;
+
+  /// No description provided for @recoveryCheck.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверить'**
+  String get recoveryCheck;
+
+  /// No description provided for @quickNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Быстрая запись'**
+  String get quickNote;
+
+  /// No description provided for @quickNoteHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись добавится без ПИН-кода; остальные записи не видны.'**
+  String get quickNoteHint;
+
+  /// No description provided for @quickNoteUnlock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти по ПИН-коду'**
+  String get quickNoteUnlock;
+
+  /// No description provided for @quickNoteSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись сохранена'**
+  String get quickNoteSaved;
+
+  /// No description provided for @pinWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный ПИН-код. Осталось попыток: {count}'**
+  String pinWrong(int count);
+
+  /// No description provided for @recoveryCodeWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный код. Осталось попыток: {count}'**
+  String recoveryCodeWrong(int count);
+
+  /// No description provided for @pinBlocked.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком много попыток. Повторите через {wait}'**
+  String pinBlocked(String wait);
+
+  /// No description provided for @biometric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отпечаток пальца или лицо'**
+  String get biometric;
+
+  /// No description provided for @biometricSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Входить без ПИН-кода; ПИН-код остаётся запасным'**
+  String get biometricSubtitle;
+
+  /// No description provided for @biometricUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'На телефоне не настроен отпечаток пальца или лицо'**
+  String get biometricUnavailable;
+
+  /// No description provided for @biometricConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, чтобы входить по отпечатку или лицу'**
+  String get biometricConfirm;
+
+  /// No description provided for @biometricReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход в CapitansJournal'**
+  String get biometricReason;
+
+  /// No description provided for @biometricUnlock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти по отпечатку или лицу'**
+  String get biometricUnlock;
+
+  /// No description provided for @biometricUsePin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ввести ПИН-код'**
+  String get biometricUsePin;
+
+  /// No description provided for @archiveSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'БАДы'**
+  String get archiveSupplements;
+
+  /// No description provided for @supplementCategoryNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая категория'**
+  String get supplementCategoryNew;
+
+  /// No description provided for @supplementCategoryRename.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переименовать'**
+  String get supplementCategoryRename;
+
+  /// No description provided for @supplementCategoryHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, «Минералы»'**
+  String get supplementCategoryHint;
+
+  /// No description provided for @supplementNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить вещество'**
+  String get supplementNew;
+
+  /// No description provided for @supplementEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вещество'**
+  String get supplementEdit;
+
+  /// No description provided for @supplementName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get supplementName;
+
+  /// No description provided for @supplementNameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, «Магний»'**
+  String get supplementNameHint;
+
+  /// No description provided for @supplementAliases.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другие названия'**
+  String get supplementAliases;
+
+  /// No description provided for @supplementAliasesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через запятую — по ним вещество узнаётся в записях: «л-теанин, теанин»'**
+  String get supplementAliasesHint;
+
+  /// No description provided for @supplementDose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доза по умолчанию'**
+  String get supplementDose;
+
+  /// No description provided for @supplementBadDose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Число, например 400 или 1,5'**
+  String get supplementBadDose;
+
+  /// No description provided for @supplementUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Единица'**
+  String get supplementUnit;
+
+  /// No description provided for @supplementCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get supplementCategory;
+
+  /// No description provided for @supplementsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Справочник БАДов пуст. Добавьте категорию (например, «Минералы»), затем вещества в ней — и приложение будет находить их приёмы в ваших записях.'**
+  String get supplementsEmpty;
+
+  /// No description provided for @supplementsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приём находится в тексте записи: «магний 400 мг, глицин». Без дозы берётся доза по умолчанию. Кнопка «Принял БАД» у поля ввода вставляет такой текст.'**
+  String get supplementsHint;
+
+  /// No description provided for @supplementNoIntakes.
+  ///
+  /// In ru, this message translates to:
+  /// **'приёмов нет'**
+  String get supplementNoIntakes;
+
+  /// No description provided for @supplementTake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Принял БАД'**
+  String get supplementTake;
+
+  /// No description provided for @supplementInsert.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставить в запись'**
+  String get supplementInsert;
+
+  /// No description provided for @restoreSectionSupplementCategories.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категории БАДов'**
+  String get restoreSectionSupplementCategories;
+
+  /// No description provided for @restoreSectionSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'БАДы'**
+  String get restoreSectionSupplements;
+
+  /// No description provided for @supplementDeleteConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить «{name}» из справочника? Записи не изменятся.'**
+  String supplementDeleteConfirm(String name);
+
+  /// No description provided for @supplementCategoryDeleteConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить категорию «{name}» и веществ в ней: {count}? Записи не изменятся.'**
+  String supplementCategoryDeleteConfirm(String name, int count);
+
+  /// No description provided for @supplementLast.
+  ///
+  /// In ru, this message translates to:
+  /// **'последний {date}'**
+  String supplementLast(String date);
+
+  /// No description provided for @supplementIntakes.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} приём} few{{count} приёма} other{{count} приёмов}}'**
+  String supplementIntakes(num count);
+
+  /// No description provided for @dataNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записи'**
+  String get dataNotes;
+
+  /// No description provided for @dataTrash.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина'**
+  String get dataTrash;
+
+  /// No description provided for @dataQuests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты и папки'**
+  String get dataQuests;
+
+  /// No description provided for @dataTemplates.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаблоны'**
+  String get dataTemplates;
+
+  /// No description provided for @dataCommands.
+  ///
+  /// In ru, this message translates to:
+  /// **'Команды'**
+  String get dataCommands;
+
+  /// No description provided for @dataHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'История и журнал'**
+  String get dataHistory;
+
+  /// No description provided for @dataPlaces.
+  ///
+  /// In ru, this message translates to:
+  /// **'Локации и итоги дней'**
+  String get dataPlaces;
+
+  /// No description provided for @dataSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'БАДы'**
+  String get dataSupplements;
+
+  /// No description provided for @dataSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get dataSettings;
+
+  /// No description provided for @dataAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все данные'**
+  String get dataAll;
+
+  /// No description provided for @exportCategories.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что экспортировать'**
+  String get exportCategories;
+
+  /// No description provided for @exportCategoriesPeriodHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'За период — только записи'**
+  String get exportCategoriesPeriodHint;
+
+  /// No description provided for @exportNothingChosen.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не выбрано для экспорта'**
+  String get exportNothingChosen;
+
+  /// No description provided for @supplementSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get supplementSettings;
+
+  /// No description provided for @supplementCategoryOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория: {name}'**
+  String supplementCategoryOf(String name);
+
+  /// No description provided for @supplementOtherNames.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другие названия: {names}'**
+  String supplementOtherNames(String names);
+
+  /// No description provided for @supplementDefaultDose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доза по умолчанию: {dose}'**
+  String supplementDefaultDose(String dose);
+
+  /// No description provided for @supplementFirstIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Первый приём: {date}'**
+  String supplementFirstIntake(String date);
+
+  /// No description provided for @supplementLastIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последний приём: {date}'**
+  String supplementLastIntake(String date);
+
+  /// No description provided for @supplementTotal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всего: {amounts}'**
+  String supplementTotal(String amounts);
+
+  /// No description provided for @supplementShowIntakes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать даты приёмов'**
+  String get supplementShowIntakes;
+
+  /// No description provided for @supplementFromDefault.
+  ///
+  /// In ru, this message translates to:
+  /// **'доза по умолчанию'**
+  String get supplementFromDefault;
+
+  /// No description provided for @noteActionsTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Действия с записью'**
+  String get noteActionsTooltip;
+
+  /// No description provided for @searchTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск'**
+  String get searchTooltip;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по записям'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get searchClear;
+
+  /// No description provided for @searchStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите слово или несколько — найдутся записи, где есть все. Регистр и «ё» не важны.'**
+  String get searchStart;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get searchNothing;
+
+  /// No description provided for @searchFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{Найдена {count} запись} few{Найдено {count} записи} other{Найдено {count} записей}}'**
+  String searchFound(int count);
+
+  /// No description provided for @noteViewRemoved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись удалена'**
+  String get noteViewRemoved;
+
+  /// No description provided for @daySummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог дня'**
+  String get daySummary;
+
+  /// No description provided for @daySummaryHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как прошёл день — своими словами'**
+  String get daySummaryHint;
+
+  /// No description provided for @daySummarySaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог дня сохранён'**
+  String get daySummarySaved;
+
+  /// No description provided for @supplementNotIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это не приём'**
+  String get supplementNotIntake;
+
+  /// No description provided for @supplementIsIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это приём'**
+  String get supplementIsIntake;
+
+  /// No description provided for @supplementExcluded.
+  ///
+  /// In ru, this message translates to:
+  /// **'не приём'**
+  String get supplementExcluded;
+
+  /// No description provided for @supplementIntakesHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Долгое нажатие — отметить «не приём» («кончился магний»)'**
+  String get supplementIntakesHint;
+
+  /// No description provided for @archiveAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё'**
+  String get archiveAll;
+
+  /// No description provided for @archiveSummaries.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итоги'**
+  String get archiveSummaries;
+
+  /// No description provided for @archiveSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Раздел'**
+  String get archiveSection;
+
+  /// No description provided for @archiveNoSummaries.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итогов пока нет. Итог дня пишется в ⓘ у дня на вкладке «Заметки», итоги недели, месяца и года — кнопками выше.'**
+  String get archiveNoSummaries;
+
+  /// No description provided for @summaryWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог недели'**
+  String get summaryWeek;
+
+  /// No description provided for @summaryMonth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог месяца'**
+  String get summaryMonth;
+
+  /// No description provided for @summaryYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог года'**
+  String get summaryYear;
+
+  /// No description provided for @summaryWeekLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неделя {week} · {range}'**
+  String summaryWeekLabel(int week, String range);
+
+  /// No description provided for @summaryPeriodHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как прошёл этот период — своими словами'**
+  String get summaryPeriodHint;
+
+  /// No description provided for @summaryChoosePeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите период'**
+  String get summaryChoosePeriod;
+
+  /// No description provided for @summaryWritten.
+  ///
+  /// In ru, this message translates to:
+  /// **'итог написан'**
+  String get summaryWritten;
+
+  /// No description provided for @summarySaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итог сохранён'**
+  String get summarySaved;
+
+  /// No description provided for @supplementCategoryOrder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить порядок'**
+  String get supplementCategoryOrder;
+
+  /// No description provided for @supplementCategoryOrderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перетащите категорию или нажмите стрелки.'**
+  String get supplementCategoryOrderHint;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выше'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ниже'**
+  String get moveDown;
+
+  /// No description provided for @newQuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый квест'**
+  String get newQuest;
+
+  /// No description provided for @folderCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} папка} few{{count} папки} other{{count} папок}}'**
+  String folderCount(int count);
+
+  /// No description provided for @questsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет ни папок, ни квестов'**
+  String get questsEmpty;
+
+  /// No description provided for @questTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Теги'**
+  String get questTags;
+
+  /// No description provided for @questTagHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: здоровье, финансы, развитие'**
+  String get questTagHint;
+
+  /// No description provided for @questAddTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить тег'**
+  String get questAddTag;
+
+  /// No description provided for @questRemoveTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать тег'**
+  String get questRemoveTag;
+
+  /// No description provided for @questsWithoutFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без папки'**
+  String get questsWithoutFolder;
+
+  /// No description provided for @deleteFolderNestedMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все вложенные папки и квесты в них также будут удалены. Это действие нельзя отменить.'**
+  String get deleteFolderNestedMessage;
+
+  /// No description provided for @tabFlow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поток'**
+  String get tabFlow;
+
+  /// No description provided for @archiveRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутины'**
+  String get archiveRoutines;
+
+  /// No description provided for @routineNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая рутина'**
+  String get routineNew;
+
+  /// No description provided for @routineEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить рутину'**
+  String get routineEdit;
+
+  /// No description provided for @routineName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get routineName;
+
+  /// No description provided for @routineSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаги — по одному в строке'**
+  String get routineSteps;
+
+  /// No description provided for @routineStepsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отжимания\nПриседания\nНаклоны'**
+  String get routineStepsHint;
+
+  /// No description provided for @routineStepCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} шаг} few{{count} шага} other{{count} шагов}}'**
+  String routineStepCount(int count);
+
+  /// No description provided for @routineCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} рутина} few{{count} рутины} other{{count} рутин}}'**
+  String routineCount(int count);
+
+  /// No description provided for @routinesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет рутин. Нажмите «+», чтобы создать рутину или папку.'**
+  String get routinesEmpty;
+
+  /// No description provided for @routineFolderEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'В папке пока нет рутин'**
+  String get routineFolderEmpty;
+
+  /// No description provided for @routineDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить рутину?'**
+  String get routineDeleteTitle;
+
+  /// No description provided for @routineDeleteMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Из комплексов она тоже уберётся. Уже добавленное в поток не изменится.'**
+  String get routineDeleteMessage;
+
+  /// No description provided for @routineFolderDeleteMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вложенные папки и рутины в них тоже будут удалены. Уже добавленное в поток не изменится.'**
+  String get routineFolderDeleteMessage;
+
+  /// No description provided for @complexes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплексы'**
+  String get complexes;
+
+  /// No description provided for @complexNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый комплекс'**
+  String get complexNew;
+
+  /// No description provided for @complexEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить комплекс'**
+  String get complexEdit;
+
+  /// No description provided for @complexName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название комплекса'**
+  String get complexName;
+
+  /// No description provided for @complexesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет комплексов. Соберите комплекс из рутин: например, «Утренняя рутина».'**
+  String get complexesEmpty;
+
+  /// No description provided for @complexAddRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить рутины'**
+  String get complexAddRoutines;
+
+  /// No description provided for @complexNoRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'В комплексе пока нет рутин'**
+  String get complexNoRoutines;
+
+  /// No description provided for @complexDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить комплекс?'**
+  String get complexDeleteTitle;
+
+  /// No description provided for @flowAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить в поток'**
+  String get flowAdd;
+
+  /// No description provided for @flowAddRoutine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина'**
+  String get flowAddRoutine;
+
+  /// No description provided for @flowAddComplex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплекс'**
+  String get flowAddComplex;
+
+  /// No description provided for @flowAddTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задача'**
+  String get flowAddTask;
+
+  /// No description provided for @flowTaskHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что сделать?'**
+  String get flowTaskHint;
+
+  /// No description provided for @flowEditTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить задачу'**
+  String get flowEditTask;
+
+  /// No description provided for @flowEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'На этот день пока ничего. Нажмите «+», чтобы добавить рутину, комплекс или задачу.'**
+  String get flowEmpty;
+
+  /// No description provided for @flowProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнено {done} из {total}'**
+  String flowProgress(int done, int total);
+
+  /// No description provided for @flowToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get flowToday;
+
+  /// No description provided for @flowPrevDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предыдущий день'**
+  String get flowPrevDay;
+
+  /// No description provided for @flowNextDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующий день'**
+  String get flowNextDay;
+
+  /// No description provided for @flowNoRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет рутин. Создайте их в «Рутинах» (кнопка вверху).'**
+  String get flowNoRoutines;
+
+  /// No description provided for @flowNoComplexes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет комплексов. Соберите их в «Рутинах» → «Комплексы».'**
+  String get flowNoComplexes;
+
+  /// No description provided for @flowPickRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите рутины'**
+  String get flowPickRoutines;
+
+  /// No description provided for @flowPickComplex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите комплекс'**
+  String get flowPickComplex;
+
+  /// No description provided for @dataRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутины и поток'**
+  String get dataRoutines;
+
+  /// No description provided for @restoreSectionRoutineFolders.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папки рутин'**
+  String get restoreSectionRoutineFolders;
+
+  /// No description provided for @restoreSectionRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутины'**
+  String get restoreSectionRoutines;
+
+  /// No description provided for @restoreSectionRoutineComplexes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплексы рутин'**
+  String get restoreSectionRoutineComplexes;
+
+  /// No description provided for @restoreSectionFlow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поток (план дня)'**
+  String get restoreSectionFlow;
+
+  /// No description provided for @aboutLicense.
+  ///
+  /// In ru, this message translates to:
+  /// **'Open source, лицензия GNU AGPL-3.0'**
+  String get aboutLicense;
+
+  /// No description provided for @questSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки квестов'**
+  String get questSettings;
+
+  /// No description provided for @questShowCompleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать выполненные'**
+  String get questShowCompleted;
+
+  /// No description provided for @questShowCompletedHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполненные квесты всегда видны в Архиве → «Квесты»'**
+  String get questShowCompletedHint;
+
+  /// No description provided for @questCompletedLast.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполненные — в конце списка'**
+  String get questCompletedLast;
+
+  /// No description provided for @questOrder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Порядок квестов'**
+  String get questOrder;
+
+  /// No description provided for @questOrderAdded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как добавляли'**
+  String get questOrderAdded;
+
+  /// No description provided for @questOrderNewest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала новые'**
+  String get questOrderNewest;
+
+  /// No description provided for @questOrderPriority.
+  ///
+  /// In ru, this message translates to:
+  /// **'По приоритету'**
+  String get questOrderPriority;
+
+  /// No description provided for @questShowNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать номер (Q-12)'**
+  String get questShowNumber;
+
+  /// No description provided for @questShowTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показывать теги'**
+  String get questShowTags;
+
+  /// No description provided for @questDefaultPriority.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приоритет нового квеста'**
+  String get questDefaultPriority;
+
+  /// No description provided for @questsCompletedHidden.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{Скрыт {count} выполненный квест} few{Скрыто {count} выполненных квеста} other{Скрыто {count} выполненных квестов}}'**
+  String questsCompletedHidden(int count);
+
+  /// No description provided for @questDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок'**
+  String get questDue;
+
+  /// No description provided for @questNoDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без срока'**
+  String get questNoDue;
+
+  /// No description provided for @questDueClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать срок'**
+  String get questDueClear;
+
+  /// No description provided for @questOverdue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Просрочен'**
+  String get questOverdue;
+
+  /// No description provided for @questDueToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get questDueToday;
+
+  /// No description provided for @questCompletedOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнен {date}'**
+  String questCompletedOn(String date);
+
+  /// No description provided for @questOrderDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'По сроку'**
+  String get questOrderDue;
+
+  /// No description provided for @questMove.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переместить…'**
+  String get questMove;
+
+  /// No description provided for @questMoveTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переместить в папку'**
+  String get questMoveTitle;
+
+  /// No description provided for @questFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папка'**
+  String get questFolder;
+
+  /// No description provided for @questMoved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перемещено: {folder}'**
+  String questMoved(String folder);
+
+  /// No description provided for @questAllStepsDoneTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все подзадачи выполнены'**
+  String get questAllStepsDoneTitle;
+
+  /// No description provided for @questAllStepsDoneMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметить квест выполненным?'**
+  String get questAllStepsDoneMessage;
+
+  /// No description provided for @questNotYet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет'**
+  String get questNotYet;
+
+  /// No description provided for @questMarkDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнен'**
+  String get questMarkDone;
+
+  /// No description provided for @questStepsProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подзадачи: {done} из {total}'**
+  String questStepsProgress(int done, int total);
+
+  /// No description provided for @questNewStep.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый пункт'**
+  String get questNewStep;
 }
 
 class _AppLocalizationsDelegate

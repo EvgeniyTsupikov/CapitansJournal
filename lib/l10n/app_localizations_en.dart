@@ -928,4 +928,830 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportNoNotesInPeriod => 'No notes in the selected period';
+
+  @override
+  String get exportText => 'Export as text';
+
+  @override
+  String get exportTextSubtitle =>
+      'Preview and copy, in the “Import from text” format';
+
+  @override
+  String get exportTextCopy => 'Copy';
+
+  @override
+  String get exportTextCopied => 'Text copied';
+
+  @override
+  String get importZip => 'Import from ZIP';
+
+  @override
+  String get importZipSubtitle =>
+      'An export archive: day files in either folder structure';
+
+  @override
+  String get importZipBad => 'Could not read the archive';
+
+  @override
+  String importZipFiles(int read, int skipped) {
+    return 'Files with notes: $read · other files skipped: $skipped';
+  }
+
+  @override
+  String importTextIssueUnrecognized(int line) {
+    return 'Line $line: not recognised — skipped';
+  }
+
+  @override
+  String get restoreBackup => 'Restore from backup';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'The full backup in an export ZIP: notes, trash, quests, templates, commands, history, locations';
+
+  @override
+  String get restoreBackupHint =>
+      'Only what is missing in the app is added from the backup. Nothing is deleted or replaced, and what is already there is skipped — you can restore again.';
+
+  @override
+  String get restoreNoBackup =>
+      'The archive has no full backup. It is in a ZIP saved with the period “All notes”.';
+
+  @override
+  String get restoreBadBackup => 'The full backup in the archive is damaged';
+
+  @override
+  String get restoreSectionNotes => 'Notes';
+
+  @override
+  String get restoreSectionTrash => 'Trash';
+
+  @override
+  String get restoreSectionQuestFolders => 'Quest folders';
+
+  @override
+  String get restoreSectionQuests => 'Quests';
+
+  @override
+  String get restoreSectionTemplates => 'Templates';
+
+  @override
+  String get restoreSectionCommands => 'Commands';
+
+  @override
+  String get restoreSectionHistory => 'Action history';
+
+  @override
+  String get restoreSectionFacts => 'Day locations';
+
+  @override
+  String get restoreSectionSettings => 'Settings';
+
+  @override
+  String get restoreSettings => 'Settings too';
+
+  @override
+  String get restoreSettingsHint =>
+      'Theme, language, tabs and more replace the current ones. They fully apply after the app restarts.';
+
+  @override
+  String get restoreRun => 'Restore';
+
+  @override
+  String get restoreNothing =>
+      'Everything from the backup is already in the app';
+
+  @override
+  String get restoreDone => 'Restore complete';
+
+  @override
+  String get restoreRestart => 'Restart the app so the settings fully apply.';
+
+  @override
+  String get restoreFromArchive => 'Restore from the full backup';
+
+  @override
+  String get restoreArchiveHasBackup =>
+      'The archive has a full backup: besides notes, it brings back trash, quests, templates, commands, history and locations.';
+
+  @override
+  String restoreFrom(String date) {
+    return 'Backup from $date';
+  }
+
+  @override
+  String restoreCounts(int all, int added) {
+    return 'in backup $all · new $added';
+  }
+
+  @override
+  String get security => 'Security';
+
+  @override
+  String get securitySubtitle => 'PIN on launch, hiding in recent apps';
+
+  @override
+  String get appLock => 'PIN lock';
+
+  @override
+  String get appLockSubtitle => 'The app opens only after entering the PIN';
+
+  @override
+  String get appLockNote =>
+      'The PIN protects against someone who picks up your phone. The notes themselves are not encrypted yet — that is the next step. From the widget you can add a note without the PIN; other notes stay hidden. Android auto-backup to Google Drive is off — move data with a ZIP export.';
+
+  @override
+  String get pinEnter => 'Enter PIN';
+
+  @override
+  String get pinEnterCurrent => 'Enter current PIN';
+
+  @override
+  String get pinCreate => 'Create a PIN';
+
+  @override
+  String get pinCreateHint => '4 to 6 digits, then “OK”';
+
+  @override
+  String get pinRepeat => 'Repeat the PIN';
+
+  @override
+  String get pinMismatch => 'The PINs don\'t match — try again';
+
+  @override
+  String get pinChange => 'Change PIN';
+
+  @override
+  String get pinChanged => 'PIN changed';
+
+  @override
+  String get pinForgot => 'Forgot PIN?';
+
+  @override
+  String get lockAfter => 'Lock';
+
+  @override
+  String get lockImmediately => 'Right after leaving';
+
+  @override
+  String get lockAfter1 => 'After 1 minute in background';
+
+  @override
+  String get lockAfter5 => 'After 5 minutes in background';
+
+  @override
+  String get lockAfter15 => 'After 15 minutes in background';
+
+  @override
+  String get hideContent => 'Hide content';
+
+  @override
+  String get hideContentSubtitle =>
+      'Recent apps show a blank screen; screenshots are blocked';
+
+  @override
+  String get recoveryCodeTitle => 'Recovery code';
+
+  @override
+  String get recoveryCodeHint =>
+      'If you forget the PIN, this code lets you set a new one without losing notes. Write it down and keep it away from the phone — it won\'t be shown again.';
+
+  @override
+  String get recoveryCodeSaved => 'I wrote the code down';
+
+  @override
+  String get recoveryCodeDone => 'Done';
+
+  @override
+  String get recoveryCodeNew => 'New recovery code';
+
+  @override
+  String get recoveryCodeNewSubtitle => 'The old code will stop working';
+
+  @override
+  String get recoveryEnterHint =>
+      'Enter the recovery code shown when you turned the PIN on.';
+
+  @override
+  String get recoveryCheck => 'Check';
+
+  @override
+  String get quickNote => 'Quick note';
+
+  @override
+  String get quickNoteHint =>
+      'The note is added without the PIN; other notes stay hidden.';
+
+  @override
+  String get quickNoteUnlock => 'Unlock with PIN';
+
+  @override
+  String get quickNoteSaved => 'Note saved';
+
+  @override
+  String pinWrong(int count) {
+    return 'Wrong PIN. Attempts left: $count';
+  }
+
+  @override
+  String recoveryCodeWrong(int count) {
+    return 'Wrong code. Attempts left: $count';
+  }
+
+  @override
+  String pinBlocked(String wait) {
+    return 'Too many attempts. Try again in $wait';
+  }
+
+  @override
+  String get biometric => 'Fingerprint or face';
+
+  @override
+  String get biometricSubtitle =>
+      'Unlock without the PIN; the PIN stays as a fallback';
+
+  @override
+  String get biometricUnavailable =>
+      'No fingerprint or face is set up on this phone';
+
+  @override
+  String get biometricConfirm => 'Confirm to unlock with fingerprint or face';
+
+  @override
+  String get biometricReason => 'Unlock CapitansJournal';
+
+  @override
+  String get biometricUnlock => 'Unlock with fingerprint or face';
+
+  @override
+  String get biometricUsePin => 'Use PIN';
+
+  @override
+  String get archiveSupplements => 'Supplements';
+
+  @override
+  String get supplementCategoryNew => 'New category';
+
+  @override
+  String get supplementCategoryRename => 'Rename';
+
+  @override
+  String get supplementCategoryHint => 'For example, “Minerals”';
+
+  @override
+  String get supplementNew => 'Add substance';
+
+  @override
+  String get supplementEdit => 'Substance';
+
+  @override
+  String get supplementName => 'Name';
+
+  @override
+  String get supplementNameHint => 'For example, “Magnesium”';
+
+  @override
+  String get supplementAliases => 'Other names';
+
+  @override
+  String get supplementAliasesHint =>
+      'Comma-separated — used to find the substance in notes: “l-theanine, theanine”';
+
+  @override
+  String get supplementDose => 'Default dose';
+
+  @override
+  String get supplementBadDose => 'A number, e.g. 400 or 1.5';
+
+  @override
+  String get supplementUnit => 'Unit';
+
+  @override
+  String get supplementCategory => 'Category';
+
+  @override
+  String get supplementsEmpty =>
+      'The supplements list is empty. Add a category (e.g. “Minerals”), then substances in it — and the app will find their intakes in your notes.';
+
+  @override
+  String get supplementsHint =>
+      'An intake is found in the note text: “magnesium 400 mg, glycine”. Without a dose, the default dose is used. The “Took supplements” button next to the input inserts such text.';
+
+  @override
+  String get supplementNoIntakes => 'no intakes';
+
+  @override
+  String get supplementTake => 'Took supplements';
+
+  @override
+  String get supplementInsert => 'Insert into note';
+
+  @override
+  String get restoreSectionSupplementCategories => 'Supplement categories';
+
+  @override
+  String get restoreSectionSupplements => 'Supplements';
+
+  @override
+  String supplementDeleteConfirm(String name) {
+    return 'Remove “$name” from the list? Notes won\'t change.';
+  }
+
+  @override
+  String supplementCategoryDeleteConfirm(String name, int count) {
+    return 'Delete the category “$name” and its substances: $count? Notes won\'t change.';
+  }
+
+  @override
+  String supplementLast(String date) {
+    return 'last $date';
+  }
+
+  @override
+  String supplementIntakes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count intakes',
+      one: '$count intake',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataNotes => 'Notes';
+
+  @override
+  String get dataTrash => 'Trash';
+
+  @override
+  String get dataQuests => 'Quests and folders';
+
+  @override
+  String get dataTemplates => 'Templates';
+
+  @override
+  String get dataCommands => 'Commands';
+
+  @override
+  String get dataHistory => 'History and log';
+
+  @override
+  String get dataPlaces => 'Day locations and summaries';
+
+  @override
+  String get dataSupplements => 'Supplements';
+
+  @override
+  String get dataSettings => 'Settings';
+
+  @override
+  String get dataAll => 'All data';
+
+  @override
+  String get exportCategories => 'What to export';
+
+  @override
+  String get exportCategoriesPeriodHint => 'For a period — notes only';
+
+  @override
+  String get exportNothingChosen => 'Nothing chosen to export';
+
+  @override
+  String get supplementSettings => 'Settings';
+
+  @override
+  String supplementCategoryOf(String name) {
+    return 'Category: $name';
+  }
+
+  @override
+  String supplementOtherNames(String names) {
+    return 'Other names: $names';
+  }
+
+  @override
+  String supplementDefaultDose(String dose) {
+    return 'Default dose: $dose';
+  }
+
+  @override
+  String supplementFirstIntake(String date) {
+    return 'First intake: $date';
+  }
+
+  @override
+  String supplementLastIntake(String date) {
+    return 'Last intake: $date';
+  }
+
+  @override
+  String supplementTotal(String amounts) {
+    return 'Total: $amounts';
+  }
+
+  @override
+  String get supplementShowIntakes => 'Show intake dates';
+
+  @override
+  String get supplementFromDefault => 'default dose';
+
+  @override
+  String get noteActionsTooltip => 'Note actions';
+
+  @override
+  String get searchTooltip => 'Search';
+
+  @override
+  String get searchHint => 'Search notes';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchStart =>
+      'Type one or more words — notes containing all of them are found. Case does not matter.';
+
+  @override
+  String get searchNothing => 'Nothing found';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes found',
+      one: '$count note found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteViewRemoved => 'The note was deleted';
+
+  @override
+  String get daySummary => 'Day summary';
+
+  @override
+  String get daySummaryHint => 'How the day went, in your own words';
+
+  @override
+  String get daySummarySaved => 'Day summary saved';
+
+  @override
+  String get supplementNotIntake => 'Not an intake';
+
+  @override
+  String get supplementIsIntake => 'This is an intake';
+
+  @override
+  String get supplementExcluded => 'not an intake';
+
+  @override
+  String get supplementIntakesHint =>
+      'Long press — mark as not an intake (“ran out of magnesium”)';
+
+  @override
+  String get archiveAll => 'Everything';
+
+  @override
+  String get archiveSummaries => 'Summaries';
+
+  @override
+  String get archiveSection => 'Section';
+
+  @override
+  String get archiveNoSummaries =>
+      'No summaries yet. Write a day summary with ⓘ next to the day on the Notes tab, and week, month and year summaries with the buttons above.';
+
+  @override
+  String get summaryWeek => 'Week summary';
+
+  @override
+  String get summaryMonth => 'Month summary';
+
+  @override
+  String get summaryYear => 'Year summary';
+
+  @override
+  String summaryWeekLabel(int week, String range) {
+    return 'Week $week · $range';
+  }
+
+  @override
+  String get summaryPeriodHint => 'How this period went, in your own words';
+
+  @override
+  String get summaryChoosePeriod => 'Choose a period';
+
+  @override
+  String get summaryWritten => 'summary written';
+
+  @override
+  String get summarySaved => 'Summary saved';
+
+  @override
+  String get supplementCategoryOrder => 'Change order';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Drag a category or tap the arrows.';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String get newQuest => 'New quest';
+
+  @override
+  String folderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count folders',
+      one: '$count folder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsEmpty => 'No folders or quests yet';
+
+  @override
+  String get questTags => 'Tags';
+
+  @override
+  String get questTagHint => 'For example: health, finance, growth';
+
+  @override
+  String get questAddTag => 'Add tag';
+
+  @override
+  String get questRemoveTag => 'Remove tag';
+
+  @override
+  String get questsWithoutFolder => 'No folder';
+
+  @override
+  String get deleteFolderNestedMessage =>
+      'All nested folders and their quests will be deleted too. This cannot be undone.';
+
+  @override
+  String get tabFlow => 'Flow';
+
+  @override
+  String get archiveRoutines => 'Routines';
+
+  @override
+  String get routineNew => 'New routine';
+
+  @override
+  String get routineEdit => 'Edit routine';
+
+  @override
+  String get routineName => 'Name';
+
+  @override
+  String get routineSteps => 'Steps — one per line';
+
+  @override
+  String get routineStepsHint => 'Push-ups\nSquats\nBends';
+
+  @override
+  String routineStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routines',
+      one: '$count routine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesEmpty =>
+      'No routines yet. Tap “+” to create a routine or a folder.';
+
+  @override
+  String get routineFolderEmpty => 'No routines in this folder yet';
+
+  @override
+  String get routineDeleteTitle => 'Delete routine?';
+
+  @override
+  String get routineDeleteMessage =>
+      'It will be removed from complexes too. What is already in the flow stays.';
+
+  @override
+  String get routineFolderDeleteMessage =>
+      'Nested folders and their routines will be deleted too. What is already in the flow stays.';
+
+  @override
+  String get complexes => 'Complexes';
+
+  @override
+  String get complexNew => 'New complex';
+
+  @override
+  String get complexEdit => 'Edit complex';
+
+  @override
+  String get complexName => 'Complex name';
+
+  @override
+  String get complexesEmpty =>
+      'No complexes yet. Build one from routines, e.g. “Morning routine”.';
+
+  @override
+  String get complexAddRoutines => 'Add routines';
+
+  @override
+  String get complexNoRoutines => 'No routines in this complex yet';
+
+  @override
+  String get complexDeleteTitle => 'Delete complex?';
+
+  @override
+  String get flowAdd => 'Add to flow';
+
+  @override
+  String get flowAddRoutine => 'Routine';
+
+  @override
+  String get flowAddComplex => 'Complex';
+
+  @override
+  String get flowAddTask => 'Task';
+
+  @override
+  String get flowTaskHint => 'What to do?';
+
+  @override
+  String get flowEditTask => 'Edit task';
+
+  @override
+  String get flowEmpty =>
+      'Nothing planned for this day. Tap “+” to add a routine, a complex or a task.';
+
+  @override
+  String flowProgress(int done, int total) {
+    return 'Done $done of $total';
+  }
+
+  @override
+  String get flowToday => 'Today';
+
+  @override
+  String get flowPrevDay => 'Previous day';
+
+  @override
+  String get flowNextDay => 'Next day';
+
+  @override
+  String get flowNoRoutines =>
+      'No routines yet. Create them in “Routines” (button at the top).';
+
+  @override
+  String get flowNoComplexes =>
+      'No complexes yet. Build them in “Routines” → “Complexes”.';
+
+  @override
+  String get flowPickRoutines => 'Choose routines';
+
+  @override
+  String get flowPickComplex => 'Choose a complex';
+
+  @override
+  String get dataRoutines => 'Routines and flow';
+
+  @override
+  String get restoreSectionRoutineFolders => 'Routine folders';
+
+  @override
+  String get restoreSectionRoutines => 'Routines';
+
+  @override
+  String get restoreSectionRoutineComplexes => 'Routine complexes';
+
+  @override
+  String get restoreSectionFlow => 'Flow (day plan)';
+
+  @override
+  String get aboutLicense => 'Open source, licensed under GNU AGPL-3.0';
+
+  @override
+  String get questSettings => 'Quest settings';
+
+  @override
+  String get questShowCompleted => 'Show completed';
+
+  @override
+  String get questShowCompletedHint =>
+      'Completed quests are always in Archive → “Quests”';
+
+  @override
+  String get questCompletedLast => 'Completed at the end of the list';
+
+  @override
+  String get questOrder => 'Quest order';
+
+  @override
+  String get questOrderAdded => 'As added';
+
+  @override
+  String get questOrderNewest => 'Newest first';
+
+  @override
+  String get questOrderPriority => 'By priority';
+
+  @override
+  String get questShowNumber => 'Show number (Q-12)';
+
+  @override
+  String get questShowTags => 'Show tags';
+
+  @override
+  String get questDefaultPriority => 'Priority of a new quest';
+
+  @override
+  String questsCompletedHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completed quests hidden',
+      one: '$count completed quest hidden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questDue => 'Due date';
+
+  @override
+  String get questNoDue => 'No due date';
+
+  @override
+  String get questDueClear => 'Remove due date';
+
+  @override
+  String get questOverdue => 'Overdue';
+
+  @override
+  String get questDueToday => 'Today';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String get questOrderDue => 'By due date';
+
+  @override
+  String get questMove => 'Move…';
+
+  @override
+  String get questMoveTitle => 'Move to folder';
+
+  @override
+  String get questFolder => 'Folder';
+
+  @override
+  String questMoved(String folder) {
+    return 'Moved to $folder';
+  }
+
+  @override
+  String get questAllStepsDoneTitle => 'All steps done';
+
+  @override
+  String get questAllStepsDoneMessage => 'Mark the quest as completed?';
+
+  @override
+  String get questNotYet => 'Not yet';
+
+  @override
+  String get questMarkDone => 'Completed';
+
+  @override
+  String questStepsProgress(int done, int total) {
+    return 'Steps: $done of $total';
+  }
+
+  @override
+  String get questNewStep => 'New step';
 }

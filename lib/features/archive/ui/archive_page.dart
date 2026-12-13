@@ -1,24 +1,46 @@
 // lib/features/archive/ui/archive_page.dart
 //
 // Вкладка «Архив»: другой взгляд на те же данные, в остальных вкладках
-// ничего не пропадает.
+// ничего не пропадает. Раздел выбирается в выпадающем списке (выбор
+// запоминается):
+//  - «Всё»: по дням, новые сверху — итоги года, месяца, недели, итог дня
+//    и записи (позже — события из других приложений).
+//  - «Итоги»: итоги дней, недель, месяцев и лет, которые вы написали;
+//    кнопки «Итог недели / месяца / года» — выбрать период и написать;
+//    нажатие на итог — правка.
 //  - «Записи»: все записи деревом год → месяц → день и поиск по тексту.
 //    Долгое нажатие на запись — то же меню, что во вкладке «Заметки».
 //  - «Квесты»: выполненные квесты по папкам, только просмотр.
+//  - «БАДы»: справочник категорий и веществ (добавляется вручную), у
+//    вещества — сколько раз и когда последний раз принималось.
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_notes.dart';
 import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
+import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
+import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
+import 'package:flutter_test_logger/features/facts/models/summary_period.dart';
+import 'package:flutter_test_logger/features/facts/ui/period_summaries.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
+import 'package:flutter_test_logger/features/routines/ui/routine_library_page.dart';
+import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
+import 'package:flutter_test_logger/features/supplements/ui/supplements_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-enum _Section { notes, quests }
+enum _Section { all, notes, summaries, quests, routines, supplements }
+
+/// Выбранный раздел архива.
+const String _sectionKey = 'archive_section';
 
 class ArchivePage extends StatefulWidget {
   /// Все записи.
@@ -30,11 +52,23 @@ class ArchivePage extends StatefulWidget {
   /// Хранилище квестов; по умолчанию — общее хранилище приложения.
   final QuestsStore? questsStore;
 
+  /// Справочник БАДов (общий с кнопкой «Принял БАД»); null — свой.
+  final SupplementsStore? supplements;
+
+  /// Факты о днях (итоги дней); null — свои.
+  final FactsStore? facts;
+
+  /// Библиотека рутин (раздел «Рутины»).
+  final RoutinesStore? routines;
+
   const ArchivePage({
     super.key,
     required this.notes,
     required this.actions,
     this.questsStore,
+    this.supplements,
+    this.facts,
+    this.routines,
   });
 
   @override
@@ -43,6 +77,11 @@ class ArchivePage extends StatefulWidget {
 
 class _ArchivePageState extends State<ArchivePage> {
   late final QuestsStore _quests = widget.questsStore ?? QuestsStore();
+  late final SupplementsStore _supplements =
+      widget.supplements ?? (SupplementsStore()..load());
+  late final FactsStore _facts = widget.facts ?? (FactsStore()..load());
+  late final RoutinesStore _routines =
+      widget.routines ?? (RoutinesStore()..load());
   final TextEditingController _search = TextEditingController();
   _Section _section = _Section.notes;
   ArchiveCounterSettings _counters = ArchiveCounterSettings();
@@ -51,9 +90,17 @@ class _ArchivePageState extends State<ArchivePage> {
   void initState() {
     super.initState();
     _quests.addListener(_rebuild);
+    _facts.addListener(_rebuild);
+    SharedPreferences.getInstance().then((prefs) {
+      final saved = prefs.getString(_sectionKey);
+      for (final s in _Section.values) {
+        if (s.name == saved && mounted) setState(() => _section = s);
+      }
+    });
     // Вкладка строится заново при каждом переходе на неё, поэтому
     // выполненные квесты всегда свежие.
     _quests.load();
+    dataRestored.addListener(_reloadQuests);
     _search.addListener(_rebuild);
     // Настройка читается при каждом переходе на вкладку.
     ArchiveCounterSettings.load().then((value) {
@@ -61,9 +108,13 @@ class _ArchivePageState extends State<ArchivePage> {
     });
   }
 
+  void _reloadQuests() => _quests.load();
+
   @override
   void dispose() {
+    dataRestored.removeListener(_reloadQuests);
     _quests.removeListener(_rebuild);
+    _facts.removeListener(_rebuild);
     _search.dispose();
     super.dispose();
   }
@@ -79,30 +130,260 @@ class _ArchivePageState extends State<ArchivePage> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: SegmentedButton<_Section>(
-            segments: [
-              ButtonSegment(
-                value: _Section.notes,
-                icon: const Icon(Icons.notes),
-                label: Text(l10n.archiveNotes),
-              ),
-              ButtonSegment(
-                value: _Section.quests,
-                icon: const Icon(Icons.task_alt),
-                label: Text(l10n.archiveQuests),
-              ),
+          child: DropdownButtonFormField<_Section>(
+            key: const Key('archive_section'),
+            initialValue: _section,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.archiveSection,
+              border: const OutlineInputBorder(),
+              isDense: true,
+            ),
+            items: [
+              for (final section in _Section.values)
+                DropdownMenuItem(
+                  key: Key('archive_section_${section.name}'),
+                  value: section,
+                  child: Row(
+                    children: [
+                      Icon(_sectionIcon(section), size: 20),
+                      const SizedBox(width: 12),
+                      Text(_sectionName(l10n, section)),
+                    ],
+                  ),
+                ),
             ],
-            selected: {_section},
-            onSelectionChanged: (selection) =>
-                setState(() => _section = selection.first),
+            onChanged: (section) {
+              if (section == null) return;
+              setState(() => _section = section);
+              SharedPreferences.getInstance().then(
+                (prefs) => prefs.setString(_sectionKey, section.name),
+              );
+            },
           ),
         ),
         Expanded(
-          child: _section == _Section.notes
-              ? _notesView(l10n)
-              : _questsView(l10n),
+          child: switch (_section) {
+            _Section.all => _allView(l10n),
+            _Section.notes => _notesView(l10n),
+            _Section.summaries => _summariesView(l10n),
+            _Section.quests => _questsView(l10n),
+            _Section.routines => RoutineLibraryPage(
+              store: _routines,
+              embedded: true,
+            ),
+            _Section.supplements => SupplementsView(
+              store: _supplements,
+              notes: widget.notes,
+              actions: widget.actions,
+            ),
+          },
         ),
       ],
+    );
+  }
+
+  static IconData _sectionIcon(_Section section) => switch (section) {
+    _Section.all => Icons.view_agenda_outlined,
+    _Section.notes => Icons.notes,
+    _Section.summaries => Icons.summarize_outlined,
+    _Section.quests => Icons.task_alt,
+    _Section.routines => Icons.self_improvement,
+    _Section.supplements => Icons.medication_outlined,
+  };
+
+  static String _sectionName(AppLocalizations l10n, _Section section) =>
+      switch (section) {
+        _Section.all => l10n.archiveAll,
+        _Section.notes => l10n.archiveNotes,
+        _Section.summaries => l10n.archiveSummaries,
+        _Section.quests => l10n.archiveQuests,
+        _Section.routines => l10n.archiveRoutines,
+        _Section.supplements => l10n.archiveSupplements,
+      };
+
+  // ─────────────────────────────────────────────
+  // Итоги и «Всё»
+  // ─────────────────────────────────────────────
+
+  /// Все написанные итоги: (период, первый день, текст).
+  List<(SummaryPeriod, DateTime, String)> _allSummaries() => [
+    for (final period in SummaryPeriod.values)
+      for (final MapEntry(key: day, value: text)
+          in _facts.summaries(period.kind).entries)
+        (period, DateTime.parse(day), text),
+  ];
+
+  /// Порядок «новые сверху»: по последнему дню периода, а в один день —
+  /// сначала год, месяц, неделя, затем день.
+  static int _newestFirst(
+    (SummaryPeriod, DateTime, String) a,
+    (SummaryPeriod, DateTime, String) b,
+  ) {
+    final byEnd = b.$1.last(b.$2).compareTo(a.$1.last(a.$2));
+    return byEnd != 0 ? byEnd : b.$1.index.compareTo(a.$1.index);
+  }
+
+  /// Правка итога (то же окно, что ⓘ на «Заметках»).
+  Future<bool> _editSummary(SummaryPeriod period, DateTime start) =>
+      editPeriodSummary(
+        context,
+        period: period,
+        start: start,
+        notes: widget.notes,
+        facts: _facts,
+      );
+
+  /// Новый итог недели, месяца или года: выбрать период — окно правки.
+  Future<void> _newSummary(SummaryPeriod period) async {
+    final start = await pickSummaryPeriod(
+      context,
+      period: period,
+      notes: widget.notes,
+      facts: _facts,
+    );
+    if (start == null || !mounted) return;
+    final changed = await _editSummary(period, start);
+    if (changed && mounted) {
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.summarySaved)));
+    }
+  }
+
+  Widget _summaryTile(
+    SummaryPeriod period,
+    DateTime start,
+    String text, {
+    bool withLabel = true,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final day = dayKey(start);
+    final label = summaryPeriodLabel(l10n, period, start);
+    return ListTile(
+      key: Key(
+        period == SummaryPeriod.day
+            ? 'archive_summary_$day'
+            : 'archive_summary_${period.name}_$day',
+      ),
+      leading: Icon(
+        summaryPeriodIcon(period),
+        color: theme.colorScheme.primary,
+      ),
+      title: Text(
+        withLabel || period != SummaryPeriod.day
+            ? (period == SummaryPeriod.day
+                  ? label
+                  : '${summaryPeriodTitle(l10n, period)} · $label')
+            : text,
+      ),
+      subtitle: withLabel || period != SummaryPeriod.day ? Text(text) : null,
+      onTap: () => _editSummary(period, start),
+    );
+  }
+
+  Widget _summariesView(AppLocalizations l10n) {
+    final summaries = _allSummaries()..sort(_newestFirst);
+    final buttons = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          for (final period in [
+            SummaryPeriod.week,
+            SummaryPeriod.month,
+            SummaryPeriod.year,
+          ])
+            ActionChip(
+              key: Key('summary_new_${period.name}'),
+              avatar: const Icon(Icons.add, size: 18),
+              label: Text(summaryPeriodTitle(l10n, period)),
+              onPressed: () => _newSummary(period),
+            ),
+        ],
+      ),
+    );
+    return Column(
+      children: [
+        buttons,
+        Expanded(
+          child: summaries.isEmpty
+              ? _hint(l10n.archiveNoSummaries)
+              : ListView.builder(
+                  itemCount: summaries.length,
+                  itemBuilder: (context, i) {
+                    final (period, start, text) = summaries[i];
+                    return _summaryTile(period, start, text);
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+
+  /// По дням, новые сверху: итоги года, месяца и недели — перед их
+  /// последним днём с записями, затем итог дня и записи.
+  Widget _allView(AppLocalizations l10n) {
+    final byDay = <String, List<Note>>{};
+    for (final note in widget.notes) {
+      byDay.putIfAbsent(dayKey(note.createdAt), () => []).add(note);
+    }
+    final daySummaries = _facts.summaries(FactKind.summary);
+    final days = {...byDay.keys, ...daySummaries.keys};
+    // Итог периода — к самому новому дню периода, где что-то есть; если
+    // таких нет — к последнему дню периода.
+    final periodAt = <String, List<(SummaryPeriod, DateTime, String)>>{};
+    final periods = [
+      for (final s in _allSummaries())
+        if (s.$1 != SummaryPeriod.day) s,
+    ]..sort(_newestFirst);
+    for (final s in periods) {
+      final (period, start, _) = s;
+      final inside = days.where(
+        (d) => period.contains(start, DateTime.parse(d)),
+      );
+      final anchor = inside.isEmpty
+          ? dayKey(period.last(start))
+          : inside.reduce((a, b) => a.compareTo(b) >= 0 ? a : b);
+      periodAt.putIfAbsent(anchor, () => []).add(s);
+    }
+    final ordered = {...days, ...periodAt.keys}.toList()
+      ..sort((a, b) => b.compareTo(a));
+    if (ordered.isEmpty) return _hint(l10n.archiveEmpty);
+    // Плоский список: итоги периодов, заголовок дня, итог дня, записи.
+    final items = <Object>[];
+    for (final day in ordered) {
+      items.addAll(periodAt[day] ?? const []);
+      if (!days.contains(day)) continue;
+      items.add(day);
+      if (daySummaries[day] case final text?) {
+        items.add((SummaryPeriod.day, DateTime.parse(day), text));
+      }
+      final notes = byDay[day] ?? const <Note>[];
+      items.addAll(
+        <Note>[...notes]..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+      );
+    }
+    final primary = Theme.of(context).colorScheme.primary;
+    return ListView.builder(
+      key: const PageStorageKey('archive_all'),
+      itemCount: items.length,
+      itemBuilder: (context, i) => switch (items[i]) {
+        final String day => Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Text(
+            _dayTitle(l10n, DateTime.parse(day)),
+            style: TextStyle(fontWeight: FontWeight.w600, color: primary),
+          ),
+        ),
+        (final SummaryPeriod period, final DateTime start, final String text) =>
+          _summaryTile(period, start, text, withLabel: false),
+        final Note note => _noteTile(note),
+        _ => const SizedBox.shrink(),
+      },
     );
   }
 
@@ -269,12 +550,13 @@ class _ArchivePageState extends State<ArchivePage> {
   // ─────────────────────────────────────────────
 
   Widget _questsView(AppLocalizations l10n) {
+    List<Quest> done(String folderId) =>
+        _quests.questsIn(folderId).where((q) => q.isCompleted).toList();
+    // Сначала квесты без папки, потом папки по дереву: «Дом / Ремонт».
     final groups = [
-      for (final folder in _quests.folders)
-        (
-          folder.name,
-          _quests.questsIn(folder.id).where((q) => q.isCompleted).toList(),
-        ),
+      (l10n.questsWithoutFolder, done(Quest.rootFolderId)),
+      for (final folder in _quests.foldersByTree)
+        (_quests.folderPath(folder.id), done(folder.id)),
     ].where((group) => group.$2.isNotEmpty).toList();
 
     if (groups.isEmpty) return _hint(l10n.archiveNoCompletedQuests);
@@ -304,6 +586,9 @@ class _ArchivePageState extends State<ArchivePage> {
       subtitle: quest.notes.isEmpty
           ? null
           : Text(quest.notes, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: quest.number == null
+          ? null
+          : Text(quest.code, style: TextStyle(color: Colors.grey.shade600)),
       onTap: () => showQuestPreview(context, quest),
     );
   }

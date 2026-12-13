@@ -37,6 +37,27 @@ void main() {
     useInMemoryNotes();
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
+    test('итог дня: последний, переживает перезагрузку, стирается', () async {
+      final facts = store();
+      expect(facts.daySummary('2026-12-05'), isNull);
+      await facts.setDaySummary('2026-12-05', ' Первый ');
+      now = now.add(const Duration(minutes: 1));
+      await facts.setDaySummary('2026-12-05', 'Второй');
+      expect(facts.daySummary('2026-12-05'), 'Второй');
+
+      final loaded = store();
+      await loaded.load();
+      expect(loaded.daySummary('2026-12-05'), 'Второй');
+      final history = loaded.forDay('2026-12-05', FactKind.summary);
+      expect(history, hasLength(2));
+      expect(history.last.supersedes, history.first.id);
+
+      now = now.add(const Duration(minutes: 1));
+      await loaded.setDaySummary('2026-12-05', '  ');
+      expect(loaded.daySummary('2026-12-05'), isNull);
+      expect(loaded.daySummary('2026-12-06'), isNull);
+    });
+
     test('факт со всем происхождением переживает перезагрузку', () async {
       final facts = store();
       await decideMunich(facts, FactStatus.confirmed);

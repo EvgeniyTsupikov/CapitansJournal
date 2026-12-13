@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
@@ -27,6 +28,12 @@ import 'package:flutter_test_logger/features/notes/data/notes_controller.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_session_store.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/app_title.dart';
+import 'package:flutter_test_logger/features/security/data/app_lock.dart';
+import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
+import 'package:flutter_test_logger/features/supplements/ui/take_supplements_sheet.dart';
+import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/ui/flow_page.dart';
+import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
@@ -36,6 +43,7 @@ import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/settings_page.dart';
+import 'package:flutter_test_logger/features/search/ui/search_page.dart';
 import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
 import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
@@ -74,6 +82,9 @@ class _HomePageState extends State<HomePage>
   final ActionLogStore _history = ActionLogStore();
   final TrashStore _trash = TrashStore();
   final CommandsStore _commands = CommandsStore();
+  final SupplementsStore _supplements = SupplementsStore();
+  final RoutinesStore _routines = RoutinesStore();
+  final FlowStore _flow = FlowStore();
   final TemplatesStore _templates = TemplatesStore();
   final NotesSessionStore _session = NotesSessionStore();
   final FactsStore _facts = FactsStore();
@@ -139,7 +150,14 @@ class _HomePageState extends State<HomePage>
   @override
   void initState() {
     super.initState();
-    for (final store in [_notes, _history, _trash, _commands, _facts]) {
+    for (final store in [
+      _notes,
+      _history,
+      _trash,
+      _commands,
+      _facts,
+      _supplements,
+    ]) {
       store.addListener(_rebuild);
     }
     _loadAnimationsSetting();
@@ -154,6 +172,11 @@ class _HomePageState extends State<HomePage>
     _templates.load();
     _commands.load();
     _facts.load();
+    _supplements.load();
+    _routines.load();
+    _flow.load();
+    dataRestored.addListener(_reloadRestored);
+    AppLock.instance.quickNoteSaver = _saveQuickNote;
     _loadDraftText();
     _scroll.addListener(_saveNotesScrollPosition);
     _calendarScroll.addListener(_saveCalendarScrollPosition);
@@ -176,11 +199,62 @@ class _HomePageState extends State<HomePage>
     subscribeLaunchKeyboardRoute();
   }
 
+  /// После восстановления из копии: перечитать списки из базы.
+  Future<void> _reloadRestored() async {
+    await Future.wait([
+      _history.load(),
+      _trash.load(),
+      _commands.load(),
+      _templates.load(),
+      _facts.load(),
+      _supplements.load(),
+      _routines.load(),
+      _flow.load(),
+    ]);
+    if (mounted) setState(() {});
+  }
+
+  /// «Принял БАД»: выбранное вставляется в поле ввода (с новой строки,
+  /// если там уже есть текст); отправляется запись как обычно.
+  Future<void> _takeSupplements() async {
+    _inputFocus.unfocus();
+    final text = await showTakeSupplementsSheet(context, _supplements);
+    if (text == null || !mounted) return;
+    final current = _controller.text.trimRight();
+    _controller.text = current.isEmpty ? text : '$current\n$text';
+    _controller.selection = TextSelection.collapsed(
+      offset: _controller.text.length,
+    );
+    openNewNoteInput(switchTab: false);
+  }
+
+  /// «Быстрая запись» с экрана блокировки (нажали на виджет).
+  Future<bool> _saveQuickNote(String text) async {
+    await _notesLoaded;
+    return _notes.add(Note(text: text, createdAt: DateTime.now()));
+  }
+
+  /// Нажали на виджет: при блокировке — «Быстрая запись», иначе поле ввода.
+  void _onNoteWidget() {
+    if (!AppLock.instance.requestQuickNote()) openNewNoteInput();
+  }
+
   @override
   void dispose() {
+    if (AppLock.instance.quickNoteSaver == _saveQuickNote) {
+      AppLock.instance.quickNoteSaver = null;
+    }
+    dataRestored.removeListener(_reloadRestored);
     disposeLaunchKeyboard();
     _widgetClicks?.cancel();
-    for (final store in [_notes, _history, _trash, _commands, _facts]) {
+    for (final store in [
+      _notes,
+      _history,
+      _trash,
+      _commands,
+      _facts,
+      _supplements,
+    ]) {
       store.removeListener(_rebuild);
     }
     _inputFocus.dispose();
@@ -212,8 +286,12 @@ class _HomePageState extends State<HomePage>
       },
     );
     final keyboardOnLaunch = await keyboardOnLaunchEnabled();
-    final fromWidget = await launchedFromNoteWidget();
-    _widgetClicks = listenNoteWidgetClicks(openNewNoteInput);
+    var fromWidget = await launchedFromNoteWidget();
+    _widgetClicks = listenNoteWidgetClicks(_onNoteWidget);
+    // При блокировке виджет открывает «Быструю запись», а клавиатуру
+    // после ввода ПИН-кода откроет [LaunchKeyboard].
+    if (fromWidget && AppLock.instance.requestQuickNote()) fromWidget = false;
+    if (AppLock.instance.locked.value) return;
     if (!keyboardOnLaunch && !fromWidget) return;
     // Иначе клавиатура откроется раньше, чем выбрана запомненная вкладка.
     await _tabsReady.future;
@@ -382,12 +460,20 @@ class _HomePageState extends State<HomePage>
     await Clipboard.setData(ClipboardData(text: buf.toString()));
   }
 
-  void _showDayInfo(String key) {
-    showDayInfoDialog(
+  /// ⓘ у дня: сколько записей и «Итог дня».
+  Future<void> _showDayInfo(String key) async {
+    final before = _facts.daySummary(key) ?? '';
+    final summary = await showDayInfoDialog(
       context,
       title: formatDayKey(key),
       notesCount: _notes.groupedByDay()[key]?.length ?? 0,
+      summary: before,
     );
+    if (summary == null || summary.trim() == before || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final saved = AppLocalizations.of(context)!.daySummarySaved;
+    await _facts.setDaySummary(key, summary);
+    messenger.showSnackBar(SnackBar(content: Text(saved)));
   }
 
   Future<void> _copyNote(Note note) async {
@@ -419,6 +505,9 @@ class _HomePageState extends State<HomePage>
   Future<void> _restoreEditingNoteState() async {
     final draft = await _session.loadEditing();
     if (draft == null || !mounted) return;
+    // Окно правки — не поверх экрана блокировки.
+    await AppLock.instance.whenUnlocked();
+    if (!mounted) return;
     final matches = _notes.notes
         .where((n) => n.createdAt.toIso8601String() == draft.noteCreatedAt);
     if (matches.isEmpty) {
@@ -558,6 +647,16 @@ class _HomePageState extends State<HomePage>
         .then((_) => _rebuild());
   }
 
+  /// Поиск по записям; правки оттуда видны сразу.
+  void _openSearch() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => SearchPage(notes: _notes, actions: _noteActions),
+      ),
+    ).then((_) => _rebuild());
+  }
+
   List<PopupMenuEntry<String>> _menuItems(AppLocalizations l10n) {
     PopupMenuItem<String> item(String value, Widget icon, String label) =>
         PopupMenuItem<String>(
@@ -632,7 +731,11 @@ class _HomePageState extends State<HomePage>
           onSend: _addNote,
           onCopyDay: _copyDay,
           onDayInfo: _showDayInfo,
+          hasSummary: (key) => _facts.daySummary(key) != null,
           actions: _noteActions,
+          onSupplements: _supplements.supplements.isEmpty
+              ? null
+              : _takeSupplements,
         );
       case 'calendar':
         return CalendarViewPage(
@@ -651,8 +754,16 @@ class _HomePageState extends State<HomePage>
         );
       case 'quests':
         return const QuestsPage();
+      case 'flow':
+        return FlowPage(flow: _flow, routines: _routines);
       case 'archive':
-        return ArchivePage(notes: _notes.notes, actions: _noteActions);
+        return ArchivePage(
+          notes: _notes.notes,
+          actions: _noteActions,
+          supplements: _supplements,
+          facts: _facts,
+          routines: _routines,
+        );
       case 'places':
         return PlacesPage(notes: _notes.notes, facts: _facts);
       default:
@@ -684,6 +795,12 @@ class _HomePageState extends State<HomePage>
                 tabs: [for (final id in visibleTabs) Tab(text: tabName(l10n, id))],
               ),
         actions: [
+          IconButton(
+            key: const Key('search_button'),
+            icon: const Icon(Icons.search),
+            tooltip: l10n.searchTooltip,
+            onPressed: _openSearch,
+          ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             onSelected: _onMenuSelected,

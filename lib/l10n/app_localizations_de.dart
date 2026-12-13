@@ -936,4 +936,834 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportNoNotesInPeriod => 'Keine Einträge im gewählten Zeitraum';
+
+  @override
+  String get exportText => 'Als Text exportieren';
+
+  @override
+  String get exportTextSubtitle =>
+      'Ansehen und kopieren – im Format von „Import aus Text“';
+
+  @override
+  String get exportTextCopy => 'Kopieren';
+
+  @override
+  String get exportTextCopied => 'Text kopiert';
+
+  @override
+  String get importZip => 'Import aus ZIP';
+
+  @override
+  String get importZipSubtitle =>
+      'Ein Export-Archiv: Tagesdateien in beiden Ordnerstrukturen';
+
+  @override
+  String get importZipBad => 'Archiv konnte nicht gelesen werden';
+
+  @override
+  String importZipFiles(int read, int skipped) {
+    return 'Dateien mit Einträgen: $read · andere Dateien übersprungen: $skipped';
+  }
+
+  @override
+  String importTextIssueUnrecognized(int line) {
+    return 'Zeile $line: nicht erkannt – übersprungen';
+  }
+
+  @override
+  String get restoreBackup => 'Aus Sicherung wiederherstellen';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'Vollständige Sicherung aus dem Export-ZIP: Einträge, Papierkorb, Quests, Vorlagen, Befehle, Verlauf, Orte';
+
+  @override
+  String get restoreBackupHint =>
+      'Aus der Sicherung wird nur hinzugefügt, was in der App fehlt. Nichts wird gelöscht oder ersetzt, Vorhandenes wird übersprungen – die Wiederherstellung kann wiederholt werden.';
+
+  @override
+  String get restoreNoBackup =>
+      'Das Archiv enthält keine vollständige Sicherung. Sie steckt in einem ZIP, das mit dem Zeitraum „Alle Einträge“ gespeichert wurde.';
+
+  @override
+  String get restoreBadBackup =>
+      'Die vollständige Sicherung im Archiv ist beschädigt';
+
+  @override
+  String get restoreSectionNotes => 'Einträge';
+
+  @override
+  String get restoreSectionTrash => 'Papierkorb';
+
+  @override
+  String get restoreSectionQuestFolders => 'Quest-Ordner';
+
+  @override
+  String get restoreSectionQuests => 'Quests';
+
+  @override
+  String get restoreSectionTemplates => 'Vorlagen';
+
+  @override
+  String get restoreSectionCommands => 'Befehle';
+
+  @override
+  String get restoreSectionHistory => 'Aktionsverlauf';
+
+  @override
+  String get restoreSectionFacts => 'Tagesorte';
+
+  @override
+  String get restoreSectionSettings => 'Einstellungen';
+
+  @override
+  String get restoreSettings => 'Auch Einstellungen';
+
+  @override
+  String get restoreSettingsHint =>
+      'Design, Sprache, Tabs usw. ersetzen die aktuellen. Sie gelten vollständig nach einem Neustart der App.';
+
+  @override
+  String get restoreRun => 'Wiederherstellen';
+
+  @override
+  String get restoreNothing => 'Alles aus der Sicherung ist schon in der App';
+
+  @override
+  String get restoreDone => 'Wiederherstellung abgeschlossen';
+
+  @override
+  String get restoreRestart =>
+      'Starten Sie die App neu, damit die Einstellungen vollständig gelten.';
+
+  @override
+  String get restoreFromArchive =>
+      'Aus der vollständigen Sicherung wiederherstellen';
+
+  @override
+  String get restoreArchiveHasBackup =>
+      'Das Archiv enthält eine vollständige Sicherung: Neben Einträgen bringt sie Papierkorb, Quests, Vorlagen, Befehle, Verlauf und Orte zurück.';
+
+  @override
+  String restoreFrom(String date) {
+    return 'Sicherung vom $date';
+  }
+
+  @override
+  String restoreCounts(int all, int added) {
+    return 'in der Sicherung $all · neu $added';
+  }
+
+  @override
+  String get security => 'Sicherheit';
+
+  @override
+  String get securitySubtitle =>
+      'PIN beim Öffnen, Ausblenden in „Zuletzt verwendet“';
+
+  @override
+  String get appLock => 'PIN-Sperre';
+
+  @override
+  String get appLockSubtitle => 'Die App öffnet sich erst nach Eingabe der PIN';
+
+  @override
+  String get appLockNote =>
+      'Die PIN schützt vor jemandem, der Ihr Telefon in die Hand nimmt. Die Einträge selbst sind noch nicht verschlüsselt – das ist der nächste Schritt. Über das Widget lässt sich ein Eintrag auch ohne PIN hinzufügen; andere Einträge bleiben verborgen. Die automatische Android-Sicherung in Google Drive ist aus – übertragen Sie Daten per ZIP-Export.';
+
+  @override
+  String get pinEnter => 'PIN eingeben';
+
+  @override
+  String get pinEnterCurrent => 'Aktuelle PIN eingeben';
+
+  @override
+  String get pinCreate => 'PIN festlegen';
+
+  @override
+  String get pinCreateHint => '4 bis 6 Ziffern, dann „OK“';
+
+  @override
+  String get pinRepeat => 'PIN wiederholen';
+
+  @override
+  String get pinMismatch => 'Die PINs stimmen nicht überein – noch einmal';
+
+  @override
+  String get pinChange => 'PIN ändern';
+
+  @override
+  String get pinChanged => 'PIN geändert';
+
+  @override
+  String get pinForgot => 'PIN vergessen?';
+
+  @override
+  String get lockAfter => 'Sperren';
+
+  @override
+  String get lockImmediately => 'Sofort nach dem Verlassen';
+
+  @override
+  String get lockAfter1 => 'Nach 1 Minute im Hintergrund';
+
+  @override
+  String get lockAfter5 => 'Nach 5 Minuten im Hintergrund';
+
+  @override
+  String get lockAfter15 => 'Nach 15 Minuten im Hintergrund';
+
+  @override
+  String get hideContent => 'Inhalt ausblenden';
+
+  @override
+  String get hideContentSubtitle =>
+      '„Zuletzt verwendet“ zeigt einen leeren Bildschirm; Screenshots sind gesperrt';
+
+  @override
+  String get recoveryCodeTitle => 'Wiederherstellungscode';
+
+  @override
+  String get recoveryCodeHint =>
+      'Wenn Sie die PIN vergessen, können Sie mit diesem Code eine neue festlegen, ohne Einträge zu verlieren. Schreiben Sie ihn auf und bewahren Sie ihn getrennt vom Telefon auf – er wird nicht erneut angezeigt.';
+
+  @override
+  String get recoveryCodeSaved => 'Ich habe den Code notiert';
+
+  @override
+  String get recoveryCodeDone => 'Fertig';
+
+  @override
+  String get recoveryCodeNew => 'Neuer Wiederherstellungscode';
+
+  @override
+  String get recoveryCodeNewSubtitle => 'Der alte Code wird ungültig';
+
+  @override
+  String get recoveryEnterHint =>
+      'Geben Sie den Wiederherstellungscode ein, der beim Einschalten der PIN angezeigt wurde.';
+
+  @override
+  String get recoveryCheck => 'Prüfen';
+
+  @override
+  String get quickNote => 'Schnelleintrag';
+
+  @override
+  String get quickNoteHint =>
+      'Der Eintrag wird ohne PIN hinzugefügt; andere Einträge bleiben verborgen.';
+
+  @override
+  String get quickNoteUnlock => 'Mit PIN entsperren';
+
+  @override
+  String get quickNoteSaved => 'Eintrag gespeichert';
+
+  @override
+  String pinWrong(int count) {
+    return 'Falsche PIN. Verbleibende Versuche: $count';
+  }
+
+  @override
+  String recoveryCodeWrong(int count) {
+    return 'Falscher Code. Verbleibende Versuche: $count';
+  }
+
+  @override
+  String pinBlocked(String wait) {
+    return 'Zu viele Versuche. Erneut in $wait';
+  }
+
+  @override
+  String get biometric => 'Fingerabdruck oder Gesicht';
+
+  @override
+  String get biometricSubtitle =>
+      'Ohne PIN entsperren; die PIN bleibt als Ersatz';
+
+  @override
+  String get biometricUnavailable =>
+      'Auf diesem Telefon ist kein Fingerabdruck oder Gesicht eingerichtet';
+
+  @override
+  String get biometricConfirm =>
+      'Bestätigen, um mit Fingerabdruck oder Gesicht zu entsperren';
+
+  @override
+  String get biometricReason => 'CapitansJournal entsperren';
+
+  @override
+  String get biometricUnlock => 'Mit Fingerabdruck oder Gesicht entsperren';
+
+  @override
+  String get biometricUsePin => 'PIN verwenden';
+
+  @override
+  String get archiveSupplements => 'Supplemente';
+
+  @override
+  String get supplementCategoryNew => 'Neue Kategorie';
+
+  @override
+  String get supplementCategoryRename => 'Umbenennen';
+
+  @override
+  String get supplementCategoryHint => 'Zum Beispiel „Mineralstoffe“';
+
+  @override
+  String get supplementNew => 'Wirkstoff hinzufügen';
+
+  @override
+  String get supplementEdit => 'Wirkstoff';
+
+  @override
+  String get supplementName => 'Name';
+
+  @override
+  String get supplementNameHint => 'Zum Beispiel „Magnesium“';
+
+  @override
+  String get supplementAliases => 'Andere Namen';
+
+  @override
+  String get supplementAliasesHint =>
+      'Durch Kommas getrennt – daran wird der Wirkstoff in Einträgen erkannt: „L-Theanin, Theanin“';
+
+  @override
+  String get supplementDose => 'Standarddosis';
+
+  @override
+  String get supplementBadDose => 'Eine Zahl, z. B. 400 oder 1,5';
+
+  @override
+  String get supplementUnit => 'Einheit';
+
+  @override
+  String get supplementCategory => 'Kategorie';
+
+  @override
+  String get supplementsEmpty =>
+      'Die Supplement-Liste ist leer. Legen Sie eine Kategorie an (z. B. „Mineralstoffe“) und darin Wirkstoffe – dann findet die App deren Einnahmen in Ihren Einträgen.';
+
+  @override
+  String get supplementsHint =>
+      'Eine Einnahme wird im Eintragstext erkannt: „Magnesium 400 mg, Glycin“. Ohne Dosis gilt die Standarddosis. Die Schaltfläche „Supplemente genommen“ neben dem Eingabefeld fügt solchen Text ein.';
+
+  @override
+  String get supplementNoIntakes => 'keine Einnahmen';
+
+  @override
+  String get supplementTake => 'Supplemente genommen';
+
+  @override
+  String get supplementInsert => 'In Eintrag einfügen';
+
+  @override
+  String get restoreSectionSupplementCategories => 'Supplement-Kategorien';
+
+  @override
+  String get restoreSectionSupplements => 'Supplemente';
+
+  @override
+  String supplementDeleteConfirm(String name) {
+    return '„$name“ aus der Liste entfernen? Einträge bleiben unverändert.';
+  }
+
+  @override
+  String supplementCategoryDeleteConfirm(String name, int count) {
+    return 'Kategorie „$name“ und ihre Wirkstoffe löschen: $count? Einträge bleiben unverändert.';
+  }
+
+  @override
+  String supplementLast(String date) {
+    return 'zuletzt $date';
+  }
+
+  @override
+  String supplementIntakes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einnahmen',
+      one: '$count Einnahme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataNotes => 'Notizen';
+
+  @override
+  String get dataTrash => 'Papierkorb';
+
+  @override
+  String get dataQuests => 'Quests und Ordner';
+
+  @override
+  String get dataTemplates => 'Vorlagen';
+
+  @override
+  String get dataCommands => 'Befehle';
+
+  @override
+  String get dataHistory => 'Verlauf und Protokoll';
+
+  @override
+  String get dataPlaces => 'Orte und Fazits der Tage';
+
+  @override
+  String get dataSupplements => 'Nahrungsergänzung';
+
+  @override
+  String get dataSettings => 'Einstellungen';
+
+  @override
+  String get dataAll => 'Alle Daten';
+
+  @override
+  String get exportCategories => 'Was exportieren';
+
+  @override
+  String get exportCategoriesPeriodHint => 'Für einen Zeitraum — nur Notizen';
+
+  @override
+  String get exportNothingChosen => 'Nichts zum Exportieren ausgewählt';
+
+  @override
+  String get supplementSettings => 'Einstellungen';
+
+  @override
+  String supplementCategoryOf(String name) {
+    return 'Kategorie: $name';
+  }
+
+  @override
+  String supplementOtherNames(String names) {
+    return 'Andere Namen: $names';
+  }
+
+  @override
+  String supplementDefaultDose(String dose) {
+    return 'Standarddosis: $dose';
+  }
+
+  @override
+  String supplementFirstIntake(String date) {
+    return 'Erste Einnahme: $date';
+  }
+
+  @override
+  String supplementLastIntake(String date) {
+    return 'Letzte Einnahme: $date';
+  }
+
+  @override
+  String supplementTotal(String amounts) {
+    return 'Gesamt: $amounts';
+  }
+
+  @override
+  String get supplementShowIntakes => 'Einnahmedaten anzeigen';
+
+  @override
+  String get supplementFromDefault => 'Standarddosis';
+
+  @override
+  String get noteActionsTooltip => 'Aktionen mit der Notiz';
+
+  @override
+  String get searchTooltip => 'Suche';
+
+  @override
+  String get searchHint => 'Notizen durchsuchen';
+
+  @override
+  String get searchClear => 'Leeren';
+
+  @override
+  String get searchStart =>
+      'Ein oder mehrere Wörter eingeben — Notizen mit allen Wörtern werden gefunden. Groß-/Kleinschreibung egal.';
+
+  @override
+  String get searchNothing => 'Nichts gefunden';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Notizen gefunden',
+      one: '$count Notiz gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteViewRemoved => 'Die Notiz wurde gelöscht';
+
+  @override
+  String get daySummary => 'Tagesfazit';
+
+  @override
+  String get daySummaryHint => 'Wie der Tag war, in eigenen Worten';
+
+  @override
+  String get daySummarySaved => 'Tagesfazit gespeichert';
+
+  @override
+  String get supplementNotIntake => 'Keine Einnahme';
+
+  @override
+  String get supplementIsIntake => 'Das ist eine Einnahme';
+
+  @override
+  String get supplementExcluded => 'keine Einnahme';
+
+  @override
+  String get supplementIntakesHint =>
+      'Lange drücken — als „keine Einnahme“ markieren („Magnesium ist alle“)';
+
+  @override
+  String get archiveAll => 'Alles';
+
+  @override
+  String get archiveSummaries => 'Fazits';
+
+  @override
+  String get archiveSection => 'Bereich';
+
+  @override
+  String get archiveNoSummaries =>
+      'Noch keine Fazits. Das Tagesfazit schreibt man über ⓘ am Tag im Tab „Notizen“, Wochen-, Monats- und Jahresfazits mit den Schaltflächen oben.';
+
+  @override
+  String get summaryWeek => 'Wochenfazit';
+
+  @override
+  String get summaryMonth => 'Monatsfazit';
+
+  @override
+  String get summaryYear => 'Jahresfazit';
+
+  @override
+  String summaryWeekLabel(int week, String range) {
+    return 'Woche $week · $range';
+  }
+
+  @override
+  String get summaryPeriodHint => 'Wie dieser Zeitraum war, in eigenen Worten';
+
+  @override
+  String get summaryChoosePeriod => 'Zeitraum wählen';
+
+  @override
+  String get summaryWritten => 'Fazit geschrieben';
+
+  @override
+  String get summarySaved => 'Fazit gespeichert';
+
+  @override
+  String get supplementCategoryOrder => 'Reihenfolge ändern';
+
+  @override
+  String get supplementCategoryOrderHint =>
+      'Kategorie ziehen oder Pfeile tippen.';
+
+  @override
+  String get moveUp => 'Nach oben';
+
+  @override
+  String get moveDown => 'Nach unten';
+
+  @override
+  String get newQuest => 'Neue Quest';
+
+  @override
+  String folderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ordner',
+      one: '$count Ordner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsEmpty => 'Noch keine Ordner oder Quests';
+
+  @override
+  String get questTags => 'Tags';
+
+  @override
+  String get questTagHint => 'Zum Beispiel: Gesundheit, Finanzen, Entwicklung';
+
+  @override
+  String get questAddTag => 'Tag hinzufügen';
+
+  @override
+  String get questRemoveTag => 'Tag entfernen';
+
+  @override
+  String get questsWithoutFolder => 'Ohne Ordner';
+
+  @override
+  String get deleteFolderNestedMessage =>
+      'Alle Unterordner und ihre Quests werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get tabFlow => 'Flow';
+
+  @override
+  String get archiveRoutines => 'Routinen';
+
+  @override
+  String get routineNew => 'Neue Routine';
+
+  @override
+  String get routineEdit => 'Routine bearbeiten';
+
+  @override
+  String get routineName => 'Name';
+
+  @override
+  String get routineSteps => 'Schritte – einer pro Zeile';
+
+  @override
+  String get routineStepsHint => 'Liegestütze\nKniebeugen\nRumpfbeugen';
+
+  @override
+  String routineStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Schritte',
+      one: '$count Schritt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Routinen',
+      one: '$count Routine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesEmpty =>
+      'Noch keine Routinen. Tippe auf „+“, um eine Routine oder einen Ordner anzulegen.';
+
+  @override
+  String get routineFolderEmpty => 'Noch keine Routinen in diesem Ordner';
+
+  @override
+  String get routineDeleteTitle => 'Routine löschen?';
+
+  @override
+  String get routineDeleteMessage =>
+      'Sie wird auch aus Komplexen entfernt. Was schon im Flow ist, bleibt.';
+
+  @override
+  String get routineFolderDeleteMessage =>
+      'Unterordner und ihre Routinen werden ebenfalls gelöscht. Was schon im Flow ist, bleibt.';
+
+  @override
+  String get complexes => 'Komplexe';
+
+  @override
+  String get complexNew => 'Neuer Komplex';
+
+  @override
+  String get complexEdit => 'Komplex bearbeiten';
+
+  @override
+  String get complexName => 'Name des Komplexes';
+
+  @override
+  String get complexesEmpty =>
+      'Noch keine Komplexe. Stelle einen aus Routinen zusammen, z. B. „Morgenroutine“.';
+
+  @override
+  String get complexAddRoutines => 'Routinen hinzufügen';
+
+  @override
+  String get complexNoRoutines => 'Noch keine Routinen in diesem Komplex';
+
+  @override
+  String get complexDeleteTitle => 'Komplex löschen?';
+
+  @override
+  String get flowAdd => 'Zum Flow hinzufügen';
+
+  @override
+  String get flowAddRoutine => 'Routine';
+
+  @override
+  String get flowAddComplex => 'Komplex';
+
+  @override
+  String get flowAddTask => 'Aufgabe';
+
+  @override
+  String get flowTaskHint => 'Was ist zu tun?';
+
+  @override
+  String get flowEditTask => 'Aufgabe bearbeiten';
+
+  @override
+  String get flowEmpty =>
+      'Für diesen Tag ist nichts geplant. Tippe auf „+“, um eine Routine, einen Komplex oder eine Aufgabe hinzuzufügen.';
+
+  @override
+  String flowProgress(int done, int total) {
+    return '$done von $total erledigt';
+  }
+
+  @override
+  String get flowToday => 'Heute';
+
+  @override
+  String get flowPrevDay => 'Vorheriger Tag';
+
+  @override
+  String get flowNextDay => 'Nächster Tag';
+
+  @override
+  String get flowNoRoutines =>
+      'Noch keine Routinen. Lege sie unter „Routinen“ an (Knopf oben).';
+
+  @override
+  String get flowNoComplexes =>
+      'Noch keine Komplexe. Stelle sie unter „Routinen“ → „Komplexe“ zusammen.';
+
+  @override
+  String get flowPickRoutines => 'Routinen auswählen';
+
+  @override
+  String get flowPickComplex => 'Komplex auswählen';
+
+  @override
+  String get dataRoutines => 'Routinen und Flow';
+
+  @override
+  String get restoreSectionRoutineFolders => 'Routine-Ordner';
+
+  @override
+  String get restoreSectionRoutines => 'Routinen';
+
+  @override
+  String get restoreSectionRoutineComplexes => 'Routine-Komplexe';
+
+  @override
+  String get restoreSectionFlow => 'Flow (Tagesplan)';
+
+  @override
+  String get aboutLicense => 'Open Source, Lizenz GNU AGPL-3.0';
+
+  @override
+  String get questSettings => 'Quest-Einstellungen';
+
+  @override
+  String get questShowCompleted => 'Erledigte anzeigen';
+
+  @override
+  String get questShowCompletedHint =>
+      'Erledigte Quests sind immer unter Archiv → „Quests“';
+
+  @override
+  String get questCompletedLast => 'Erledigte ans Ende der Liste';
+
+  @override
+  String get questOrder => 'Reihenfolge der Quests';
+
+  @override
+  String get questOrderAdded => 'Wie hinzugefügt';
+
+  @override
+  String get questOrderNewest => 'Neueste zuerst';
+
+  @override
+  String get questOrderPriority => 'Nach Priorität';
+
+  @override
+  String get questShowNumber => 'Nummer anzeigen (Q-12)';
+
+  @override
+  String get questShowTags => 'Tags anzeigen';
+
+  @override
+  String get questDefaultPriority => 'Priorität einer neuen Quest';
+
+  @override
+  String questsCompletedHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count erledigte Quests ausgeblendet',
+      one: '$count erledigte Quest ausgeblendet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questDue => 'Frist';
+
+  @override
+  String get questNoDue => 'Keine Frist';
+
+  @override
+  String get questDueClear => 'Frist entfernen';
+
+  @override
+  String get questOverdue => 'Überfällig';
+
+  @override
+  String get questDueToday => 'Heute';
+
+  @override
+  String questCompletedOn(String date) {
+    return 'Erledigt am $date';
+  }
+
+  @override
+  String get questOrderDue => 'Nach Frist';
+
+  @override
+  String get questMove => 'Verschieben…';
+
+  @override
+  String get questMoveTitle => 'In Ordner verschieben';
+
+  @override
+  String get questFolder => 'Ordner';
+
+  @override
+  String questMoved(String folder) {
+    return 'Verschoben nach $folder';
+  }
+
+  @override
+  String get questAllStepsDoneTitle => 'Alle Schritte erledigt';
+
+  @override
+  String get questAllStepsDoneMessage => 'Quest als erledigt markieren?';
+
+  @override
+  String get questNotYet => 'Noch nicht';
+
+  @override
+  String get questMarkDone => 'Erledigt';
+
+  @override
+  String questStepsProgress(int done, int total) {
+    return 'Schritte: $done von $total';
+  }
+
+  @override
+  String get questNewStep => 'Neuer Schritt';
 }

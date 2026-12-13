@@ -18,6 +18,12 @@ import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 abstract final class SystemEventKind {
   /// Импорт записей текстом; данные — [ImportReport.toJson].
   static const String textImport = 'text_import';
+
+  /// Импорт из ZIP ([ImportReport.toJson]).
+  static const String zipImport = 'zip_import';
+
+  /// Восстановление из полной копии: раздел → сколько добавлено.
+  static const String backupRestore = 'backup_restore';
 }
 
 class SystemEvent {

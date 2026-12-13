@@ -1,14 +1,33 @@
 // lib/features/quests/ui/quest_edit_page.dart
+//
+// Редактор квеста: название, «Выполнено», срок, папка, приоритет, теги, заметки,
+// чеклист. Теги вводятся в поле (Enter или запятая — новый тег), ниже —
+// подсказки из тегов других квестов.
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_folder_picker.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_checklist_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class QuestEditPage extends StatefulWidget {
   final Quest quest;
 
-  const QuestEditPage({super.key, required this.quest});
+  /// Теги других квестов — подсказки под полем тегов.
+  final List<String> knownTags;
+
+  /// Хранилище — для выбора папки; без него строки «Папка» нет.
+  final QuestsStore? store;
+
+  const QuestEditPage({
+    super.key,
+    required this.quest,
+    this.knownTags = const [],
+    this.store,
+  });
 
   @override
   State<QuestEditPage> createState() => _QuestEditPageState();
@@ -20,6 +39,12 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late QuestPriority _priority;
   late List<QuestChecklistItem> _checklist;
   late bool _isCompleted;
+  DateTime? _dueDate;
+  late String _folderId;
+  late List<String> _tags;
+  final TextEditingController _tagController = TextEditingController();
+  final TextEditingController _newItemController = TextEditingController();
+  final FocusNode _newItemFocus = FocusNode();
 
   @override
   void initState() {
@@ -29,6 +54,9 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _priority = widget.quest.priority;
     _checklist = List.from(widget.quest.checklist);
     _isCompleted = widget.quest.isCompleted;
+    _dueDate = widget.quest.dueDate;
+    _folderId = widget.quest.folderId;
+    _tags = List.of(widget.quest.tags);
   }
 
   /// Есть ли изменения относительно открытого квеста.
@@ -38,6 +66,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _notesController.text.trim() != q.notes.trim() ||
         _priority != q.priority ||
         _isCompleted != q.isCompleted ||
+        _dueDate != q.dueDate ||
+        _folderId != q.folderId ||
+        _pendingTags.isNotEmpty ||
+        _newItemController.text.trim().isNotEmpty ||
+        !listEquals(_tags, q.tags) ||
         _checklist.length != q.checklist.length) {
       return true;
     }
@@ -92,54 +125,77 @@ class _QuestEditPageState extends State<QuestEditPage> {
   void dispose() {
     _titleController.dispose();
     _notesController.dispose();
+    _tagController.dispose();
+    _newItemController.dispose();
+    _newItemFocus.dispose();
     super.dispose();
   }
 
-  void _addChecklistItem() {
-    final l10n = AppLocalizations.of(context)!;
+  /// Теги, набранные в поле, но ещё не добавленные: «здоровье, спорт».
+  List<String> get _pendingTags => [
+        for (final part in _tagController.text.split(','))
+          if (normalizeQuestTag(part) case final tag
+              when tag.isNotEmpty && !_hasTag(tag))
+            tag,
+      ];
 
-    final controller = TextEditingController();
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.addChecklistItem),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: InputDecoration(hintText: l10n.itemText),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () {
-              if (controller.text.trim().isNotEmpty) {
-                setState(() {
-                  _checklist.add(
-                    QuestChecklistItem(
-                      id: QuestsStore.generateId(),
-                      text: controller.text.trim(),
-                    ),
-                  );
-                });
-                Navigator.pop(context);
-              }
-            },
-            child: Text(l10n.save),
-          ),
-        ],
-      ),
-    );
+  bool _hasTag(String tag) =>
+      _tags.any((t) => t.toLowerCase() == tag.toLowerCase());
+
+  void _addTag(String tag) {
+    final clean = normalizeQuestTag(tag);
+    if (clean.isEmpty || _hasTag(clean)) return;
+    setState(() => _tags.add(clean));
   }
 
-  void _toggleChecklistItem(int index) {
+  /// Добавляет всё, что набрано в поле, и очищает его.
+  void _commitTagField() {
+    final pending = _pendingTags;
+    setState(() {
+      _tags.addAll(pending);
+      _tagController.clear();
+    });
+  }
+
+  /// Запятая в поле — тег готов.
+  void _onTagChanged(String text) {
+    if (text.contains(',')) {
+      _commitTagField();
+    } else {
+      setState(() {});
+    }
+  }
+
+  /// Поле «Новый пункт» внизу чеклиста: Enter — пункт добавлен,
+  /// поле остаётся в фокусе для следующего.
+  void _addChecklistItem() {
+    final text = _newItemController.text.trim();
+    if (text.isEmpty) return;
+    setState(() {
+      _checklist.add(
+        QuestChecklistItem(id: QuestsStore.generateId(), text: text),
+      );
+      _newItemController.clear();
+    });
+    _newItemFocus.requestFocus();
+  }
+
+  Future<void> _toggleChecklistItem(int index) async {
+    final before = List.of(_checklist);
     setState(() {
       _checklist[index] = _checklist[index].copyWith(
         isCompleted: !_checklist[index].isCompleted,
       );
     });
+    if (justFinishedChecklist(before, _checklist, _isCompleted) &&
+        await askCompleteQuest(context) &&
+        mounted) {
+      setState(() => _isCompleted = true);
+    }
+  }
+
+  void _moveChecklistItem(int from, int to) {
+    setState(() => _checklist.insert(to, _checklist.removeAt(from)));
   }
 
   void _editChecklistItem(int index) {
@@ -195,12 +251,86 @@ class _QuestEditPageState extends State<QuestEditPage> {
           : _titleController.text.trim(),
       notes: _notesController.text.trim(),
       priority: _priority,
-      checklist: _checklist,
+      checklist: [
+        ..._checklist,
+        if (_newItemController.text.trim() case final text
+            when text.isNotEmpty)
+          QuestChecklistItem(id: QuestsStore.generateId(), text: text),
+      ],
       isCompleted: _isCompleted,
+      dueDate: () => _dueDate,
+      folderId: _folderId,
+      tags: [..._tags, ..._pendingTags],
       updatedAt: DateTime.now(),
     );
 
     Navigator.pop(context, updatedQuest);
+  }
+
+  Future<void> _pickDueDate() async {
+    final today = questDay(DateTime.now());
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _dueDate ?? today,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null && mounted) setState(() => _dueDate = questDay(picked));
+  }
+
+  /// Срок и, у выполненного квеста, когда его выполнили.
+  List<Widget> _dueSection(AppLocalizations l10n) {
+    final locale = l10n.localeName;
+    final due = _dueDate;
+    final done = widget.quest.completedAt;
+    return [
+      ListTile(
+        key: const Key('quest_due'),
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.event_outlined),
+        title: Text(l10n.questDue),
+        subtitle: Text(
+          due == null ? l10n.questNoDue : formatQuestDay(due, locale),
+        ),
+        trailing: due == null
+            ? null
+            : IconButton(
+                key: const Key('quest_due_clear'),
+                tooltip: l10n.questDueClear,
+                icon: const Icon(Icons.close),
+                onPressed: () => setState(() => _dueDate = null),
+              ),
+        onTap: _pickDueDate,
+      ),
+      if (_isCompleted && widget.quest.isCompleted && done != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            l10n.questCompletedOn(formatQuestDay(done, locale)),
+            key: const Key('quest_completed_at'),
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+        ),
+    ];
+  }
+
+  /// Папка квеста; нажатие — выбор другой.
+  Widget _folderRow(AppLocalizations l10n, QuestsStore store) {
+    final path = _folderId == Quest.rootFolderId
+        ? ''
+        : store.folderPath(_folderId);
+    return ListTile(
+      key: const Key('quest_folder'),
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.folder_outlined),
+      title: Text(l10n.questFolder),
+      subtitle: Text(path.isEmpty ? l10n.questsWithoutFolder : path),
+      onTap: () async {
+        final picked =
+            await pickQuestFolder(context, store, current: _folderId);
+        if (picked != null && mounted) setState(() => _folderId = picked);
+      },
+    );
   }
 
   Color _getPriorityColor(QuestPriority priority) {
@@ -212,6 +342,149 @@ class _QuestEditPageState extends State<QuestEditPage> {
       case QuestPriority.low:
         return Colors.green;
     }
+  }
+
+  /// Теги: выбранные (с крестиком), поле ввода и подсказки.
+  List<Widget> _tagsSection(AppLocalizations l10n) {
+    final suggestions = [
+      for (final t in widget.knownTags)
+        if (!_hasTag(t)) t,
+    ].take(12).toList();
+    return [
+      Text(
+        l10n.questTags,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+      const SizedBox(height: 8),
+      if (_tags.isNotEmpty) ...[
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final tag in _tags)
+              InputChip(
+                key: Key('quest_tag_$tag'),
+                label: Text(tag),
+                onDeleted: () => setState(() => _tags.remove(tag)),
+                deleteButtonTooltipMessage: l10n.questRemoveTag,
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+      ],
+      TextField(
+        key: const Key('quest_tag_field'),
+        controller: _tagController,
+        textInputAction: TextInputAction.done,
+        decoration: InputDecoration(
+          labelText: l10n.questAddTag,
+          hintText: l10n.questTagHint,
+          prefixIcon: const Icon(Icons.sell_outlined),
+          border: const OutlineInputBorder(),
+          suffixIcon: _tagController.text.trim().isEmpty
+              ? null
+              : IconButton(
+                  key: const Key('quest_tag_add'),
+                  tooltip: l10n.questAddTag,
+                  icon: const Icon(Icons.add),
+                  onPressed: _commitTagField,
+                ),
+        ),
+        onChanged: _onTagChanged,
+        onSubmitted: (_) => _commitTagField(),
+      ),
+      if (suggestions.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final tag in suggestions)
+              ActionChip(
+                key: Key('quest_tag_suggestion_$tag'),
+                avatar: const Icon(Icons.add, size: 16),
+                label: Text(tag),
+                onPressed: () => _addTag(tag),
+              ),
+          ],
+        ),
+      ],
+    ];
+  }
+
+  Widget _checklistTile(
+    BuildContext context,
+    AppLocalizations l10n,
+    int index,
+  ) {
+    final item = _checklist[index];
+    return Card(
+      key: ValueKey(item.id),
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        contentPadding: const EdgeInsets.only(left: 4, right: 4),
+        leading: Checkbox(
+          key: Key('quest_checklist_check_${item.id}'),
+          value: item.isCompleted,
+          onChanged: (_) => _toggleChecklistItem(index),
+        ),
+        title: Text(
+          item.text,
+          style: TextStyle(
+            decoration: item.isCompleted ? TextDecoration.lineThrough : null,
+            color: item.isCompleted ? Colors.grey : null,
+          ),
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                switch (value) {
+                  case 'edit':
+                    _editChecklistItem(index);
+                  case 'delete':
+                    _deleteChecklistItem(index);
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'edit',
+                  child: Row(
+                    children: [
+                      const Icon(Icons.edit, size: 20),
+                      const SizedBox(width: 12),
+                      Text(l10n.edit),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'delete',
+                  child: Row(
+                    children: [
+                      const Icon(Icons.delete, size: 20, color: Colors.red),
+                      const SizedBox(width: 12),
+                      Text(
+                        l10n.delete,
+                        style: const TextStyle(color: Colors.red),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            ReorderableDragStartListener(
+              key: Key('quest_checklist_drag_${item.id}'),
+              index: index,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Icon(Icons.drag_handle, color: Colors.grey.shade600),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -230,7 +503,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.editQuest),
+          title: Text(
+            widget.quest.number == null
+                ? l10n.editQuest
+                : '${l10n.editQuest} · ${widget.quest.code}',
+          ),
           actions: [
             TextButton.icon(
               icon: const Icon(Icons.check),
@@ -264,6 +541,8 @@ class _QuestEditPageState extends State<QuestEditPage> {
                 onChanged: (value) =>
                     setState(() => _isCompleted = value ?? false),
               ),
+              ..._dueSection(l10n),
+              if (widget.store case final store?) _folderRow(l10n, store),
               const SizedBox(height: 8),
 
               // Приоритет
@@ -311,6 +590,9 @@ class _QuestEditPageState extends State<QuestEditPage> {
               ),
               const SizedBox(height: 24),
 
+              ..._tagsSection(l10n),
+              const SizedBox(height: 24),
+
               // Заметки
               Text(
                 l10n.questNotes,
@@ -343,84 +625,36 @@ class _QuestEditPageState extends State<QuestEditPage> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.add),
-                    onPressed: _addChecklistItem,
+                    onPressed: () => _newItemFocus.requestFocus(),
                     tooltip: l10n.addItem,
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              if (_checklist.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    l10n.noChecklistItems,
-                    style: TextStyle(color: Colors.grey.shade600),
-                  ),
-                )
-              else
-                ..._checklist.asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final item = entry.value;
-                  return Card(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    child: ListTile(
-                      leading: Checkbox(
-                        value: item.isCompleted,
-                        onChanged: (_) => _toggleChecklistItem(index),
-                      ),
-                      title: Text(
-                        item.text,
-                        style: TextStyle(
-                          decoration: item.isCompleted
-                              ? TextDecoration.lineThrough
-                              : null,
-                          color: item.isCompleted ? Colors.grey : null,
-                        ),
-                      ),
-                      trailing: PopupMenuButton<String>(
-                        onSelected: (value) {
-                          switch (value) {
-                            case 'edit':
-                              _editChecklistItem(index);
-                              break;
-                            case 'delete':
-                              _deleteChecklistItem(index);
-                              break;
-                          }
-                        },
-                        itemBuilder: (context) => [
-                          PopupMenuItem(
-                            value: 'edit',
-                            child: Row(
-                              children: [
-                                const Icon(Icons.edit, size: 20),
-                                const SizedBox(width: 12),
-                                Text(l10n.edit),
-                              ],
-                            ),
-                          ),
-                          PopupMenuItem(
-                            value: 'delete',
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  Icons.delete,
-                                  size: 20,
-                                  color: Colors.red,
-                                ),
-                                const SizedBox(width: 12),
-                                Text(
-                                  l10n.delete,
-                                  style: const TextStyle(color: Colors.red),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
+              ReorderableListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                buildDefaultDragHandles: false,
+                itemCount: _checklist.length,
+                onReorderItem: _moveChecklistItem,
+                itemBuilder: (context, index) =>
+                    _checklistTile(context, l10n, index),
+              ),
+              TextField(
+                key: const Key('quest_checklist_new'),
+                controller: _newItemController,
+                focusNode: _newItemFocus,
+                textInputAction: TextInputAction.next,
+                decoration: InputDecoration(
+                  hintText: l10n.questNewStep,
+                  prefixIcon: const Icon(Icons.add),
+                  border: const OutlineInputBorder(),
+                ),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => _addChecklistItem(),
+              ),
+              // Место под кнопку «Сохранить».
+              const SizedBox(height: 88),
             ],
           ),
         ),

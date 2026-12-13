@@ -5,6 +5,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 Future<void> showQuestPreview(BuildContext context, Quest quest) {
@@ -26,16 +27,35 @@ Future<void> showQuestPreview(BuildContext context, Quest quest) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (quest.number != null) ...[
+              Text(quest.code, style: label),
+              const SizedBox(height: 4),
+            ],
             Row(
               children: [
                 const Icon(Icons.check_circle, color: Colors.green, size: 18),
                 const SizedBox(width: 8),
-                Text(l10n.questDone),
+                Text(
+                  quest.completedAt == null
+                      ? l10n.questDone
+                      : l10n.questCompletedOn(
+                          formatQuestDay(quest.completedAt!, l10n.localeName)),
+                ),
               ],
             ),
+            if (quest.dueDate != null) ...[
+              const SizedBox(height: 12),
+              Text(l10n.questDue, style: label),
+              Text(formatQuestDay(quest.dueDate!, l10n.localeName)),
+            ],
             const SizedBox(height: 12),
             Text(l10n.priority, style: label),
             Text(priorityText(quest.priority)),
+            if (quest.tags.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l10n.questTags, style: label),
+              Text(quest.tags.map((t) => '#$t').join(' ')),
+            ],
             if (quest.notes.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(l10n.questNotes, style: label),

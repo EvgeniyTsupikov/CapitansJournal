@@ -2,7 +2,9 @@
 //
 // «Сохранить ZIP на устройстве»: архив уходит в диалог «Сохранить как»
 // без отправки; после сохранения — сообщение, после отмены — ничего.
+// «Что экспортировать»: галочки категорий запоминаются и меняют копию.
 
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -127,16 +129,84 @@ void main() {
     expect(files, contains('backup/shared_preferences.json'));
   });
 
+  testWidgets('chosen categories are saved and shape the backup', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => NotesRepository.instance.add(
+        Note(text: 'Утро', createdAt: DateTime(2025, 12, 1, 8)),
+      ),
+    );
+    SharedPreferences.setMockInitialValues({'isDarkTheme': true});
+    Uint8List? savedBytes;
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          saveFile: (name, bytes) async {
+            savedBytes = bytes;
+            return true;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('All data'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('export_categories')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('export_category_notes')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('export_categories_save')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Trash, Quests and folders'), findsOneWidget);
+    expect(
+      (await SharedPreferences.getInstance()).getStringList(
+        'export_categories',
+      ),
+      isNot(contains('notes')),
+    );
+
+    await tapSave(tester);
+    final archive = ZipDecoder().decodeBytes(savedBytes!);
+    final names = archive.map((f) => f.name).toList();
+    // Без записей — без файлов дней, но с копией (настройки).
+    expect(names, ['backup/shared_preferences.json']);
+    final json =
+        jsonDecode(utf8.decode(archive.first.content as List<int>))
+            as Map<String, dynamic>;
+    final data = json['data'] as Map<String, dynamic>;
+    expect(data.containsKey('active_notes'), isFalse);
+    expect(data['isDarkTheme'], isTrue);
+
+    // Ничего не выбрано — сообщение, без сохранения.
+    savedBytes = null;
+    tester
+        .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+        .clearSnackBars();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('export_categories')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('export_category_all')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('export_category_all')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('export_categories_save')));
+    await tester.pumpAndSettle();
+    await tapSave(tester);
+    expect(savedBytes, isNull);
+    expect(find.text('Nothing chosen to export'), findsOneWidget);
+  });
+
   group('period', () {
     Future<void> addNotes(WidgetTester tester) => tester.runAsync(() async {
-          for (final n in [
-            Note(text: 'Февраль', createdAt: DateTime(2025, 2, 10, 8)),
-            Note(text: 'Март', createdAt: DateTime(2025, 3, 14, 8)),
-            Note(text: 'Прошлый год', createdAt: DateTime(2024, 3, 14, 8)),
-          ]) {
-            await NotesRepository.instance.add(n);
-          }
-        });
+      for (final n in [
+        Note(text: 'Февраль', createdAt: DateTime(2025, 2, 10, 8)),
+        Note(text: 'Март', createdAt: DateTime(2025, 3, 14, 8)),
+        Note(text: 'Прошлый год', createdAt: DateTime(2024, 3, 14, 8)),
+      ]) {
+        await NotesRepository.instance.add(n);
+      }
+    });
 
     /// Выбор периода ждёт записи из базы, поэтому весь диалог идёт
     /// в настоящем времени: нажатие, затем кадры, пока не появится [until].
@@ -157,10 +227,10 @@ void main() {
     }
 
     Future<void> openPeriod(WidgetTester tester) => tapAndWait(
-          tester,
-          find.byKey(const Key('export_period')),
-          find.byKey(const ValueKey('export_period_all')),
-        );
+      tester,
+      find.byKey(const Key('export_period')),
+      find.byKey(const ValueKey('export_period_all')),
+    );
 
     Future<void> choose(WidgetTester tester, Finder option, Finder until) =>
         tapAndWait(tester, option, until);
@@ -208,8 +278,10 @@ void main() {
 
       await tapSave(tester);
       expect(savedName, 'captains-journal-export-2025-03.zip');
-      final files =
-          ZipDecoder().decodeBytes(savedBytes!).map((f) => f.name).toList();
+      final files = ZipDecoder()
+          .decodeBytes(savedBytes!)
+          .map((f) => f.name)
+          .toList();
       expect(files, ['CapitansJournal/2025-03-14.md']);
     });
 
@@ -284,8 +356,10 @@ void main() {
       await tester.pumpAndSettle();
 
       await tapSave(tester);
-      final files =
-          ZipDecoder().decodeBytes(savedBytes!).map((f) => f.name).toList();
+      final files = ZipDecoder()
+          .decodeBytes(savedBytes!)
+          .map((f) => f.name)
+          .toList();
       expect(files, hasLength(4));
       expect(files, contains('backup/shared_preferences.json'));
     });
