@@ -3143,6 +3143,126 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{count, plural, one{{count} шаг} few{{count} шага} many{{count} шагов} other{{count} шага}}'**
   String flowStepsCount(int count);
+
+  /// No description provided for @archiveExercises.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнения'**
+  String get archiveExercises;
+
+  /// No description provided for @exerciseNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое упражнение'**
+  String get exerciseNew;
+
+  /// No description provided for @exerciseEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить упражнение'**
+  String get exerciseEdit;
+
+  /// No description provided for @exerciseName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get exerciseName;
+
+  /// No description provided for @exerciseDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Описание'**
+  String get exerciseDescription;
+
+  /// No description provided for @exerciseDescriptionHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как выполнять, сколько повторов'**
+  String get exerciseDescriptionHint;
+
+  /// No description provided for @exerciseTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Теги'**
+  String get exerciseTags;
+
+  /// No description provided for @exerciseTagsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через запятую: спина, растяжка'**
+  String get exerciseTagsHint;
+
+  /// No description provided for @exercisesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнений пока нет. Нажмите «+», чтобы добавить.'**
+  String get exercisesEmpty;
+
+  /// No description provided for @exercisesNoneWithTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет упражнений с этим тегом'**
+  String get exercisesNoneWithTag;
+
+  /// No description provided for @exerciseAllTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get exerciseAllTags;
+
+  /// No description provided for @exerciseDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить упражнение?'**
+  String get exerciseDeleteTitle;
+
+  /// No description provided for @exerciseDeleteMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Из рутин оно тоже пропадёт. Прошлые дни в «Потоке» не изменятся.'**
+  String get exerciseDeleteMessage;
+
+  /// No description provided for @exerciseInRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'В рутинах: {names}'**
+  String exerciseInRoutines(String names);
+
+  /// No description provided for @exercisesPick.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать упражнения'**
+  String get exercisesPick;
+
+  /// No description provided for @routineExercises.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнения'**
+  String get routineExercises;
+
+  /// No description provided for @routineAddExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить упражнение'**
+  String get routineAddExercise;
+
+  /// No description provided for @flowAddExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнение'**
+  String get flowAddExercise;
+
+  /// No description provided for @logKindExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнение'**
+  String get logKindExercise;
+
+  /// No description provided for @restoreSectionExercises.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнения'**
+  String get restoreSectionExercises;
 }
 
 class _AppLocalizationsDelegate

@@ -44,6 +44,7 @@ class LogsPage extends StatelessWidget {
       'quest' => l10n.logKindQuest,
       'task' => l10n.logKindTask,
       'routine' => l10n.logKindRoutine,
+      'exercise' => l10n.logKindExercise,
       _ => null,
     };
     final name = _actionName(l10n, log.action);

@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 15:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по отзыву о бете (п. 4) — упражнения: каталог с тегами в Архиве, упражнения в рутинах (ссылкой по id), добавление и создание из «Потока», копия и восстановление.
+- **Затронутые файлы:** `lib/features/exercises/**`, `lib/features/routines/{models/routine.dart,data/routines_store.dart,ui/routine_dialogs.dart,ui/routine_library_page.dart}`, `lib/features/flow/{models/flow_item.dart,data/flow_store.dart,ui/flow_page.dart}`, `lib/features/archive/ui/archive_page.dart`, `lib/features/export/{data/backup_restore.dart,data/data_category.dart,ui/restore_page.dart}`, `lib/features/history/ui/logs_page.dart`, `lib/app/home_page.dart`, ARB-файлы, `test/features/exercises/exercises_test.dart`
+- **Проблемы, попытки и решения:** нет.
+
 ## 2026-12-13 14:40 CET
 
 - **AI-агент и версия:** Claude Code

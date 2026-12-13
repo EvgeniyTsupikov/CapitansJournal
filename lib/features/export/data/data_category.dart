@@ -3,7 +3,7 @@
 // Категории данных — галочки «Что экспортировать» и «Что восстановить»:
 // записи, корзина, квесты (с папками), шаблоны, команды, история (журнал
 // действий и системный журнал), локации дней, БАДы (справочник),
-// рутины и поток, настройки. Здесь же — к какой категории относится ключ полной копии
+// рутины, упражнения и поток, настройки. Здесь же — к какой категории относится ключ полной копии
 // и раздел восстановления, и сохранённый выбор для экспорта.
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,6 +40,7 @@ const Map<String, DataCategory> _keyCategories = {
   'routine_folders_json': DataCategory.routines,
   'routines_json': DataCategory.routines,
   'routine_complexes_json': DataCategory.routines,
+  'exercises_json': DataCategory.routines,
   'flow_items_json': DataCategory.routines,
 };
 
@@ -79,6 +80,7 @@ DataCategory categoryOfSection(RestoreSection section) => switch (section) {
   RestoreSection.routineFolders ||
   RestoreSection.routines ||
   RestoreSection.routineComplexes ||
+  RestoreSection.exercises ||
   RestoreSection.flow => DataCategory.routines,
   RestoreSection.settings => DataCategory.settings,
 };

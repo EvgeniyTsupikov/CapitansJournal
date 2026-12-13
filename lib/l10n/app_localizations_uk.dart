@@ -1800,4 +1800,67 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get archiveExercises => 'Вправи';
+
+  @override
+  String get exerciseNew => 'Нова вправа';
+
+  @override
+  String get exerciseEdit => 'Змінити вправу';
+
+  @override
+  String get exerciseName => 'Назва';
+
+  @override
+  String get exerciseDescription => 'Опис';
+
+  @override
+  String get exerciseDescriptionHint => 'Як виконувати, скільки повторів';
+
+  @override
+  String get exerciseTags => 'Теги';
+
+  @override
+  String get exerciseTagsHint => 'Через кому: спина, розтяжка';
+
+  @override
+  String get exercisesEmpty => 'Вправ поки немає. Натисніть «+», щоб додати.';
+
+  @override
+  String get exercisesNoneWithTag => 'Немає вправ із цим тегом';
+
+  @override
+  String get exerciseAllTags => 'Усі';
+
+  @override
+  String get exerciseDeleteTitle => 'Видалити вправу?';
+
+  @override
+  String get exerciseDeleteMessage =>
+      'З рутин вона теж зникне. Минулі дні в «Потоці» не зміняться.';
+
+  @override
+  String exerciseInRoutines(String names) {
+    return 'У рутинах: $names';
+  }
+
+  @override
+  String get exercisesPick => 'Вибрати вправи';
+
+  @override
+  String get routineExercises => 'Вправи';
+
+  @override
+  String get routineAddExercise => 'Додати вправу';
+
+  @override
+  String get flowAddExercise => 'Вправа';
+
+  @override
+  String get logKindExercise => 'Вправа';
+
+  @override
+  String get restoreSectionExercises => 'Вправи';
 }

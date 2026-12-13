@@ -942,5 +942,32 @@
         "type": "int"
       }
     }
-  }
+  },
+  "archiveExercises": "Упражнения",
+  "exerciseNew": "Новое упражнение",
+  "exerciseEdit": "Изменить упражнение",
+  "exerciseName": "Название",
+  "exerciseDescription": "Описание",
+  "exerciseDescriptionHint": "Как выполнять, сколько повторов",
+  "exerciseTags": "Теги",
+  "exerciseTagsHint": "Через запятую: спина, растяжка",
+  "exercisesEmpty": "Упражнений пока нет. Нажмите «+», чтобы добавить.",
+  "exercisesNoneWithTag": "Нет упражнений с этим тегом",
+  "exerciseAllTags": "Все",
+  "exerciseDeleteTitle": "Удалить упражнение?",
+  "exerciseDeleteMessage": "Из рутин оно тоже пропадёт. Прошлые дни в «Потоке» не изменятся.",
+  "exerciseInRoutines": "В рутинах: {names}",
+  "@exerciseInRoutines": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "exercisesPick": "Выбрать упражнения",
+  "routineExercises": "Упражнения",
+  "routineAddExercise": "Добавить упражнение",
+  "flowAddExercise": "Упражнение",
+  "logKindExercise": "Упражнение",
+  "restoreSectionExercises": "Упражнения"
 }

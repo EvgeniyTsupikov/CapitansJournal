@@ -44,6 +44,8 @@ import 'package:flutter_test_logger/features/templates/models/template.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
+import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
+import 'package:flutter_test_logger/features/exercises/models/exercise.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
@@ -65,6 +67,7 @@ enum RestoreSection {
   routineFolders,
   routines,
   routineComplexes,
+  exercises,
   flow,
   settings,
 }
@@ -187,6 +190,7 @@ class RestorePlan {
   List<RoutineFolder>? _routineFolders;
   List<Routine>? _routines;
   List<RoutineComplex>? _routineComplexes;
+  List<Exercise>? _exercises;
   List<FlowItem>? _flow;
   late List<DayFact> _facts;
   late Map<String, Object?> _settings;
@@ -379,6 +383,13 @@ class RestorePlan {
       contents.list(storages.routineComplexes.key),
       (c) => c.id,
     );
+    plan._exercises = await _merge(
+      plan,
+      RestoreSection.exercises,
+      storages.exercises,
+      contents.list(storages.exercises.key),
+      (e) => e.id,
+    );
     plan._flow = await _merge(
       plan,
       RestoreSection.flow,
@@ -470,6 +481,7 @@ class RestorePlan {
       _routineComplexes,
       storages.routineComplexes,
     );
+    await save(RestoreSection.exercises, _exercises, storages.exercises);
     await save(RestoreSection.flow, _flow, storages.flow);
     if (chosen(RestoreSection.facts)) {
       if (_facts.isNotEmpty) {
@@ -592,5 +604,6 @@ class RestoreStorages {
   JsonListStore<Routine> get routines => RoutinesStore.defaultRoutineStorage;
   JsonListStore<RoutineComplex> get routineComplexes =>
       RoutinesStore.defaultComplexStorage;
+  JsonListStore<Exercise> get exercises => ExercisesStore.defaultStorage;
   JsonListStore<FlowItem> get flow => FlowStore.defaultStorage;
 }

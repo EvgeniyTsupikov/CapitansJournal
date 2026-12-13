@@ -1801,4 +1801,68 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get archiveExercises => 'Упражнения';
+
+  @override
+  String get exerciseNew => 'Новое упражнение';
+
+  @override
+  String get exerciseEdit => 'Изменить упражнение';
+
+  @override
+  String get exerciseName => 'Название';
+
+  @override
+  String get exerciseDescription => 'Описание';
+
+  @override
+  String get exerciseDescriptionHint => 'Как выполнять, сколько повторов';
+
+  @override
+  String get exerciseTags => 'Теги';
+
+  @override
+  String get exerciseTagsHint => 'Через запятую: спина, растяжка';
+
+  @override
+  String get exercisesEmpty =>
+      'Упражнений пока нет. Нажмите «+», чтобы добавить.';
+
+  @override
+  String get exercisesNoneWithTag => 'Нет упражнений с этим тегом';
+
+  @override
+  String get exerciseAllTags => 'Все';
+
+  @override
+  String get exerciseDeleteTitle => 'Удалить упражнение?';
+
+  @override
+  String get exerciseDeleteMessage =>
+      'Из рутин оно тоже пропадёт. Прошлые дни в «Потоке» не изменятся.';
+
+  @override
+  String exerciseInRoutines(String names) {
+    return 'В рутинах: $names';
+  }
+
+  @override
+  String get exercisesPick => 'Выбрать упражнения';
+
+  @override
+  String get routineExercises => 'Упражнения';
+
+  @override
+  String get routineAddExercise => 'Добавить упражнение';
+
+  @override
+  String get flowAddExercise => 'Упражнение';
+
+  @override
+  String get logKindExercise => 'Упражнение';
+
+  @override
+  String get restoreSectionExercises => 'Упражнения';
 }

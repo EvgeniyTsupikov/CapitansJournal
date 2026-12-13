@@ -5,6 +5,8 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
+import 'package:flutter_test_logger/features/exercises/ui/exercise_dialogs.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -78,14 +80,24 @@ Future<bool> confirmDelete(
   return ok ?? false;
 }
 
-/// Рутина: название и шаги (по строке на шаг). null — отмена.
-Future<(String, List<String>)?> showRoutineDialog(
+/// Рутина из окна: название, шаги и упражнения каталога (id).
+typedef RoutineDraft = (String, List<String>, List<String>);
+
+/// Рутина: название, шаги (по строке на шаг) и, если передан каталог
+/// [exercises], упражнения из него. null — отмена.
+Future<RoutineDraft?> showRoutineDialog(
   BuildContext context, {
   Routine? routine,
+  ExercisesStore? exercises,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   final title = TextEditingController(text: routine?.title ?? '');
   final steps = TextEditingController(text: routine?.steps.join('\n') ?? '');
+  final exerciseIds = <String>[
+    for (final e
+        in exercises?.byIds(routine?.exerciseIds ?? const []) ?? const [])
+      e.id,
+  ];
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
@@ -115,6 +127,52 @@ Future<(String, List<String>)?> showRoutineDialog(
                 border: const OutlineInputBorder(),
               ),
             ),
+            if (exercises != null)
+              StatefulBuilder(
+                builder: (context, setState) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.routineExercises,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        for (final e in exercises.byIds(exerciseIds))
+                          InputChip(
+                            key: Key('routine_exercise_${e.name}'),
+                            avatar: const Icon(Icons.fitness_center, size: 16),
+                            label: Text(e.name),
+                            onDeleted: () =>
+                                setState(() => exerciseIds.remove(e.id)),
+                          ),
+                        ActionChip(
+                          key: const Key('routine_add_exercise'),
+                          avatar: const Icon(Icons.add, size: 16),
+                          label: Text(l10n.routineAddExercise),
+                          onPressed: () async {
+                            final picked = await pickExercises(
+                              context,
+                              exercises,
+                            );
+                            setState(() {
+                              for (final e in picked ?? const []) {
+                                if (!exerciseIds.contains(e.id)) {
+                                  exerciseIds.add(e.id);
+                                }
+                              }
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),
@@ -138,11 +196,19 @@ Future<(String, List<String>)?> showRoutineDialog(
   final finalName = name.isNotEmpty
       ? name
       : (parsed.isNotEmpty ? parsed.first : l10n.untitled);
-  return (finalName, parsed);
+  // Упражнения без каталога не трогаются.
+  return (
+    finalName,
+    parsed,
+    exercises == null ? routine?.exerciseIds ?? const <String>[] : exerciseIds,
+  );
 }
 
-/// Подпись рутины: шаги через запятую.
-String routineStepsLine(Routine routine) => routine.steps.join(', ');
+/// Подпись рутины: шаги и упражнения через запятую.
+String routineStepsLine(Routine routine, [ExercisesStore? exercises]) => [
+  ...routine.steps,
+  for (final e in exercises?.byIds(routine.exerciseIds) ?? const []) e.name,
+].join(', ');
 
 /// Выбор нескольких рутин (по папкам). null — отмена.
 Future<List<Routine>?> pickRoutines(
@@ -156,9 +222,9 @@ Future<List<Routine>?> pickRoutines(
       for (final r in store.routinesIn(f.id)) (r, store.folderPath(f.id)),
   ];
   if (all.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.flowNoRoutines)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.flowNoRoutines)));
     return null;
   }
   final chosen = <String>{};
@@ -181,9 +247,10 @@ Future<List<Routine>?> pickRoutines(
                   subtitle: path.isEmpty && r.steps.isEmpty
                       ? null
                       : Text(
-                          [if (path.isNotEmpty) path, routineStepsLine(r)]
-                              .where((s) => s.isNotEmpty)
-                              .join(' · '),
+                          [
+                            if (path.isNotEmpty) path,
+                            routineStepsLine(r),
+                          ].where((s) => s.isNotEmpty).join(' · '),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -201,8 +268,9 @@ Future<List<Routine>?> pickRoutines(
           ),
           TextButton(
             key: const Key('pick_routines_ok'),
-            onPressed:
-                chosen.isEmpty ? null : () => Navigator.pop(context, true),
+            onPressed: chosen.isEmpty
+                ? null
+                : () => Navigator.pop(context, true),
             child: Text(l10n.add),
           ),
         ],
@@ -223,9 +291,9 @@ Future<RoutineComplex?> pickComplex(
 ) async {
   final l10n = AppLocalizations.of(context)!;
   if (store.complexes.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.flowNoComplexes)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.flowNoComplexes)));
     return null;
   }
   return showDialog<RoutineComplex>(

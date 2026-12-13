@@ -1783,4 +1783,67 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get archiveExercises => 'Exercises';
+
+  @override
+  String get exerciseNew => 'New exercise';
+
+  @override
+  String get exerciseEdit => 'Edit exercise';
+
+  @override
+  String get exerciseName => 'Name';
+
+  @override
+  String get exerciseDescription => 'Description';
+
+  @override
+  String get exerciseDescriptionHint => 'How to do it, how many reps';
+
+  @override
+  String get exerciseTags => 'Tags';
+
+  @override
+  String get exerciseTagsHint => 'Comma-separated: back, stretching';
+
+  @override
+  String get exercisesEmpty => 'No exercises yet. Tap “+” to add one.';
+
+  @override
+  String get exercisesNoneWithTag => 'No exercises with this tag';
+
+  @override
+  String get exerciseAllTags => 'All';
+
+  @override
+  String get exerciseDeleteTitle => 'Delete exercise?';
+
+  @override
+  String get exerciseDeleteMessage =>
+      'It will also disappear from routines. Past days in Flow won\'t change.';
+
+  @override
+  String exerciseInRoutines(String names) {
+    return 'In routines: $names';
+  }
+
+  @override
+  String get exercisesPick => 'Choose exercises';
+
+  @override
+  String get routineExercises => 'Exercises';
+
+  @override
+  String get routineAddExercise => 'Add exercise';
+
+  @override
+  String get flowAddExercise => 'Exercise';
+
+  @override
+  String get logKindExercise => 'Exercise';
+
+  @override
+  String get restoreSectionExercises => 'Exercises';
 }

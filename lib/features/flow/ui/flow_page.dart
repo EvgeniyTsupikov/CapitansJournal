@@ -3,13 +3,16 @@
 // Вкладка «Поток» — план на день. Вверху: день (стрелки, нажатие —
 // календарь, «Сегодня»), кнопка библиотеки «Рутины», сколько выполнено.
 // Ниже — пункты дня с галочками, перетаскиваются. «+» добавляет рутины,
-// комплекс (каждой рутиной по пункту) или задачу. «⋮» у пункта —
+// комплекс (каждой рутиной по пункту), упражнения из каталога или
+// задачу. «⋮» у пункта —
 // изменить (у задачи) и удалить.
 
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
+import 'package:flutter_test_logger/features/exercises/ui/exercise_dialogs.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
@@ -22,11 +25,15 @@ class FlowPage extends StatefulWidget {
     super.key,
     required this.flow,
     required this.routines,
+    this.exercises,
     this.now,
   });
 
   final FlowStore flow;
   final RoutinesStore routines;
+
+  /// Каталог упражнений; null — пункта «Упражнение» в «+» нет.
+  final ExercisesStore? exercises;
 
   /// «Сейчас» — для тестов.
   final DateTime Function()? now;
@@ -183,7 +190,10 @@ class _FlowPageState extends State<FlowPage> {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute<void>(
-                builder: (_) => RoutineLibraryPage(store: widget.routines),
+                builder: (_) => RoutineLibraryPage(
+                  store: widget.routines,
+                  exercises: widget.exercises,
+                ),
               ),
             ),
           ),
@@ -357,6 +367,13 @@ class _FlowPageState extends State<FlowPage> {
               title: Text(l10n.flowAddComplex),
               onTap: () => Navigator.pop(sheet, 'complex'),
             ),
+            if (widget.exercises != null)
+              ListTile(
+                key: const Key('flow_add_exercise'),
+                leading: const Icon(Icons.fitness_center),
+                title: Text(l10n.flowAddExercise),
+                onTap: () => Navigator.pop(sheet, 'exercise'),
+              ),
             ListTile(
               key: const Key('flow_add_task'),
               leading: const Icon(Icons.check_box_outlined),
@@ -383,6 +400,11 @@ class _FlowPageState extends State<FlowPage> {
             complex,
             widget.routines.routinesOf(complex),
           );
+        }
+      case 'exercise':
+        final picked = await pickExercises(context, widget.exercises!);
+        for (final e in picked ?? const []) {
+          widget.flow.addExercise(day, e);
         }
       case 'task':
         final title = await askText(

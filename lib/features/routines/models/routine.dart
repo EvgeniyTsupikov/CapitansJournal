@@ -61,6 +61,10 @@ class Routine {
   final String id;
   final String title;
   final List<String> steps;
+
+  /// Упражнения из каталога по порядку (id; удалённые пропускаются).
+  /// Идут после шагов.
+  final List<String> exerciseIds;
   final String folderId;
   final DateTime createdAt;
   final DateTime? updatedAt;
@@ -69,6 +73,7 @@ class Routine {
     required this.id,
     required this.title,
     this.steps = const [],
+    this.exerciseIds = const [],
     this.folderId = rootFolderId,
     required this.createdAt,
     this.updatedAt,
@@ -78,6 +83,7 @@ class Routine {
         'id': id,
         'title': title,
         if (steps.isNotEmpty) 'steps': steps,
+        if (exerciseIds.isNotEmpty) 'exerciseIds': exerciseIds,
         'folderId': folderId,
         'createdAt': createdAt.toIso8601String(),
         if (updatedAt != null) 'updatedAt': updatedAt!.toIso8601String(),
@@ -87,6 +93,7 @@ class Routine {
         id: json['id'] as String,
         title: json['title'] as String? ?? '',
         steps: _strings(json['steps']),
+        exerciseIds: _strings(json['exerciseIds']),
         folderId: json['folderId'] as String? ?? rootFolderId,
         createdAt: DateTime.parse(json['createdAt'] as String),
         updatedAt: _date(json['updatedAt']),
@@ -95,6 +102,7 @@ class Routine {
   Routine copyWith({
     String? title,
     List<String>? steps,
+    List<String>? exerciseIds,
     String? folderId,
     DateTime? updatedAt,
   }) =>
@@ -102,6 +110,7 @@ class Routine {
         id: id,
         title: title ?? this.title,
         steps: steps ?? this.steps,
+        exerciseIds: exerciseIds ?? this.exerciseIds,
         folderId: folderId ?? this.folderId,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,

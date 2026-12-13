@@ -31,6 +31,7 @@ import 'package:flutter_test_logger/features/notes/ui/app_title.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/ui/take_supplements_sheet.dart';
+import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
 import 'package:flutter_test_logger/features/flow/ui/flow_page.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
@@ -83,7 +84,11 @@ class _HomePageState extends State<HomePage>
   final CommandsStore _commands = CommandsStore();
   final SupplementsStore _supplements = SupplementsStore();
   late final RoutinesStore _routines = RoutinesStore(history: _history);
-  late final FlowStore _flow = FlowStore(history: _history);
+  late final ExercisesStore _exercises = ExercisesStore(history: _history);
+  late final FlowStore _flow = FlowStore(
+    history: _history,
+    exercises: _exercises,
+  );
   final TemplatesStore _templates = TemplatesStore();
   final NotesSessionStore _session = NotesSessionStore();
   final FactsStore _facts = FactsStore();
@@ -175,6 +180,7 @@ class _HomePageState extends State<HomePage>
     _facts.load();
     _supplements.load();
     _routines.load();
+    _exercises.load();
     _flow.load();
     dataRestored.addListener(_reloadRestored);
     AppLock.instance.quickNoteSaver = _saveQuickNote;
@@ -210,6 +216,7 @@ class _HomePageState extends State<HomePage>
       _facts.load(),
       _supplements.load(),
       _routines.load(),
+      _exercises.load(),
       _flow.load(),
     ]);
     if (mounted) setState(() {});
@@ -787,7 +794,11 @@ class _HomePageState extends State<HomePage>
       case 'quests':
         return QuestsPage(history: _history);
       case 'flow':
-        return FlowPage(flow: _flow, routines: _routines);
+        return FlowPage(
+          flow: _flow,
+          routines: _routines,
+          exercises: _exercises,
+        );
       case 'archive':
         return ArchivePage(
           notes: _notes.notes,
@@ -795,6 +806,7 @@ class _HomePageState extends State<HomePage>
           supplements: _supplements,
           facts: _facts,
           routines: _routines,
+          exercises: _exercises,
         );
       case 'places':
         return PlacesPage(notes: _notes.notes, facts: _facts);

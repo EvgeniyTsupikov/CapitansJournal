@@ -6,6 +6,8 @@
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
+import 'package:flutter_test_logger/features/exercises/models/exercise.dart';
 import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
@@ -15,18 +17,25 @@ import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/core/storage/write_queue.dart';
 
 class FlowStore extends ChangeNotifier {
-  FlowStore({JsonListStore<FlowItem>? storage, this.history})
+  FlowStore({JsonListStore<FlowItem>? storage, this.history, this.exercises})
     : _storage = storage ?? defaultStorage;
 
   /// Журнал действий: задачи (создание, правка, удаление) и отметки
   /// выполнения задач и рутин.
   final ActionLogStore? history;
 
+  /// Каталог упражнений: упражнения рутины копируются в пункт шагами.
+  final ExercisesStore? exercises;
+
   void _log(String action, FlowItem item) => history?.log(
     action,
     item.title,
     metadata: {
-      'kind': item.isTask ? 'task' : 'routine',
+      'kind': item.isTask
+          ? 'task'
+          : item.isExercise
+          ? 'exercise'
+          : 'routine',
       'id': item.id,
       'day': item.day,
     },
@@ -66,7 +75,12 @@ class FlowStore extends ChangeNotifier {
     id: RoutinesStore.generateId(),
     day: day,
     title: routine.title,
-    steps: routine.steps,
+    // Шаги и упражнения рутины копируются: прошлые дни не меняются.
+    steps: [
+      ...routine.steps,
+      for (final e in exercises?.byIds(routine.exerciseIds) ?? const <Exercise>[])
+        e.name,
+    ],
     routineId: routine.id,
     complexId: complex?.id,
     complexName: complex?.name,
@@ -84,6 +98,19 @@ class FlowStore extends ChangeNotifier {
     _items.addAll([
       for (final r in routines) _fromRoutine(day, r, complex: complex),
     ]);
+    _save();
+  }
+
+  /// Упражнение из каталога — отдельным пунктом дня.
+  void addExercise(String day, Exercise exercise) {
+    final item = FlowItem(
+      id: RoutinesStore.generateId(),
+      day: day,
+      title: exercise.name,
+      exerciseId: exercise.id,
+      createdAt: DateTime.now(),
+    );
+    _items.add(item);
     _save();
   }
 

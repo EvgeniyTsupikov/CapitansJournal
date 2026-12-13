@@ -193,11 +193,17 @@ class RoutinesStore extends ChangeNotifier {
     metadata: {'kind': 'routine', 'id': routine.id},
   );
 
-  void addRoutine(String title, List<String> steps, {String? folderId}) {
+  void addRoutine(
+    String title,
+    List<String> steps, {
+    String? folderId,
+    List<String> exerciseIds = const [],
+  }) {
     final routine = Routine(
       id: generateId(),
       title: title,
       steps: steps,
+      exerciseIds: exerciseIds,
       folderId: folderId ?? Routine.rootFolderId,
       createdAt: DateTime.now(),
     );
@@ -221,6 +227,23 @@ class RoutinesStore extends ChangeNotifier {
     _saveRoutines();
     _log('delete', removed);
     _dropFromComplexes({routineId});
+  }
+
+  /// Упражнение удалено из каталога — убрать его из всех рутин.
+  void dropExercise(String exerciseId) {
+    var changed = false;
+    for (var i = 0; i < _routines.length; i++) {
+      final r = _routines[i];
+      if (!r.exerciseIds.contains(exerciseId)) continue;
+      _routines[i] = r.copyWith(
+        exerciseIds: [
+          for (final id in r.exerciseIds)
+            if (id != exerciseId) id,
+        ],
+      );
+      changed = true;
+    }
+    if (changed) _saveRoutines();
   }
 
   /// Перестановка рутин внутри папки.

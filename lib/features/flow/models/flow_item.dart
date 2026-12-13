@@ -32,6 +32,7 @@ class FlowItem {
     required this.title,
     this.steps = const [],
     this.routineId,
+    this.exerciseId,
     this.complexId,
     this.complexName,
     this.done = false,
@@ -40,7 +41,13 @@ class FlowItem {
     required this.createdAt,
   });
 
-  bool get isTask => routineId == null;
+  /// Упражнение из каталога, добавленное в день само по себе.
+  final String? exerciseId;
+
+  /// Задача — не рутина и не упражнение.
+  bool get isTask => routineId == null && exerciseId == null;
+
+  bool get isExercise => exerciseId != null;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -48,6 +55,7 @@ class FlowItem {
         'title': title,
         if (steps.isNotEmpty) 'steps': steps,
         if (routineId != null) 'routineId': routineId,
+        if (exerciseId != null) 'exerciseId': exerciseId,
         if (complexId != null) 'complexId': complexId,
         if (complexName != null) 'complexName': complexName,
         'done': done,
@@ -65,6 +73,7 @@ class FlowItem {
             if (s is String) s,
         ],
         routineId: json['routineId'] as String?,
+        exerciseId: json['exerciseId'] as String?,
         complexId: json['complexId'] as String?,
         complexName: json['complexName'] as String?,
         done: json['done'] as bool? ?? false,
@@ -96,6 +105,7 @@ class FlowItem {
         title: title ?? this.title,
         steps: steps,
         routineId: routineId,
+        exerciseId: exerciseId,
         complexId: complexId,
         complexName: complexName,
         done: done ?? this.done,

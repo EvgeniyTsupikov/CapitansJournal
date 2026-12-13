@@ -1795,4 +1795,68 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get archiveExercises => 'Übungen';
+
+  @override
+  String get exerciseNew => 'Neue Übung';
+
+  @override
+  String get exerciseEdit => 'Übung bearbeiten';
+
+  @override
+  String get exerciseName => 'Name';
+
+  @override
+  String get exerciseDescription => 'Beschreibung';
+
+  @override
+  String get exerciseDescriptionHint => 'Ausführung, Anzahl der Wiederholungen';
+
+  @override
+  String get exerciseTags => 'Tags';
+
+  @override
+  String get exerciseTagsHint => 'Durch Komma getrennt: Rücken, Dehnen';
+
+  @override
+  String get exercisesEmpty =>
+      'Noch keine Übungen. Tippe auf „+“, um eine hinzuzufügen.';
+
+  @override
+  String get exercisesNoneWithTag => 'Keine Übungen mit diesem Tag';
+
+  @override
+  String get exerciseAllTags => 'Alle';
+
+  @override
+  String get exerciseDeleteTitle => 'Übung löschen?';
+
+  @override
+  String get exerciseDeleteMessage =>
+      'Sie verschwindet auch aus den Routinen. Vergangene Tage im Flow ändern sich nicht.';
+
+  @override
+  String exerciseInRoutines(String names) {
+    return 'In Routinen: $names';
+  }
+
+  @override
+  String get exercisesPick => 'Übungen auswählen';
+
+  @override
+  String get routineExercises => 'Übungen';
+
+  @override
+  String get routineAddExercise => 'Übung hinzufügen';
+
+  @override
+  String get flowAddExercise => 'Übung';
+
+  @override
+  String get logKindExercise => 'Übung';
+
+  @override
+  String get restoreSectionExercises => 'Übungen';
 }

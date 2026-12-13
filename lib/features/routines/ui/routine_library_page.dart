@@ -7,6 +7,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/routines/ui/complexes_page.dart';
@@ -19,9 +20,13 @@ class RoutineLibraryPage extends StatelessWidget {
     required this.store,
     this.folder,
     this.embedded = false,
+    this.exercises,
   });
 
   final RoutinesStore store;
+
+  /// Каталог упражнений — для окна рутины; null — без упражнений.
+  final ExercisesStore? exercises;
 
   /// Открытая папка; null — первый экран.
   final RoutineFolder? folder;
@@ -34,7 +39,8 @@ class RoutineLibraryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: store,
+      // Имена упражнений в подписях рутин — из каталога.
+      listenable: Listenable.merge([store, exercises]),
       builder: (context, _) {
         final l10n = AppLocalizations.of(context)!;
         final name = folder == null
@@ -152,7 +158,11 @@ class RoutineLibraryPage extends StatelessWidget {
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => RoutineLibraryPage(store: store, folder: child),
+          builder: (_) => RoutineLibraryPage(
+            store: store,
+            folder: child,
+            exercises: exercises,
+          ),
         ),
       ),
     );
@@ -165,14 +175,15 @@ class RoutineLibraryPage extends StatelessWidget {
     int index,
   ) {
     final r = routines[index];
+    final line = routineStepsLine(r, exercises);
     return ListTile(
       key: Key('routine_${r.title}'),
       leading: const Icon(Icons.self_improvement),
       title: Text(r.title),
-      subtitle: r.steps.isEmpty
+      subtitle: line.isEmpty
           ? null
           : Text(
-              routineStepsLine(r),
+              line,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -209,10 +220,16 @@ class RoutineLibraryPage extends StatelessWidget {
   }
 
   Future<void> _edit(BuildContext context, Routine r) async {
-    final result = await showRoutineDialog(context, routine: r);
+    final result = await showRoutineDialog(
+      context,
+      routine: r,
+      exercises: exercises,
+    );
     if (result == null) return;
-    final (title, steps) = result;
-    store.updateRoutine(r.copyWith(title: title, steps: steps));
+    final (title, steps, exerciseIds) = result;
+    store.updateRoutine(
+      r.copyWith(title: title, steps: steps, exerciseIds: exerciseIds),
+    );
   }
 
   Future<void> _add(BuildContext context) async {
@@ -242,10 +259,15 @@ class RoutineLibraryPage extends StatelessWidget {
     if (!context.mounted) return;
     switch (choice) {
       case 'routine':
-        final result = await showRoutineDialog(context);
+        final result = await showRoutineDialog(context, exercises: exercises);
         if (result == null) return;
-        final (title, steps) = result;
-        store.addRoutine(title, steps, folderId: _folderId);
+        final (title, steps, exerciseIds) = result;
+        store.addRoutine(
+          title,
+          steps,
+          folderId: _folderId,
+          exerciseIds: exerciseIds,
+        );
       case 'folder':
         final name = await askText(
           context,
