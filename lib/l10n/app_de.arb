@@ -603,5 +603,13 @@
   "flowInfoDay": "Tag: {day}",
   "flowInfoDoneAt": "Erledigt um {time}",
   "flowInfoNotDone": "Nicht erledigt",
-  "flowInfoSteps": "Schritte"
+  "flowInfoSteps": "Schritte",
+  "guideTitle": "So funktioniert es",
+  "guideSubtitle": "Gesten und Tipps: Ablauf, Tabs, Quests",
+  "guideFlowTitle": "Ablauf: Tage wechseln",
+  "guideFlowText": "Tage wechseln Sie mit den Pfeilen oben. Oder per Geste: Liste von unten nach oben ziehen und loslassen für den nächsten Tag, von oben nach unten für den vorherigen. Tippen auf „Nächster Tag“ unten macht dasselbe. So sehen die Kopfzeilen der Nachbartage aus:",
+  "guideTabsTitle": "Tabs: Reihenfolge",
+  "guideTabsText": "Zum Umsortieren der Tabs einen Tab gedrückt halten, an die gewünschte Stelle ziehen und loslassen. Die Geste lässt sich in den Einstellungen abschalten: „Tab-Reihenfolge“.",
+  "guideQuestsTitle": "Quests und Aufgaben",
+  "guideQuestsText": "Aufgaben im Ablauf sind Quests im Standardordner. Im „⋮“-Menü eines Ablauf-Elements gibt es „Details“. Im Archiv hat jede Quest einen (i)-Knopf für Details und einen Stift zum Bearbeiten; das Archiv zeigt erledigte und noch aktive Quests."
 }

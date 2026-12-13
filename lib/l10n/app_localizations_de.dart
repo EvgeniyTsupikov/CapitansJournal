@@ -2115,4 +2115,31 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get flowInfoSteps => 'Schritte';
+
+  @override
+  String get guideTitle => 'So funktioniert es';
+
+  @override
+  String get guideSubtitle => 'Gesten und Tipps: Ablauf, Tabs, Quests';
+
+  @override
+  String get guideFlowTitle => 'Ablauf: Tage wechseln';
+
+  @override
+  String get guideFlowText =>
+      'Tage wechseln Sie mit den Pfeilen oben. Oder per Geste: Liste von unten nach oben ziehen und loslassen für den nächsten Tag, von oben nach unten für den vorherigen. Tippen auf „Nächster Tag“ unten macht dasselbe. So sehen die Kopfzeilen der Nachbartage aus:';
+
+  @override
+  String get guideTabsTitle => 'Tabs: Reihenfolge';
+
+  @override
+  String get guideTabsText =>
+      'Zum Umsortieren der Tabs einen Tab gedrückt halten, an die gewünschte Stelle ziehen und loslassen. Die Geste lässt sich in den Einstellungen abschalten: „Tab-Reihenfolge“.';
+
+  @override
+  String get guideQuestsTitle => 'Quests und Aufgaben';
+
+  @override
+  String get guideQuestsText =>
+      'Aufgaben im Ablauf sind Quests im Standardordner. Im „⋮“-Menü eines Ablauf-Elements gibt es „Details“. Im Archiv hat jede Quest einen (i)-Knopf für Details und einen Stift zum Bearbeiten; das Archiv zeigt erledigte und noch aktive Quests.';
 }

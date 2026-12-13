@@ -2100,4 +2100,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flowInfoSteps => 'Steps';
+
+  @override
+  String get guideTitle => 'How it works';
+
+  @override
+  String get guideSubtitle => 'Gestures and tips: Flow, tabs, quests';
+
+  @override
+  String get guideFlowTitle => 'Flow: switching days';
+
+  @override
+  String get guideFlowText =>
+      'Switch days with the arrows at the top. Or with gestures: pull the list up from the bottom and release for the next day, pull down from the top for the previous one. Tapping “Next day” at the bottom does the same. This is how the neighbouring-day headers look:';
+
+  @override
+  String get guideTabsTitle => 'Tabs: order';
+
+  @override
+  String get guideTabsText =>
+      'To reorder tabs, press and hold a tab, drag it where you want and release — it stays there. You can turn the gesture off in Settings: “Tab Order”.';
+
+  @override
+  String get guideQuestsTitle => 'Quests and tasks';
+
+  @override
+  String get guideQuestsText =>
+      'Flow tasks are quests in the default folder. The “⋮” menu of a Flow item has “Details”. In the Archive every quest has an (i) button for details and a pencil for editing; the Archive shows both completed and still-active quests.';
 }

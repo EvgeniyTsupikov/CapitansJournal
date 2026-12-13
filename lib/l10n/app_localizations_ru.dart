@@ -2118,4 +2118,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flowInfoSteps => 'Шаги';
+
+  @override
+  String get guideTitle => 'Как это работает';
+
+  @override
+  String get guideSubtitle => 'Жесты и подсказки: «Поток», вкладки, квесты';
+
+  @override
+  String get guideFlowTitle => '«Поток»: смена дней';
+
+  @override
+  String get guideFlowText =>
+      'Дни переключаются стрелками вверху. Жестами: потяните список снизу вверх и отпустите — следующий день, сверху вниз — предыдущий. Нажатие на «Следующий день» внизу делает то же. Так выглядят шапки соседних дней:';
+
+  @override
+  String get guideTabsTitle => 'Вкладки: порядок';
+
+  @override
+  String get guideTabsText =>
+      'Чтобы поменять порядок вкладок, зажмите вкладку и потащите на нужное место, отпустите — она там и останется. Отключить жест можно в настройках: «Порядок вкладок».';
+
+  @override
+  String get guideQuestsTitle => 'Квесты и задачи';
+
+  @override
+  String get guideQuestsText =>
+      'Задачи «Потока» — это квесты в папке по умолчанию. В меню «⋮» элемента «Потока» есть «Подробности». В «Архиве» у каждого квеста кнопки (i) — подробности и карандаш — правка; в архиве видны и выполненные, и ещё активные квесты.';
 }

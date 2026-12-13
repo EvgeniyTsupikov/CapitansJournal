@@ -2,6 +2,10 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 — «Поток»: раскладка шапок дней; гайд
+- `FlowPage`: `CustomScrollView` (`SliverReorderableList` + `SliverFillRemaining`) — `FlowDayEdge` «Следующий день» внизу экрана; верхняя шапка убрана (жест протяжки остался). `FlowDayEdge` вынесен в `flow/ui/flow_day_edge.dart`.
+- `GuidePage` (`onboarding/ui/guide_page.dart`, флаг `guide_shown`): после приветствия при первом запуске (`showWelcomeOnFirstLaunch` теперь возвращает bool) и из настроек (`guide_tile`).
+
 ## 2026-12-13 — Подробности квеста/элемента «Потока»
 - `showQuestPreview(..., onEdit:)` — кнопка «Править» (`quest_preview_edit`). Архив: кнопки `archive_quest_info_<id>`/`archive_quest_edit_<id>`. «Поток»: пункт `flow_details` → `_showDetails` (карточка квеста или `showFlowItemInfo` из `flow/ui/flow_item_info.dart`).
 

@@ -189,26 +189,34 @@ void main() {
     expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
         findsOneWidget);
 
+    // «Следующий день» — в самом низу экрана, а не сразу под подсказкой.
+    final edgeBottom = tester.getBottomLeft(
+      find.byKey(const Key('flow_next_edge')),
+    );
+    final scrollBottom = tester.getBottomLeft(find.byType(CustomScrollView));
+    expect(scrollBottom.dy - edgeBottom.dy, lessThan(1));
+
     // Нажатие на «Следующий день» внизу.
     await tester.tap(find.byKey(const Key('flow_next_edge')));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Monday, December 7')),
         findsOneWidget);
 
-    // Нажатие на «Предыдущий день» вверху — обратно.
-    await tester.tap(find.byKey(const Key('flow_prev_edge')));
+    // Вернулись назад стрелкой: верхней «шапки» с надписью на экране нет.
+    expect(find.byKey(const Key('flow_prev_edge')), findsNothing);
+    await tester.tap(find.byKey(const Key('flow_prev')));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
         findsOneWidget);
 
     // Протяжка снизу вверх за край списка — следующий день.
-    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Monday, December 7')),
         findsOneWidget);
 
     // Протяжка сверху вниз — предыдущий.
-    await tester.drag(find.byType(ListView), const Offset(0, 300));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 300));
     await tester.pumpAndSettle();
     expect(find.descendant(of: date, matching: find.text('Sunday, December 6')),
         findsOneWidget);
