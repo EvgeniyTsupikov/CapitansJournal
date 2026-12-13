@@ -6,10 +6,7 @@ import 'package:flutter_test_logger/l10n/app_localizations.dart';
 class LogsPage extends StatelessWidget {
   final List<ActionLog> actionLogs;
 
-  const LogsPage({
-    super.key,
-    required this.actionLogs,
-  });
+  const LogsPage({super.key, required this.actionLogs});
 
   String _formatDateTime(DateTime dt) {
     return '${dt.day.toString().padLeft(2, '0')}.${dt.month.toString().padLeft(2, '0')}.${dt.year} '
@@ -31,9 +28,26 @@ class LogsPage extends StatelessWidget {
         return l10n.actionChangeDate;
       case 'change_time':
         return l10n.actionChangeTime;
+      case 'complete':
+        return l10n.actionComplete;
+      case 'uncomplete':
+        return l10n.actionUncomplete;
       default:
         return action;
     }
+  }
+
+  /// Заголовок записи: действие, а для квестов, задач и рутин — ещё и
+  /// что именно («Создание · Квест»). У записей заметок вида нет.
+  String _title(AppLocalizations l10n, ActionLog log) {
+    final kind = switch (log.metadata?['kind']) {
+      'quest' => l10n.logKindQuest,
+      'task' => l10n.logKindTask,
+      'routine' => l10n.logKindRoutine,
+      _ => null,
+    };
+    final name = _actionName(l10n, log.action);
+    return kind == null ? name : '$name · $kind';
   }
 
   @override
@@ -41,17 +55,12 @@ class LogsPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.actionLogsTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.actionLogsTitle)),
       body: actionLogs.isEmpty
           ? Center(
               child: Text(
                 l10n.noLogsYet,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey.shade600,
-                ),
+                style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
               ),
             )
           : ListView.builder(
@@ -67,7 +76,7 @@ class LogsPage extends StatelessWidget {
                       color: _getActionColor(log.action),
                     ),
                     title: Text(
-                      _actionName(l10n, log.action),
+                      _title(l10n, log),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     subtitle: Column(
@@ -111,6 +120,10 @@ class LogsPage extends StatelessWidget {
         return Icons.calendar_today;
       case 'change_time':
         return Icons.access_time;
+      case 'complete':
+        return Icons.check_circle;
+      case 'uncomplete':
+        return Icons.radio_button_unchecked;
       default:
         return Icons.info;
     }
@@ -129,9 +142,12 @@ class LogsPage extends StatelessWidget {
       case 'change_date':
       case 'change_time':
         return Colors.purple;
+      case 'complete':
+        return Colors.teal;
+      case 'uncomplete':
+        return Colors.blueGrey;
       default:
         return Colors.grey;
     }
   }
 }
-

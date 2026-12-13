@@ -77,4 +77,5 @@
 ## Другие файлы `.ai/`
 
 - `.ai/CHANGELOG_AI.md` — обязательный журнал изменений AI-агентов.
+- Журнал действий (`ActionLogStore`, экран `LogsPage`) пишут не только заметки: `QuestsStore`, `RoutinesStore` и `FlowStore` принимают `history` и пишут `create`/`edit`/`complete`/`uncomplete`/`delete`, в `metadata` — `kind` (`quest`/`task`/`routine`) и `id`. Правка квеста отличается от галочки сравнением полей без `isCompleted`/`completedAt`/`updatedAt`. Сворачивание шагов и перестановки не пишутся.
 - Записи `QuestsStore`, `RoutinesStore`, `FlowStore` идут через `WriteQueue` (`core/storage/write_queue.dart`): по порядку, копия списка на момент правки; `flush()` ждёт всех записей. В тестах «сохранили — перечитали» ждать `await store.flush()` (в виджет-тестах — внутри `runAsync`), а не фиксированную задержку; экрану квестов в тестах передавать своё хранилище (`QuestsPage(store: store)`), чтобы его можно было дождаться.

@@ -387,6 +387,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get actionChangeTime => 'Uhrzeit geändert';
 
   @override
+  String get actionComplete => 'Erledigt';
+
+  @override
+  String get actionUncomplete => 'Haken entfernt';
+
+  @override
+  String get logKindQuest => 'Quest';
+
+  @override
+  String get logKindTask => 'Aufgabe';
+
+  @override
+  String get logKindRoutine => 'Routine';
+
+  @override
   String get commandsEmpty => 'Noch keine Befehle';
 
   @override

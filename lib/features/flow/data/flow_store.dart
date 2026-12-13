@@ -6,6 +6,7 @@
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
@@ -14,8 +15,22 @@ import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/core/storage/write_queue.dart';
 
 class FlowStore extends ChangeNotifier {
-  FlowStore({JsonListStore<FlowItem>? storage})
-      : _storage = storage ?? defaultStorage;
+  FlowStore({JsonListStore<FlowItem>? storage, this.history})
+    : _storage = storage ?? defaultStorage;
+
+  /// Журнал действий: задачи (создание, правка, удаление) и отметки
+  /// выполнения задач и рутин.
+  final ActionLogStore? history;
+
+  void _log(String action, FlowItem item) => history?.log(
+    action,
+    item.title,
+    metadata: {
+      'kind': item.isTask ? 'task' : 'routine',
+      'id': item.id,
+      'day': item.day,
+    },
+  );
 
   static final JsonListStore<FlowItem> defaultStorage = DbListStore(
     key: 'flow_items_json',
@@ -47,17 +62,16 @@ class FlowStore extends ChangeNotifier {
     String day,
     Routine routine, {
     RoutineComplex? complex,
-  }) =>
-      FlowItem(
-        id: RoutinesStore.generateId(),
-        day: day,
-        title: routine.title,
-        steps: routine.steps,
-        routineId: routine.id,
-        complexId: complex?.id,
-        complexName: complex?.name,
-        createdAt: DateTime.now(),
-      );
+  }) => FlowItem(
+    id: RoutinesStore.generateId(),
+    day: day,
+    title: routine.title,
+    steps: routine.steps,
+    routineId: routine.id,
+    complexId: complex?.id,
+    complexName: complex?.name,
+    createdAt: DateTime.now(),
+  );
 
   void addRoutine(String day, Routine routine) {
     _items.add(_fromRoutine(day, routine));
@@ -74,26 +88,37 @@ class FlowStore extends ChangeNotifier {
   }
 
   void addTask(String day, String title) {
-    _items.add(FlowItem(
+    final task = FlowItem(
       id: RoutinesStore.generateId(),
       day: day,
       title: title,
       createdAt: DateTime.now(),
-    ));
+    );
+    _items.add(task);
     _save();
+    _log('create', task);
   }
 
-  void toggle(String id) => _replace(id, (i) => i.toggled(DateTime.now()));
+  void toggle(String id) {
+    final item = _replace(id, (i) => i.toggled(DateTime.now()));
+    if (item != null) _log(item.done ? 'complete' : 'uncomplete', item);
+  }
 
-  void rename(String id, String title) => _replace(id, (i) => i.withTitle(title));
+  void rename(String id, String title) {
+    final item = _replace(id, (i) => i.withTitle(title));
+    if (item != null) _log('edit', item);
+  }
 
   /// Свернуть или развернуть шаги пункта.
   void setCollapsed(String id, bool collapsed) =>
       _replace(id, (i) => i.withCollapsed(collapsed));
 
   void delete(String id) {
-    _items.removeWhere((i) => i.id == id);
+    final index = _items.indexWhere((i) => i.id == id);
+    if (index == -1) return;
+    final removed = _items.removeAt(index);
     _save();
+    if (removed.isTask) _log('delete', removed);
   }
 
   /// Перестановка внутри дня: [newIndex] — итоговая позиция (уже
@@ -102,17 +127,17 @@ class FlowStore extends ChangeNotifier {
     final dayItems = itemsOn(day);
     dayItems.insert(newIndex, dayItems.removeAt(oldIndex));
     var next = 0;
-    _items = [
-      for (final i in _items) i.day == day ? dayItems[next++] : i,
-    ];
+    _items = [for (final i in _items) i.day == day ? dayItems[next++] : i];
     _save();
   }
 
-  void _replace(String id, FlowItem Function(FlowItem) change) {
+  /// Меняет пункт и возвращает новый; нет такого — null.
+  FlowItem? _replace(String id, FlowItem Function(FlowItem) change) {
     final i = _items.indexWhere((x) => x.id == id);
-    if (i == -1) return;
+    if (i == -1) return null;
     _items[i] = change(_items[i]);
     _save();
+    return _items[i];
   }
 
   /// Записи в хранилище — строго по порядку.

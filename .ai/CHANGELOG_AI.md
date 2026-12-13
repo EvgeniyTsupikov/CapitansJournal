@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 14:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по отзыву о бете (п. 2.2 и 3.1) — квесты, задачи и рутины пишут в журнал действий в прежнем формате `ActionLog`; новые действия `complete`/`uncomplete`, вид — в `metadata.kind`.
+- **Затронутые файлы:** `lib/features/{quests,routines,flow}/data/*_store.dart`, `lib/features/history/{models/action_log.dart,ui/logs_page.dart}`, `lib/features/quests/ui/quests_page.dart`, `lib/app/home_page.dart`, ARB-файлы, `test/features/history/activity_log_test.dart`, `test/helpers/routine_stores.dart`
+- **Проблемы, попытки и решения:** `dart format lib` переформатировал весь проект — изменения в чужих файлах откачены, оставлены только в затронутых.
+
 ## 2026-12-13 14:00 CET
 
 - **AI-агент и версия:** Claude Code

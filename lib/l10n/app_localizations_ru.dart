@@ -387,6 +387,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionChangeTime => 'Изменение времени';
 
   @override
+  String get actionComplete => 'Выполнено';
+
+  @override
+  String get actionUncomplete => 'Отметка снята';
+
+  @override
+  String get logKindQuest => 'Квест';
+
+  @override
+  String get logKindTask => 'Задача';
+
+  @override
+  String get logKindRoutine => 'Рутина';
+
+  @override
   String get commandsEmpty => 'Команды пока не добавлены';
 
   @override

@@ -810,6 +810,36 @@ abstract class AppLocalizations {
   /// **'Изменение времени'**
   String get actionChangeTime;
 
+  /// No description provided for @actionComplete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнено'**
+  String get actionComplete;
+
+  /// No description provided for @actionUncomplete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметка снята'**
+  String get actionUncomplete;
+
+  /// No description provided for @logKindQuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квест'**
+  String get logKindQuest;
+
+  /// No description provided for @logKindTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задача'**
+  String get logKindTask;
+
+  /// No description provided for @logKindRoutine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина'**
+  String get logKindRoutine;
+
   /// No description provided for @commandsEmpty.
   ///
   /// In ru, this message translates to:

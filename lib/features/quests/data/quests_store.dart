@@ -6,6 +6,7 @@
 // Папки вкладываются друг в друга (`parentId`); квест может лежать и на
 // первом экране, без папки (`folderId` = [Quest.rootFolderId]).
 
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -16,13 +17,15 @@ import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/core/storage/write_queue.dart';
+import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 
 class QuestsStore extends ChangeNotifier {
   QuestsStore({
     JsonListStore<QuestFolder>? folderStorage,
     JsonListStore<Quest>? questStorage,
-  })  : _folderStorage = folderStorage ?? defaultFolderStorage,
-        _questStorage = questStorage ?? defaultQuestStorage;
+    this.history,
+  }) : _folderStorage = folderStorage ?? defaultFolderStorage,
+       _questStorage = questStorage ?? defaultQuestStorage;
 
   static final JsonListStore<QuestFolder> defaultFolderStorage = DbListStore(
     key: 'quest_folders_json',
@@ -57,6 +60,26 @@ class QuestsStore extends ChangeNotifier {
 
   /// Записи в хранилище — строго по порядку.
   final WriteQueue _writes = WriteQueue();
+
+  /// Журнал действий: создание, правка, выполнение и удаление квестов.
+  final ActionLogStore? history;
+
+  void _log(String action, Quest quest) => history?.log(
+    action,
+    quest.title,
+    metadata: {
+      'kind': 'quest',
+      'id': quest.id,
+      if (quest.number != null) 'code': quest.code,
+    },
+  );
+
+  /// Поля квеста без отметки выполнения и времени правки — чтобы
+  /// отличить правку от простой галочки.
+  static Map<String, dynamic> _content(Quest q) => q.toJson()
+    ..remove('isCompleted')
+    ..remove('completedAt')
+    ..remove('updatedAt');
 
   /// Ждёт, пока сохранятся все изменения, сделанные до вызова.
   Future<void> flush() => _writes.idle;
@@ -137,9 +160,7 @@ class QuestsStore extends ChangeNotifier {
     while (grew) {
       grew = false;
       for (final f in _folders) {
-        if (f.parentId != null &&
-            ids.contains(f.parentId) &&
-            ids.add(f.id)) {
+        if (f.parentId != null && ids.contains(f.parentId) && ids.add(f.id)) {
           grew = true;
         }
       }
@@ -155,13 +176,12 @@ class QuestsStore extends ChangeNotifier {
         counts[t] = (counts[t] ?? 0) + 1;
       }
     }
-    return counts.keys.toList()
-      ..sort((a, b) {
-        final byCount = counts[b]!.compareTo(counts[a]!);
-        return byCount != 0
-            ? byCount
-            : a.toLowerCase().compareTo(b.toLowerCase());
-      });
+    return counts.keys.toList()..sort((a, b) {
+      final byCount = counts[b]!.compareTo(counts[a]!);
+      return byCount != 0
+          ? byCount
+          : a.toLowerCase().compareTo(b.toLowerCase());
+    });
   }
 
   /// Квесты папки в сохранённом порядке.
@@ -256,20 +276,24 @@ class QuestsStore extends ChangeNotifier {
 
   /// Новая папка; [parentId] — внутри какой папки (null — первый экран).
   void addFolder(String name, {String? parentId}) {
-    _folders.add(QuestFolder(
-      id: generateId(),
-      name: name,
-      parentId: parentId,
-      createdAt: DateTime.now(),
-    ));
+    _folders.add(
+      QuestFolder(
+        id: generateId(),
+        name: name,
+        parentId: parentId,
+        createdAt: DateTime.now(),
+      ),
+    );
     _saveFolders();
   }
 
   void renameFolder(String folderId, String name) {
     final index = _folders.indexWhere((f) => f.id == folderId);
     if (index == -1) return;
-    _folders[index] =
-        _folders[index].copyWith(name: name, updatedAt: DateTime.now());
+    _folders[index] = _folders[index].copyWith(
+      name: name,
+      updatedAt: DateTime.now(),
+    );
     _saveFolders();
   }
 
@@ -312,8 +336,10 @@ class QuestsStore extends ChangeNotifier {
     final n = quest.number;
     final free = n != null && n > 0 && byNumber(n) == null;
     final stamped = _stampCompletion(quest, wasCompleted: false);
-    _quests.add(free ? stamped : stamped.copyWith(number: _takeNumber()));
+    final added = free ? stamped : stamped.copyWith(number: _takeNumber());
+    _quests.add(added);
     _saveQuests();
+    _log('create', added);
   }
 
   /// Заменяет квест с тем же id; если такого нет — ничего не делает.
@@ -323,10 +349,18 @@ class QuestsStore extends ChangeNotifier {
     final old = _quests[index];
     final stamped = _stampCompletion(quest, wasCompleted: old.isCompleted);
     // Номер не теряется, даже если правка пришла без него.
-    _quests[index] = stamped.number == null
+    final updated = stamped.number == null
         ? stamped.copyWith(number: old.number)
         : stamped;
+    final oldContent = _content(old);
+    _quests[index] = updated;
     _saveQuests();
+    if (jsonEncode(oldContent) != jsonEncode(_content(updated))) {
+      _log('edit', updated);
+    }
+    if (old.isCompleted != updated.isCompleted) {
+      _log(updated.isCompleted ? 'complete' : 'uncomplete', updated);
+    }
   }
 
   /// Время выполнения: ставится, когда квест только что отметили,
@@ -360,10 +394,9 @@ class QuestsStore extends ChangeNotifier {
     if (_parentOf(folder) == parentId) return;
     _folders
       ..removeAt(index)
-      ..add(folder.copyWith(
-        parentId: () => parentId,
-        updatedAt: DateTime.now(),
-      ));
+      ..add(
+        folder.copyWith(parentId: () => parentId, updatedAt: DateTime.now()),
+      );
     _saveFolders();
   }
 
@@ -374,14 +407,19 @@ class QuestsStore extends ChangeNotifier {
     if (index == -1) return;
     if (folderId != Quest.rootFolderId && folderById(folderId) == null) return;
     if (_quests[index].folderId == folderId) return;
-    _quests[index] = _quests[index]
-        .copyWith(folderId: folderId, updatedAt: DateTime.now());
+    _quests[index] = _quests[index].copyWith(
+      folderId: folderId,
+      updatedAt: DateTime.now(),
+    );
     _saveQuests();
   }
 
   void deleteQuest(String questId) {
-    _quests.removeWhere((q) => q.id == questId);
+    final index = _quests.indexWhere((q) => q.id == questId);
+    if (index == -1) return;
+    final removed = _quests.removeAt(index);
     _saveQuests();
+    _log('delete', removed);
   }
 
   /// Заменяет квесты папки новым списком (порядок сохраняется).

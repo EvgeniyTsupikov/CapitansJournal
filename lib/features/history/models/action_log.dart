@@ -1,7 +1,10 @@
 // lib/features/history/models/action_log.dart
 class ActionLog {
   final String id;
-  final String action; // 'create', 'edit', 'delete', 'restore', 'change_date', 'change_time'
+  final String
+  action; // 'create', 'edit', 'delete', 'restore', 'change_date', 'change_time',
+  // 'complete', 'uncomplete'. У квестов, задач и рутин в [metadata] —
+  // 'kind': 'quest' / 'task' / 'routine' и 'id'.
   final String noteText;
   final DateTime timestamp;
   final Map<String, dynamic>? metadata; // Дополнительная информация

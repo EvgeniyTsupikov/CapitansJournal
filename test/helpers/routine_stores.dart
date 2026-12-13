@@ -5,10 +5,12 @@
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
+import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
 
-RoutinesStore prefsRoutinesStore() => RoutinesStore(
+RoutinesStore prefsRoutinesStore({ActionLogStore? history}) => RoutinesStore(
+      history: history,
       folderStorage: JsonListStore<RoutineFolder>(
         key: 'test_routine_folders',
         fromJson: RoutineFolder.fromJson,
@@ -26,7 +28,8 @@ RoutinesStore prefsRoutinesStore() => RoutinesStore(
       ),
     );
 
-FlowStore prefsFlowStore() => FlowStore(
+FlowStore prefsFlowStore({ActionLogStore? history}) => FlowStore(
+      history: history,
       storage: JsonListStore<FlowItem>(
         key: 'test_flow',
         fromJson: FlowItem.fromJson,

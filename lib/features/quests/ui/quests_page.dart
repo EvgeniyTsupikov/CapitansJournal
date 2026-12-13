@@ -5,6 +5,7 @@
 // после восстановления копии.
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/features/quests/data/quest_settings.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
@@ -14,14 +15,18 @@ class QuestsPage extends StatefulWidget {
   /// Хранилище квестов; по умолчанию экран создаёт своё.
   final QuestsStore? store;
 
-  const QuestsPage({super.key, this.store});
+  /// Журнал действий для своего хранилища (когда [store] не передан).
+  final ActionLogStore? history;
+
+  const QuestsPage({super.key, this.store, this.history});
 
   @override
   State<QuestsPage> createState() => _QuestsPageState();
 }
 
 class _QuestsPageState extends State<QuestsPage> {
-  late final QuestsStore _store = widget.store ?? QuestsStore();
+  late final QuestsStore _store =
+      widget.store ?? QuestsStore(history: widget.history);
   final QuestSettings _settings = QuestSettings();
 
   @override

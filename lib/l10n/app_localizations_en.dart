@@ -383,6 +383,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionChangeTime => 'Time Changed';
 
   @override
+  String get actionComplete => 'Completed';
+
+  @override
+  String get actionUncomplete => 'Unchecked';
+
+  @override
+  String get logKindQuest => 'Quest';
+
+  @override
+  String get logKindTask => 'Task';
+
+  @override
+  String get logKindRoutine => 'Routine';
+
+  @override
   String get commandsEmpty => 'No commands yet';
 
   @override

@@ -72,7 +72,6 @@ class _HomePageState extends State<HomePage>
         WidgetsBindingObserver,
         RouteAware,
         LaunchKeyboard<HomePage> {
-
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scroll = ScrollController();
   final ScrollController _calendarScroll = ScrollController();
@@ -83,8 +82,8 @@ class _HomePageState extends State<HomePage>
   final TrashStore _trash = TrashStore();
   final CommandsStore _commands = CommandsStore();
   final SupplementsStore _supplements = SupplementsStore();
-  final RoutinesStore _routines = RoutinesStore();
-  final FlowStore _flow = FlowStore();
+  late final RoutinesStore _routines = RoutinesStore(history: _history);
+  late final FlowStore _flow = FlowStore(history: _history);
   final TemplatesStore _templates = TemplatesStore();
   final NotesSessionStore _session = NotesSessionStore();
   final FactsStore _facts = FactsStore();
@@ -138,7 +137,9 @@ class _HomePageState extends State<HomePage>
   void showInputTab() {
     final notesIndex = _tabs.visibleTabs.indexOf('notes');
     final controller = _tabController;
-    if (notesIndex >= 0 && controller != null && controller.index != notesIndex) {
+    if (notesIndex >= 0 &&
+        controller != null &&
+        controller.index != notesIndex) {
       controller.index = notesIndex;
     }
   }
@@ -319,9 +320,9 @@ class _HomePageState extends State<HomePage>
   }
 
   Widget _title(AppLocalizations l10n) => AppTitle(
-        title: l10n.appTitle,
-        version: _showVersion ? _appVersion : null,
-      );
+    title: l10n.appTitle,
+    version: _showVersion ? _appVersion : null,
+  );
 
   Future<void> _loadAnimationsSetting() async {
     final enabled = await loadAnimationsEnabled();
@@ -446,7 +447,9 @@ class _HomePageState extends State<HomePage>
     DebugLog.instance.error('Хранилище записей', error);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${AppLocalizations.of(context)!.storageError}: $error')),
+      SnackBar(
+        content: Text('${AppLocalizations.of(context)!.storageError}: $error'),
+      ),
     );
   }
 
@@ -508,8 +511,9 @@ class _HomePageState extends State<HomePage>
     // Окно правки — не поверх экрана блокировки.
     await AppLock.instance.whenUnlocked();
     if (!mounted) return;
-    final matches = _notes.notes
-        .where((n) => n.createdAt.toIso8601String() == draft.noteCreatedAt);
+    final matches = _notes.notes.where(
+      (n) => n.createdAt.toIso8601String() == draft.noteCreatedAt,
+    );
     if (matches.isEmpty) {
       await _session.clearEditing();
       return;
@@ -549,10 +553,12 @@ class _HomePageState extends State<HomePage>
   Future<String?> _loadSavedPosition() async {
     _rememberPosition = await loadRememberPosition();
     if (!_rememberPosition) return null;
-    _pendingNotesScroll =
-        await _session.loadScroll(NotesSessionStore.notesScrollKey);
-    _pendingCalendarScroll =
-        await _session.loadScroll(NotesSessionStore.calendarScrollKey);
+    _pendingNotesScroll = await _session.loadScroll(
+      NotesSessionStore.notesScrollKey,
+    );
+    _pendingCalendarScroll = await _session.loadScroll(
+      NotesSessionStore.calendarScrollKey,
+    );
     _calendarMonth = await _session.loadCalendarMonth();
     return _session.loadLastTab();
   }
@@ -584,8 +590,10 @@ class _HomePageState extends State<HomePage>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _pendingNotesScroll = _restoreScroll(_scroll, _pendingNotesScroll);
-      _pendingCalendarScroll =
-          _restoreScroll(_calendarScroll, _pendingCalendarScroll);
+      _pendingCalendarScroll = _restoreScroll(
+        _calendarScroll,
+        _pendingCalendarScroll,
+      );
     });
   }
 
@@ -614,7 +622,10 @@ class _HomePageState extends State<HomePage>
 
   void _saveCalendarScrollPosition() {
     if (_calendarScroll.hasClients) {
-      _session.saveScroll(NotesSessionStore.calendarScrollKey, _calendarScroll.offset);
+      _session.saveScroll(
+        NotesSessionStore.calendarScrollKey,
+        _calendarScroll.offset,
+      );
     }
   }
 
@@ -647,8 +658,10 @@ class _HomePageState extends State<HomePage>
       default:
         return;
     }
-    Navigator.push(context, MaterialPageRoute(builder: (context) => page))
-        .then((_) => _rebuild());
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => page),
+    ).then((_) => _rebuild());
   }
 
   /// Поиск по записям; правки оттуда видны сразу.
@@ -670,13 +683,14 @@ class _HomePageState extends State<HomePage>
     return [
       item(
         'commands',
-        const Text('#', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        const Text(
+          '#',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
         l10n.menuCommands,
       ),
-      item('history', const Icon(Icons.history, size: 20),
-          l10n.menuHistory),
-      item('trash', const Icon(Icons.delete_outline, size: 20),
-          l10n.menuTrash),
+      item('history', const Icon(Icons.history, size: 20), l10n.menuHistory),
+      item('trash', const Icon(Icons.delete_outline, size: 20), l10n.menuTrash),
       // Вид календаря — только на вкладке «Календарь».
       if (_calendarTabShown) ...[
         const PopupMenuDivider(),
@@ -685,25 +699,39 @@ class _HomePageState extends State<HomePage>
           height: 32,
           child: Text(l10n.calendarView),
         ),
-        _viewItem('calendar_list', Icons.view_list, l10n.calendarViewList,
-            CalendarViewMode.list),
-        _viewItem('calendar_grid', Icons.calendar_view_month,
-            l10n.calendarViewGrid, CalendarViewMode.grid),
+        _viewItem(
+          'calendar_list',
+          Icons.view_list,
+          l10n.calendarViewList,
+          CalendarViewMode.list,
+        ),
+        _viewItem(
+          'calendar_grid',
+          Icons.calendar_view_month,
+          l10n.calendarViewGrid,
+          CalendarViewMode.grid,
+        ),
       ],
     ];
   }
 
   /// Пункт выбора вида календаря; выбранный отмечен галочкой.
   PopupMenuItem<String> _viewItem(
-      String value, IconData icon, String label, CalendarViewMode mode) {
+    String value,
+    IconData icon,
+    String label,
+    CalendarViewMode mode,
+  ) {
     return PopupMenuItem<String>(
       value: value,
-      child: Row(children: [
-        Icon(icon, size: 20),
-        const SizedBox(width: 12),
-        Expanded(child: Text(label)),
-        if (_calendarView == mode) const Icon(Icons.check, size: 20),
-      ]),
+      child: Row(
+        children: [
+          Icon(icon, size: 20),
+          const SizedBox(width: 12),
+          Expanded(child: Text(label)),
+          if (_calendarView == mode) const Icon(Icons.check, size: 20),
+        ],
+      ),
     );
   }
 
@@ -713,12 +741,12 @@ class _HomePageState extends State<HomePage>
 
   /// Действия с записью — общие для «Заметок» и «Архива».
   NoteActions get _noteActions => NoteActions(
-        onEdit: _editNote,
-        onCopy: _copyNote,
-        onChangeDate: _changeNoteDate,
-        onChangeTime: _changeNoteTime,
-        onDelete: _deleteNote,
-      );
+    onEdit: _editNote,
+    onCopy: _copyNote,
+    onChangeDate: _changeNoteDate,
+    onChangeTime: _changeNoteTime,
+    onDelete: _deleteNote,
+  );
 
   Widget _tabWidget(String tabId) {
     switch (tabId) {
@@ -757,7 +785,7 @@ class _HomePageState extends State<HomePage>
           onMonthChanged: _onCalendarMonthChanged,
         );
       case 'quests':
-        return const QuestsPage();
+        return QuestsPage(history: _history);
       case 'flow':
         return FlowPage(flow: _flow, routines: _routines);
       case 'archive':
@@ -782,7 +810,8 @@ class _HomePageState extends State<HomePage>
     final visibleTabs = _tabs.visibleTabs;
 
     // Пока TabController не готов — индикатор загрузки.
-    if (_tabController == null || _tabController!.length != visibleTabs.length) {
+    if (_tabController == null ||
+        _tabController!.length != visibleTabs.length) {
       return Scaffold(
         appBar: AppBar(title: _title(l10n)),
         body: const Center(child: CircularProgressIndicator()),
@@ -796,7 +825,9 @@ class _HomePageState extends State<HomePage>
             ? null
             : TabBar(
                 controller: _tabController!,
-                tabs: [for (final id in visibleTabs) Tab(text: tabName(l10n, id))],
+                tabs: [
+                  for (final id in visibleTabs) Tab(text: tabName(l10n, id)),
+                ],
               ),
         actions: [
           IconButton(

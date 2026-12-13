@@ -387,6 +387,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get actionChangeTime => 'Зміна часу';
 
   @override
+  String get actionComplete => 'Виконано';
+
+  @override
+  String get actionUncomplete => 'Позначку знято';
+
+  @override
+  String get logKindQuest => 'Квест';
+
+  @override
+  String get logKindTask => 'Завдання';
+
+  @override
+  String get logKindRoutine => 'Рутина';
+
+  @override
   String get commandsEmpty => 'Команди ще не додано';
 
   @override
