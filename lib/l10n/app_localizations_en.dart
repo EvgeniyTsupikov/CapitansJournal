@@ -1997,4 +1997,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scheduleHint =>
       'The routine appears in Flow on the chosen days. An item you delete by hand doesn\'t come back.';
+
+  @override
+  String get exerciseAddResult => 'Log a result';
+
+  @override
+  String get exerciseResults => 'Results history';
+
+  @override
+  String get exerciseResultHint => 'For example: 20, 3×15, 40 kg';
 }

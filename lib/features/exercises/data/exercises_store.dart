@@ -103,6 +103,34 @@ class ExercisesStore extends ChangeNotifier {
     _log('edit', _items[i]);
   }
 
+  /// Записывает результат за день [day]; повторная запись за тот же день
+  /// заменяет прежнюю. Пустое значение — ничего.
+  void addResult(String id, String day, String value) {
+    final text = value.trim();
+    final i = _items.indexWhere((e) => e.id == id);
+    if (i == -1 || text.isEmpty) return;
+    final results = [
+      for (final r in _items[i].results)
+        if (r.day != day) r,
+      ExerciseResult(day: day, value: text),
+    ]..sort((a, b) => a.day.compareTo(b.day));
+    _items[i] = _items[i].copyWith(results: results);
+    _save();
+  }
+
+  /// Убирает результат за день [day].
+  void removeResult(String id, String day) {
+    final i = _items.indexWhere((e) => e.id == id);
+    if (i == -1) return;
+    _items[i] = _items[i].copyWith(
+      results: [
+        for (final r in _items[i].results)
+          if (r.day != day) r,
+      ],
+    );
+    _save();
+  }
+
   void delete(String id) {
     final i = _items.indexWhere((e) => e.id == id);
     if (i == -1) return;

@@ -4,11 +4,43 @@
 // (как делать, сколько повторов) и теги («спина», «растяжка»).
 // Упражнения добавляются в рутины (по id) и прямо в «Поток».
 
+/// Результат упражнения за день: «20», «3×15», «40 кг».
+class ExerciseResult {
+  const ExerciseResult({required this.day, required this.value});
+
+  /// День, `yyyy-MM-dd`.
+  final String day;
+  final String value;
+
+  Map<String, dynamic> toJson() => {'day': day, 'value': value};
+
+  static ExerciseResult? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final day = json['day'];
+    final value = json['value'];
+    return day is String && value is String
+        ? ExerciseResult(day: day, value: value)
+        : null;
+  }
+}
+
+/// Ход результатов: «20 → 25 → 30» (последние [last]).
+String exerciseProgress(Exercise e, {int last = 6}) {
+  final values = [for (final r in e.results) r.value];
+  final tail = values.length > last
+      ? values.sublist(values.length - last)
+      : values;
+  return tail.join(' → ');
+}
+
 class Exercise {
   final String id;
   final String name;
   final String description;
   final List<String> tags;
+
+  /// Результаты по порядку дней (старые сверху).
+  final List<ExerciseResult> results;
   final DateTime createdAt;
   final DateTime? updatedAt;
 
@@ -17,6 +49,7 @@ class Exercise {
     required this.name,
     this.description = '',
     this.tags = const [],
+    this.results = const [],
     required this.createdAt,
     this.updatedAt,
   });
@@ -26,6 +59,7 @@ class Exercise {
     'name': name,
     if (description.isNotEmpty) 'description': description,
     if (tags.isNotEmpty) 'tags': tags,
+    if (results.isNotEmpty) 'results': [for (final r in results) r.toJson()],
     'createdAt': createdAt.toIso8601String(),
     if (updatedAt != null) 'updatedAt': updatedAt!.toIso8601String(),
   };
@@ -38,6 +72,10 @@ class Exercise {
       for (final t in json['tags'] as List<dynamic>? ?? const [])
         if (t is String) t,
     ],
+    results: [
+      for (final r in json['results'] as List<dynamic>? ?? const [])
+        if (ExerciseResult.fromJson(r) case final result?) result,
+    ],
     createdAt: DateTime.parse(json['createdAt'] as String),
     updatedAt: json['updatedAt'] is String
         ? DateTime.tryParse(json['updatedAt'] as String)
@@ -48,12 +86,14 @@ class Exercise {
     String? name,
     String? description,
     List<String>? tags,
+    List<ExerciseResult>? results,
     DateTime? updatedAt,
   }) => Exercise(
     id: id,
     name: name ?? this.name,
     description: description ?? this.description,
     tags: tags ?? this.tags,
+    results: results ?? this.results,
     createdAt: createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );

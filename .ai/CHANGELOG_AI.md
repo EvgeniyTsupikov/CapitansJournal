@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 22:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `Exercise.results` (`ExerciseResult`), `ExercisesStore.addResult/removeResult`, `exerciseProgress`, пункт меню и история в карточке.
+- **Затронутые файлы:** `lib/features/exercises/{models,data,ui}/…`, l10n, `test/features/exercises/exercise_results_test.dart`
+- **Проблемы, попытки и решения:** нет. Результат за тот же день заменяется, а не дублируется.
+
 ## 2026-12-13 21:40 CET
 
 - **AI-агент и версия:** Claude Code

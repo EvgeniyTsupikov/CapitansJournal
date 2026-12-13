@@ -3539,6 +3539,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Рутина сама появится в «Потоке» в выбранные дни. Удалённый вручную пункт не возвращается.'**
   String get scheduleHint;
+
+  /// No description provided for @exerciseAddResult.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записать результат'**
+  String get exerciseAddResult;
+
+  /// No description provided for @exerciseResults.
+  ///
+  /// In ru, this message translates to:
+  /// **'История результатов'**
+  String get exerciseResults;
+
+  /// No description provided for @exerciseResultHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: 20, 3×15, 40 кг'**
+  String get exerciseResultHint;
 }
 
 class _AppLocalizationsDelegate

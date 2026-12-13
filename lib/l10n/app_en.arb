@@ -572,5 +572,8 @@
   "scheduleTitle": "Schedule",
   "scheduleEveryDay": "Every day",
   "scheduleWorkdays": "Weekdays",
-  "scheduleHint": "The routine appears in Flow on the chosen days. An item you delete by hand doesn't come back."
+  "scheduleHint": "The routine appears in Flow on the chosen days. An item you delete by hand doesn't come back.",
+  "exerciseAddResult": "Log a result",
+  "exerciseResults": "Results history",
+  "exerciseResultHint": "For example: 20, 3×15, 40 kg"
 }

@@ -6,6 +6,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/exercises/models/exercise.dart';
 import 'package:flutter_test_logger/features/exercises/ui/exercise_dialogs.dart';
@@ -93,8 +94,20 @@ class _ExercisesPageState extends State<ExercisesPage> {
     );
   }
 
+  /// «Записать результат»: «20», «3×15», «40 кг» — за сегодня.
+  Future<void> _addResult(AppLocalizations l10n, Exercise e) async {
+    final value = await askText(
+      context,
+      title: e.name,
+      hint: l10n.exerciseResultHint,
+    );
+    if (value == null) return;
+    widget.store.addResult(e.id, dayKey(DateTime.now()), value);
+  }
+
   Widget _tile(AppLocalizations l10n, Exercise e) {
     final details = [
+      if (e.results.isNotEmpty) '📈 ${exerciseProgress(e)}',
       if (e.tags.isNotEmpty) exerciseTagsLine(e),
       if (e.description.isNotEmpty) e.description,
     ];
@@ -114,10 +127,16 @@ class _ExercisesPageState extends State<ExercisesPage> {
         key: Key('exercise_menu_${e.name}'),
         onSelected: (v) => switch (v) {
           'edit' => _edit(e),
+          'result' => _addResult(l10n, e),
           _ => _delete(l10n, e),
         },
         itemBuilder: (_) => [
           PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
+          PopupMenuItem(
+            key: const Key('exercise_result'),
+            value: 'result',
+            child: Text(l10n.exerciseAddResult),
+          ),
           PopupMenuItem(
             key: const Key('exercise_delete'),
             value: 'delete',
@@ -145,6 +164,15 @@ class _ExercisesPageState extends State<ExercisesPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (e.description.isNotEmpty) Text(e.description),
+              if (e.results.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.exerciseResults,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                for (final r in e.results.reversed.take(10))
+                  Text('${r.day}: ${r.value}'),
+              ],
               if (e.tags.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(
@@ -169,6 +197,11 @@ class _ExercisesPageState extends State<ExercisesPage> {
             child: Text(l10n.delete),
           ),
           TextButton(
+            key: const Key('exercise_card_result'),
+            onPressed: () => Navigator.pop(dialog, 'result'),
+            child: Text(l10n.exerciseAddResult),
+          ),
+          TextButton(
             key: const Key('exercise_card_edit'),
             onPressed: () => Navigator.pop(dialog, 'edit'),
             child: Text(l10n.edit),
@@ -184,6 +217,8 @@ class _ExercisesPageState extends State<ExercisesPage> {
     switch (action) {
       case 'edit':
         await _edit(e);
+      case 'result':
+        await _addResult(l10n, e);
       case 'delete':
         await _delete(l10n, e);
     }

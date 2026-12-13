@@ -2012,4 +2012,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scheduleHint =>
       'Die Routine erscheint an den gewählten Tagen im Ablauf. Von Hand gelöschte Einträge kommen nicht zurück.';
+
+  @override
+  String get exerciseAddResult => 'Ergebnis eintragen';
+
+  @override
+  String get exerciseResults => 'Ergebnisverlauf';
+
+  @override
+  String get exerciseResultHint => 'Zum Beispiel: 20, 3×15, 40 kg';
 }

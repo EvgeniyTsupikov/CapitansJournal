@@ -2015,4 +2015,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get scheduleHint =>
       'Рутина сама появится в «Потоке» в выбранные дни. Удалённый вручную пункт не возвращается.';
+
+  @override
+  String get exerciseAddResult => 'Записать результат';
+
+  @override
+  String get exerciseResults => 'История результатов';
+
+  @override
+  String get exerciseResultHint => 'Например: 20, 3×15, 40 кг';
 }
