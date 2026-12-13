@@ -58,6 +58,25 @@ void main() {
     expect(saved.folders.length, QuestsStore.defaultFolderNames.length + 1);
   });
 
+  test('счётчики папки учитывают вложенные папки', () async {
+    final store = await _reloaded();
+    store.addFolder('Дом');
+    final home = store.folders.last.id;
+    store.addFolder('Ремонт', parentId: home);
+    final repair = store.folders.last.id;
+    store.addFolder('Краска', parentId: repair);
+    final paint = store.folders.last.id;
+    store.addQuest(_quest('q1', paint));
+    store.addQuest(_quest('q2', repair).copyWith(isCompleted: true));
+    store.addQuest(_quest('q3', home));
+
+    expect(store.questCount(paint), 1);
+    expect(store.questCount(repair), 2);
+    expect(store.questCount(home), 3);
+    expect(store.completedCount(home), 1);
+    expect(store.completedCount(paint), 0);
+  });
+
   test('удаление папки удаляет её квесты', () async {
     final store = await _reloaded();
     final a = store.folders[0].id;

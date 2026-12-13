@@ -166,11 +166,19 @@ class QuestsStore extends ChangeNotifier {
   List<Quest> questsIn(String folderId) =>
       _quests.where((q) => q.folderId == folderId).toList();
 
-  int questCount(String folderId) =>
-      _quests.where((q) => q.folderId == folderId).length;
+  /// Квестов в папке вместе со всеми вложенными папками.
+  int questCount(String folderId) {
+    final ids = _withNested(folderId);
+    return _quests.where((q) => ids.contains(q.folderId)).length;
+  }
 
-  int completedCount(String folderId) =>
-      _quests.where((q) => q.folderId == folderId && q.isCompleted).length;
+  /// Выполненных квестов в папке вместе со всеми вложенными.
+  int completedCount(String folderId) {
+    final ids = _withNested(folderId);
+    return _quests
+        .where((q) => ids.contains(q.folderId) && q.isCompleted)
+        .length;
+  }
 
   /// Уникальный id: время в миллисекундах + случайное число.
   static String generateId() =>
