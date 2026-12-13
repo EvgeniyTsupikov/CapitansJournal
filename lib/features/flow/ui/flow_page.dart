@@ -68,7 +68,11 @@ class _FlowPageState extends State<FlowPage> {
   }
 
   /// Рутины по расписанию попадают в день, когда его открывают.
-  void _schedule() => widget.flow.applySchedule(_key, widget.routines.routines);
+  void _schedule() => widget.flow.applySchedule(
+    _key,
+    widget.routines.routines,
+    today: dayKey(_today()),
+  );
 
   void _shift(int days) => setState(() {
     _day = DateTime(_day.year, _day.month, _day.day + days);

@@ -50,6 +50,9 @@ class QuestFolderPage extends StatelessWidget {
         // Папку могли переименовать — берём свежую из хранилища.
         final current = folder == null ? null : store.folderById(folder!.id);
         return Scaffold(
+          // Клавиатура открывается на экране правки, а не здесь: без этого
+          // кнопки «уезжали» вверх вместе с ней и оставались там.
+          resizeToAvoidBottomInset: false,
           // На первом экране шапка общая — у приложения.
           appBar: folder == null
               ? null

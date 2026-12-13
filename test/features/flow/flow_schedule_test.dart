@@ -53,6 +53,23 @@ void main() {
     },
   );
 
+  test('прошлые дни не заполняются; уже есть такая рутина — не дублируется',
+      () async {
+    final flow = prefsFlowStore();
+    await flow.load();
+    expect(flow.applySchedule('2026-12-13', [_daily], today: '2026-12-14'), 0);
+    expect(flow.applySchedule('2026-12-14', [_daily], today: '2026-12-14'), 1);
+    // Копия без отметок (после восстановления): пункт уже в дне.
+    final restored = prefsFlowStore();
+    await restored.load();
+    restored.addRoutine('2026-12-15', _daily);
+    expect(
+      restored.applySchedule('2026-12-15', [_daily], today: '2026-12-14'),
+      0,
+    );
+    expect(restored.itemsOn('2026-12-15'), hasLength(1));
+  });
+
   test('до загрузки ничего не добавляется', () {
     expect(prefsFlowStore().applySchedule('2026-12-14', [_daily]), 0);
   });

@@ -72,13 +72,17 @@ class FlowStore extends ChangeNotifier {
   }
 
   /// Добавляет на [day] рутины, у которых этот день недели в расписании
-  /// (один раз на день и рутину). Возвращает, сколько добавлено.
-  int applySchedule(String day, Iterable<Routine> routines) {
+  /// (один раз на день и рутину). Прошлые дни не трогаем (история не
+  /// заполняется задним числом), как и дни, где такая рутина уже есть —
+  /// например, после восстановления из копии. Возвращает, сколько добавлено.
+  int applySchedule(String day, Iterable<Routine> routines, {String? today}) {
     if (!_loaded) return 0;
+    if (today != null && day.compareTo(today) < 0) return 0;
     final date = DateTime.parse(day);
     var added = 0;
     for (final r in routines) {
       if (!r.weekdays.contains(date.weekday)) continue;
+      if (_items.any((i) => i.day == day && i.routineId == r.id)) continue;
       if (!_scheduled.add('$day|${r.id}')) continue;
       _items.add(_fromRoutine(day, r));
       added++;
