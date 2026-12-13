@@ -1976,4 +1976,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get questSearch => 'Пошук квестів';
+
+  @override
+  String get slangNotIntakeWords => 'Слова «не прийом»';
+
+  @override
+  String get slangNotIntakeNote =>
+      'Якщо слово є у фразі, згадка не вважається прийомом.';
+
+  @override
+  String get slangKindNotIntake => 'Не прийом';
+
+  @override
+  String get slangPhraseNotIntakeHint => 'закінчився, купив';
 }

@@ -8,7 +8,7 @@
 //     приёмом магния.
 //   - [SlangKind.intake] — слово приёма: «зарядил», «закинул».
 
-enum SlangKind { supplement, intake }
+enum SlangKind { supplement, intake, notIntake }
 
 class SlangEntry {
   const SlangEntry({
@@ -37,9 +37,10 @@ class SlangEntry {
   factory SlangEntry.fromJson(Map<String, dynamic> json) => SlangEntry(
     id: json['id'] as String,
     phrase: json['phrase'] as String? ?? '',
-    kind: json['kind'] == SlangKind.intake.name
-        ? SlangKind.intake
-        : SlangKind.supplement,
+    kind: SlangKind.values.firstWhere(
+      (k) => k.name == json['kind'],
+      orElse: () => SlangKind.supplement,
+    ),
     supplementId: json['supplementId'] as String?,
   );
 

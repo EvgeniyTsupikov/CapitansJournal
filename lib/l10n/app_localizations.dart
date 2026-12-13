@@ -3467,6 +3467,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Поиск по квестам'**
   String get questSearch;
+
+  /// No description provided for @slangNotIntakeWords.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слова «не приём»'**
+  String get slangNotIntakeWords;
+
+  /// No description provided for @slangNotIntakeNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если слово есть во фразе, упоминание не считается приёмом.'**
+  String get slangNotIntakeNote;
+
+  /// No description provided for @slangKindNotIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не приём'**
+  String get slangKindNotIntake;
+
+  /// No description provided for @slangPhraseNotIntakeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'кончился, купил'**
+  String get slangPhraseNotIntakeHint;
 }
 
 class _AppLocalizationsDelegate

@@ -560,5 +560,9 @@
   "zipPasswordField": "Passwort",
   "questSearchHint": "Titel, Notizen, Tag oder Q-12",
   "questSearchNothing": "Nichts gefunden",
-  "questSearch": "Quests suchen"
+  "questSearch": "Quests suchen",
+  "slangNotIntakeWords": "Wörter „keine Einnahme“",
+  "slangNotIntakeNote": "Steht ein solches Wort im Satz, zählt die Erwähnung nicht als Einnahme.",
+  "slangKindNotIntake": "Keine Einnahme",
+  "slangPhraseNotIntakeHint": "alle, gekauft"
 }

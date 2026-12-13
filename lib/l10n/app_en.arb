@@ -560,5 +560,9 @@
   "zipPasswordField": "Password",
   "questSearchHint": "Title, notes, tag or Q-12",
   "questSearchNothing": "Nothing found",
-  "questSearch": "Search quests"
+  "questSearch": "Search quests",
+  "slangNotIntakeWords": "Not-an-intake words",
+  "slangNotIntakeNote": "If such a word is in the phrase, the mention isn't counted as an intake.",
+  "slangKindNotIntake": "Not an intake",
+  "slangPhraseNotIntakeHint": "ran out, bought"
 }

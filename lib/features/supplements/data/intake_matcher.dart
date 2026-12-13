@@ -43,6 +43,20 @@ const List<String> intakeWords = [
   'took',
 ];
 
+/// Встроенные слова «не приём»: вещество упомянуто, но не принято.
+const List<String> notIntakeWords = [
+  'кончился',
+  'кончилась',
+  'кончились',
+  'закончился',
+  'закончилась',
+  'закончились',
+  'купил',
+  'купила',
+  'заказал',
+  'заказала',
+];
+
 /// Сокращение, которое без слова приёма не считается: 1–2 знака.
 bool isShortSlang(String phrase) =>
     phrase.replaceAll(RegExp(r'[\s\-–]'), '').length <= 2;
@@ -185,6 +199,16 @@ class IntakeMatcher {
           ])
             if (_namePattern(w) case final p when p.isNotEmpty) '(?:$p)',
         ].join('|'),
+      ),
+      _notIntakeWord = _bounded(
+        [
+          for (final w in [
+            ...notIntakeWords,
+            for (final e in slang)
+              if (e.kind == SlangKind.notIntake) e.phrase,
+          ])
+            if (_namePattern(w) case final p when p.isNotEmpty) '(?:$p)',
+        ].join('|'),
       );
 
   /// Вещество, шаблон названия и нужно ли рядом слово приёма.
@@ -192,6 +216,9 @@ class IntakeMatcher {
 
   /// Любое слово приёма.
   final RegExp _intakeWord;
+
+  /// Любое слово «не приём».
+  final RegExp _notIntakeWord;
 
   /// Доза с единицей сразу после или перед названием: «м 400 мг»,
   /// «2 капс н». Число без единицы («м 5») не в счёт.
@@ -205,15 +232,17 @@ class IntakeMatcher {
   }
 
   /// Есть ли слово приёма во фразе, где стоит [start].
-  bool _intakeNear(String text, int start) {
+  bool _intakeNear(String text, int start) =>
+      _intakeWord.hasMatch(_sentenceAt(text, start));
+
+  /// Фраза, в которой стоит [start].
+  String _sentenceAt(String text, int start) {
     var from = 0;
     for (final m in _sentenceEnd.allMatches(text)) {
-      if (m.start >= start) {
-        return _intakeWord.hasMatch(text.substring(from, m.start));
-      }
+      if (m.start >= start) return text.substring(from, m.start);
       from = m.end;
     }
-    return _intakeWord.hasMatch(text.substring(from));
+    return text.substring(from);
   }
 
   bool get isEmpty => _patterns.isEmpty;
@@ -225,6 +254,7 @@ class IntakeMatcher {
     final hits = <(Supplement, int, int)>[];
     for (final (supplement, pattern, needsIntake) in _patterns) {
       for (final m in pattern.allMatches(text)) {
+        if (_notIntakeWord.hasMatch(_sentenceAt(text, m.start))) continue;
         if (needsIntake &&
             !_doseWithUnitNear(text, m.start, m.end) &&
             !_intakeNear(text, m.start)) {

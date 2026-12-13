@@ -1977,4 +1977,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questSearch => 'Поиск по квестам';
+
+  @override
+  String get slangNotIntakeWords => 'Слова «не приём»';
+
+  @override
+  String get slangNotIntakeNote =>
+      'Если слово есть во фразе, упоминание не считается приёмом.';
+
+  @override
+  String get slangKindNotIntake => 'Не приём';
+
+  @override
+  String get slangPhraseNotIntakeHint => 'кончился, купил';
 }

@@ -560,5 +560,9 @@
   "zipPasswordField": "Пароль",
   "questSearchHint": "Назва, нотатки, тег або Q-12",
   "questSearchNothing": "Нічого не знайдено",
-  "questSearch": "Пошук квестів"
+  "questSearch": "Пошук квестів",
+  "slangNotIntakeWords": "Слова «не прийом»",
+  "slangNotIntakeNote": "Якщо слово є у фразі, згадка не вважається прийомом.",
+  "slangKindNotIntake": "Не прийом",
+  "slangPhraseNotIntakeHint": "закінчився, купив"
 }

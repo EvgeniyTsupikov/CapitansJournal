@@ -1959,4 +1959,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questSearch => 'Search quests';
+
+  @override
+  String get slangNotIntakeWords => 'Not-an-intake words';
+
+  @override
+  String get slangNotIntakeNote =>
+      'If such a word is in the phrase, the mention isn\'t counted as an intake.';
+
+  @override
+  String get slangKindNotIntake => 'Not an intake';
+
+  @override
+  String get slangPhraseNotIntakeHint => 'ran out, bought';
 }

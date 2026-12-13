@@ -55,6 +55,10 @@ class _SlangPageState extends State<SlangPage> {
           for (final e in _store.slang)
             if (e.kind == SlangKind.intake) e,
         ];
+        final notIntakeSlang = [
+          for (final e in _store.slang)
+            if (e.kind == SlangKind.notIntake) e,
+        ];
         return Scaffold(
           appBar: AppBar(title: Text(l10n.slangTitle)),
           body: ListView(
@@ -88,6 +92,17 @@ class _SlangPageState extends State<SlangPage> {
                 child: Text(
                   l10n.slangBuiltIn(intakeWords.join(', ')),
                   key: const Key('slang_builtin'),
+                  style: grey,
+                ),
+              ),
+              _header(l10n.slangNotIntakeWords),
+              for (final e in notIntakeSlang) _tile(l10n, e),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                child: Text(
+                  '${l10n.slangNotIntakeNote}\n'
+                  '${l10n.slangBuiltIn(notIntakeWords.join(', '))}',
+                  key: const Key('slang_builtin_not_intake'),
                   style: grey,
                 ),
               ),
@@ -154,10 +169,14 @@ class _SlangPageState extends State<SlangPage> {
         : _store.byId(e.supplementId!);
     return ListTile(
       key: Key('slang_${e.phrase}'),
-      leading: Icon(e.kind == SlangKind.intake ? Icons.bolt : Icons.short_text),
+      leading: Icon(switch (e.kind) {
+        SlangKind.intake => Icons.bolt,
+        SlangKind.notIntake => Icons.block,
+        SlangKind.supplement => Icons.short_text,
+      }),
       title: Text(e.phrase),
       subtitle: switch (e.kind) {
-        SlangKind.intake => null,
+        SlangKind.intake || SlangKind.notIntake => null,
         SlangKind.supplement => Text(
           [
             '→ ${supplement?.name ?? '?'}',
@@ -207,6 +226,13 @@ class _SlangPageState extends State<SlangPage> {
                         ),
                       ),
                       ButtonSegment(
+                        value: SlangKind.notIntake,
+                        label: Text(
+                          l10n.slangKindNotIntake,
+                          key: const Key('slang_kind_not_intake'),
+                        ),
+                      ),
+                      ButtonSegment(
                         value: SlangKind.intake,
                         label: Text(
                           l10n.slangKindIntake,
@@ -225,9 +251,11 @@ class _SlangPageState extends State<SlangPage> {
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       labelText: l10n.slangPhrase,
-                      hintText: kind == SlangKind.intake
-                          ? l10n.slangPhraseIntakeHint
-                          : l10n.slangPhraseSupplementHint,
+                      hintText: switch (kind) {
+                        SlangKind.intake => l10n.slangPhraseIntakeHint,
+                        SlangKind.notIntake => l10n.slangPhraseNotIntakeHint,
+                        SlangKind.supplement => l10n.slangPhraseSupplementHint,
+                      },
                     ),
                   ),
                   if (kind == SlangKind.supplement) ...[

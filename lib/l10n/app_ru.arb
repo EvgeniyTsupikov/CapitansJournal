@@ -1017,5 +1017,9 @@
   "zipPasswordField": "Пароль",
   "questSearchHint": "Название, заметки, тег или Q-12",
   "questSearchNothing": "Ничего не найдено",
-  "questSearch": "Поиск по квестам"
+  "questSearch": "Поиск по квестам",
+  "slangNotIntakeWords": "Слова «не приём»",
+  "slangNotIntakeNote": "Если слово есть во фразе, упоминание не считается приёмом.",
+  "slangKindNotIntake": "Не приём",
+  "slangPhraseNotIntakeHint": "кончился, купил"
 }

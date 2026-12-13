@@ -1974,4 +1974,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questSearch => 'Quests suchen';
+
+  @override
+  String get slangNotIntakeWords => 'Wörter „keine Einnahme“';
+
+  @override
+  String get slangNotIntakeNote =>
+      'Steht ein solches Wort im Satz, zählt die Erwähnung nicht als Einnahme.';
+
+  @override
+  String get slangKindNotIntake => 'Keine Einnahme';
+
+  @override
+  String get slangPhraseNotIntakeHint => 'alle, gekauft';
 }
