@@ -202,10 +202,15 @@ class QuestsStore extends ChangeNotifier {
         .length;
   }
 
-  /// Уникальный id: время в миллисекундах + случайное число.
+  static int _idSeq = 0;
+
+  /// Уникальный id: время в микросекундах, номер по порядку и случайное
+  /// число. Раньше было «миллисекунды + случайное 0–999»: две папки,
+  /// созданные в одну миллисекунду, могли получить один id (так случайно
+  /// падал тест перестановки папок).
   static String generateId() =>
-      DateTime.now().millisecondsSinceEpoch.toString() +
-      Random().nextInt(1000).toString();
+      '${DateTime.now().microsecondsSinceEpoch}-${_idSeq++}-'
+      '${Random().nextInt(1000)}';
 
   Future<void>? _lastLoad;
 
