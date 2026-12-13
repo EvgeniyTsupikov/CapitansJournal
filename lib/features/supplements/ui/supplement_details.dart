@@ -13,6 +13,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_view_page.dart';
+import 'package:flutter_test_logger/features/stats/data/day_stats.dart';
+import 'package:flutter_test_logger/features/stats/ui/day_stats_view.dart';
 import 'package:flutter_test_logger/features/supplements/data/intake_matcher.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
@@ -130,6 +132,15 @@ Future<bool> showSupplementDetails(
                     ),
                   ],
                   if (totals.isNotEmpty) Text(l10n.supplementTotal(totals)),
+                  if (counted.isNotEmpty) ...[
+                    const Divider(height: 24),
+                    DayStatsView(
+                      stats: computeDayStats(
+                        active: {for (final i in counted) dayKey(i.at)},
+                        today: DateTime.now(),
+                      ),
+                    ),
+                  ],
                 ],
               ],
             ),

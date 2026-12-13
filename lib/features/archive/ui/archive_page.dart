@@ -31,13 +31,15 @@ import 'package:flutter_test_logger/features/notes/models/note.dart';
 import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
+import 'package:flutter_test_logger/features/exercises/ui/exercises_page.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/ui/routine_library_page.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/ui/supplements_view.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-enum _Section { all, notes, summaries, quests, routines, supplements }
+enum _Section { all, notes, summaries, quests, routines, exercises, supplements }
 
 /// Выбранный раздел архива.
 const String _sectionKey = 'archive_section';
@@ -61,6 +63,9 @@ class ArchivePage extends StatefulWidget {
   /// Библиотека рутин (раздел «Рутины»).
   final RoutinesStore? routines;
 
+  /// Каталог упражнений (раздел «Упражнения»); null — свой.
+  final ExercisesStore? exercises;
+
   const ArchivePage({
     super.key,
     required this.notes,
@@ -69,6 +74,7 @@ class ArchivePage extends StatefulWidget {
     this.supplements,
     this.facts,
     this.routines,
+    this.exercises,
   });
 
   @override
@@ -82,6 +88,8 @@ class _ArchivePageState extends State<ArchivePage> {
   late final FactsStore _facts = widget.facts ?? (FactsStore()..load());
   late final RoutinesStore _routines =
       widget.routines ?? (RoutinesStore()..load());
+  late final ExercisesStore _exercises =
+      widget.exercises ?? (ExercisesStore()..load());
   final TextEditingController _search = TextEditingController();
   _Section _section = _Section.notes;
   ArchiveCounterSettings _counters = ArchiveCounterSettings();
@@ -170,6 +178,12 @@ class _ArchivePageState extends State<ArchivePage> {
             _Section.quests => _questsView(l10n),
             _Section.routines => RoutineLibraryPage(
               store: _routines,
+              exercises: _exercises,
+              embedded: true,
+            ),
+            _Section.exercises => ExercisesPage(
+              store: _exercises,
+              routines: _routines,
               embedded: true,
             ),
             _Section.supplements => SupplementsView(
@@ -189,6 +203,7 @@ class _ArchivePageState extends State<ArchivePage> {
     _Section.summaries => Icons.summarize_outlined,
     _Section.quests => Icons.task_alt,
     _Section.routines => Icons.self_improvement,
+    _Section.exercises => Icons.fitness_center,
     _Section.supplements => Icons.medication_outlined,
   };
 
@@ -199,6 +214,7 @@ class _ArchivePageState extends State<ArchivePage> {
         _Section.summaries => l10n.archiveSummaries,
         _Section.quests => l10n.archiveQuests,
         _Section.routines => l10n.archiveRoutines,
+        _Section.exercises => l10n.archiveExercises,
         _Section.supplements => l10n.archiveSupplements,
       };
 

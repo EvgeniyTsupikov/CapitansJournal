@@ -387,6 +387,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get actionChangeTime => 'Uhrzeit geändert';
 
   @override
+  String get actionComplete => 'Erledigt';
+
+  @override
+  String get actionUncomplete => 'Haken entfernt';
+
+  @override
+  String get logKindQuest => 'Quest';
+
+  @override
+  String get logKindTask => 'Aufgabe';
+
+  @override
+  String get logKindRoutine => 'Routine';
+
+  @override
   String get commandsEmpty => 'Noch keine Befehle';
 
   @override
@@ -1766,4 +1781,270 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questNewStep => 'Neuer Schritt';
+
+  @override
+  String get questMoveFolderTitle => 'Ordner verschieben';
+
+  @override
+  String flowStepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Schritte',
+      one: '$count Schritt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveExercises => 'Übungen';
+
+  @override
+  String get exerciseNew => 'Neue Übung';
+
+  @override
+  String get exerciseEdit => 'Übung bearbeiten';
+
+  @override
+  String get exerciseName => 'Name';
+
+  @override
+  String get exerciseDescription => 'Beschreibung';
+
+  @override
+  String get exerciseDescriptionHint => 'Ausführung, Anzahl der Wiederholungen';
+
+  @override
+  String get exerciseTags => 'Tags';
+
+  @override
+  String get exerciseTagsHint => 'Durch Komma getrennt: Rücken, Dehnen';
+
+  @override
+  String get exercisesEmpty =>
+      'Noch keine Übungen. Tippe auf „+“, um eine hinzuzufügen.';
+
+  @override
+  String get exercisesNoneWithTag => 'Keine Übungen mit diesem Tag';
+
+  @override
+  String get exerciseAllTags => 'Alle';
+
+  @override
+  String get exerciseDeleteTitle => 'Übung löschen?';
+
+  @override
+  String get exerciseDeleteMessage =>
+      'Sie verschwindet auch aus den Routinen. Vergangene Tage im Flow ändern sich nicht.';
+
+  @override
+  String exerciseInRoutines(String names) {
+    return 'In Routinen: $names';
+  }
+
+  @override
+  String get exercisesPick => 'Übungen auswählen';
+
+  @override
+  String get routineExercises => 'Übungen';
+
+  @override
+  String get routineAddExercise => 'Übung hinzufügen';
+
+  @override
+  String get flowAddExercise => 'Übung';
+
+  @override
+  String get logKindExercise => 'Übung';
+
+  @override
+  String get restoreSectionExercises => 'Übungen';
+
+  @override
+  String get slangTitle => 'Slang-Wörterbuch';
+
+  @override
+  String get slangTileHint =>
+      'Eigene Abkürzungen und Einnahmewörter: „genommen m, z“';
+
+  @override
+  String get slangIntro =>
+      'Damit Einnahmen auch in Einträgen in deiner Sprache erkannt werden. Eine Abkürzung mit 1–2 Zeichen zählt nur neben einer Dosis mit Einheit („m 400 mg“) oder wenn im selben Satz ein Einnahmewort steht („genommen m“).';
+
+  @override
+  String get slangProbe => 'Satz prüfen';
+
+  @override
+  String get slangProbeHint => 'Zum Beispiel: genommen m, z';
+
+  @override
+  String get slangProbeNothing => 'Nichts gefunden';
+
+  @override
+  String slangProbeFound(String names) {
+    return 'Gefunden: $names';
+  }
+
+  @override
+  String get slangSupplements => 'Abkürzungen und Slang für Stoffe';
+
+  @override
+  String get slangSupplementsEmpty =>
+      'Noch keine. Tippe auf „+“: „m“ → Magnesium.';
+
+  @override
+  String get slangIntakeWords => 'Einnahmewörter';
+
+  @override
+  String slangBuiltIn(String words) {
+    return 'Eingebaut: $words';
+  }
+
+  @override
+  String get slangAdd => 'Neues Wort';
+
+  @override
+  String get slangEdit => 'Wort bearbeiten';
+
+  @override
+  String get slangKindSupplement => 'Stoff';
+
+  @override
+  String get slangKindIntake => 'Einnahmewort';
+
+  @override
+  String get slangPhrase => 'Wie du es schreibst';
+
+  @override
+  String get slangPhraseSupplementHint => 'm, Mag';
+
+  @override
+  String get slangPhraseIntakeHint => 'genommen, eingeworfen';
+
+  @override
+  String get slangMeans => 'Bedeutet';
+
+  @override
+  String get slangNoSupplements =>
+      'Füge zuerst einen Stoff zum Verzeichnis hinzu';
+
+  @override
+  String get slangShortNote => 'nur mit Dosis oder Einnahmewort';
+
+  @override
+  String get slangShortHint =>
+      'Kurz: zählt nur neben einer Dosis mit Einheit („m 400 mg“) oder wenn im selben Satz ein Einnahmewort steht („genommen m“).';
+
+  @override
+  String get restoreSectionSlang => 'Slang-Wörterbuch für Nahrungsergänzung';
+
+  @override
+  String get dbEncryption => 'Daten verschlüsseln';
+
+  @override
+  String get dbEncryptionSubtitle =>
+      'Die Datenbank wird mit einem Schlüssel aus dem Keystore des Telefons verschlüsselt. Vorher sichern; gilt nach Neustart.';
+
+  @override
+  String get dbEncryptionRestart =>
+      'Die Verschlüsselung ändert sich nach dem Neustart der App.';
+
+  @override
+  String get zipPassword => 'Archiv-Passwort';
+
+  @override
+  String get zipPasswordHint =>
+      'Optional: Das ZIP wird mit AES verschlüsselt und ist ohne Passwort nicht zu öffnen';
+
+  @override
+  String get zipPasswordPrompt =>
+      'Das Archiv ist verschlüsselt — Passwort eingeben';
+
+  @override
+  String get zipPasswordWrong => 'Falsches Passwort';
+
+  @override
+  String get zipPasswordField => 'Passwort';
+
+  @override
+  String get questSearchHint => 'Titel, Notizen, Tag oder Q-12';
+
+  @override
+  String get questSearchNothing => 'Nichts gefunden';
+
+  @override
+  String get questSearch => 'Quests suchen';
+
+  @override
+  String get slangNotIntakeWords => 'Wörter „keine Einnahme“';
+
+  @override
+  String get slangNotIntakeNote =>
+      'Steht ein solches Wort im Satz, zählt die Erwähnung nicht als Einnahme.';
+
+  @override
+  String get slangKindNotIntake => 'Keine Einnahme';
+
+  @override
+  String get slangPhraseNotIntakeHint => 'alle, gekauft';
+
+  @override
+  String get logsSearchHint => 'Textsuche';
+
+  @override
+  String get logsFilterAll => 'Alle';
+
+  @override
+  String get logKindNote => 'Notiz';
+
+  @override
+  String get logsNothingFound => 'Nichts gefunden';
+
+  @override
+  String get scheduleTitle => 'Zeitplan';
+
+  @override
+  String get scheduleEveryDay => 'Jeden Tag';
+
+  @override
+  String get scheduleWorkdays => 'Werktags';
+
+  @override
+  String get scheduleHint =>
+      'Die Routine erscheint an den gewählten Tagen im Ablauf. Von Hand gelöschte Einträge kommen nicht zurück.';
+
+  @override
+  String get exerciseAddResult => 'Ergebnis eintragen';
+
+  @override
+  String get exerciseResults => 'Ergebnisverlauf';
+
+  @override
+  String get exerciseResultHint => 'Zum Beispiel: 20, 3×15, 40 kg';
+
+  @override
+  String get statsStreak => 'Serie, Tage';
+
+  @override
+  String get statsBestStreak => 'Beste Serie';
+
+  @override
+  String get statsPercent => 'Letzte 30 Tage';
+
+  @override
+  String get statsDays => 'Tage in 30';
+
+  @override
+  String statsLastDays(int n) {
+    return 'Letzte $n Tage';
+  }
+
+  @override
+  String get statsTitle => 'Statistik';
+
+  @override
+  String get flowAddTaskAdvanced => 'Erweiterte Einstellungen';
+
+  @override
+  String get flowTasksFolder => 'Aufgaben aus dem Ablauf';
 }

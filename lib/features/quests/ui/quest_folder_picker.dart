@@ -9,10 +9,15 @@ import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 /// id выбранной папки ([Quest.rootFolderId] — без папки); null — отмена.
+///
+/// [exclude] — папки, которых нет в списке (при переносе папки — она сама
+/// и вложенные в неё); [title] — заголовок окна.
 Future<String?> pickQuestFolder(
   BuildContext context,
   QuestsStore store, {
   required String current,
+  Set<String> exclude = const {},
+  String? title,
 }) {
   final l10n = AppLocalizations.of(context)!;
   Widget option(String id, String name, int depth, IconData icon) {
@@ -31,7 +36,7 @@ Future<String?> pickQuestFolder(
   return showDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(l10n.questMoveTitle),
+      title: Text(title ?? l10n.questMoveTitle),
       contentPadding: const EdgeInsets.only(top: 12, bottom: 8),
       content: SizedBox(
         width: double.maxFinite,
@@ -41,7 +46,8 @@ Future<String?> pickQuestFolder(
             option(Quest.rootFolderId, l10n.questsWithoutFolder, 0,
                 Icons.home_outlined),
             for (final folder in store.foldersByTree)
-              option(folder.id, folder.name, store.folderDepth(folder.id) + 1,
+              if (!exclude.contains(folder.id))
+                option(folder.id, folder.name, store.folderDepth(folder.id) + 1,
                   Icons.folder_outlined),
           ],
         ),

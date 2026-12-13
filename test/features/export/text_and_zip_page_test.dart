@@ -41,7 +41,7 @@ void main() {
     await tester.scrollUntilVisible(
       target,
       200,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.ensureVisible(target);
     await tester.pumpAndSettle();

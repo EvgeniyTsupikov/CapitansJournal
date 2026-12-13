@@ -11,7 +11,7 @@ import 'package:flutter_test_logger/features/history/models/action_log.dart';
 
 class ActionLogStore extends ChangeNotifier {
   ActionLogStore({JsonListStore<ActionLog>? storage})
-      : _storage = storage ?? defaultStorage;
+    : _storage = storage ?? defaultStorage;
 
   static const int maxEntries = 1000;
 

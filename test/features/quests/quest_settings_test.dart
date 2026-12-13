@@ -12,23 +12,21 @@ import 'package:flutter_test_logger/features/quests/data/quest_settings.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
-import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 
-import '../../helpers/localized_app.dart';
+import '../../helpers/quests_page.dart';
 
 Quest _q(
   String id, {
   QuestPriority priority = QuestPriority.medium,
   bool done = false,
-}) =>
-    Quest(
-      id: id,
-      title: id,
-      priority: priority,
-      isCompleted: done,
-      folderId: Quest.rootFolderId,
-      createdAt: DateTime(2026, 1, 1),
-    );
+}) => Quest(
+  id: id,
+  title: id,
+  priority: priority,
+  isCompleted: done,
+  folderId: Quest.rootFolderId,
+  createdAt: DateTime(2026, 1, 1),
+);
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -56,8 +54,7 @@ void main() {
     expect(s.arrange(quests).map((q) => q.id), ['c', 'd', 'a']);
   });
 
-  test('сохраняются и читаются; испорченная строка — по умолчанию',
-      () async {
+  test('сохраняются и читаются; испорченная строка — по умолчанию', () async {
     final s = QuestSettings();
     await s.update((s) {
       s.showCompleted = false;
@@ -79,8 +76,9 @@ void main() {
     expect(broken.showCompleted, isTrue);
   });
 
-  testWidgets('кнопка внизу слева открывает настройки, они применяются',
-      (tester) async {
+  testWidgets('кнопка внизу слева открывает настройки, они применяются', (
+    tester,
+  ) async {
     final store = QuestsStore();
     await tester.runAsync(() async {
       await store.load();
@@ -88,12 +86,7 @@ void main() {
       store.addQuest(_q('Done', done: true));
       await store.flush();
     });
-    await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
-    // Экран сам читает хранилище и настройки — по-настоящему асинхронно;
-    // ждём, пока чтение закончится, и только потом рисуем кадры.
-    await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)));
-    await tester.pumpAndSettle();
+    await pumpQuestsPage(tester, store);
     expect(find.text('Done'), findsOneWidget);
     expect(find.text('Q-1'), findsOneWidget);
     expect(find.text('#health'), findsOneWidget);

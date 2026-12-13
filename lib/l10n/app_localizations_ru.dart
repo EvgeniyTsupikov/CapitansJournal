@@ -387,6 +387,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionChangeTime => 'Изменение времени';
 
   @override
+  String get actionComplete => 'Выполнено';
+
+  @override
+  String get actionUncomplete => 'Отметка снята';
+
+  @override
+  String get logKindQuest => 'Квест';
+
+  @override
+  String get logKindTask => 'Задача';
+
+  @override
+  String get logKindRoutine => 'Рутина';
+
+  @override
   String get commandsEmpty => 'Команды пока не добавлены';
 
   @override
@@ -1770,4 +1785,269 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questNewStep => 'Новый пункт';
+
+  @override
+  String get questMoveFolderTitle => 'Переместить папку';
+
+  @override
+  String flowStepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count шага',
+      many: '$count шагов',
+      few: '$count шага',
+      one: '$count шаг',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archiveExercises => 'Упражнения';
+
+  @override
+  String get exerciseNew => 'Новое упражнение';
+
+  @override
+  String get exerciseEdit => 'Изменить упражнение';
+
+  @override
+  String get exerciseName => 'Название';
+
+  @override
+  String get exerciseDescription => 'Описание';
+
+  @override
+  String get exerciseDescriptionHint => 'Как выполнять, сколько повторов';
+
+  @override
+  String get exerciseTags => 'Теги';
+
+  @override
+  String get exerciseTagsHint => 'Через запятую: спина, растяжка';
+
+  @override
+  String get exercisesEmpty =>
+      'Упражнений пока нет. Нажмите «+», чтобы добавить.';
+
+  @override
+  String get exercisesNoneWithTag => 'Нет упражнений с этим тегом';
+
+  @override
+  String get exerciseAllTags => 'Все';
+
+  @override
+  String get exerciseDeleteTitle => 'Удалить упражнение?';
+
+  @override
+  String get exerciseDeleteMessage =>
+      'Из рутин оно тоже пропадёт. Прошлые дни в «Потоке» не изменятся.';
+
+  @override
+  String exerciseInRoutines(String names) {
+    return 'В рутинах: $names';
+  }
+
+  @override
+  String get exercisesPick => 'Выбрать упражнения';
+
+  @override
+  String get routineExercises => 'Упражнения';
+
+  @override
+  String get routineAddExercise => 'Добавить упражнение';
+
+  @override
+  String get flowAddExercise => 'Упражнение';
+
+  @override
+  String get logKindExercise => 'Упражнение';
+
+  @override
+  String get restoreSectionExercises => 'Упражнения';
+
+  @override
+  String get slangTitle => 'Словарь сленга';
+
+  @override
+  String get slangTileHint =>
+      'Свои сокращения и слова приёма: «зарядил н, м, х»';
+
+  @override
+  String get slangIntro =>
+      'Чтобы приёмы находились и в записях на своём языке. Сокращение из 1–2 знаков считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).';
+
+  @override
+  String get slangProbe => 'Проверить фразу';
+
+  @override
+  String get slangProbeHint => 'Например: зарядил н, м, х';
+
+  @override
+  String get slangProbeNothing => 'Ничего не найдено';
+
+  @override
+  String slangProbeFound(String names) {
+    return 'Найдено: $names';
+  }
+
+  @override
+  String get slangSupplements => 'Сокращения и сленг веществ';
+
+  @override
+  String get slangSupplementsEmpty => 'Пока нет. Нажмите «+»: «м» → Магний.';
+
+  @override
+  String get slangIntakeWords => 'Слова приёма';
+
+  @override
+  String slangBuiltIn(String words) {
+    return 'Встроенные: $words';
+  }
+
+  @override
+  String get slangAdd => 'Новое слово';
+
+  @override
+  String get slangEdit => 'Изменить слово';
+
+  @override
+  String get slangKindSupplement => 'Вещество';
+
+  @override
+  String get slangKindIntake => 'Слово приёма';
+
+  @override
+  String get slangPhrase => 'Как пишете';
+
+  @override
+  String get slangPhraseSupplementHint => 'м, магнюха';
+
+  @override
+  String get slangPhraseIntakeHint => 'зарядил, закинул';
+
+  @override
+  String get slangMeans => 'Что значит';
+
+  @override
+  String get slangNoSupplements => 'Сначала добавьте вещество в справочник';
+
+  @override
+  String get slangShortNote => 'только с дозой или словом приёма';
+
+  @override
+  String get slangShortHint =>
+      'Короткое: считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).';
+
+  @override
+  String get restoreSectionSlang => 'Словарь сленга БАДов';
+
+  @override
+  String get dbEncryption => 'Шифровать данные';
+
+  @override
+  String get dbEncryptionSubtitle =>
+      'База шифруется ключом из Keystore телефона. Сделайте копию перед включением; применится после перезапуска.';
+
+  @override
+  String get dbEncryptionRestart =>
+      'Шифрование изменится после перезапуска приложения.';
+
+  @override
+  String get zipPassword => 'Пароль для архива';
+
+  @override
+  String get zipPasswordHint =>
+      'Необязательно: ZIP шифруется AES, без пароля его не открыть';
+
+  @override
+  String get zipPasswordPrompt => 'Архив зашифрован — введите пароль';
+
+  @override
+  String get zipPasswordWrong => 'Неверный пароль';
+
+  @override
+  String get zipPasswordField => 'Пароль';
+
+  @override
+  String get questSearchHint => 'Название, заметки, тег или Q-12';
+
+  @override
+  String get questSearchNothing => 'Ничего не найдено';
+
+  @override
+  String get questSearch => 'Поиск по квестам';
+
+  @override
+  String get slangNotIntakeWords => 'Слова «не приём»';
+
+  @override
+  String get slangNotIntakeNote =>
+      'Если слово есть во фразе, упоминание не считается приёмом.';
+
+  @override
+  String get slangKindNotIntake => 'Не приём';
+
+  @override
+  String get slangPhraseNotIntakeHint => 'кончился, купил';
+
+  @override
+  String get logsSearchHint => 'Поиск по тексту';
+
+  @override
+  String get logsFilterAll => 'Все';
+
+  @override
+  String get logKindNote => 'Заметка';
+
+  @override
+  String get logsNothingFound => 'Ничего не найдено';
+
+  @override
+  String get scheduleTitle => 'Расписание';
+
+  @override
+  String get scheduleEveryDay => 'Каждый день';
+
+  @override
+  String get scheduleWorkdays => 'По будням';
+
+  @override
+  String get scheduleHint =>
+      'Рутина сама появится в «Потоке» в выбранные дни. Удалённый вручную пункт не возвращается.';
+
+  @override
+  String get exerciseAddResult => 'Записать результат';
+
+  @override
+  String get exerciseResults => 'История результатов';
+
+  @override
+  String get exerciseResultHint => 'Например: 20, 3×15, 40 кг';
+
+  @override
+  String get statsStreak => 'Серия, дней';
+
+  @override
+  String get statsBestStreak => 'Лучшая серия';
+
+  @override
+  String get statsPercent => 'За 30 дней';
+
+  @override
+  String get statsDays => 'Дней за 30';
+
+  @override
+  String statsLastDays(int n) {
+    return 'За последние $n дней';
+  }
+
+  @override
+  String get statsTitle => 'Статистика';
+
+  @override
+  String get flowAddTaskAdvanced => 'Расширенные настройки';
+
+  @override
+  String get flowTasksFolder => 'Задачи из «Потока»';
 }

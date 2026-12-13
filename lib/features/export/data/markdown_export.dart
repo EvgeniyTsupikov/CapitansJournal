@@ -62,8 +62,10 @@ class MarkdownExport {
   /// Полная копия SharedPreferences (записи, корзина, журнал, квесты, настройки).
   static const String backupPath = 'backup/shared_preferences.json';
 
-  static final RegExp _locationPattern =
-      RegExp(r'#location:\s*([^\n#]+)', caseSensitive: false);
+  static final RegExp _locationPattern = RegExp(
+    r'#location:\s*([^\n#]+)',
+    caseSensitive: false,
+  );
 
   static String _two(int v) => v.toString().padLeft(2, '0');
 
@@ -99,15 +101,14 @@ class MarkdownExport {
     }
     return {
       for (final day in days)
-        '$vaultFolder/$day.md':
-            buildDayMarkdown(
-              day,
-              byDay[day]!,
-              notesHeading: notesHeading,
-              location: locations[day],
-              summaryHeading: summaryHeading,
-              summary: summaries[day],
-            ),
+        '$vaultFolder/$day.md': buildDayMarkdown(
+          day,
+          byDay[day]!,
+          notesHeading: notesHeading,
+          location: locations[day],
+          summaryHeading: summaryHeading,
+          summary: summaries[day],
+        ),
     };
   }
 
@@ -124,8 +125,10 @@ class MarkdownExport {
     final sorted = [...notes]
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
     final out = StringBuffer()
-      ..writeln('${day.substring(8, 10)}.${day.substring(5, 7)}.'
-          '${day.substring(2, 4)}');
+      ..writeln(
+        '${day.substring(8, 10)}.${day.substring(5, 7)}.'
+        '${day.substring(2, 4)}',
+      );
     for (final note in sorted) {
       out.writeln('${_time(note.createdAt)}: ${note.text.trimRight()}');
     }
@@ -199,6 +202,7 @@ class MarkdownExport {
     Map<String, String> summaries = const {},
     Map<String, String> summaryFiles = const {},
     ExportLayout layout = ExportLayout.flat,
+    String? password,
   }) {
     final archive = Archive();
     // Итоги периодов: путь → содержимое (см. [buildSummaryFile]).
@@ -224,7 +228,8 @@ class MarkdownExport {
       });
       archive.addFile(ArchiveFile.string(backupPath, backupJson));
     }
-    return ZipEncoder().encodeBytes(archive);
+    final pw = (password == null || password.isEmpty) ? null : password;
+    return ZipEncoder(password: pw).encodeBytes(archive);
   }
 
   /// Имя файла архива: captains-journal-export-ГГГГ-ММ-ДД.zip (дата

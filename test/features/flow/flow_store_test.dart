@@ -61,6 +61,21 @@ void main() {
     expect(saved.itemsOn('2026-12-06')[1].doneAt, isNull);
   });
 
+  test('свёрнутые шаги сохраняются', () async {
+    final flow = prefsFlowStore();
+    await flow.load();
+    flow.addRoutine('2026-12-06', _a);
+    final id = flow.items.single.id;
+    flow.setCollapsed(id, true);
+    await flow.flush();
+    final saved = prefsFlowStore();
+    await saved.load();
+    expect(saved.items.single.collapsed, isTrue);
+    expect(saved.items.single.toJson().containsKey('collapsed'), isTrue);
+    saved.setCollapsed(id, false);
+    expect(saved.items.single.toJson().containsKey('collapsed'), isFalse);
+  });
+
   test('пустой комплекс ничего не добавляет', () async {
     final flow = prefsFlowStore();
     await flow.load();
