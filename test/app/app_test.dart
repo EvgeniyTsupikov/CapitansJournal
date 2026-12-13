@@ -242,6 +242,42 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('keyboard closes and stays closed on other tabs', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      'keyboard_on_launch': true,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    // Сразу после запуска — повторы «показать клавиатуру» ещё впереди.
+    await tester.pump();
+    await tester.pump();
+    final focus = tester
+        .widget<EditableText>(find.descendant(
+          of: find.byType(NoteInput),
+          matching: find.byType(EditableText),
+        ))
+        .focusNode;
+    expect(focus.hasFocus, isTrue);
+
+    await tester.tap(find.text('Календарь'));
+    await tester.pumpAndSettle();
+    expect(focus.hasFocus, isFalse);
+    expect(tester.testTextInput.isVisible, isFalse);
+
+    // Запланированные повторы после запуска клавиатуру не возвращают.
+    tester.testTextInput.log.clear();
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      tester.testTextInput.log.where((c) => c.method == 'TextInput.show'),
+      isEmpty,
+    );
+    expect(focus.hasFocus, isFalse);
+  });
+
   testWidgets('keyboard comes back after the app returns from the background',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({

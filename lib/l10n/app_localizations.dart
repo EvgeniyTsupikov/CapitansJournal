@@ -810,6 +810,36 @@ abstract class AppLocalizations {
   /// **'Изменение времени'**
   String get actionChangeTime;
 
+  /// No description provided for @actionComplete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнено'**
+  String get actionComplete;
+
+  /// No description provided for @actionUncomplete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметка снята'**
+  String get actionUncomplete;
+
+  /// No description provided for @logKindQuest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квест'**
+  String get logKindQuest;
+
+  /// No description provided for @logKindTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задача'**
+  String get logKindTask;
+
+  /// No description provided for @logKindRoutine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина'**
+  String get logKindRoutine;
+
   /// No description provided for @commandsEmpty.
   ///
   /// In ru, this message translates to:
@@ -3101,6 +3131,480 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Новый пункт'**
   String get questNewStep;
+
+  /// No description provided for @questMoveFolderTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переместить папку'**
+  String get questMoveFolderTitle;
+
+  /// No description provided for @flowStepsCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} шаг} few{{count} шага} many{{count} шагов} other{{count} шага}}'**
+  String flowStepsCount(int count);
+
+  /// No description provided for @archiveExercises.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнения'**
+  String get archiveExercises;
+
+  /// No description provided for @exerciseNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое упражнение'**
+  String get exerciseNew;
+
+  /// No description provided for @exerciseEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить упражнение'**
+  String get exerciseEdit;
+
+  /// No description provided for @exerciseName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get exerciseName;
+
+  /// No description provided for @exerciseDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Описание'**
+  String get exerciseDescription;
+
+  /// No description provided for @exerciseDescriptionHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как выполнять, сколько повторов'**
+  String get exerciseDescriptionHint;
+
+  /// No description provided for @exerciseTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Теги'**
+  String get exerciseTags;
+
+  /// No description provided for @exerciseTagsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через запятую: спина, растяжка'**
+  String get exerciseTagsHint;
+
+  /// No description provided for @exercisesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнений пока нет. Нажмите «+», чтобы добавить.'**
+  String get exercisesEmpty;
+
+  /// No description provided for @exercisesNoneWithTag.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет упражнений с этим тегом'**
+  String get exercisesNoneWithTag;
+
+  /// No description provided for @exerciseAllTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get exerciseAllTags;
+
+  /// No description provided for @exerciseDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить упражнение?'**
+  String get exerciseDeleteTitle;
+
+  /// No description provided for @exerciseDeleteMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Из рутин оно тоже пропадёт. Прошлые дни в «Потоке» не изменятся.'**
+  String get exerciseDeleteMessage;
+
+  /// No description provided for @exerciseInRoutines.
+  ///
+  /// In ru, this message translates to:
+  /// **'В рутинах: {names}'**
+  String exerciseInRoutines(String names);
+
+  /// No description provided for @exercisesPick.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать упражнения'**
+  String get exercisesPick;
+
+  /// No description provided for @routineExercises.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнения'**
+  String get routineExercises;
+
+  /// No description provided for @routineAddExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить упражнение'**
+  String get routineAddExercise;
+
+  /// No description provided for @flowAddExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнение'**
+  String get flowAddExercise;
+
+  /// No description provided for @logKindExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнение'**
+  String get logKindExercise;
+
+  /// No description provided for @restoreSectionExercises.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнения'**
+  String get restoreSectionExercises;
+
+  /// No description provided for @slangTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Словарь сленга'**
+  String get slangTitle;
+
+  /// No description provided for @slangTileHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свои сокращения и слова приёма: «зарядил н, м, х»'**
+  String get slangTileHint;
+
+  /// No description provided for @slangIntro.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чтобы приёмы находились и в записях на своём языке. Сокращение из 1–2 знаков считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).'**
+  String get slangIntro;
+
+  /// No description provided for @slangProbe.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверить фразу'**
+  String get slangProbe;
+
+  /// No description provided for @slangProbeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: зарядил н, м, х'**
+  String get slangProbeHint;
+
+  /// No description provided for @slangProbeNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get slangProbeNothing;
+
+  /// No description provided for @slangProbeFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено: {names}'**
+  String slangProbeFound(String names);
+
+  /// No description provided for @slangSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сокращения и сленг веществ'**
+  String get slangSupplements;
+
+  /// No description provided for @slangSupplementsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет. Нажмите «+»: «м» → Магний.'**
+  String get slangSupplementsEmpty;
+
+  /// No description provided for @slangIntakeWords.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слова приёма'**
+  String get slangIntakeWords;
+
+  /// No description provided for @slangBuiltIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Встроенные: {words}'**
+  String slangBuiltIn(String words);
+
+  /// No description provided for @slangAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое слово'**
+  String get slangAdd;
+
+  /// No description provided for @slangEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить слово'**
+  String get slangEdit;
+
+  /// No description provided for @slangKindSupplement.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вещество'**
+  String get slangKindSupplement;
+
+  /// No description provided for @slangKindIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слово приёма'**
+  String get slangKindIntake;
+
+  /// No description provided for @slangPhrase.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как пишете'**
+  String get slangPhrase;
+
+  /// No description provided for @slangPhraseSupplementHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'м, магнюха'**
+  String get slangPhraseSupplementHint;
+
+  /// No description provided for @slangPhraseIntakeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'зарядил, закинул'**
+  String get slangPhraseIntakeHint;
+
+  /// No description provided for @slangMeans.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что значит'**
+  String get slangMeans;
+
+  /// No description provided for @slangNoSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала добавьте вещество в справочник'**
+  String get slangNoSupplements;
+
+  /// No description provided for @slangShortNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'только с дозой или словом приёма'**
+  String get slangShortNote;
+
+  /// No description provided for @slangShortHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Короткое: считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).'**
+  String get slangShortHint;
+
+  /// No description provided for @restoreSectionSlang.
+  ///
+  /// In ru, this message translates to:
+  /// **'Словарь сленга БАДов'**
+  String get restoreSectionSlang;
+
+  /// No description provided for @dbEncryption.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шифровать данные'**
+  String get dbEncryption;
+
+  /// No description provided for @dbEncryptionSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'База шифруется ключом из Keystore телефона. Сделайте копию перед включением; применится после перезапуска.'**
+  String get dbEncryptionSubtitle;
+
+  /// No description provided for @dbEncryptionRestart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шифрование изменится после перезапуска приложения.'**
+  String get dbEncryptionRestart;
+
+  /// No description provided for @zipPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль для архива'**
+  String get zipPassword;
+
+  /// No description provided for @zipPasswordHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Необязательно: ZIP шифруется AES, без пароля его не открыть'**
+  String get zipPasswordHint;
+
+  /// No description provided for @zipPasswordPrompt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Архив зашифрован — введите пароль'**
+  String get zipPasswordPrompt;
+
+  /// No description provided for @zipPasswordWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный пароль'**
+  String get zipPasswordWrong;
+
+  /// No description provided for @zipPasswordField.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль'**
+  String get zipPasswordField;
+
+  /// No description provided for @questSearchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название, заметки, тег или Q-12'**
+  String get questSearchHint;
+
+  /// No description provided for @questSearchNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get questSearchNothing;
+
+  /// No description provided for @questSearch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по квестам'**
+  String get questSearch;
+
+  /// No description provided for @slangNotIntakeWords.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слова «не приём»'**
+  String get slangNotIntakeWords;
+
+  /// No description provided for @slangNotIntakeNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если слово есть во фразе, упоминание не считается приёмом.'**
+  String get slangNotIntakeNote;
+
+  /// No description provided for @slangKindNotIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не приём'**
+  String get slangKindNotIntake;
+
+  /// No description provided for @slangPhraseNotIntakeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'кончился, купил'**
+  String get slangPhraseNotIntakeHint;
+
+  /// No description provided for @logsSearchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по тексту'**
+  String get logsSearchHint;
+
+  /// No description provided for @logsFilterAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get logsFilterAll;
+
+  /// No description provided for @logKindNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметка'**
+  String get logKindNote;
+
+  /// No description provided for @logsNothingFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get logsNothingFound;
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Расписание'**
+  String get scheduleTitle;
+
+  /// No description provided for @scheduleEveryDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый день'**
+  String get scheduleEveryDay;
+
+  /// No description provided for @scheduleWorkdays.
+  ///
+  /// In ru, this message translates to:
+  /// **'По будням'**
+  String get scheduleWorkdays;
+
+  /// No description provided for @scheduleHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина сама появится в «Потоке» в выбранные дни. Удалённый вручную пункт не возвращается.'**
+  String get scheduleHint;
+
+  /// No description provided for @exerciseAddResult.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записать результат'**
+  String get exerciseAddResult;
+
+  /// No description provided for @exerciseResults.
+  ///
+  /// In ru, this message translates to:
+  /// **'История результатов'**
+  String get exerciseResults;
+
+  /// No description provided for @exerciseResultHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: 20, 3×15, 40 кг'**
+  String get exerciseResultHint;
+
+  /// No description provided for @statsStreak.
+  ///
+  /// In ru, this message translates to:
+  /// **'Серия, дней'**
+  String get statsStreak;
+
+  /// No description provided for @statsBestStreak.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лучшая серия'**
+  String get statsBestStreak;
+
+  /// No description provided for @statsPercent.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 30 дней'**
+  String get statsPercent;
+
+  /// No description provided for @statsDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дней за 30'**
+  String get statsDays;
+
+  /// No description provided for @statsLastDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'За последние {n} дней'**
+  String statsLastDays(int n);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Статистика'**
+  String get statsTitle;
+
+  /// No description provided for @flowAddTaskAdvanced.
+  ///
+  /// In ru, this message translates to:
+  /// **'Расширенные настройки'**
+  String get flowAddTaskAdvanced;
+
+  /// No description provided for @flowTasksFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задачи из «Потока»'**
+  String get flowTasksFolder;
 }
 
 class _AppLocalizationsDelegate

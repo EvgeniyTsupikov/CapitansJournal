@@ -7,6 +7,9 @@
 // в недавних, новый код восстановления.
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter_test_logger/features/notes/data/database_encryption.dart';
 
 import 'package:flutter_test_logger/features/security/data/app_lock.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
@@ -37,10 +40,17 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
   /// Есть ли на телефоне отпечаток или лицо (null — ещё проверяем).
   bool? _biometricAvailable;
 
+  /// Желаемое состояние шифрования (применится после перезапуска).
+  bool _encryptWanted = false;
+
   @override
   void initState() {
     super.initState();
     _checkBiometric();
+    SharedPreferences.getInstance().then((p) {
+      final v = p.getBool(DatabaseEncryption.enabledKey) ?? false;
+      if (mounted) setState(() => _encryptWanted = v);
+    });
   }
 
   Future<void> _checkBiometric() async {
@@ -154,6 +164,23 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
             subtitle: Text(l10n.appLockSubtitle),
             value: enabled,
             onChanged: _toggle,
+          ),
+          SwitchListTile(
+            key: const Key('db_encryption_switch'),
+            secondary: const Icon(Icons.enhanced_encryption_outlined),
+            title: Text(l10n.dbEncryption),
+            subtitle: Text(l10n.dbEncryptionSubtitle),
+            value: _encryptWanted,
+            onChanged: (v) async {
+              final messenger = ScaffoldMessenger.of(context);
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.setBool(DatabaseEncryption.enabledKey, v);
+              if (!mounted) return;
+              setState(() => _encryptWanted = v);
+              messenger.showSnackBar(
+                SnackBar(content: Text(l10n.dbEncryptionRestart)),
+              );
+            },
           ),
           if (enabled) ...[
             if (_biometricAvailable != null)

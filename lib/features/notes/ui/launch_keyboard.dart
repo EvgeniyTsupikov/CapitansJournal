@@ -90,6 +90,15 @@ mixin LaunchKeyboard<T extends StatefulWidget>
   /// Поверх экрана открылись настройки, меню «⋯», диалог и т.п.
   /// Снимаем фокус с поля ввода, иначе при возврате Flutter вернёт его
   /// в поле и снова откроет клавиатуру.
+  /// Ушли с вкладки «Записи»: фокус с поля снимается (клавиатура
+  /// закрывается), запланированные повторы «показать клавиатуру»
+  /// отменяются — иначе она всплывёт на другой вкладке.
+  void leaveInputTab() {
+    _pendingFocus = false;
+    _keyboardRequest++;
+    if (inputFocus.hasFocus) inputFocus.unfocus();
+  }
+
   @override
   void didPushNext() {
     _pendingFocus = false;

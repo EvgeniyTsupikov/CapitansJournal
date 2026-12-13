@@ -21,11 +21,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/core/storage/db_list_store.dart';
+import 'package:flutter_test_logger/features/notes/data/database_encryption.dart';
 import 'package:flutter_test_logger/features/notes/data/journal_database.dart';
 
 class NotesRepository {
   NotesRepository({JournalDatabase Function()? openDatabase})
-      : _openDatabase = openDatabase ?? (() => JournalDatabase());
+    : _openDatabase = openDatabase ?? (() => JournalDatabase());
 
   /// Общий экземпляр приложения. Тесты подменяют его базой в памяти.
   static NotesRepository instance = NotesRepository();
@@ -47,15 +49,45 @@ class NotesRepository {
     try {
       final db = _openDatabase();
       final prefs = await SharedPreferences.getInstance();
-      final moved = await db.migrateLegacyNotes(prefs.getString(legacyNotesKey));
+      final moved = await db.migrateLegacyNotes(
+        prefs.getString(legacyNotesKey),
+      );
       _db = db;
-      DebugLog.instance.info(moved > 0
-          ? 'SQLite: перенесено записей из JSON: $moved'
-          : 'SQLite: база открыта');
+      if (DatabaseEncryption.active) await _purgePlainCopies(db, prefs);
+      DebugLog.instance.info(
+        moved > 0
+            ? 'SQLite: перенесено записей из JSON: $moved'
+            : 'SQLite: база открыта',
+      );
     } catch (error, stack) {
       _legacyMode = true;
       DebugLog.instance.error(
-        'SQLite недоступна, запасной режим (notes_json)', error, stack);
+        'SQLite недоступна, запасной режим (notes_json)',
+        error,
+        stack,
+      );
+    }
+  }
+
+  /// При шифровании убирает открытые JSON-копии из SharedPreferences, но
+  /// только тех данных, что уже перенесены в базу (есть отметка миграции).
+  Future<void> _purgePlainCopies(
+    JournalDatabase db,
+    SharedPreferences prefs,
+  ) async {
+    final notesDone =
+        await db.getMetadata(JournalDatabase.legacyMigrationMarker) != null;
+    for (final key in prefs.getKeys().toList()) {
+      final String marker;
+      if (key == legacyNotesKey || key == 'active_notes') {
+        if (!notesDone) continue;
+        marker = JournalDatabase.legacyMigrationMarker;
+      } else if (key.endsWith('_json')) {
+        marker = DbListStore.migratedMarker(key);
+      } else {
+        continue;
+      }
+      if (await db.getMetadata(marker) != null) await prefs.remove(key);
     }
   }
 
@@ -169,14 +201,14 @@ class NotesRepository {
   }
 
   static Note _forUi(Note n) => Note(
-        id: n.id,
-        text: n.text,
-        createdAt: n.entryAt.toLocal(),
-        entryAt: n.entryAt,
-        entryTimezone: n.entryTimezone,
-        updatedAt: n.updatedAt,
-        deletedAt: n.deletedAt,
-      );
+    id: n.id,
+    text: n.text,
+    createdAt: n.entryAt.toLocal(),
+    entryAt: n.entryAt,
+    entryTimezone: n.entryTimezone,
+    updatedAt: n.updatedAt,
+    deletedAt: n.deletedAt,
+  );
 
   /// Закрывает базу (для тестов).
   Future<void> close() async {

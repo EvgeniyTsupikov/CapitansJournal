@@ -2,7 +2,7 @@ name: flutter_test_logger
 description: "CapitansJournal - A simple app for keeping a diary and notes."
 publish_to: 'none'
 
-version: 1.5.0+29
+version: 1.5.1+31
 
 environment:
   sdk: ^3.9.2
@@ -36,6 +36,8 @@ dependencies:
   cupertino_ui: ^1.1.7
   local_auth: ^3.0.2
   local_auth_android: ^2.3.1
+  flutter_secure_storage: ^11.2.0
+  sqlite3: ^3.9.3
 
 flutter_icons:
   android: true
@@ -48,3 +50,9 @@ flutter:
   assets:
     # Словарь городов для вкладки «Локации» (tool/build_places.py).
     - assets/places/
+
+# База шифруется SQLCipher (ключ — в Android Keystore): sqlite3 берёт его сборку.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher

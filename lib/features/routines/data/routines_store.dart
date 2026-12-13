@@ -8,6 +8,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
@@ -18,12 +19,12 @@ class RoutinesStore extends ChangeNotifier {
     JsonListStore<RoutineFolder>? folderStorage,
     JsonListStore<Routine>? routineStorage,
     JsonListStore<RoutineComplex>? complexStorage,
-  })  : _folderStorage = folderStorage ?? defaultFolderStorage,
-        _routineStorage = routineStorage ?? defaultRoutineStorage,
-        _complexStorage = complexStorage ?? defaultComplexStorage;
+    this.history,
+  }) : _folderStorage = folderStorage ?? defaultFolderStorage,
+       _routineStorage = routineStorage ?? defaultRoutineStorage,
+       _complexStorage = complexStorage ?? defaultComplexStorage;
 
-  static final JsonListStore<RoutineFolder> defaultFolderStorage =
-      DbListStore(
+  static final JsonListStore<RoutineFolder> defaultFolderStorage = DbListStore(
     key: 'routine_folders_json',
     fromJson: RoutineFolder.fromJson,
     toJson: (f) => f.toJson(),
@@ -37,10 +38,10 @@ class RoutinesStore extends ChangeNotifier {
 
   static final JsonListStore<RoutineComplex> defaultComplexStorage =
       DbListStore(
-    key: 'routine_complexes_json',
-    fromJson: RoutineComplex.fromJson,
-    toJson: (c) => c.toJson(),
-  );
+        key: 'routine_complexes_json',
+        fromJson: RoutineComplex.fromJson,
+        toJson: (c) => c.toJson(),
+      );
 
   final JsonListStore<RoutineFolder> _folderStorage;
   final JsonListStore<Routine> _routineStorage;
@@ -117,12 +118,14 @@ class RoutinesStore extends ChangeNotifier {
   }
 
   void addFolder(String name, {String? parentId}) {
-    _folders.add(RoutineFolder(
-      id: generateId(),
-      name: name,
-      parentId: parentId,
-      createdAt: DateTime.now(),
-    ));
+    _folders.add(
+      RoutineFolder(
+        id: generateId(),
+        name: name,
+        parentId: parentId,
+        createdAt: DateTime.now(),
+      ),
+    );
     _saveFolders();
   }
 
@@ -174,22 +177,39 @@ class RoutinesStore extends ChangeNotifier {
   /// Рутины папки ([Routine.rootFolderId] — первый экран). Рутины из
   /// пропавших папок тоже показываются на первом экране.
   List<Routine> routinesIn(String folderId) => _routines.where((r) {
-        final home = r.folderId == Routine.rootFolderId ||
-                folderById(r.folderId) != null
-            ? r.folderId
-            : Routine.rootFolderId;
-        return home == folderId;
-      }).toList();
+    final home =
+        r.folderId == Routine.rootFolderId || folderById(r.folderId) != null
+        ? r.folderId
+        : Routine.rootFolderId;
+    return home == folderId;
+  }).toList();
 
-  void addRoutine(String title, List<String> steps, {String? folderId}) {
-    _routines.add(Routine(
+  /// Журнал действий: создание, правка и удаление рутин.
+  final ActionLogStore? history;
+
+  void _log(String action, Routine routine) => history?.log(
+    action,
+    routine.title,
+    metadata: {'kind': 'routine', 'id': routine.id},
+  );
+
+  void addRoutine(
+    String title,
+    List<String> steps, {
+    String? folderId,
+    List<String> exerciseIds = const [],
+  }) {
+    final routine = Routine(
       id: generateId(),
       title: title,
       steps: steps,
+      exerciseIds: exerciseIds,
       folderId: folderId ?? Routine.rootFolderId,
       createdAt: DateTime.now(),
-    ));
+    );
+    _routines.add(routine);
     _saveRoutines();
+    _log('create', routine);
   }
 
   void updateRoutine(Routine routine) {
@@ -197,12 +217,33 @@ class RoutinesStore extends ChangeNotifier {
     if (i == -1) return;
     _routines[i] = routine.copyWith(updatedAt: DateTime.now());
     _saveRoutines();
+    _log('edit', _routines[i]);
   }
 
   void deleteRoutine(String routineId) {
-    _routines.removeWhere((r) => r.id == routineId);
+    final i = _routines.indexWhere((r) => r.id == routineId);
+    if (i == -1) return;
+    final removed = _routines.removeAt(i);
     _saveRoutines();
+    _log('delete', removed);
     _dropFromComplexes({routineId});
+  }
+
+  /// Упражнение удалено из каталога — убрать его из всех рутин.
+  void dropExercise(String exerciseId) {
+    var changed = false;
+    for (var i = 0; i < _routines.length; i++) {
+      final r = _routines[i];
+      if (!r.exerciseIds.contains(exerciseId)) continue;
+      _routines[i] = r.copyWith(
+        exerciseIds: [
+          for (final id in r.exerciseIds)
+            if (id != exerciseId) id,
+        ],
+      );
+      changed = true;
+    }
+    if (changed) _saveRoutines();
   }
 
   /// Перестановка рутин внутри папки.
@@ -230,9 +271,9 @@ class RoutinesStore extends ChangeNotifier {
 
   /// Рутины комплекса по порядку (удалённые пропускаются).
   List<Routine> routinesOf(RoutineComplex complex) => [
-        for (final id in complex.routineIds)
-          if (routineById(id) case final r?) r,
-      ];
+    for (final id in complex.routineIds)
+      if (routineById(id) case final r?) r,
+  ];
 
   /// Новый комплекс; возвращает его.
   RoutineComplex addComplex(String name, List<String> routineIds) {

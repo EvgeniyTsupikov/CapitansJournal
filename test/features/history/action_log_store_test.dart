@@ -12,7 +12,10 @@ void main() {
       store.log('create', 'запись $i');
     }
     expect(store.logs.length, ActionLogStore.maxEntries);
-    expect(store.logs.first.noteText, 'запись ${ActionLogStore.maxEntries + 4}');
+    expect(
+      store.logs.first.noteText,
+      'запись ${ActionLogStore.maxEntries + 4}',
+    );
     await Future<void>.delayed(Duration.zero);
 
     final reloaded = ActionLogStore();

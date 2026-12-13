@@ -118,7 +118,7 @@ void main() {
   test('a mention marked as not an intake is found but not counted', () {
     final kept = Note(
       id: 'n1',
-      text: 'кончился магний',
+      text: 'нет магний',
       createdAt: DateTime(2026, 12, 6, 9),
     );
     final old = Note(text: 'магний', createdAt: DateTime(2026, 12, 5, 9));

@@ -29,20 +29,28 @@ Future<List<Quest?>> _openEditor(
   List<String> knownTags = const [],
 }) async {
   final results = <Quest?>[];
-  await tester.pumpWidget(localizedApp(Builder(
-    builder: (context) => TextButton(
-      onPressed: () async {
-        results.add(await Navigator.push<Quest>(
-          context,
-          MaterialPageRoute(
-            builder: (_) =>
-                QuestEditPage(quest: quest ?? _quest, knownTags: knownTags),
-          ),
-        ));
-      },
-      child: const Text('open'),
+  await tester.pumpWidget(
+    localizedApp(
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () async {
+            results.add(
+              await Navigator.push<Quest>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => QuestEditPage(
+                    quest: quest ?? _quest,
+                    knownTags: knownTags,
+                  ),
+                ),
+              ),
+            );
+          },
+          child: const Text('open'),
+        ),
+      ),
     ),
-  )));
+  );
   await tester.tap(find.text('open'));
   await tester.pumpAndSettle();
   return results;
@@ -50,17 +58,17 @@ Future<List<Quest?>> _openEditor(
 
 /// Хранилище квестов на SharedPreferences (в тестах — в памяти).
 QuestsStore _prefsStore() => QuestsStore(
-      folderStorage: JsonListStore<QuestFolder>(
-        key: 'test_folders',
-        fromJson: QuestFolder.fromJson,
-        toJson: (f) => f.toJson(),
-      ),
-      questStorage: JsonListStore<Quest>(
-        key: 'test_quests',
-        fromJson: Quest.fromJson,
-        toJson: (q) => q.toJson(),
-      ),
-    );
+  folderStorage: JsonListStore<QuestFolder>(
+    key: 'test_folders',
+    fromJson: QuestFolder.fromJson,
+    toJson: (f) => f.toJson(),
+  ),
+  questStorage: JsonListStore<Quest>(
+    key: 'test_quests',
+    fromJson: Quest.fromJson,
+    toJson: (q) => q.toJson(),
+  ),
+);
 
 Future<void> _back(WidgetTester tester) async {
   await tester.tap(find.byType(BackButton));
@@ -90,8 +98,9 @@ void main() {
     expect(results, isEmpty);
   });
 
-  testWidgets('с изменениями: «Не сохранять» выходит без результата',
-      (tester) async {
+  testWidgets('с изменениями: «Не сохранять» выходит без результата', (
+    tester,
+  ) async {
     final results = await _openEditor(tester);
     await tester.tap(find.text('Done'));
     await _back(tester);
@@ -138,7 +147,10 @@ void main() {
     expect(find.byKey(const Key('quest_tag_suggestion_work')), findsNothing);
 
     await tester.ensureVisible(find.byKey(const Key('quest_tag_field')));
-    await tester.enterText(find.byKey(const Key('quest_tag_field')), '#growth,');
+    await tester.enterText(
+      find.byKey(const Key('quest_tag_field')),
+      '#growth,',
+    );
     await tester.pump();
     expect(find.byKey(const Key('quest_tag_growth')), findsOneWidget);
 
@@ -152,10 +164,12 @@ void main() {
     // Крестик убирает тег.
     await tester.ensureVisible(find.byKey(const Key('quest_tag_work')));
     await tester.pumpAndSettle();
-    await tester.tap(find.descendant(
-      of: find.byKey(const Key('quest_tag_work')),
-      matching: find.byTooltip('Remove tag'),
-    ));
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const Key('quest_tag_work')),
+        matching: find.byTooltip('Remove tag'),
+      ),
+    );
     await tester.pump();
 
     // Набранное, но не добавленное тоже сохраняется; дубль — нет.

@@ -9,11 +9,11 @@ import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 
 Quest _quest(String id, String folderId) => Quest(
-      id: id,
-      title: id,
-      folderId: folderId,
-      createdAt: DateTime(2025, 1, 1),
-    );
+  id: id,
+  title: id,
+  folderId: folderId,
+  createdAt: DateTime(2025, 1, 1),
+);
 
 /// Хранилища, открытые в текущем тесте.
 final _opened = <QuestsStore>[];
@@ -58,6 +58,25 @@ void main() {
     expect(saved.folders.length, QuestsStore.defaultFolderNames.length + 1);
   });
 
+  test('счётчики папки учитывают вложенные папки', () async {
+    final store = await _reloaded();
+    store.addFolder('Дом');
+    final home = store.folders.last.id;
+    store.addFolder('Ремонт', parentId: home);
+    final repair = store.folders.last.id;
+    store.addFolder('Краска', parentId: repair);
+    final paint = store.folders.last.id;
+    store.addQuest(_quest('q1', paint));
+    store.addQuest(_quest('q2', repair).copyWith(isCompleted: true));
+    store.addQuest(_quest('q3', home));
+
+    expect(store.questCount(paint), 1);
+    expect(store.questCount(repair), 2);
+    expect(store.questCount(home), 3);
+    expect(store.completedCount(home), 1);
+    expect(store.completedCount(paint), 0);
+  });
+
   test('удаление папки удаляет её квесты', () async {
     final store = await _reloaded();
     final a = store.folders[0].id;
@@ -94,13 +113,20 @@ void main() {
     store.addFolder('Paint', parentId: repairs);
     final paint = store.folders.last.id;
 
-    expect(store.foldersIn(null).map((f) => f.name),
-        QuestsStore.defaultFolderNames);
+    expect(
+      store.foldersIn(null).map((f) => f.name),
+      QuestsStore.defaultFolderNames,
+    );
     expect(store.foldersIn(home).map((f) => f.id), [repairs]);
-    expect(store.folderPath(paint),
-        '${QuestsStore.defaultFolderNames.first} / Repairs / Paint');
-    expect(store.foldersByTree.take(3).map((f) => f.id),
-        [home, repairs, paint]);
+    expect(
+      store.folderPath(paint),
+      '${QuestsStore.defaultFolderNames.first} / Repairs / Paint',
+    );
+    expect(store.foldersByTree.take(3).map((f) => f.id), [
+      home,
+      repairs,
+      paint,
+    ]);
 
     final saved = await _reloaded();
     expect(saved.foldersIn(repairs).single.name, 'Paint');
@@ -149,8 +175,9 @@ void main() {
 
   test('квесты: добавить, изменить, удалить; теги по частоте', () async {
     final store = await _reloaded();
-    store.addQuest(_quest('q1', Quest.rootFolderId)
-        .copyWith(tags: ['health', 'finance']));
+    store.addQuest(
+      _quest('q1', Quest.rootFolderId).copyWith(tags: ['health', 'finance']),
+    );
     store.addQuest(_quest('q2', Quest.rootFolderId).copyWith(tags: ['health']));
     store.addQuest(_quest('q3', Quest.rootFolderId).copyWith(tags: ['growth']));
     expect(store.allTags, ['health', 'finance', 'growth']);
@@ -159,13 +186,14 @@ void main() {
     store.deleteQuest('q3');
 
     final saved = await _reloaded();
-    expect(saved.questsIn(Quest.rootFolderId).map((q) => q.title),
-        ['Run', 'q2']);
+    expect(saved.questsIn(Quest.rootFolderId).map((q) => q.title), [
+      'Run',
+      'q2',
+    ]);
     expect(saved.quests.first.tags, ['health', 'finance']);
   });
 
-  test('номера квестов: по порядку, не повторяются после удаления',
-      () async {
+  test('номера квестов: по порядку, не повторяются после удаления', () async {
     final store = await _reloaded();
     store.addQuest(_quest('q1', Quest.rootFolderId));
     store.addQuest(_quest('q2', Quest.rootFolderId));
@@ -185,22 +213,24 @@ void main() {
     expect(saved.quests.last.number, 4);
   });
 
-  test('старые квесты получают номера по дате создания, повторы — новые',
-      () async {
-    SharedPreferences.setMockInitialValues({
-      'quests_json': jsonEncode([
-        _quest('late', 'f').copyWith(createdAt: DateTime(2025, 3)).toJson(),
-        _quest('early', 'f').copyWith(createdAt: DateTime(2025, 1)).toJson(),
-        _quest('a', 'f').copyWith(number: 7).toJson(),
-        _quest('b', 'f').copyWith(number: 7).toJson(),
-      ]),
-    });
-    final store = await _reloaded();
-    final byId = {for (final q in store.quests) q.id: q.number};
-    expect(byId['a'], 7);
-    expect(byId['early'], 8);
-    expect(byId['b'], 9);
-    expect(byId['late'], 10);
-    expect(store.quests.map((q) => q.number).toSet(), hasLength(4));
-  });
+  test(
+    'старые квесты получают номера по дате создания, повторы — новые',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'quests_json': jsonEncode([
+          _quest('late', 'f').copyWith(createdAt: DateTime(2025, 3)).toJson(),
+          _quest('early', 'f').copyWith(createdAt: DateTime(2025, 1)).toJson(),
+          _quest('a', 'f').copyWith(number: 7).toJson(),
+          _quest('b', 'f').copyWith(number: 7).toJson(),
+        ]),
+      });
+      final store = await _reloaded();
+      final byId = {for (final q in store.quests) q.id: q.number};
+      expect(byId['a'], 7);
+      expect(byId['early'], 8);
+      expect(byId['b'], 9);
+      expect(byId['late'], 10);
+      expect(store.quests.map((q) => q.number).toSet(), hasLength(4));
+    },
+  );
 }

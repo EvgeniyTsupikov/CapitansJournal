@@ -10,26 +10,26 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/features/quests/data/quest_settings.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
-import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 
-import '../../helpers/localized_app.dart';
+import '../../helpers/quests_page.dart';
 
 Quest _q(String id, {DateTime? due, bool done = false}) => Quest(
-      id: id,
-      title: id,
-      isCompleted: done,
-      dueDate: due,
-      folderId: Quest.rootFolderId,
-      createdAt: DateTime(2026, 1, 1),
-    );
+  id: id,
+  title: id,
+  isCompleted: done,
+  dueDate: due,
+  folderId: Quest.rootFolderId,
+  createdAt: DateTime(2026, 1, 1),
+);
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('срок хранится днём, старые квесты читаются без полей', () {
-    final q = _q('a', due: DateTime(2026, 12, 5, 18, 30)).copyWith(
-      completedAt: () => DateTime(2026, 12, 4, 9),
-    );
+    final q = _q(
+      'a',
+      due: DateTime(2026, 12, 5, 18, 30),
+    ).copyWith(completedAt: () => DateTime(2026, 12, 4, 9));
     expect(q.dueDate, DateTime(2026, 12, 5));
     final json = q.toJson();
     expect(json['dueDate'], '2026-12-05');
@@ -56,8 +56,9 @@ void main() {
     expect(_q('a', due: DateTime(2026, 12, 12)).isOverdue(today), isFalse);
     expect(_q('a', due: DateTime(2026, 12, 12)).isDueToday(today), isTrue);
     expect(
-        _q('a', due: DateTime(2026, 12, 11), done: true).isOverdue(today),
-        isFalse);
+      _q('a', due: DateTime(2026, 12, 11), done: true).isOverdue(today),
+      isFalse,
+    );
     expect(_q('a').isOverdue(today), isFalse);
   });
 
@@ -83,8 +84,11 @@ void main() {
     // Выполненный до появления поля — без выдуманного времени.
     store.addQuest(_q('old', done: true).copyWith(completedAt: () => null));
     final added = store.quests.last;
-    expect(added.completedAt, isNotNull,
-        reason: 'новый выполненный квест получает время');
+    expect(
+      added.completedAt,
+      isNotNull,
+      reason: 'новый выполненный квест получает время',
+    );
     store.updateQuest(added.copyWith(completedAt: () => null, title: 'x'));
     expect(store.quests.last.completedAt, isNull);
   });
@@ -97,28 +101,27 @@ void main() {
       _q('soon', due: DateTime(2026, 12, 13)),
       _q('none2'),
     ];
-    expect(s.arrange(quests).map((q) => q.id),
-        ['soon', 'late', 'none', 'none2']);
+    expect(s.arrange(quests).map((q) => q.id), [
+      'soon',
+      'late',
+      'none',
+      'none2',
+    ]);
   });
 
-  testWidgets('карточка показывает срок, редактор ставит и убирает его',
-      (tester) async {
+  testWidgets('карточка показывает срок, редактор ставит и убирает его', (
+    tester,
+  ) async {
     final today = questDay(DateTime.now());
     final store = QuestsStore();
     await tester.runAsync(() async {
       await store.load();
-      store.addQuest(
-          _q('Late', due: today.subtract(const Duration(days: 1))));
+      store.addQuest(_q('Late', due: today.subtract(const Duration(days: 1))));
       store.addQuest(_q('Now', due: today));
       store.addQuest(_q('Plain'));
       await store.flush();
     });
-    await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
-    // Экран сам читает хранилище и настройки — по-настоящему асинхронно;
-    // ждём, пока чтение закончится, и только потом рисуем кадры.
-    await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)));
-    await tester.pumpAndSettle();
+    await pumpQuestsPage(tester, store);
 
     final late = store.quests.firstWhere((q) => q.title == 'Late');
     expect(

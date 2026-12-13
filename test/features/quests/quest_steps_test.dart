@@ -12,38 +12,37 @@ import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_checklist_view.dart';
-import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 
-import '../../helpers/localized_app.dart';
+import '../../helpers/quests_page.dart';
 
 QuestChecklistItem _i(String id, {bool done = false}) =>
     QuestChecklistItem(id: id, text: id, isCompleted: done);
 
 Quest _q(String id, List<QuestChecklistItem> steps) => Quest(
-      id: id,
-      title: id,
-      checklist: steps,
-      folderId: Quest.rootFolderId,
-      createdAt: DateTime(2026, 1, 1),
-    );
+  id: id,
+  title: id,
+  checklist: steps,
+  folderId: Quest.rootFolderId,
+  createdAt: DateTime(2026, 1, 1),
+);
+
+/// Хранилище открытого экрана — его записи дожидается [_reload].
+late QuestsStore _page;
 
 Future<void> _open(WidgetTester tester, List<Quest> quests) async {
+  final store = _page = QuestsStore();
   await tester.runAsync(() async {
-    final store = QuestsStore();
     await store.load();
     quests.forEach(store.addQuest);
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await store.flush();
   });
-  await tester.pumpWidget(localizedApp(const QuestsPage()));
-  await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)));
-  await tester.pumpAndSettle();
+  await pumpQuestsPage(tester, store);
 }
 
 Future<QuestsStore> _reload(WidgetTester tester) async {
   final store = QuestsStore();
   await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await _page.flush();
     await store.load();
   });
   return store;
@@ -62,8 +61,9 @@ void main() {
     expect(justFinishedChecklist(const [], const [], false), isFalse);
   });
 
-  testWidgets('карточка: 1/3, отметка пунктов, последний — закрыть квест',
-      (tester) async {
+  testWidgets('карточка: 1/3, отметка пунктов, последний — закрыть квест', (
+    tester,
+  ) async {
     await _open(tester, [
       _q('Trip', [_i('Tickets', done: true), _i('Hotel'), _i('Bag')]),
     ]);
@@ -107,8 +107,9 @@ void main() {
     expect(store.quests.single.isCompleted, isFalse);
   });
 
-  testWidgets('редактор: «Новый пункт» по Enter, перестановка, вопрос',
-      (tester) async {
+  testWidgets('редактор: «Новый пункт» по Enter, перестановка, вопрос', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -137,8 +138,10 @@ void main() {
     await tester.pump();
     await gesture.up();
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(find.text('Second')).dy,
-        lessThan(tester.getTopLeft(find.text('First')).dy));
+    expect(
+      tester.getTopLeft(find.text('Second')).dy,
+      lessThan(tester.getTopLeft(find.text('First')).dy),
+    );
 
     // Отметили оба — вопрос; «Выполнен» ставит галочку квеста.
     for (final box in find.byType(Checkbox).evaluate().toList().reversed) {

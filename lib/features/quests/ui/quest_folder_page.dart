@@ -9,6 +9,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quest_settings.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_search_page.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_settings_page.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
@@ -49,6 +50,9 @@ class QuestFolderPage extends StatelessWidget {
         // Папку могли переименовать — берём свежую из хранилища.
         final current = folder == null ? null : store.folderById(folder!.id);
         return Scaffold(
+          // Клавиатура открывается на экране правки, а не здесь: без этого
+          // кнопки «уезжали» вверх вместе с ней и оставались там.
+          resizeToAvoidBottomInset: false,
           // На первом экране шапка общая — у приложения.
           appBar: folder == null
               ? null
@@ -63,18 +67,35 @@ class QuestFolderPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                FloatingActionButton.small(
-                  key: const Key('quest_settings'),
-                  heroTag: null,
-                  tooltip: l10n.questSettings,
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          QuestSettingsPage(settings: _settings),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FloatingActionButton.small(
+                      key: const Key('quest_search'),
+                      heroTag: null,
+                      tooltip: l10n.questSearch,
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => QuestSearchPage(store: store),
+                        ),
+                      ),
+                      child: const Icon(Icons.search),
                     ),
-                  ),
-                  child: const Icon(Icons.tune),
+                    FloatingActionButton.small(
+                      key: const Key('quest_settings'),
+                      heroTag: null,
+                      tooltip: l10n.questSettings,
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              QuestSettingsPage(settings: _settings),
+                        ),
+                      ),
+                      child: const Icon(Icons.tune),
+                    ),
+                  ],
                 ),
                 FloatingActionButton(
                   key: const Key('quest_add'),
@@ -144,34 +165,36 @@ class QuestFolderPage extends StatelessWidget {
       key: ValueKey(child.id),
       leading: const Icon(Icons.folder),
       title: Text(child.name),
-      subtitle: Text([
-        if (nested > 0) l10n.folderCount(nested),
-        l10n.questCount(questCount),
-        if (doneCount > 0) l10n.questsDone(doneCount),
-      ].join(' · ')),
+      subtitle: Text(
+        [
+          if (nested > 0) l10n.folderCount(nested),
+          l10n.questCount(questCount),
+          if (doneCount > 0) l10n.questsDone(doneCount),
+        ].join(' · '),
+      ),
       trailing: PopupMenuButton<String>(
         key: Key('quest_folder_menu_${child.id}'),
         onSelected: (value) {
           switch (value) {
             case 'edit':
               _renameFolder(context, child);
+            case 'move':
+              _moveFolder(context, child);
             case 'delete':
               _deleteFolder(context, child);
           }
         },
         itemBuilder: (context) => [
           _menuItem('edit', Icons.edit, l10n.edit),
+          _menuItem('move', Icons.drive_file_move_outlined, l10n.questMove),
           _menuItem('delete', Icons.delete, l10n.delete, danger: true),
         ],
       ),
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => QuestFolderPage(
-            store: store,
-            folder: child,
-            settings: settings,
-          ),
+          builder: (_) =>
+              QuestFolderPage(store: store, folder: child, settings: settings),
         ),
       ),
     );
@@ -323,12 +346,36 @@ class QuestFolderPage extends StatelessWidget {
     }
   }
 
+  /// «Переместить…» у папки: куда угодно, кроме неё самой и вложенных.
+  /// Вложенные папки и квесты переезжают вместе с ней.
+  Future<void> _moveFolder(BuildContext context, QuestFolder child) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final current = store.folderById(child.id)?.parentId ?? Quest.rootFolderId;
+    final target = await pickQuestFolder(
+      context,
+      store,
+      current: current,
+      exclude: store.folderWithNested(child.id),
+      title: l10n.questMoveFolderTitle,
+    );
+    if (target == null || target == current) return;
+    store.moveFolderTo(child.id, target == Quest.rootFolderId ? null : target);
+    final name = target == Quest.rootFolderId
+        ? l10n.questsWithoutFolder
+        : store.folderPath(target);
+    messenger.showSnackBar(SnackBar(content: Text(l10n.questMoved(name))));
+  }
+
   /// «Переместить…»: выбор папки, перенос и подсказка, куда.
   Future<void> _moveQuest(BuildContext context, Quest quest) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
-    final target =
-        await pickQuestFolder(context, store, current: quest.folderId);
+    final target = await pickQuestFolder(
+      context,
+      store,
+      current: quest.folderId,
+    );
     if (target == null || target == quest.folderId) return;
     store.moveQuest(quest.id, target);
     final name = target == Quest.rootFolderId
@@ -362,17 +409,19 @@ class QuestFolderPage extends StatelessWidget {
 
   /// Галочка «Выполнено» прямо в списке — сохраняется сразу.
   void _toggleCompleted(Quest quest) {
-    store.updateQuest(quest.copyWith(
-      isCompleted: !quest.isCompleted,
-      updatedAt: DateTime.now(),
-    ));
+    store.updateQuest(
+      quest.copyWith(
+        isCompleted: !quest.isCompleted,
+        updatedAt: DateTime.now(),
+      ),
+    );
   }
 
   static Color _priorityColor(QuestPriority priority) => switch (priority) {
-        QuestPriority.high => Colors.red,
-        QuestPriority.medium => Colors.orange,
-        QuestPriority.low => Colors.green,
-      };
+    QuestPriority.high => Colors.red,
+    QuestPriority.medium => Colors.orange,
+    QuestPriority.low => Colors.green,
+  };
 
   static String _priorityText(QuestPriority priority, AppLocalizations l10n) =>
       switch (priority) {
@@ -422,8 +471,10 @@ class QuestFolderPage extends StatelessWidget {
                     ),
                   ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: priorityColor.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(4),
@@ -501,14 +552,14 @@ class QuestFolderPage extends StatelessWidget {
     final color = overdue
         ? Colors.red
         : today
-            ? Colors.orange
-            : Colors.grey.shade600;
+        ? Colors.orange
+        : Colors.grey.shade600;
     final date = formatQuestDay(quest.dueDate!, l10n.localeName);
     final text = overdue
         ? '$date · ${l10n.questOverdue}'
         : today
-            ? l10n.questDueToday
-            : date;
+        ? l10n.questDueToday
+        : date;
     return Row(
       key: Key('quest_due_${quest.id}'),
       mainAxisSize: MainAxisSize.min,
@@ -532,18 +583,14 @@ class QuestFolderPage extends StatelessWidget {
     IconData icon,
     String label, {
     bool danger = false,
-  }) =>
-      PopupMenuItem(
-        value: value,
-        child: Row(
-          children: [
-            Icon(icon, size: 20, color: danger ? Colors.red : null),
-            const SizedBox(width: 12),
-            Text(
-              label,
-              style: danger ? const TextStyle(color: Colors.red) : null,
-            ),
-          ],
-        ),
-      );
+  }) => PopupMenuItem(
+    value: value,
+    child: Row(
+      children: [
+        Icon(icon, size: 20, color: danger ? Colors.red : null),
+        const SizedBox(width: 12),
+        Text(label, style: danger ? const TextStyle(color: Colors.red) : null),
+      ],
+    ),
+  );
 }

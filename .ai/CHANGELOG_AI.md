@@ -2,6 +2,111 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 23:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** релиз 1.5.1 (версия, CHANGELOG, README). Задачи «Потока» стали квестами: `FlowItem.questId`, `QuestsStore.ensureFlowFolder/isLoaded`, `FlowStore.addTask/migrateTasks/titleOf/isDone`, диалог быстрой задачи с «Расширенными настройками», общий `QuestsStore` в `HomePage`.
+- **Затронутые файлы:** `pubspec.yaml`, `CHANGELOG.md`, `README.md`, `lib/features/flow/…`, `lib/features/quests/data/quests_store.dart`, `lib/app/home_page.dart`, l10n, `test/features/flow/flow_tasks_as_quests_test.dart`
+- **Проблемы, попытки и решения:** задача и квест — одно и то же (решение Мастера Евгения): отметка и название живут в квесте, пункт дня — ссылка. Ключи диалога (`ask_text_field`, `ask_text_save`) сохранены, чтобы не ломать тесты.
+
+## 2026-12-13 22:50 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `lib/features/stats/` — `computeDayStats` (серии, доля, окно 30 дней), `DayStatsView`, `RoutineStatsPage`; подключено к меню рутины и окну вещества.
+- **Затронутые файлы:** `lib/features/stats/…`, `routines/ui/routine_library_page.dart`, `supplements/ui/supplement_details.dart`, l10n, `test/features/stats/day_stats_test.dart`
+- **Проблемы, попытки и решения:** график — простая полоса из ячеек без новых зависимостей. Для БАДов процента нет (плана приёма нет) — показано число дней.
+
+## 2026-12-13 22:10 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `Exercise.results` (`ExerciseResult`), `ExercisesStore.addResult/removeResult`, `exerciseProgress`, пункт меню и история в карточке.
+- **Затронутые файлы:** `lib/features/exercises/{models,data,ui}/…`, l10n, `test/features/exercises/exercise_results_test.dart`
+- **Проблемы, попытки и решения:** нет. Результат за тот же день заменяется, а не дублируется.
+
+## 2026-12-13 21:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `Routine.weekdays`, `FlowStore.applySchedule` (отметки «день|id рутины» в SharedPreferences `flow_scheduled_json`), диалог расписания, пункт меню у рутины, подпись в плитке.
+- **Затронутые файлы:** `routines/{models/routine,ui/routine_schedule,ui/routine_library_page}.dart`, `flow/{data/flow_store,ui/flow_page}.dart`, l10n, `test/features/flow/flow_schedule_test.dart`
+- **Проблемы, попытки и решения:** до `load()` расписание не применяется (иначе загрузка затёрла бы добавленное).
+
+## 2026-12-13 21:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `LogsPage` стал StatefulWidget: поиск, чипы действия и вида; чистая функция `filterLogs`.
+- **Затронутые файлы:** `lib/features/history/ui/logs_page.dart`, l10n, `test/features/history/{logs_filter,activity_log}_test.dart`
+- **Проблемы, попытки и решения:** чип «Created» дублировал заголовок записи в старом тесте — тест ищет внутри ListTile.
+
+## 2026-12-13 20:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `SlangKind.notIntake`, встроенные `notIntakeWords`, фильтр в `IntakeMatcher.find`, третий раздел в словаре сленга.
+- **Затронутые файлы:** `supplements/{models/slang_entry,data/intake_matcher,ui/slang_page}.dart`, l10n, тесты.
+- **Проблемы, попытки и решения:** два старых теста использовали «кончился» как нейтральное слово — заменены нейтральными.
+
+## 2026-12-13 20:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** поиск по квестам (`QuestSearchPage`, `searchQuests`), кнопка-лупа слева внизу.
+- **Затронутые файлы:** `lib/features/quests/ui/{quest_search_page,quest_folder_page}.dart`, l10n, `test/features/quests/quest_search_test.dart`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:** нет.
+
+## 2026-12-13 19:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** шифрование БД (SQLCipher + ключ в Keystore), переключатель в «Безопасности», зачистка открытых копий в SharedPreferences, ZIP с паролем (экспорт/импорт).
+- **Затронутые файлы:** `pubspec.yaml`, `lib/core/storage/db_key_store.dart`, `lib/features/notes/data/{database_encryption,journal_database_opener,journal_database,notes_repository}.dart`, `lib/features/security/ui/security_settings_page.dart`, `lib/features/export/…`, `lib/features/import/data/zip_import.dart`, l10n, тесты.
+- **Проблемы, попытки и решения:** `ATTACH` нового файла падал с «unable to open» — режим открытия был `readWrite` без создания; нужен `readWriteCreate`. Ошибки расшифровки ZIP всплывают при чтении записей, поэтому ловятся на верхнем уровне `parseZipImport`.
+
+## 2026-12-13 18:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `QuestsStore.generateId` — микросекунды + номер по порядку + случайное число (было: миллисекунды + случайное 0–999).
+- **Затронутые файлы:** `lib/features/quests/data/quests_store.dart`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:** в CI (новый параллельный запуск) случайно упал `moveFolderIn меняет порядок только среди соседей` — RangeError: две из шести папок, созданных в одну миллисекунду, получили одинаковый id (вероятность ~1% на тест). Это настоящая ошибка приложения, а не теста.
+
+## 2026-12-13 17:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по согласию пользователя — CI разнесён на параллельные задачи `test`, `apk`, `debug`; итоговая `build` (её требует защита веток beta/main) ждёт все три с `if: always()` и падает, если какая-то не прошла, затем выкладывает тестовый APK. Плюс устойчивость тестов квестов: `QuestsStore.lastLoad`, помощник `test/helpers/quests_page.dart`; тест переноса папки берёт свои папки по id и прокручивает список.
+- **Затронутые файлы:** `.github/workflows/ci.yml`, `lib/features/quests/data/quests_store.dart`, `test/helpers/quests_page.dart`, `test/features/quests/*`
+- **Проблемы, попытки и решения:** в CI упали `quest_move_test` (папки прошлого теста с теми же названиями в общей базе, нужная за краем списка) и `quest_due_test` (semantics-assert: загрузка экрана дольше 50 мс). Пропущенная задача засчитывается обязательной проверке как успех, поэтому у `build` — `always()` и явная проверка `needs.*.result`.
+
+## 2026-12-13 17:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по согласию пользователя — `cache: gradle` в `actions/setup-java` в `ci.yml` и `release.yml`.
+- **Затронутые файлы:** `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:** сборки PR #51 и #53 падали на 429 от Maven Central при скачивании плагинов Gradle; кэш убирает большую часть запросов.
+
+## 2026-12-13 16:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по просьбе пользователя — словарь сленга для учёта БАДов: «зарядил н, м, х» не находилось, потому что поиск знает только названия из справочника. Свои сокращения/сленг веществ и слова приёма; короткое сокращение считается рядом с дозой с единицей (предложение пользователя) или со словом приёма; «Проверить фразу».
+- **Затронутые файлы:** `lib/features/supplements/{models/slang_entry.dart,data/intake_matcher.dart,data/supplements_store.dart,ui/slang_page.dart,ui/supplements_view.dart}`, `lib/features/export/{data/backup_restore.dart,data/data_category.dart,ui/restore_page.dart}`, ARB-файлы, `test/features/supplements/slang_test.dart`
+- **Проблемы, попытки и решения:** однобуквенное «другое название» уже можно было задать, но оно ловило бы «5 м»; поэтому короткие слова требуют контекста. Точка между цифрами («1.5 л») фразу не обрывает.
+
+## 2026-12-13 15:30 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по отзыву о бете (п. 4) — упражнения: каталог с тегами в Архиве, упражнения в рутинах (ссылкой по id), добавление и создание из «Потока», копия и восстановление.
+- **Затронутые файлы:** `lib/features/exercises/**`, `lib/features/routines/{models/routine.dart,data/routines_store.dart,ui/routine_dialogs.dart,ui/routine_library_page.dart}`, `lib/features/flow/{models/flow_item.dart,data/flow_store.dart,ui/flow_page.dart}`, `lib/features/archive/ui/archive_page.dart`, `lib/features/export/{data/backup_restore.dart,data/data_category.dart,ui/restore_page.dart}`, `lib/features/history/ui/logs_page.dart`, `lib/app/home_page.dart`, ARB-файлы, `test/features/exercises/exercises_test.dart`
+- **Проблемы, попытки и решения:** нет.
+
+## 2026-12-13 14:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по отзыву о бете (п. 2.2 и 3.1) — квесты, задачи и рутины пишут в журнал действий в прежнем формате `ActionLog`; новые действия `complete`/`uncomplete`, вид — в `metadata.kind`.
+- **Затронутые файлы:** `lib/features/{quests,routines,flow}/data/*_store.dart`, `lib/features/history/{models/action_log.dart,ui/logs_page.dart}`, `lib/features/quests/ui/quests_page.dart`, `lib/app/home_page.dart`, ARB-файлы, `test/features/history/activity_log_test.dart`, `test/helpers/routine_stores.dart`
+- **Проблемы, попытки и решения:** `dart format lib` переформатировал весь проект — изменения в чужих файлах откачены, оставлены только в затронутых.
+
+## 2026-12-13 14:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** по отзыву о бете (п. 2.1) — сворачивание шагов рутины в «Потоке» нажатием; признак `collapsed` хранится в `FlowItem`.
+- **Затронутые файлы:** `lib/features/flow/{models/flow_item.dart,data/flow_store.dart,ui/flow_page.dart}`, тесты «Потока», `CHANGELOG.md`, `.ai/CONTEXT.md`
+- **Проблемы, попытки и решения:** первая версия ставила шаги отдельным блоком под `ListTile` и меняла содержимое `title`/`subtitle` — в виджет-тесте падали проверки дерева отрисовки (`_needsLayout`, `_owner != null`). Замена InkWell на GestureDetector не помогла; помогло держать шаги внутри `subtitle`, а значок сворачивания — в `trailing`.
+
 ## 2026-12-13 01:40 CET
 
 - **AI-агент и версия:** Claude Code

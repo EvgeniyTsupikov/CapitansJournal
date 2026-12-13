@@ -14,6 +14,22 @@ import 'dart:convert';
 import 'package:flutter_test_logger/features/export/data/backup_restore.dart';
 import 'package:flutter_test_logger/features/import/data/text_import.dart';
 
+/// Архив зашифрован: пароль не задан ([wrong] false) или не подошёл.
+class ZipPasswordException extends FormatException {
+  const ZipPasswordException({required this.wrong})
+    : super('ZIP password required');
+  final bool wrong;
+}
+
+/// В заголовке записи выставлен бит шифрования (бит 0 общих флагов).
+bool _looksEncrypted(List<int> b) =>
+    b.length > 8 &&
+    b[0] == 0x50 &&
+    b[1] == 0x4B &&
+    b[2] == 3 &&
+    b[3] == 4 &&
+    (b[6] & 1) == 1;
+
 class ZipImportResult {
   const ZipImportResult({
     required this.parsed,
@@ -42,7 +58,24 @@ final RegExp _flatDayPath = RegExp(r'(?:^|/)(\d{4})-(\d{2})-(\d{2})\.md$');
 final RegExp _flatEntry = RegExp(r'^- (\d{1,2}):(\d{2})(?: (.*))?$');
 
 /// Разбирает архив; [FormatException], если это не ZIP.
-ZipImportResult parseZipImport(List<int> bytes) {
+ZipImportResult parseZipImport(List<int> bytes, {String? password}) {
+  try {
+    return _parseZip(bytes, password);
+  } on FormatException {
+    rethrow;
+  } catch (e) {
+    // Ошибки расшифровки всплывают при чтении содержимого записей.
+    if (password == null && _looksEncrypted(bytes)) {
+      throw const ZipPasswordException(wrong: false);
+    }
+    if (password != null && '$e'.contains('password')) {
+      throw const ZipPasswordException(wrong: true);
+    }
+    throw FormatException('Not a ZIP archive: $e');
+  }
+}
+
+ZipImportResult _parseZip(List<int> bytes, String? password) {
   // ZIP начинается с «PK»; без этой проверки декодер молча вернёт пустой
   // архив, и обычный текст выглядел бы как «архив без записей».
   if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4B) {
@@ -50,8 +83,14 @@ ZipImportResult parseZipImport(List<int> bytes) {
   }
   final Archive archive;
   try {
-    archive = ZipDecoder().decodeBytes(bytes);
+    archive = ZipDecoder().decodeBytes(bytes, password: password);
   } catch (e) {
+    if (password == null && _looksEncrypted(bytes)) {
+      throw const ZipPasswordException(wrong: false);
+    }
+    if (password != null && '$e'.contains('password')) {
+      throw const ZipPasswordException(wrong: true);
+    }
     throw FormatException('Not a ZIP archive: $e');
   }
   final files = [
