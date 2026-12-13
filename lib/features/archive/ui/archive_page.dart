@@ -105,9 +105,9 @@ class _ArchivePageState extends State<ArchivePage> {
         if (s.name == saved && mounted) setState(() => _section = s);
       }
     });
-    // Вкладка строится заново при каждом переходе на неё, поэтому
-    // выполненные квесты всегда свежие.
-    _quests.load();
+    // Общее хранилище квестов уже загружено на главном экране и сообщает
+    // об изменениях, поэтому перечитывать базу при каждом показе не нужно.
+    if (!_quests.isLoaded) _quests.load();
     dataRestored.addListener(_reloadQuests);
     _search.addListener(_rebuild);
     // Настройка читается при каждом переходе на вкладку.

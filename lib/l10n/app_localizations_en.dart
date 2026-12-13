@@ -2057,5 +2057,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabLongPressReorderHint =>
-      'Long-pressing a tab opens a window where you can rearrange the tabs';
+      'Press and hold a tab, then drag it to the place you want';
 }

@@ -85,6 +85,21 @@ void main() {
     expect(errors, hasLength(1));
     expect(history.logs, isEmpty);
   });
+
+  test('groupedByDay кэшируется и сбрасывается при изменении записей',
+      () async {
+    await notes.add(Note(text: 'Утро', createdAt: DateTime(2026, 5, 1, 8)));
+    final first = notes.groupedByDay();
+    expect(identical(first, notes.groupedByDay()), isTrue);
+
+    await notes.add(Note(text: 'Вечер', createdAt: DateTime(2026, 5, 2, 20)));
+    final second = notes.groupedByDay();
+    expect(identical(first, second), isFalse);
+    expect(second.keys, ['2026-05-02', '2026-05-01']);
+
+    notes.changeDate(notes.notes.first, DateTime(2026, 5, 3, 20));
+    expect(notes.groupedByDay().keys, contains('2026-05-03'));
+  });
 }
 
 class _FailingRepository extends NotesRepository {

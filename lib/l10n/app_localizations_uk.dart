@@ -2074,5 +2074,5 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tabLongPressReorderHint =>
-      'Довге натискання на вкладку відкриває вікно, де вкладки можна переставити';
+      'Затисніть вкладку й перетягніть на потрібне місце';
 }

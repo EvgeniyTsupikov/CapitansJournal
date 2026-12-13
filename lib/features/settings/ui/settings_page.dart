@@ -246,6 +246,21 @@ class _SettingsPageState extends State<SettingsPage> {
             },
             secondary: const Icon(Icons.new_releases_outlined),
           ),
+          SwitchListTile(
+            key: const Key('animations_switch'),
+            title: Text(l10n.enableAnimations),
+            subtitle: Text(l10n.animationsSubtitle),
+            value: _animationsEnabled,
+            onChanged: (value) {
+              setState(() {
+                _animationsEnabled = value;
+              });
+              saveAnimationsEnabled(value);
+            },
+            secondary: Icon(
+              _animationsEnabled ? Icons.animation : Icons.animation_outlined,
+            ),
+          ),
           ListTile(
             leading: const Icon(Icons.tab),
             title: Text(l10n.tabOrder),
@@ -325,27 +340,6 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             isThreeLine: true,
             onTap: () => _pickRouteFormat(l10n),
-          ),
-
-          const Divider(),
-
-          // ─────────────────────────────────────────────
-          // Анимации
-          // ─────────────────────────────────────────────
-          _SectionHeader(l10n.animations),
-          SwitchListTile(
-            title: Text(l10n.enableAnimations),
-            subtitle: Text(l10n.animationsSubtitle),
-            value: _animationsEnabled,
-            onChanged: (value) {
-              setState(() {
-                _animationsEnabled = value;
-              });
-              saveAnimationsEnabled(value);
-            },
-            secondary: Icon(
-              _animationsEnabled ? Icons.animation : Icons.animation_outlined,
-            ),
           ),
 
           const Divider(),
