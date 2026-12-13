@@ -207,7 +207,15 @@ class QuestsStore extends ChangeNotifier {
       DateTime.now().millisecondsSinceEpoch.toString() +
       Random().nextInt(1000).toString();
 
-  Future<void> load() async {
+  Future<void>? _lastLoad;
+
+  Future<void> load() => _lastLoad = _load();
+
+  /// Ждёт последнюю начатую загрузку (экран квестов загружает хранилище
+  /// сам — тесты ждут её здесь, а не фиксированную паузу).
+  Future<void> get lastLoad async => await _lastLoad;
+
+  Future<void> _load() async {
     final folders = await _folderStorage.load();
     if (folders == null) {
       final now = DateTime.now();

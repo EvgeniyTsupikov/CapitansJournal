@@ -7,16 +7,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
-import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 
-import '../../helpers/localized_app.dart';
+import '../../helpers/quests_page.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   testWidgets('показывает папки и добавляет новую', (tester) async {
-    await tester.pumpWidget(localizedApp(const QuestsPage()));
-    await tester.pumpAndSettle();
+    final page = QuestsStore();
+    await pumpQuestsPage(tester, page);
     for (final name in QuestsStore.defaultFolderNames) {
       expect(find.text(name), findsOneWidget);
     }
@@ -34,15 +33,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Travel'), findsOneWidget);
-    // Сохранение не ждёт экран: читаем хранилище по-настоящему асинхронно.
+    // Сохранение не ждёт экран: дожидаемся записи и читаем заново.
     final store = QuestsStore();
-    await tester.runAsync(store.load);
+    await tester.runAsync(() async {
+      await page.flush();
+      await store.load();
+    });
     expect(store.folders.last.name, 'Travel');
   });
 
   testWidgets('квест можно добавить прямо на первом экране', (tester) async {
-    await tester.pumpWidget(localizedApp(const QuestsPage()));
-    await tester.pumpAndSettle();
+    final page = QuestsStore();
+    await pumpQuestsPage(tester, page);
 
     await tester.tap(find.byKey(const Key('quest_add')));
     await tester.pumpAndSettle();
@@ -58,14 +60,18 @@ void main() {
     expect(find.text('Call mom'), findsOneWidget);
     expect(find.text('Q-1'), findsOneWidget);
     final store = QuestsStore();
-    await tester.runAsync(store.load);
+    await tester.runAsync(() async {
+      await page.flush();
+      await store.load();
+    });
     expect(store.questsIn(Quest.rootFolderId).single.title, 'Call mom');
   });
 
-  testWidgets('внутри папки можно создать папку, а в ней квест',
-      (tester) async {
-    await tester.pumpWidget(localizedApp(const QuestsPage()));
-    await tester.pumpAndSettle();
+  testWidgets('внутри папки можно создать папку, а в ней квест', (
+    tester,
+  ) async {
+    final page = QuestsStore();
+    await pumpQuestsPage(tester, page);
     final parent = QuestsStore.defaultFolderNames.first;
 
     await tester.tap(find.text(parent));
@@ -99,7 +105,10 @@ void main() {
     expect(find.text('Repairs'), findsNothing);
 
     final store = QuestsStore();
-    await tester.runAsync(store.load);
+    await tester.runAsync(() async {
+      await page.flush();
+      await store.load();
+    });
     final repairs = store.folders.firstWhere((f) => f.name == 'Repairs');
     expect(store.folderById(repairs.parentId!)?.name, parent);
   });

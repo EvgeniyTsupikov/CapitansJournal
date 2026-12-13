@@ -10,16 +10,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
-import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 
-import '../../helpers/localized_app.dart';
+import '../../helpers/quests_page.dart';
 
 Quest _q(String id, {String folderId = Quest.rootFolderId}) => Quest(
-      id: id,
-      title: id,
-      folderId: folderId,
-      createdAt: DateTime(2026, 1, 1),
-    );
+  id: id,
+  title: id,
+  folderId: folderId,
+  createdAt: DateTime(2026, 1, 1),
+);
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -83,8 +82,9 @@ void main() {
     expect(saved.folderById(repair)!.parentId, isNull);
   });
 
-  testWidgets('«Переместить…» у папки: себя и вложенные выбрать нельзя',
-      (tester) async {
+  testWidgets('«Переместить…» у папки: себя и вложенные выбрать нельзя', (
+    tester,
+  ) async {
     final store = QuestsStore();
     // Папки — именно этого теста: в базе могут остаться папки прошлых
     // тестов с теми же названиями, а список выбора — длиннее экрана.
@@ -99,10 +99,7 @@ void main() {
       work = store.folders.last;
       await store.flush();
     });
-    await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
-    await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)));
-    await tester.pumpAndSettle();
+    await pumpQuestsPage(tester, store);
 
     await tester.tap(find.byKey(Key('quest_folder_menu_${home.id}')));
     await tester.pumpAndSettle();
@@ -139,24 +136,19 @@ void main() {
       await store.flush();
     });
     final work = store.folders.last;
-    await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
-    // Экран сам читает хранилище и настройки — по-настоящему асинхронно;
-    // ждём, пока чтение закончится, и только потом рисуем кадры.
-    await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)));
-    await tester.pumpAndSettle();
+    await pumpQuestsPage(tester, store);
 
     // Из меню карточки — в «Work».
     final card = find.byKey(const Key('quest_Task'));
-    await tester.tap(find.descendant(
-        of: card, matching: find.byType(PopupMenuButton<String>)));
+    await tester.tap(
+      find.descendant(of: card, matching: find.byType(PopupMenuButton<String>)),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Move…'));
     await tester.pumpAndSettle();
     expect(
       tester
-          .widget<ListTile>(
-              find.byKey(const Key('quest_folder_option_root')))
+          .widget<ListTile>(find.byKey(const Key('quest_folder_option_root')))
           .selected,
       isTrue,
     );
@@ -173,8 +165,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.descendant(
-          of: find.byKey(const Key('quest_folder')),
-          matching: find.text('Work')),
+        of: find.byKey(const Key('quest_folder')),
+        matching: find.text('Work'),
+      ),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const Key('quest_folder')));
