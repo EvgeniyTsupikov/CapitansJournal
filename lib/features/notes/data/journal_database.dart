@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
-import 'package:drift_flutter/drift_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:flutter_test_logger/core/storage/records_database.dart';
+import 'package:flutter_test_logger/features/notes/data/journal_database_opener.dart';
 import 'package:flutter_test_logger/features/notes/models/note.dart';
 
 /// База приложения (Drift/SQLite): записи (`active_notes`), служебные
@@ -13,7 +13,7 @@ import 'package:flutter_test_logger/features/notes/models/note.dart';
 class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
   JournalDatabase({QueryExecutor? executor, Uuid? uuid})
       : _uuid = uuid ?? const Uuid(),
-        super(executor ?? driftDatabase(name: 'capitans_journal'));
+        super(executor ?? openJournalExecutor());
 
   final Uuid _uuid;
 
