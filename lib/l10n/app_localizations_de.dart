@@ -2072,5 +2072,5 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tabLongPressReorderHint =>
-      'Langes Drücken auf einen Tab öffnet ein Fenster zum Umsortieren der Tabs';
+      'Tab gedrückt halten und an die gewünschte Stelle ziehen';
 }

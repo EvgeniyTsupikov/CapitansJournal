@@ -575,7 +575,7 @@ void main() {
     expect(isNewNoteUri(null), isFalse);
   });
 
-  testWidgets('долгое нажатие на вкладку меняет порядок вкладок', (
+  testWidgets('зажать вкладку и потащить — порядок меняется без меню', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({'welcome_shown': true});
@@ -584,25 +584,26 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.longPress(find.byKey(const Key('tab_quests')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('tab_reorder_list')), findsOneWidget);
-
-    // Перетаскиваем «Квесты» (третья) на первое место.
-    final gesture = await tester.startGesture(
-      tester.getCenter(find.byIcon(Icons.drag_handle).at(2)),
-    );
+    final from = tester.getCenter(find.byKey(const Key('tab_quests')));
+    final to = tester.getCenter(find.byKey(const Key('tab_notes')));
+    final gesture = await tester.startGesture(from);
     await tester.pump(const Duration(milliseconds: 600));
-    await gesture.moveBy(const Offset(0, -300));
-    await tester.pump();
+    // Тянем влево по шагам, как палец.
+    for (var i = 1; i <= 10; i++) {
+      await gesture.moveTo(Offset.lerp(from, to, i / 10)! - const Offset(40, 0));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
     await gesture.up();
     await tester.pumpAndSettle();
 
+    expect(find.byType(AlertDialog), findsNothing);
     final tabs = await TabSettings.load();
-    expect(tabs.visibleTabs.first, 'quests');
+    expect(tabs.visibleTabs.indexOf('quests'),
+        lessThan(tabs.visibleTabs.indexOf('calendar')));
+    expect(tabs.visibleTabs.first, 'notes');
   });
 
-  testWidgets('опция выключена — долгое нажатие ничего не открывает', (
+  testWidgets('опция выключена — зажатие не меняет порядок', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
@@ -614,8 +615,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.longPress(find.byKey(const Key('tab_quests')));
+    final from = tester.getCenter(find.byKey(const Key('tab_quests')));
+    final gesture = await tester.startGesture(from);
+    await tester.pump(const Duration(milliseconds: 600));
+    await gesture.moveBy(const Offset(-300, 0));
+    await gesture.up();
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('tab_reorder_list')), findsNothing);
+    final tabs = await TabSettings.load();
+    expect(tabs.visibleTabs.indexOf('quests'), 2);
   });
 }

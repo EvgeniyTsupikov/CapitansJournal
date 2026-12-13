@@ -411,45 +411,33 @@ class _HomePageState extends State<HomePage>
     });
   }
 
-  /// Окно смены порядка видимых вкладок: перетаскиванием; сохраняется сразу.
-  Future<void> _reorderTabsDialog() async {
-    final l10n = AppLocalizations.of(context)!;
+  /// Ключи вкладок — чтобы при перетаскивании узнать, над какой вкладкой палец.
+  final Map<String, GlobalKey> _tabKeys = {};
+
+  /// Вкладка, которую сейчас тащат (null — никакую).
+  String? _dragTab;
+
+  /// Палец ведут по панели вкладок: как только он пересёк середину соседней
+  /// вкладки, вкладки меняются местами. Порядок сохраняется сразу.
+  void _dragTabTo(String id, double x) {
     final visible = List.of(_tabs.visibleTabs);
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: Text(l10n.tabOrder),
-          content: SizedBox(
-            width: double.maxFinite,
-            child: ReorderableListView(
-              key: const Key('tab_reorder_list'),
-              shrinkWrap: true,
-              onReorderItem: (from, to) {
-                setDialogState(
-                  () => visible.insert(to, visible.removeAt(from)),
-                );
-                _applyTabOrder(visible);
-              },
-              children: [
-                for (final id in visible)
-                  ListTile(
-                    key: ValueKey(id),
-                    title: Text(tabName(l10n, id)),
-                    trailing: const Icon(Icons.drag_handle),
-                  ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(l10n.close),
-            ),
-          ],
-        ),
-      ),
-    );
+    final from = visible.indexOf(id);
+    if (from < 0) return;
+    for (var to = 0; to < visible.length; to++) {
+      if (to == from) continue;
+      final box = _tabKeys[visible[to]]?.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.attached) continue;
+      final left = box.localToGlobal(Offset.zero).dx;
+      final center = left + box.size.width / 2;
+      final crossed = to > from ? x > center : x < center;
+      final inside = x >= left && x <= left + box.size.width;
+      if (inside && crossed) {
+        visible.insert(to, visible.removeAt(from));
+        HapticFeedback.selectionClick();
+        _applyTabOrder(visible);
+        return;
+      }
+    }
   }
 
   /// Применяет новый порядок видимых вкладок, оставаясь на текущей вкладке.
@@ -901,15 +889,36 @@ class _HomePageState extends State<HomePage>
                 controller: _tabController!,
                 tabs: [
                   for (final id in visibleTabs)
-                    // Долгое нажатие — окно смены порядка (можно выключить
-                    // в «Порядке вкладок»).
+                    // Зажали вкладку и потащили — она встаёт на новое место
+                    // (можно выключить в «Порядке вкладок»).
                     GestureDetector(
                       key: Key('tab_$id'),
                       behavior: HitTestBehavior.opaque,
-                      onLongPress: _tabs.longPressReorder
-                          ? _reorderTabsDialog
+                      onLongPressStart: _tabs.longPressReorder
+                          ? (_) {
+                              HapticFeedback.mediumImpact();
+                              setState(() => _dragTab = id);
+                            }
                           : null,
-                      child: Tab(text: tabName(l10n, id)),
+                      onLongPressMoveUpdate: _tabs.longPressReorder
+                          ? (d) => _dragTabTo(id, d.globalPosition.dx)
+                          : null,
+                      onLongPressEnd: (_) => setState(() => _dragTab = null),
+                      onLongPressCancel: () => setState(() => _dragTab = null),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: _dragTab == id
+                              ? Theme.of(
+                                  context,
+                                ).colorScheme.primary.withValues(alpha: 0.2)
+                              : null,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Tab(
+                          key: _tabKeys.putIfAbsent(id, GlobalKey.new),
+                          text: tabName(l10n, id),
+                        ),
+                      ),
                     ),
                 ],
               ),

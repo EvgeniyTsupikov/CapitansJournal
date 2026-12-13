@@ -3651,7 +3651,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabLongPressReorderHint.
   ///
   /// In ru, this message translates to:
-  /// **'Долгое нажатие на вкладку открывает окно, где вкладки можно переставить'**
+  /// **'Зажмите вкладку и перетащите на нужное место'**
   String get tabLongPressReorderHint;
 }
 

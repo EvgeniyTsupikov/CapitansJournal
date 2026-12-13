@@ -591,5 +591,5 @@
   "questEncryptPhotos": "Encrypt new photos",
   "questEncryptPhotosHint": "Photos are stored encrypted with a key from the phone's secure storage. Photos already saved are not changed. Photos are not included in backups.",
   "tabLongPressReorder": "Reorder by long press",
-  "tabLongPressReorderHint": "Long-pressing a tab opens a window where you can rearrange the tabs"
+  "tabLongPressReorderHint": "Press and hold a tab, then drag it to the place you want"
 }
