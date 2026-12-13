@@ -969,5 +969,42 @@
   "routineAddExercise": "Добавить упражнение",
   "flowAddExercise": "Упражнение",
   "logKindExercise": "Упражнение",
-  "restoreSectionExercises": "Упражнения"
+  "restoreSectionExercises": "Упражнения",
+  "slangTitle": "Словарь сленга",
+  "slangTileHint": "Свои сокращения и слова приёма: «зарядил н, м, х»",
+  "slangIntro": "Чтобы приёмы находились и в записях на своём языке. Сокращение из 1–2 знаков считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).",
+  "slangProbe": "Проверить фразу",
+  "slangProbeHint": "Например: зарядил н, м, х",
+  "slangProbeNothing": "Ничего не найдено",
+  "slangProbeFound": "Найдено: {names}",
+  "@slangProbeFound": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "slangSupplements": "Сокращения и сленг веществ",
+  "slangSupplementsEmpty": "Пока нет. Нажмите «+»: «м» → Магний.",
+  "slangIntakeWords": "Слова приёма",
+  "slangBuiltIn": "Встроенные: {words}",
+  "@slangBuiltIn": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "slangAdd": "Новое слово",
+  "slangEdit": "Изменить слово",
+  "slangKindSupplement": "Вещество",
+  "slangKindIntake": "Слово приёма",
+  "slangPhrase": "Как пишете",
+  "slangPhraseSupplementHint": "м, магнюха",
+  "slangPhraseIntakeHint": "зарядил, закинул",
+  "slangMeans": "Что значит",
+  "slangNoSupplements": "Сначала добавьте вещество в справочник",
+  "slangShortNote": "только с дозой или словом приёма",
+  "slangShortHint": "Короткое: считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).",
+  "restoreSectionSlang": "Словарь сленга БАДов"
 }

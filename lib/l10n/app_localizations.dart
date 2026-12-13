@@ -3263,6 +3263,144 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Упражнения'**
   String get restoreSectionExercises;
+
+  /// No description provided for @slangTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Словарь сленга'**
+  String get slangTitle;
+
+  /// No description provided for @slangTileHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свои сокращения и слова приёма: «зарядил н, м, х»'**
+  String get slangTileHint;
+
+  /// No description provided for @slangIntro.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чтобы приёмы находились и в записях на своём языке. Сокращение из 1–2 знаков считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).'**
+  String get slangIntro;
+
+  /// No description provided for @slangProbe.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверить фразу'**
+  String get slangProbe;
+
+  /// No description provided for @slangProbeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: зарядил н, м, х'**
+  String get slangProbeHint;
+
+  /// No description provided for @slangProbeNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get slangProbeNothing;
+
+  /// No description provided for @slangProbeFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено: {names}'**
+  String slangProbeFound(String names);
+
+  /// No description provided for @slangSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сокращения и сленг веществ'**
+  String get slangSupplements;
+
+  /// No description provided for @slangSupplementsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет. Нажмите «+»: «м» → Магний.'**
+  String get slangSupplementsEmpty;
+
+  /// No description provided for @slangIntakeWords.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слова приёма'**
+  String get slangIntakeWords;
+
+  /// No description provided for @slangBuiltIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Встроенные: {words}'**
+  String slangBuiltIn(String words);
+
+  /// No description provided for @slangAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое слово'**
+  String get slangAdd;
+
+  /// No description provided for @slangEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить слово'**
+  String get slangEdit;
+
+  /// No description provided for @slangKindSupplement.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вещество'**
+  String get slangKindSupplement;
+
+  /// No description provided for @slangKindIntake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слово приёма'**
+  String get slangKindIntake;
+
+  /// No description provided for @slangPhrase.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как пишете'**
+  String get slangPhrase;
+
+  /// No description provided for @slangPhraseSupplementHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'м, магнюха'**
+  String get slangPhraseSupplementHint;
+
+  /// No description provided for @slangPhraseIntakeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'зарядил, закинул'**
+  String get slangPhraseIntakeHint;
+
+  /// No description provided for @slangMeans.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что значит'**
+  String get slangMeans;
+
+  /// No description provided for @slangNoSupplements.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала добавьте вещество в справочник'**
+  String get slangNoSupplements;
+
+  /// No description provided for @slangShortNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'только с дозой или словом приёма'**
+  String get slangShortNote;
+
+  /// No description provided for @slangShortHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Короткое: считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).'**
+  String get slangShortHint;
+
+  /// No description provided for @restoreSectionSlang.
+  ///
+  /// In ru, this message translates to:
+  /// **'Словарь сленга БАДов'**
+  String get restoreSectionSlang;
 }
 
 class _AppLocalizationsDelegate

@@ -13,7 +13,13 @@
 //   - «L-теанин», «l теанин», «L теанин» — одно и то же (дефис и пробел);
 //   - пересекаются два вещества («Магний» и «Магний B6») — берётся более
 //     длинное совпадение;
-//   - одно вещество в одной записи — один приём.
+//   - одно вещество в одной записи — один приём;
+//   - словарь сленга ([SlangEntry]): свои названия веществ («магнюха»)
+//     и слова приёма («зарядил»). Короткое сокращение (1–2 знака: «м»)
+//     считается, только если рядом доза с единицей («м 400 мг»,
+//     «2 капс н») или в той же фразе (до «.», «!», «?», «;» или
+//     перевода строки) есть слово приёма — встроенное ([intakeWords])
+//     или из словаря: «зарядил н, м, х».
 // Доза — число сразу после названия («магний 400 мг», «глицин: 2») или
 // число с единицей перед ним («2 капсулы глицина»). Время («магний 22:00»)
 // дозой не считается. Число без единицы — в единице вещества. Дозы нет —
@@ -22,7 +28,27 @@
 // ([Intake.counts]).
 
 import 'package:flutter_test_logger/features/notes/models/note.dart';
+import 'package:flutter_test_logger/features/supplements/models/slang_entry.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
+
+/// Встроенные слова приёма; свои добавляются в словаре сленга.
+const List<String> intakeWords = [
+  'принял',
+  'выпил',
+  'выпью',
+  'пью',
+  'съел',
+  'закинул',
+  'зарядил',
+  'took',
+];
+
+/// Сокращение, которое без слова приёма не считается: 1–2 знака.
+bool isShortSlang(String phrase) =>
+    phrase.replaceAll(RegExp(r'[\s\-–]'), '').length <= 2;
+
+/// Граница фразы — для слова приёма рядом с сокращением.
+final RegExp _sentenceEnd = RegExp(r'\.(?!\d)|[!?;\n]');
 
 /// Один приём вещества.
 class Intake {
@@ -133,22 +159,62 @@ String _namePattern(String name) {
   return words.map(_wordPattern).join(r'[\s\-–]*');
 }
 
+RegExp _bounded(String pattern) =>
+    RegExp('(?<![\\p{L}\\p{N}])$pattern(?![\\p{L}\\p{N}])', unicode: true);
+
 class IntakeMatcher {
-  IntakeMatcher(List<Supplement> catalog)
+  IntakeMatcher(List<Supplement> catalog, {List<SlangEntry> slang = const []})
     : _patterns = [
         for (final s in catalog)
           for (final name in s.names)
             if (_namePattern(name) case final p when p.isNotEmpty)
-              (
-                s,
-                RegExp(
-                  '(?<![\\p{L}\\p{N}])$p(?![\\p{L}\\p{N}])',
-                  unicode: true,
-                ),
-              ),
-      ];
+              (s, _bounded(p), false),
+        for (final e in slang)
+          if (e.kind == SlangKind.supplement)
+            if (catalog.where((s) => s.id == e.supplementId).firstOrNull
+                case final s?)
+              if (_namePattern(e.phrase) case final p when p.isNotEmpty)
+                (s, _bounded(p), isShortSlang(e.phrase)),
+      ],
+      _intakeWord = _bounded(
+        [
+          for (final w in [
+            ...intakeWords,
+            for (final e in slang)
+              if (e.kind == SlangKind.intake) e.phrase,
+          ])
+            if (_namePattern(w) case final p when p.isNotEmpty) '(?:$p)',
+        ].join('|'),
+      );
 
-  final List<(Supplement, RegExp)> _patterns;
+  /// Вещество, шаблон названия и нужно ли рядом слово приёма.
+  final List<(Supplement, RegExp, bool)> _patterns;
+
+  /// Любое слово приёма.
+  final RegExp _intakeWord;
+
+  /// Доза с единицей сразу после или перед названием: «м 400 мг»,
+  /// «2 капс н». Число без единицы («м 5») не в счёт.
+  static bool _doseWithUnitNear(String text, int start, int end) {
+    final after = _doseAfter.firstMatch(
+      text.substring(end).split(_clauseEnd).first,
+    );
+    if (after?.group(2) != null) return true;
+    final head = text.substring(0, start).split(_clauseEnd).last;
+    return _doseBefore.hasMatch(head);
+  }
+
+  /// Есть ли слово приёма во фразе, где стоит [start].
+  bool _intakeNear(String text, int start) {
+    var from = 0;
+    for (final m in _sentenceEnd.allMatches(text)) {
+      if (m.start >= start) {
+        return _intakeWord.hasMatch(text.substring(from, m.start));
+      }
+      from = m.end;
+    }
+    return _intakeWord.hasMatch(text.substring(from));
+  }
 
   bool get isEmpty => _patterns.isEmpty;
 
@@ -157,8 +223,13 @@ class IntakeMatcher {
     if (_patterns.isEmpty) return const [];
     final text = _normalize(note.text);
     final hits = <(Supplement, int, int)>[];
-    for (final (supplement, pattern) in _patterns) {
+    for (final (supplement, pattern, needsIntake) in _patterns) {
       for (final m in pattern.allMatches(text)) {
+        if (needsIntake &&
+            !_doseWithUnitNear(text, m.start, m.end) &&
+            !_intakeNear(text, m.start)) {
+          continue;
+        }
         hits.add((supplement, m.start, m.end));
       }
     }

@@ -1865,4 +1865,80 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get restoreSectionExercises => 'Упражнения';
+
+  @override
+  String get slangTitle => 'Словарь сленга';
+
+  @override
+  String get slangTileHint =>
+      'Свои сокращения и слова приёма: «зарядил н, м, х»';
+
+  @override
+  String get slangIntro =>
+      'Чтобы приёмы находились и в записях на своём языке. Сокращение из 1–2 знаков считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).';
+
+  @override
+  String get slangProbe => 'Проверить фразу';
+
+  @override
+  String get slangProbeHint => 'Например: зарядил н, м, х';
+
+  @override
+  String get slangProbeNothing => 'Ничего не найдено';
+
+  @override
+  String slangProbeFound(String names) {
+    return 'Найдено: $names';
+  }
+
+  @override
+  String get slangSupplements => 'Сокращения и сленг веществ';
+
+  @override
+  String get slangSupplementsEmpty => 'Пока нет. Нажмите «+»: «м» → Магний.';
+
+  @override
+  String get slangIntakeWords => 'Слова приёма';
+
+  @override
+  String slangBuiltIn(String words) {
+    return 'Встроенные: $words';
+  }
+
+  @override
+  String get slangAdd => 'Новое слово';
+
+  @override
+  String get slangEdit => 'Изменить слово';
+
+  @override
+  String get slangKindSupplement => 'Вещество';
+
+  @override
+  String get slangKindIntake => 'Слово приёма';
+
+  @override
+  String get slangPhrase => 'Как пишете';
+
+  @override
+  String get slangPhraseSupplementHint => 'м, магнюха';
+
+  @override
+  String get slangPhraseIntakeHint => 'зарядил, закинул';
+
+  @override
+  String get slangMeans => 'Что значит';
+
+  @override
+  String get slangNoSupplements => 'Сначала добавьте вещество в справочник';
+
+  @override
+  String get slangShortNote => 'только с дозой или словом приёма';
+
+  @override
+  String get slangShortHint =>
+      'Короткое: считается, только если рядом доза с единицей («м 400 мг») или в той же фразе есть слово приёма («зарядил м»).';
+
+  @override
+  String get restoreSectionSlang => 'Словарь сленга БАДов';
 }

@@ -16,6 +16,7 @@ import 'package:flutter_test_logger/features/supplements/data/intake_matcher.dar
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
 import 'package:flutter_test_logger/features/supplements/ui/supplement_details.dart';
+import 'package:flutter_test_logger/features/supplements/ui/slang_page.dart';
 import 'package:flutter_test_logger/features/supplements/ui/supplement_dialogs.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
@@ -189,7 +190,10 @@ class SupplementsView extends StatelessWidget {
   Widget _build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final grey = TextStyle(color: Colors.grey.shade600);
-    final intakes = IntakeMatcher(store.supplements).bySupplement(notes);
+    final intakes = IntakeMatcher(
+      store.supplements,
+      slang: store.slang,
+    ).bySupplement(notes);
     final addCategory = Padding(
       padding: const EdgeInsets.all(16),
       child: OutlinedButton.icon(
@@ -210,6 +214,23 @@ class SupplementsView extends StatelessWidget {
     }
     return ListView(
       children: [
+        ListTile(
+          key: const Key('supplement_slang'),
+          leading: const Icon(Icons.translate),
+          title: Text(l10n.slangTitle),
+          subtitle: Text(
+            store.slang.isEmpty
+                ? l10n.slangTileHint
+                : store.slang.map((e) => e.phrase).join(', '),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(builder: (_) => SlangPage(store: store)),
+          ),
+        ),
         for (final category in store.categories)
           ExpansionTile(
             key: PageStorageKey('supplement_category_${category.id}'),

@@ -1846,4 +1846,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreSectionExercises => 'Exercises';
+
+  @override
+  String get slangTitle => 'Slang dictionary';
+
+  @override
+  String get slangTileHint =>
+      'Your abbreviations and intake words: “took m, z”';
+
+  @override
+  String get slangIntro =>
+      'So intakes are found in notes written your way. A 1–2 character abbreviation counts only next to a dose with a unit (“m 400 mg”) or when the same sentence has an intake word (“took m”).';
+
+  @override
+  String get slangProbe => 'Test a phrase';
+
+  @override
+  String get slangProbeHint => 'For example: took m, z';
+
+  @override
+  String get slangProbeNothing => 'Nothing found';
+
+  @override
+  String slangProbeFound(String names) {
+    return 'Found: $names';
+  }
+
+  @override
+  String get slangSupplements => 'Abbreviations and slang for substances';
+
+  @override
+  String get slangSupplementsEmpty => 'None yet. Tap “+”: “m” → Magnesium.';
+
+  @override
+  String get slangIntakeWords => 'Intake words';
+
+  @override
+  String slangBuiltIn(String words) {
+    return 'Built-in: $words';
+  }
+
+  @override
+  String get slangAdd => 'New word';
+
+  @override
+  String get slangEdit => 'Edit word';
+
+  @override
+  String get slangKindSupplement => 'Substance';
+
+  @override
+  String get slangKindIntake => 'Intake word';
+
+  @override
+  String get slangPhrase => 'How you write it';
+
+  @override
+  String get slangPhraseSupplementHint => 'm, mag';
+
+  @override
+  String get slangPhraseIntakeHint => 'took, popped';
+
+  @override
+  String get slangMeans => 'Means';
+
+  @override
+  String get slangNoSupplements => 'Add a substance to the catalog first';
+
+  @override
+  String get slangShortNote => 'only with a dose or an intake word';
+
+  @override
+  String get slangShortHint =>
+      'Short: counts only next to a dose with a unit (“m 400 mg”) or when the same sentence has an intake word (“took m”).';
+
+  @override
+  String get restoreSectionSlang => 'Supplement slang dictionary';
 }

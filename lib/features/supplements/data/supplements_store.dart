@@ -1,7 +1,8 @@
 // lib/features/supplements/data/supplements_store.dart
 //
 // Справочник БАДов в базе (таблица `records`, коллекции
-// `supplement_categories_json` и `supplements_json`) — как квесты и команды:
+// `supplement_categories_json`, `supplements_json` и словарь сленга
+// `supplement_slang_json`) — как квесты и команды:
 // попадает в резервную копию и восстанавливается из неё. Сначала пуст:
 // категории и вещества добавляются вручную (Архив → «БАДы»).
 
@@ -10,14 +11,23 @@ import 'package:uuid/uuid.dart';
 
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
+import 'package:flutter_test_logger/features/supplements/models/slang_entry.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
 
 class SupplementsStore extends ChangeNotifier {
   SupplementsStore({
     JsonListStore<SupplementCategory>? categoryStorage,
     JsonListStore<Supplement>? supplementStorage,
+    JsonListStore<SlangEntry>? slangStorage,
   }) : _categoryStorage = categoryStorage ?? defaultCategoryStorage,
-       _supplementStorage = supplementStorage ?? defaultSupplementStorage;
+       _supplementStorage = supplementStorage ?? defaultSupplementStorage,
+       _slangStorage = slangStorage ?? defaultSlangStorage;
+
+  static final JsonListStore<SlangEntry> defaultSlangStorage = DbListStore(
+    key: 'supplement_slang_json',
+    fromJson: SlangEntry.fromJson,
+    toJson: (e) => e.toJson(),
+  );
 
   static final JsonListStore<SupplementCategory> defaultCategoryStorage =
       DbListStore(
@@ -34,12 +44,17 @@ class SupplementsStore extends ChangeNotifier {
 
   final JsonListStore<SupplementCategory> _categoryStorage;
   final JsonListStore<Supplement> _supplementStorage;
+  final JsonListStore<SlangEntry> _slangStorage;
 
   List<SupplementCategory> _categories = [];
   List<Supplement> _supplements = [];
+  List<SlangEntry> _slang = [];
 
   List<SupplementCategory> get categories => _categories;
   List<Supplement> get supplements => _supplements;
+
+  /// Словарь сленга, по порядку добавления.
+  List<SlangEntry> get slang => _slang;
 
   List<Supplement> inCategory(String categoryId) =>
       _supplements.where((s) => s.categoryId == categoryId).toList();
@@ -54,11 +69,46 @@ class SupplementsStore extends ChangeNotifier {
   Future<void> load() async {
     _categories = await _categoryStorage.load() ?? [];
     _supplements = await _supplementStorage.load() ?? [];
+    _slang = await _slangStorage.load() ?? [];
     notifyListeners();
   }
 
   Future<void> _saveCategories() => _categoryStorage.save(_categories);
   Future<void> _saveSupplements() => _supplementStorage.save(_supplements);
+  Future<void> _saveSlang() => _slangStorage.save(_slang);
+
+  /// Новое слово словаря; пустое — ничего.
+  Future<void> addSlang({
+    required String phrase,
+    required SlangKind kind,
+    String? supplementId,
+  }) async {
+    final text = phrase.trim();
+    if (text.isEmpty) return;
+    _slang = [
+      ..._slang,
+      SlangEntry(
+        id: const Uuid().v4(),
+        phrase: text,
+        kind: kind,
+        supplementId: kind == SlangKind.supplement ? supplementId : null,
+      ),
+    ];
+    notifyListeners();
+    await _saveSlang();
+  }
+
+  Future<void> updateSlang(SlangEntry entry) async {
+    _slang = [for (final e in _slang) e.id == entry.id ? entry : e];
+    notifyListeners();
+    await _saveSlang();
+  }
+
+  Future<void> deleteSlang(String id) async {
+    _slang = _slang.where((e) => e.id != id).toList();
+    notifyListeners();
+    await _saveSlang();
+  }
 
   Future<SupplementCategory> addCategory(String name) async {
     final category = SupplementCategory(
@@ -152,7 +202,12 @@ class SupplementsStore extends ChangeNotifier {
 
   Future<void> deleteSupplement(Supplement supplement) async {
     _supplements = _supplements.where((s) => s.id != supplement.id).toList();
+    // Сленг удалённого вещества больше ничего не значит.
+    final slang = _slang.where((e) => e.supplementId != supplement.id).toList();
+    final slangChanged = slang.length != _slang.length;
+    _slang = slang;
     notifyListeners();
     await _saveSupplements();
+    if (slangChanged) await _saveSlang();
   }
 }

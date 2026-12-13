@@ -36,6 +36,7 @@ String restoreSectionName(AppLocalizations l10n, RestoreSection section) =>
       RestoreSection.routines => l10n.restoreSectionRoutines,
       RestoreSection.routineComplexes => l10n.restoreSectionRoutineComplexes,
       RestoreSection.exercises => l10n.restoreSectionExercises,
+      RestoreSection.supplementSlang => l10n.restoreSectionSlang,
       RestoreSection.flow => l10n.restoreSectionFlow,
       RestoreSection.settings => l10n.restoreSectionSettings,
     };

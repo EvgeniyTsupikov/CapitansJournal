@@ -48,6 +48,7 @@ import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart
 import 'package:flutter_test_logger/features/exercises/models/exercise.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
+import 'package:flutter_test_logger/features/supplements/models/slang_entry.dart';
 import 'package:flutter_test_logger/features/supplements/data/supplements_store.dart';
 import 'package:flutter_test_logger/features/supplements/models/supplement.dart';
 import 'package:flutter_test_logger/features/export/data/data_category.dart';
@@ -64,6 +65,7 @@ enum RestoreSection {
   facts,
   supplementCategories,
   supplements,
+  supplementSlang,
   routineFolders,
   routines,
   routineComplexes,
@@ -187,6 +189,7 @@ class RestorePlan {
   List<ActionLog>? _history;
   List<SupplementCategory>? _supplementCategories;
   List<Supplement>? _supplements;
+  List<SlangEntry>? _supplementSlang;
   List<RoutineFolder>? _routineFolders;
   List<Routine>? _routines;
   List<RoutineComplex>? _routineComplexes;
@@ -283,9 +286,9 @@ class RestorePlan {
         if (questIds.add(q.id))
           switch (folderMap[q.folderId]) {
             final to? when to != q.folderId => Quest.fromJson({
-                ...storages.quests.toJson(q),
-                'folderId': to,
-              }),
+              ...storages.quests.toJson(q),
+              'folderId': to,
+            }),
             _ => q,
           },
     ];
@@ -359,6 +362,14 @@ class RestorePlan {
       storages.supplements,
       contents.list(storages.supplements.key),
       (s) => s.id,
+    );
+
+    plan._supplementSlang = await _merge(
+      plan,
+      RestoreSection.supplementSlang,
+      storages.supplementSlang,
+      contents.list(storages.supplementSlang.key),
+      (e) => e.id,
     );
 
     // Рутины, их папки и комплексы, поток — по id.
@@ -465,10 +476,11 @@ class RestorePlan {
       _supplementCategories,
       storages.supplementCategories,
     );
+    await save(RestoreSection.supplements, _supplements, storages.supplements);
     await save(
-      RestoreSection.supplements,
-      _supplements,
-      storages.supplements,
+      RestoreSection.supplementSlang,
+      _supplementSlang,
+      storages.supplementSlang,
     );
     await save(
       RestoreSection.routineFolders,
@@ -599,6 +611,8 @@ class RestoreStorages {
       SupplementsStore.defaultCategoryStorage;
   JsonListStore<Supplement> get supplements =>
       SupplementsStore.defaultSupplementStorage;
+  JsonListStore<SlangEntry> get supplementSlang =>
+      SupplementsStore.defaultSlangStorage;
   JsonListStore<RoutineFolder> get routineFolders =>
       RoutinesStore.defaultFolderStorage;
   JsonListStore<Routine> get routines => RoutinesStore.defaultRoutineStorage;

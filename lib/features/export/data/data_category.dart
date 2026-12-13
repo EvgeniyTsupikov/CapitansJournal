@@ -37,6 +37,7 @@ const Map<String, DataCategory> _keyCategories = {
   'day_facts': DataCategory.places,
   'supplement_categories_json': DataCategory.supplements,
   'supplements_json': DataCategory.supplements,
+  'supplement_slang_json': DataCategory.supplements,
   'routine_folders_json': DataCategory.routines,
   'routines_json': DataCategory.routines,
   'routine_complexes_json': DataCategory.routines,
@@ -76,7 +77,8 @@ DataCategory categoryOfSection(RestoreSection section) => switch (section) {
   RestoreSection.history => DataCategory.history,
   RestoreSection.facts => DataCategory.places,
   RestoreSection.supplementCategories ||
-  RestoreSection.supplements => DataCategory.supplements,
+  RestoreSection.supplements ||
+  RestoreSection.supplementSlang => DataCategory.supplements,
   RestoreSection.routineFolders ||
   RestoreSection.routines ||
   RestoreSection.routineComplexes ||

@@ -1859,4 +1859,82 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get restoreSectionExercises => 'Übungen';
+
+  @override
+  String get slangTitle => 'Slang-Wörterbuch';
+
+  @override
+  String get slangTileHint =>
+      'Eigene Abkürzungen und Einnahmewörter: „genommen m, z“';
+
+  @override
+  String get slangIntro =>
+      'Damit Einnahmen auch in Einträgen in deiner Sprache erkannt werden. Eine Abkürzung mit 1–2 Zeichen zählt nur neben einer Dosis mit Einheit („m 400 mg“) oder wenn im selben Satz ein Einnahmewort steht („genommen m“).';
+
+  @override
+  String get slangProbe => 'Satz prüfen';
+
+  @override
+  String get slangProbeHint => 'Zum Beispiel: genommen m, z';
+
+  @override
+  String get slangProbeNothing => 'Nichts gefunden';
+
+  @override
+  String slangProbeFound(String names) {
+    return 'Gefunden: $names';
+  }
+
+  @override
+  String get slangSupplements => 'Abkürzungen und Slang für Stoffe';
+
+  @override
+  String get slangSupplementsEmpty =>
+      'Noch keine. Tippe auf „+“: „m“ → Magnesium.';
+
+  @override
+  String get slangIntakeWords => 'Einnahmewörter';
+
+  @override
+  String slangBuiltIn(String words) {
+    return 'Eingebaut: $words';
+  }
+
+  @override
+  String get slangAdd => 'Neues Wort';
+
+  @override
+  String get slangEdit => 'Wort bearbeiten';
+
+  @override
+  String get slangKindSupplement => 'Stoff';
+
+  @override
+  String get slangKindIntake => 'Einnahmewort';
+
+  @override
+  String get slangPhrase => 'Wie du es schreibst';
+
+  @override
+  String get slangPhraseSupplementHint => 'm, Mag';
+
+  @override
+  String get slangPhraseIntakeHint => 'genommen, eingeworfen';
+
+  @override
+  String get slangMeans => 'Bedeutet';
+
+  @override
+  String get slangNoSupplements =>
+      'Füge zuerst einen Stoff zum Verzeichnis hinzu';
+
+  @override
+  String get slangShortNote => 'nur mit Dosis oder Einnahmewort';
+
+  @override
+  String get slangShortHint =>
+      'Kurz: zählt nur neben einer Dosis mit Einheit („m 400 mg“) oder wenn im selben Satz ein Einnahmewort steht („genommen m“).';
+
+  @override
+  String get restoreSectionSlang => 'Slang-Wörterbuch für Nahrungsergänzung';
 }
