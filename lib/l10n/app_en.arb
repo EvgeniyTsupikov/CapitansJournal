@@ -594,5 +594,14 @@
   "tabLongPressReorderHint": "Press and hold a tab, then drag it to the place you want",
   "questCreatedOn": "Created {date}",
   "questActive": "Active",
-  "archiveNoQuests": "No quests yet"
+  "archiveNoQuests": "No quests yet",
+  "details": "Details",
+  "flowKindTask": "Task",
+  "flowKindRoutine": "Routine",
+  "flowKindComplex": "Complex",
+  "flowKindExercise": "Exercise",
+  "flowInfoDay": "Day: {day}",
+  "flowInfoDoneAt": "Done at {time}",
+  "flowInfoNotDone": "Not done",
+  "flowInfoSteps": "Steps"
 }

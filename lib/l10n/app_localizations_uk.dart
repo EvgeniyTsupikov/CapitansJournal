@@ -2086,4 +2086,35 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get archiveNoQuests => 'Квестів поки немає';
+
+  @override
+  String get details => 'Подробиці';
+
+  @override
+  String get flowKindTask => 'Завдання';
+
+  @override
+  String get flowKindRoutine => 'Рутина';
+
+  @override
+  String get flowKindComplex => 'Комплекс';
+
+  @override
+  String get flowKindExercise => 'Вправа';
+
+  @override
+  String flowInfoDay(String day) {
+    return 'День: $day';
+  }
+
+  @override
+  String flowInfoDoneAt(String time) {
+    return 'Виконано о $time';
+  }
+
+  @override
+  String get flowInfoNotDone => 'Не виконано';
+
+  @override
+  String get flowInfoSteps => 'Кроки';
 }

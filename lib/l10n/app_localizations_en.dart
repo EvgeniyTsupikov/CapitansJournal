@@ -2069,4 +2069,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveNoQuests => 'No quests yet';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get flowKindTask => 'Task';
+
+  @override
+  String get flowKindRoutine => 'Routine';
+
+  @override
+  String get flowKindComplex => 'Complex';
+
+  @override
+  String get flowKindExercise => 'Exercise';
+
+  @override
+  String flowInfoDay(String day) {
+    return 'Day: $day';
+  }
+
+  @override
+  String flowInfoDoneAt(String time) {
+    return 'Done at $time';
+  }
+
+  @override
+  String get flowInfoNotDone => 'Not done';
+
+  @override
+  String get flowInfoSteps => 'Steps';
 }

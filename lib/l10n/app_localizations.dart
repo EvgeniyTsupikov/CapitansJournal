@@ -3671,6 +3671,60 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Квестов пока нет'**
   String get archiveNoQuests;
+
+  /// No description provided for @details.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подробности'**
+  String get details;
+
+  /// No description provided for @flowKindTask.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задача'**
+  String get flowKindTask;
+
+  /// No description provided for @flowKindRoutine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина'**
+  String get flowKindRoutine;
+
+  /// No description provided for @flowKindComplex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комплекс'**
+  String get flowKindComplex;
+
+  /// No description provided for @flowKindExercise.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнение'**
+  String get flowKindExercise;
+
+  /// No description provided for @flowInfoDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'День: {day}'**
+  String flowInfoDay(String day);
+
+  /// No description provided for @flowInfoDoneAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выполнено в {time}'**
+  String flowInfoDoneAt(String time);
+
+  /// No description provided for @flowInfoNotDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не выполнено'**
+  String get flowInfoNotDone;
+
+  /// No description provided for @flowInfoSteps.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаги'**
+  String get flowInfoSteps;
 }
 
 class _AppLocalizationsDelegate

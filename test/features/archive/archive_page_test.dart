@@ -240,6 +240,29 @@ void main() {
     expect(find.textContaining('Created'), findsOneWidget);
   });
 
+  testWidgets('квест в архиве: (i) — подробности, кнопка — правка', (
+    tester,
+  ) async {
+    await pump(tester);
+    await openSection(tester, 'quests');
+
+    final info = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('archive_quest_info_'),
+    );
+    expect(info, findsWidgets);
+    await tester.tap(info.first);
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byKey(const Key('quest_preview_edit')), findsOneWidget);
+
+    // Из окна — к правке квеста.
+    await tester.tap(find.byKey(const Key('quest_preview_edit')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quest_dates_info')), findsOneWidget);
+  });
+
   testWidgets('счётчики: порядок и скрытые — из настроек', (tester) async {
     SharedPreferences.setMockInitialValues({
       'archive_counters_order': ['notes', 'days', 'months'],

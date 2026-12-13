@@ -1065,5 +1065,28 @@
     }
   },
   "questActive": "Активен",
-  "archiveNoQuests": "Квестов пока нет"
+  "archiveNoQuests": "Квестов пока нет",
+  "details": "Подробности",
+  "flowKindTask": "Задача",
+  "flowKindRoutine": "Рутина",
+  "flowKindComplex": "Комплекс",
+  "flowKindExercise": "Упражнение",
+  "flowInfoDay": "День: {day}",
+  "@flowInfoDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "flowInfoDoneAt": "Выполнено в {time}",
+  "@flowInfoDoneAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "flowInfoNotDone": "Не выполнено",
+  "flowInfoSteps": "Шаги"
 }

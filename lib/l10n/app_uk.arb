@@ -594,5 +594,14 @@
   "tabLongPressReorderHint": "Затисніть вкладку й перетягніть на потрібне місце",
   "questCreatedOn": "Створено {date}",
   "questActive": "Активний",
-  "archiveNoQuests": "Квестів поки немає"
+  "archiveNoQuests": "Квестів поки немає",
+  "details": "Подробиці",
+  "flowKindTask": "Завдання",
+  "flowKindRoutine": "Рутина",
+  "flowKindComplex": "Комплекс",
+  "flowKindExercise": "Вправа",
+  "flowInfoDay": "День: {day}",
+  "flowInfoDoneAt": "Виконано о {time}",
+  "flowInfoNotDone": "Не виконано",
+  "flowInfoSteps": "Кроки"
 }

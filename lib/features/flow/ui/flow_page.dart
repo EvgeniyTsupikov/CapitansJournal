@@ -13,7 +13,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/exercises/ui/exercise_dialogs.dart';
+import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/ui/flow_item_info.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
@@ -376,6 +378,20 @@ class _FlowPageState extends State<FlowPage> {
   }
 
   /// Полная правка квеста, на который ссылается задача.
+  /// Подробности: у задачи-квеста — карточка квеста (с кнопкой «Править»),
+  /// у остальных элементов — краткая справка.
+  void _showDetails(FlowItem item) {
+    final store = widget.quests;
+    final quest = item.questId == null
+        ? null
+        : store?.quests.where((q) => q.id == item.questId).firstOrNull;
+    if (quest != null) {
+      showQuestPreview(context, quest, onEdit: () => _openQuest(item));
+    } else {
+      showFlowItemInfo(context, widget.flow, item);
+    }
+  }
+
   Future<void> _openQuest(FlowItem task) async {
     final store = widget.quests;
     final id = task.questId;
@@ -525,6 +541,8 @@ class _FlowPageState extends State<FlowPage> {
             initial: widget.flow.titleOf(item),
           );
           if (title != null) widget.flow.rename(item.id, title);
+        case 'details':
+          _showDetails(item);
         case 'quest':
           await _openQuest(item);
         case 'delete':
@@ -532,6 +550,11 @@ class _FlowPageState extends State<FlowPage> {
       }
     },
     itemBuilder: (_) => [
+      PopupMenuItem(
+        key: const Key('flow_details'),
+        value: 'details',
+        child: Text(l10n.details),
+      ),
       if (item.isTask) PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
       if (item.questId != null)
         PopupMenuItem(

@@ -23,6 +23,7 @@ import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_counters.dart';
 import 'package:flutter_test_logger/features/archive/data/archive_notes.dart';
 import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
+import 'package:flutter_test_logger/features/quests/ui/quest_edit_page.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/facts/models/day_fact.dart';
 import 'package:flutter_test_logger/features/facts/models/summary_period.dart';
@@ -609,6 +610,26 @@ class _ArchivePageState extends State<ArchivePage> {
     );
   }
 
+  /// Подробности квеста; из окна можно перейти к правке.
+  void _previewQuest(Quest quest) =>
+      showQuestPreview(context, quest, onEdit: () => _editQuest(quest));
+
+  Future<void> _editQuest(Quest quest) async {
+    final result = await Navigator.push<Quest>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuestEditPage(
+          quest: quest,
+          knownTags: _quests.allTags,
+          store: _quests,
+        ),
+      ),
+    );
+    if (result != null) {
+      _quests.updateQuest(result.copyWith(updatedAt: DateTime.now()));
+    }
+  }
+
   Widget _questTile(AppLocalizations l10n, Quest quest) {
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 32, right: 16),
@@ -619,10 +640,26 @@ class _ArchivePageState extends State<ArchivePage> {
       subtitle: quest.notes.isEmpty
           ? null
           : Text(quest.notes, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: quest.number == null
-          ? null
-          : Text(quest.code, style: TextStyle(color: Colors.grey.shade600)),
-      onTap: () => showQuestPreview(context, quest),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (quest.number != null)
+            Text(quest.code, style: TextStyle(color: Colors.grey.shade600)),
+          IconButton(
+            key: Key('archive_quest_info_${quest.id}'),
+            icon: const Icon(Icons.info_outline),
+            tooltip: l10n.details,
+            onPressed: () => _previewQuest(quest),
+          ),
+          IconButton(
+            key: Key('archive_quest_edit_${quest.id}'),
+            icon: const Icon(Icons.edit_outlined),
+            tooltip: l10n.edit,
+            onPressed: () => _editQuest(quest),
+          ),
+        ],
+      ),
+      onTap: () => _previewQuest(quest),
     );
   }
 

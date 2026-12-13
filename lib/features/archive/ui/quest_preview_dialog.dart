@@ -9,7 +9,13 @@ import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/ui/quest_dates.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
-Future<void> showQuestPreview(BuildContext context, Quest quest) {
+/// [onEdit] — если задан, в окне есть кнопка «Править»: окно закрывается и
+/// вызывается [onEdit].
+Future<void> showQuestPreview(
+  BuildContext context,
+  Quest quest, {
+  VoidCallback? onEdit,
+}) {
   final l10n = AppLocalizations.of(context)!;
   final label = Theme.of(context).textTheme.labelLarge;
 
@@ -102,6 +108,15 @@ Future<void> showQuestPreview(BuildContext context, Quest quest) {
         ),
       ),
       actions: [
+        if (onEdit != null)
+          TextButton(
+            key: const Key('quest_preview_edit'),
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              onEdit();
+            },
+            child: Text(l10n.edit),
+          ),
         TextButton(
           onPressed: () => Navigator.pop(dialogContext),
           child: Text(l10n.close),

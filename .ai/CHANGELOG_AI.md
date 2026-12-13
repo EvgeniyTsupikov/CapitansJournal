@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 — Подробности квеста/элемента «Потока»
+- `showQuestPreview(..., onEdit:)` — кнопка «Править» (`quest_preview_edit`). Архив: кнопки `archive_quest_info_<id>`/`archive_quest_edit_<id>`. «Поток»: пункт `flow_details` → `_showDetails` (карточка квеста или `showFlowItemInfo` из `flow/ui/flow_item_info.dart`).
+
 ## 2026-12-13 — Даты квестов; активные квесты в архиве
 - `showQuestPreview`: статус (выполнен/«Активен») и «Создан {date}»; `QuestEditPage`: строка `quest_dates_info` (создан · завершён).
 - Архив → «Квесты» (`_questsView`): все квесты, активные перед выполненными; ключ `archiveNoQuests` вместо `archiveNoCompletedQuests`.
