@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 20:00 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** поиск по квестам (`QuestSearchPage`, `searchQuests`), кнопка-лупа слева внизу.
+- **Затронутые файлы:** `lib/features/quests/ui/{quest_search_page,quest_folder_page}.dart`, l10n, `test/features/quests/quest_search_test.dart`, `CHANGELOG.md`
+- **Проблемы, попытки и решения:** нет.
+
 ## 2026-12-13 19:00 CET
 
 - **AI-агент и версия:** Claude Code

@@ -1968,4 +1968,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get zipPasswordField => 'Пароль';
+
+  @override
+  String get questSearchHint => 'Название, заметки, тег или Q-12';
+
+  @override
+  String get questSearchNothing => 'Ничего не найдено';
+
+  @override
+  String get questSearch => 'Поиск по квестам';
 }

@@ -1965,4 +1965,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get zipPasswordField => 'Passwort';
+
+  @override
+  String get questSearchHint => 'Titel, Notizen, Tag oder Q-12';
+
+  @override
+  String get questSearchNothing => 'Nichts gefunden';
+
+  @override
+  String get questSearch => 'Quests suchen';
 }

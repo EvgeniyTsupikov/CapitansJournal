@@ -1014,5 +1014,8 @@
   "zipPasswordHint": "Необязательно: ZIP шифруется AES, без пароля его не открыть",
   "zipPasswordPrompt": "Архив зашифрован — введите пароль",
   "zipPasswordWrong": "Неверный пароль",
-  "zipPasswordField": "Пароль"
+  "zipPasswordField": "Пароль",
+  "questSearchHint": "Название, заметки, тег или Q-12",
+  "questSearchNothing": "Ничего не найдено",
+  "questSearch": "Поиск по квестам"
 }

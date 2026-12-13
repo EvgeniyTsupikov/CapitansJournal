@@ -557,5 +557,8 @@
   "zipPasswordHint": "Необов'язково: ZIP шифрується AES, без пароля його не відкрити",
   "zipPasswordPrompt": "Архів зашифровано — введіть пароль",
   "zipPasswordWrong": "Невірний пароль",
-  "zipPasswordField": "Пароль"
+  "zipPasswordField": "Пароль",
+  "questSearchHint": "Назва, нотатки, тег або Q-12",
+  "questSearchNothing": "Нічого не знайдено",
+  "questSearch": "Пошук квестів"
 }

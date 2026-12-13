@@ -3449,6 +3449,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пароль'**
   String get zipPasswordField;
+
+  /// No description provided for @questSearchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название, заметки, тег или Q-12'**
+  String get questSearchHint;
+
+  /// No description provided for @questSearchNothing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get questSearchNothing;
+
+  /// No description provided for @questSearch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по квестам'**
+  String get questSearch;
 }
 
 class _AppLocalizationsDelegate

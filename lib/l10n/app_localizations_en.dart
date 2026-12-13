@@ -1950,4 +1950,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zipPasswordField => 'Password';
+
+  @override
+  String get questSearchHint => 'Title, notes, tag or Q-12';
+
+  @override
+  String get questSearchNothing => 'Nothing found';
+
+  @override
+  String get questSearch => 'Search quests';
 }

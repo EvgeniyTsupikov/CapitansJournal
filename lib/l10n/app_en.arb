@@ -557,5 +557,8 @@
   "zipPasswordHint": "Optional: the ZIP is AES-encrypted and can't be opened without it",
   "zipPasswordPrompt": "The archive is encrypted — enter the password",
   "zipPasswordWrong": "Wrong password",
-  "zipPasswordField": "Password"
+  "zipPasswordField": "Password",
+  "questSearchHint": "Title, notes, tag or Q-12",
+  "questSearchNothing": "Nothing found",
+  "questSearch": "Search quests"
 }
