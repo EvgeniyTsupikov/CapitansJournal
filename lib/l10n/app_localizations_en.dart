@@ -2032,4 +2032,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flowTasksFolder => 'Tasks from Flow';
+
+  @override
+  String get questPhotos => 'Photos';
+
+  @override
+  String get questPhotoAdd => 'Add photo';
+
+  @override
+  String get questPhotoRemove => 'Remove photo';
+
+  @override
+  String get questPhotoError => 'Could not add the photo';
+
+  @override
+  String get questEncryptPhotos => 'Encrypt new photos';
+
+  @override
+  String get questEncryptPhotosHint =>
+      'Photos are stored encrypted with a key from the phone\'s secure storage. Photos already saved are not changed. Photos are not included in backups.';
 }

@@ -1047,5 +1047,11 @@
     }
   },
   "flowAddTaskAdvanced": "Расширенные настройки",
-  "flowTasksFolder": "Задачи из «Потока»"
+  "flowTasksFolder": "Задачи из «Потока»",
+  "questPhotos": "Фото",
+  "questPhotoAdd": "Добавить фото",
+  "questPhotoRemove": "Убрать фото",
+  "questPhotoError": "Не удалось добавить фото",
+  "questEncryptPhotos": "Шифровать новые фото",
+  "questEncryptPhotosHint": "Фото сохраняются зашифрованными ключом из защищённого хранилища телефона. Уже сохранённые фото не меняются. Фото не входят в резервные копии."
 }

@@ -2047,4 +2047,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get flowTasksFolder => 'Aufgaben aus dem Ablauf';
+
+  @override
+  String get questPhotos => 'Fotos';
+
+  @override
+  String get questPhotoAdd => 'Foto hinzufügen';
+
+  @override
+  String get questPhotoRemove => 'Foto entfernen';
+
+  @override
+  String get questPhotoError => 'Foto konnte nicht hinzugefügt werden';
+
+  @override
+  String get questEncryptPhotos => 'Neue Fotos verschlüsseln';
+
+  @override
+  String get questEncryptPhotosHint =>
+      'Fotos werden mit einem Schlüssel aus dem sicheren Speicher des Telefons verschlüsselt gespeichert. Bereits gespeicherte Fotos bleiben unverändert. Fotos sind nicht in Backups enthalten.';
 }

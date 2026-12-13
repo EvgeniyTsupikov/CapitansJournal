@@ -38,6 +38,9 @@ class QuestSettings extends ChangeNotifier {
   QuestOrder order = QuestOrder.added;
   bool showNumber = true;
   bool showTags = true;
+
+  /// Шифровать новые фото ключом из Keystore. Уже сохранённые не меняются.
+  bool encryptPhotos = true;
   QuestPriority defaultPriority = QuestPriority.medium;
 
   Future<void> load() async {
@@ -45,7 +48,7 @@ class QuestSettings extends ChangeNotifier {
     final raw = prefs.getString(prefsKey);
     if (raw != null) {
       try {
-        _apply(jsonDecode(raw) as Map<String, dynamic>);
+        applyJson(jsonDecode(raw) as Map<String, dynamic>);
       } on Object {
         // Испорченная строка — остаются настройки по умолчанию.
       }
@@ -53,12 +56,14 @@ class QuestSettings extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _apply(Map<String, dynamic> json) {
+  /// Применяет настройки из JSON (то, что лежит в `quest_settings`).
+  void applyJson(Map<String, dynamic> json) {
     showCompleted = json['showCompleted'] as bool? ?? showCompleted;
     completedLast = json['completedLast'] as bool? ?? completedLast;
     order = QuestOrder.values.asNameMap()[json['order']] ?? order;
     showNumber = json['showNumber'] as bool? ?? showNumber;
     showTags = json['showTags'] as bool? ?? showTags;
+    encryptPhotos = json['encryptPhotos'] as bool? ?? encryptPhotos;
     defaultPriority =
         QuestPriority.values.asNameMap()[json['defaultPriority']] ??
             defaultPriority;
@@ -70,6 +75,7 @@ class QuestSettings extends ChangeNotifier {
         'order': order.name,
         'showNumber': showNumber,
         'showTags': showTags,
+        'encryptPhotos': encryptPhotos,
         'defaultPriority': defaultPriority.name,
       };
 

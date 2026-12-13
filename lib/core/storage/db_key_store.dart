@@ -19,14 +19,15 @@ abstract interface class DbKeyStore {
 }
 
 class SecureDbKeyStore implements DbKeyStore {
-  const SecureDbKeyStore();
+  /// [name] — имя записи в защищённом хранилище: у базы и у фото ключи разные.
+  const SecureDbKeyStore({this.name = 'journal_db_key'});
 
-  static const String _name = 'journal_db_key';
+  final String name;
   static const FlutterSecureStorage _storage = FlutterSecureStorage();
 
   @override
   Future<String?> read() async {
-    final value = await _storage.read(key: _name);
+    final value = await _storage.read(key: name);
     return value != null && RegExp(r'^[0-9a-f]{64}$').hasMatch(value)
         ? value
         : null;
@@ -39,7 +40,7 @@ class SecureDbKeyStore implements DbKeyStore {
       for (var i = 0; i < 32; i++)
         random.nextInt(256).toRadixString(16).padLeft(2, '0'),
     ].join();
-    await _storage.write(key: _name, value: key);
+    await _storage.write(key: name, value: key);
     // Убеждаемся, что ключ действительно записался, до шифрования базы.
     if (await read() != key) {
       throw StateError('Ключ шифрования не сохранился');

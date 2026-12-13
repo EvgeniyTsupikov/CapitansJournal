@@ -583,5 +583,11 @@
   "statsLastDays": "Letzte {n} Tage",
   "statsTitle": "Statistik",
   "flowAddTaskAdvanced": "Erweiterte Einstellungen",
-  "flowTasksFolder": "Aufgaben aus dem Ablauf"
+  "flowTasksFolder": "Aufgaben aus dem Ablauf",
+  "questPhotos": "Fotos",
+  "questPhotoAdd": "Foto hinzufügen",
+  "questPhotoRemove": "Foto entfernen",
+  "questPhotoError": "Foto konnte nicht hinzugefügt werden",
+  "questEncryptPhotos": "Neue Fotos verschlüsseln",
+  "questEncryptPhotosHint": "Fotos werden mit einem Schlüssel aus dem sicheren Speicher des Telefons verschlüsselt gespeichert. Bereits gespeicherte Fotos bleiben unverändert. Fotos sind nicht in Backups enthalten."
 }
