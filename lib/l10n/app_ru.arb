@@ -1025,5 +1025,9 @@
   "logsSearchHint": "Поиск по тексту",
   "logsFilterAll": "Все",
   "logKindNote": "Заметка",
-  "logsNothingFound": "Ничего не найдено"
+  "logsNothingFound": "Ничего не найдено",
+  "scheduleTitle": "Расписание",
+  "scheduleEveryDay": "Каждый день",
+  "scheduleWorkdays": "По будням",
+  "scheduleHint": "Рутина сама появится в «Потоке» в выбранные дни. Удалённый вручную пункт не возвращается."
 }

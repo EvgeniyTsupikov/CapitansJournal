@@ -568,5 +568,9 @@
   "logsSearchHint": "Textsuche",
   "logsFilterAll": "Alle",
   "logKindNote": "Notiz",
-  "logsNothingFound": "Nichts gefunden"
+  "logsNothingFound": "Nichts gefunden",
+  "scheduleTitle": "Zeitplan",
+  "scheduleEveryDay": "Jeden Tag",
+  "scheduleWorkdays": "Werktags",
+  "scheduleHint": "Die Routine erscheint an den gewählten Tagen im Ablauf. Von Hand gelöschte Einträge kommen nicht zurück."
 }

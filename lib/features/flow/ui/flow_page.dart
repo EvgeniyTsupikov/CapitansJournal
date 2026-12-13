@@ -52,8 +52,28 @@ class _FlowPageState extends State<FlowPage> {
 
   String get _key => dayKey(_day);
 
-  void _shift(int days) =>
-      setState(() => _day = DateTime(_day.year, _day.month, _day.day + days));
+  @override
+  void initState() {
+    super.initState();
+    widget.flow.addListener(_schedule);
+    widget.routines.addListener(_schedule);
+    _schedule();
+  }
+
+  @override
+  void dispose() {
+    widget.flow.removeListener(_schedule);
+    widget.routines.removeListener(_schedule);
+    super.dispose();
+  }
+
+  /// Рутины по расписанию попадают в день, когда его открывают.
+  void _schedule() => widget.flow.applySchedule(_key, widget.routines.routines);
+
+  void _shift(int days) => setState(() {
+    _day = DateTime(_day.year, _day.month, _day.day + days);
+    _schedule();
+  });
 
   Future<void> _pickDay() async {
     final picked = await showDatePicker(
@@ -62,7 +82,12 @@ class _FlowPageState extends State<FlowPage> {
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
     );
-    if (picked != null) setState(() => _day = picked);
+    if (picked != null) {
+      setState(() {
+        _day = picked;
+        _schedule();
+      });
+    }
   }
 
   @override
@@ -181,7 +206,10 @@ class _FlowPageState extends State<FlowPage> {
               key: const Key('flow_today'),
               tooltip: l10n.flowToday,
               icon: const Icon(Icons.today),
-              onPressed: () => setState(() => _day = _today()),
+              onPressed: () => setState(() {
+                _day = _today();
+                _schedule();
+              }),
             ),
           IconButton(
             key: const Key('flow_library'),

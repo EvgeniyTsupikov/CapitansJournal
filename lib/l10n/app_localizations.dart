@@ -3515,6 +3515,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Ничего не найдено'**
   String get logsNothingFound;
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Расписание'**
+  String get scheduleTitle;
+
+  /// No description provided for @scheduleEveryDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый день'**
+  String get scheduleEveryDay;
+
+  /// No description provided for @scheduleWorkdays.
+  ///
+  /// In ru, this message translates to:
+  /// **'По будням'**
+  String get scheduleWorkdays;
+
+  /// No description provided for @scheduleHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рутина сама появится в «Потоке» в выбранные дни. Удалённый вручную пункт не возвращается.'**
+  String get scheduleHint;
 }
 
 class _AppLocalizationsDelegate

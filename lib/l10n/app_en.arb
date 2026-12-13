@@ -568,5 +568,9 @@
   "logsSearchHint": "Search text",
   "logsFilterAll": "All",
   "logKindNote": "Note",
-  "logsNothingFound": "Nothing found"
+  "logsNothingFound": "Nothing found",
+  "scheduleTitle": "Schedule",
+  "scheduleEveryDay": "Every day",
+  "scheduleWorkdays": "Weekdays",
+  "scheduleHint": "The routine appears in Flow on the chosen days. An item you delete by hand doesn't come back."
 }

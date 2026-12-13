@@ -1984,4 +1984,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logsNothingFound => 'Nothing found';
+
+  @override
+  String get scheduleTitle => 'Schedule';
+
+  @override
+  String get scheduleEveryDay => 'Every day';
+
+  @override
+  String get scheduleWorkdays => 'Weekdays';
+
+  @override
+  String get scheduleHint =>
+      'The routine appears in Flow on the chosen days. An item you delete by hand doesn\'t come back.';
 }

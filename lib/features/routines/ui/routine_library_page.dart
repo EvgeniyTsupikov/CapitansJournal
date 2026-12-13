@@ -12,6 +12,7 @@ import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/routines/ui/complexes_page.dart';
 import 'package:flutter_test_logger/features/routines/ui/routine_dialogs.dart';
+import 'package:flutter_test_logger/features/routines/ui/routine_schedule.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class RoutineLibraryPage extends StatelessWidget {
@@ -123,10 +124,12 @@ class RoutineLibraryPage extends StatelessWidget {
       key: ValueKey(child.id),
       leading: const Icon(Icons.folder),
       title: Text(child.name),
-      subtitle: Text([
-        if (nested > 0) l10n.folderCount(nested),
-        l10n.routineCount(count),
-      ].join(' · ')),
+      subtitle: Text(
+        [
+          if (nested > 0) l10n.folderCount(nested),
+          l10n.routineCount(count),
+        ].join(' · '),
+      ),
       trailing: PopupMenuButton<String>(
         key: Key('routine_folder_menu_${child.name}'),
         onSelected: (v) async {
@@ -180,11 +183,15 @@ class RoutineLibraryPage extends StatelessWidget {
       key: Key('routine_${r.title}'),
       leading: const Icon(Icons.self_improvement),
       title: Text(r.title),
-      subtitle: line.isEmpty
+      subtitle: line.isEmpty && r.weekdays.isEmpty
           ? null
           : Text(
-              line,
-              maxLines: 2,
+              [
+                if (scheduleLabel(l10n, r.weekdays) case final label?)
+                  '⏰ $label',
+                if (line.isNotEmpty) line,
+              ].join('\n'),
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
       onTap: () => _edit(context, r),
@@ -194,6 +201,9 @@ class RoutineLibraryPage extends StatelessWidget {
           switch (v) {
             case 'edit':
               await _edit(context, r);
+            case 'schedule':
+              final days = await showScheduleDialog(context, r.weekdays);
+              if (days != null) store.updateRoutine(r.copyWith(weekdays: days));
             case 'up':
               store.moveRoutineIn(_folderId, index, index - 1);
             case 'down':
@@ -210,6 +220,7 @@ class RoutineLibraryPage extends StatelessWidget {
         },
         itemBuilder: (_) => [
           PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
+          PopupMenuItem(value: 'schedule', child: Text(l10n.scheduleTitle)),
           if (index > 0) PopupMenuItem(value: 'up', child: Text(l10n.moveUp)),
           if (index < routines.length - 1)
             PopupMenuItem(value: 'down', child: Text(l10n.moveDown)),

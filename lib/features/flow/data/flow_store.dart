@@ -5,6 +5,7 @@
 // сразу.
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/exercises/models/exercise.dart';
@@ -52,9 +53,47 @@ class FlowStore extends ChangeNotifier {
 
   List<FlowItem> get items => List.unmodifiable(_items);
 
+  /// Дни, на которые рутину уже добавляли по расписанию («день|id рутины»):
+  /// удалённый вручную пункт не возвращается.
+  static const String scheduledKey = 'flow_scheduled_json';
+  Set<String> _scheduled = {};
+  bool _loaded = false;
+
   Future<void> load() async {
     _items = await _storage.load() ?? [];
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _scheduled = (prefs.getStringList(scheduledKey) ?? const []).toSet();
+    } catch (_) {
+      _scheduled = {};
+    }
+    _loaded = true;
     notifyListeners();
+  }
+
+  /// Добавляет на [day] рутины, у которых этот день недели в расписании
+  /// (один раз на день и рутину). Возвращает, сколько добавлено.
+  int applySchedule(String day, Iterable<Routine> routines) {
+    if (!_loaded) return 0;
+    final date = DateTime.parse(day);
+    var added = 0;
+    for (final r in routines) {
+      if (!r.weekdays.contains(date.weekday)) continue;
+      if (!_scheduled.add('$day|${r.id}')) continue;
+      _items.add(_fromRoutine(day, r));
+      added++;
+    }
+    if (added > 0) {
+      _save();
+      final marks = _scheduled.toList();
+      _writes.add(() async {
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setStringList(scheduledKey, marks);
+        } catch (_) {}
+      });
+    }
+    return added;
   }
 
   /// Пункты дня [day] (`yyyy-MM-dd`) по порядку.
@@ -78,7 +117,8 @@ class FlowStore extends ChangeNotifier {
     // Шаги и упражнения рутины копируются: прошлые дни не меняются.
     steps: [
       ...routine.steps,
-      for (final e in exercises?.byIds(routine.exerciseIds) ?? const <Exercise>[])
+      for (final e
+          in exercises?.byIds(routine.exerciseIds) ?? const <Exercise>[])
         e.name,
     ],
     routineId: routine.id,

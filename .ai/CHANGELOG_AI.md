@@ -2,6 +2,13 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-13 21:40 CET
+
+- **AI-агент и версия:** Claude Code
+- **Суть изменения:** `Routine.weekdays`, `FlowStore.applySchedule` (отметки «день|id рутины» в SharedPreferences `flow_scheduled_json`), диалог расписания, пункт меню у рутины, подпись в плитке.
+- **Затронутые файлы:** `routines/{models/routine,ui/routine_schedule,ui/routine_library_page}.dart`, `flow/{data/flow_store,ui/flow_page}.dart`, l10n, `test/features/flow/flow_schedule_test.dart`
+- **Проблемы, попытки и решения:** до `load()` расписание не применяется (иначе загрузка затёрла бы добавленное).
+
 ## 2026-12-13 21:00 CET
 
 - **AI-агент и версия:** Claude Code

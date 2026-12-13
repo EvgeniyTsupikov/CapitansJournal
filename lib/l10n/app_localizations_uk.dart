@@ -2001,4 +2001,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get logsNothingFound => 'Нічого не знайдено';
+
+  @override
+  String get scheduleTitle => 'Розклад';
+
+  @override
+  String get scheduleEveryDay => 'Щодня';
+
+  @override
+  String get scheduleWorkdays => 'По буднях';
+
+  @override
+  String get scheduleHint =>
+      'Рутина сама з\'явиться в «Потоці» у вибрані дні. Видалений вручну пункт не повертається.';
 }

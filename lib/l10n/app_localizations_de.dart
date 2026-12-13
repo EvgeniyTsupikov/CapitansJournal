@@ -1999,4 +1999,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get logsNothingFound => 'Nichts gefunden';
+
+  @override
+  String get scheduleTitle => 'Zeitplan';
+
+  @override
+  String get scheduleEveryDay => 'Jeden Tag';
+
+  @override
+  String get scheduleWorkdays => 'Werktags';
+
+  @override
+  String get scheduleHint =>
+      'Die Routine erscheint an den gewählten Tagen im Ablauf. Von Hand gelöschte Einträge kommen nicht zurück.';
 }
