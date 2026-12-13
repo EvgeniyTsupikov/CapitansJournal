@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 
 import '../../helpers/localized_app.dart';
@@ -85,16 +86,19 @@ void main() {
   testWidgets('«Переместить…» у папки: себя и вложенные выбрать нельзя',
       (tester) async {
     final store = QuestsStore();
+    // Папки — именно этого теста: в базе могут остаться папки прошлых
+    // тестов с теми же названиями, а список выбора — длиннее экрана.
+    late QuestFolder home, inner, work;
     await tester.runAsync(() async {
       await store.load();
       store.addFolder('Home');
-      store.addFolder('Inner', parentId: store.folders.last.id);
+      home = store.folders.last;
+      store.addFolder('Inner', parentId: home.id);
+      inner = store.folders.last;
       store.addFolder('Work');
+      work = store.folders.last;
       await store.flush();
     });
-    final home = store.folders.firstWhere((f) => f.name == 'Home');
-    final inner = store.folders.firstWhere((f) => f.name == 'Inner');
-    final work = store.folders.firstWhere((f) => f.name == 'Work');
     await tester.pumpWidget(localizedApp(QuestsPage(store: store)));
     await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 50)));
@@ -107,10 +111,21 @@ void main() {
     expect(find.text('Move folder'), findsOneWidget);
     expect(find.byKey(Key('quest_folder_option_${home.id}')), findsNothing);
     expect(find.byKey(Key('quest_folder_option_${inner.id}')), findsNothing);
-    await tester.tap(find.byKey(Key('quest_folder_option_${work.id}')));
+    final workOption = find.byKey(Key('quest_folder_option_${work.id}'));
+    await tester.scrollUntilVisible(
+      workOption,
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(workOption);
     await tester.pumpAndSettle();
 
-    expect(find.text('Home'), findsNothing);
+    expect(find.byKey(Key('quest_folder_menu_${home.id}')), findsNothing);
     expect(find.text('Moved to Work'), findsOneWidget);
     expect(store.folderPath(inner.id), 'Work / Home / Inner');
   });
