@@ -24,6 +24,9 @@ abstract final class SystemEventKind {
 
   /// Восстановление из полной копии: раздел → сколько добавлено.
   static const String backupRestore = 'backup_restore';
+
+  /// Проверка базы нашла проблемы: `{problems: число}`.
+  static const String integrityCheck = 'integrity_check';
 }
 
 class SystemEvent {

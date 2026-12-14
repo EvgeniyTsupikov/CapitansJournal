@@ -35,6 +35,7 @@ import 'package:flutter_test_logger/features/export/data/backup_data.dart';
 import 'package:flutter_test_logger/features/export/data/data_category.dart';
 import 'package:flutter_test_logger/features/export/data/export_period.dart';
 import 'package:flutter_test_logger/features/export/data/markdown_export.dart';
+import 'package:flutter_test_logger/features/export/ui/auto_backup_section.dart';
 import 'package:flutter_test_logger/features/export/ui/export_period_picker.dart';
 import 'package:flutter_test_logger/features/export/ui/restore_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -580,6 +581,8 @@ class _ExportPageState extends State<ExportPage> {
             trailing: const Icon(Icons.chevron_right),
             onTap: _exporting ? null : () => _exportText(l10n),
           ),
+          _SectionHeader(l10n.autoBackup),
+          const AutoBackupSection(),
           if (widget.notes case final notes?) ...[
             _SectionHeader(l10n.importExportSectionImport),
             ListTile(

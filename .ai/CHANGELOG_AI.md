@@ -2,6 +2,23 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-14 — Недельный обзор
+- `review/data/week_review.dart` (`WeekReview.compute`, `weekStartOf`), `review/ui/week_review_page.dart` (ключи `review_prev/next/label/copy`), пункт меню `week_review` в `HomePage`. Экспорт — копирование текстом; отдельного файла в ZIP пока нет.
+
+## 2026-12-14 — «Поток»: подзадачи
+- `FlowPage._subtasks` (сделано/всего по `checklist` квеста), ключи `flow_subtasks_count_<i>` и `flow_subtasks_<i>` (жёлтый «i» → `_showDetails`).
+
+## 2026-12-14 — Единый поиск
+- `search/data/global_search.dart` (`searchRoutines`, `searchExercises`), `SearchPage` принимает `quests/routines/exercises` (блоки `search_quests/_routines/_exercises`); квесты — через `searchQuests`. Подсказка `searchHintAll`. Тест экрана: запись квестов/рутин — внутри `tester.runAsync` (иначе in-memory база виснет под fake async).
+
+## 2026-12-14 — «Сегодня» в «Потоке»
+- `flow/data/today_quests.dart` (`TodayQuests.of`: просроченные и срок сегодня без квестов, уже стоящих в плане); `FlowPage._todaySection` (`flow_today_section`, `today_overdue`, `today_due`, `today_check_<id>`). БАДы и быстрый ввод в блок пока не входят: быстрый ввод уже есть — «+» → «Задача».
+
+## 2026-12-14 — Надёжность данных: автокопия, проверка базы
+- `export/data/auto_backup.dart` (`AutoBackup`: раз в 7 дней, папка из `auto_backup_dir`, запасная — папка приложения, `prune` оставляет 4, запись через `.tmp`), `export/ui/auto_backup_section.dart` на экране экспорта, запуск из `HomePage._maintainData`.
+- `JournalDatabase.integrityProblems()`; `SystemEventKind.integrityCheck`; диалог `integrity_dialog`. `RestorePage`: `restore_quests_warning`.
+- Ограничение: `FilePicker.getDirectoryPath` на Android 11+ часто даёт путь, в который нельзя писать, — тогда копия уходит в папку приложения (сообщение пользователю). Не проверено на устройстве.
+
 ## 2026-12-14 — Релиз 1.6.0
 - Версия `1.6.0+32`, CHANGELOG `[Unreleased]` → `[1.6.0]`, README. В релиз вошли: фото в квестах, перестановка вкладок зажатием, шапки дней и гайд, плавность вкладок, даты и подробности квестов, CI (отмена прогонов, arm64, повтор при 429), два APK в релизе.
 

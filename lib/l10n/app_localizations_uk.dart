@@ -2144,4 +2144,99 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get guideQuestsText =>
       'Завдання «Потоку» — це квести в папці за замовчуванням. У меню «⋮» елемента «Потоку» є «Подробиці». В «Архіві» в кожного квесту кнопки (i) — подробиці й олівець — правка; в архіві видно і виконані, і ще активні квести.';
+
+  @override
+  String get autoBackup => 'Автокопія раз на тиждень';
+
+  @override
+  String autoBackupHint(int count) {
+    return 'Повна копія даних під час запуску, не частіше за раз на тиждень. Зберігаються останні $count.';
+  }
+
+  @override
+  String get autoBackupFolder => 'Тека для копій';
+
+  @override
+  String get autoBackupFolderDefault =>
+      'Тека застосунку (натисніть, щоб обрати свою)';
+
+  @override
+  String get autoBackupNow => 'Зробити копію зараз';
+
+  @override
+  String get autoBackupNever => 'Копій ще не було';
+
+  @override
+  String autoBackupLast(String date) {
+    return 'Остання: $date';
+  }
+
+  @override
+  String get autoBackupSaved => 'Копію збережено';
+
+  @override
+  String get autoBackupSavedFallback =>
+      'Обрана тека недоступна — копію збережено в теці застосунку';
+
+  @override
+  String get autoBackupFailed => 'Не вдалося зберегти копію';
+
+  @override
+  String get restoreQuestsUnchecked =>
+      'У копії є квести, але вони не позначені — їх не буде відновлено.';
+
+  @override
+  String get integrityTitle => 'Перевірка бази';
+
+  @override
+  String get integrityProblem =>
+      'Під час перевірки бази знайдено проблеми. Дані не змінювалися. Радимо зробити копію та за потреби відновити дані з останньої автокопії (Експорт → Відновити з копії).';
+
+  @override
+  String get flowOverdue => 'Прострочено';
+
+  @override
+  String get flowDueToday => 'Термін сьогодні';
+
+  @override
+  String get searchHintAll => 'Пошук у записах, квестах, рутинах';
+
+  @override
+  String get searchSectionExercises => 'Вправи';
+
+  @override
+  String get weekReviewTitle => 'Тижневий огляд';
+
+  @override
+  String get weekReviewNotes => 'Записів';
+
+  @override
+  String get weekReviewQuestsDone => 'Квестів виконано';
+
+  @override
+  String get weekReviewQuestsMissed => 'Квестів пропущено';
+
+  @override
+  String get weekReviewPlan => 'План «Потоку»';
+
+  @override
+  String get weekReviewActiveDays => 'Активних днів';
+
+  @override
+  String get weekReviewStreak => 'Серія активних днів';
+
+  @override
+  String get weekReviewVsPrevious => 'Праворуч — зміна до минулого тижня';
+
+  @override
+  String get weekReviewCopy => 'Копіювати текстом';
+
+  @override
+  String get weekReviewCopied => 'Огляд скопійовано';
+
+  @override
+  String get weekReviewPrev => 'Минулий тиждень';
+
+  @override
+  String get weekReviewNext => 'Наступний тиждень';
 }
