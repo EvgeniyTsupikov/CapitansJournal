@@ -493,6 +493,18 @@ class _FlowPageState extends State<FlowPage> {
     }
   }
 
+  /// (сделано, всего) подзадач квеста пункта; null — подзадач нет.
+  (int, int)? _subtasks(FlowItem item) {
+    final id = item.questId;
+    if (id == null) return null;
+    final quest = widget.quests?.quests.where((q) => q.id == id).firstOrNull;
+    if (quest == null || quest.checklist.isEmpty) return null;
+    return (
+      quest.checklist.where((c) => c.isCompleted).length,
+      quest.checklist.length,
+    );
+  }
+
   Widget _itemTile(
     BuildContext context,
     AppLocalizations l10n,
@@ -594,6 +606,21 @@ class _FlowPageState extends State<FlowPage> {
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // У задачи с подзадачами — жёлтый «i»: нажатие открывает карточку.
+              if (_subtasks(item) case (final n, final m))
+                Text(
+                  '$n/$m',
+                  key: Key('flow_subtasks_count_$index'),
+                  style: TextStyle(color: grey),
+                ),
+              if (_subtasks(item) != null)
+                IconButton(
+                  key: Key('flow_subtasks_$index'),
+                  tooltip: l10n.details,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.info, color: Colors.amber),
+                  onPressed: () => _showDetails(item),
+                ),
               if (hasSteps)
                 Icon(
                   item.collapsed ? Icons.expand_more : Icons.expand_less,

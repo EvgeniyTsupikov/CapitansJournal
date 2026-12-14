@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-14 — «Поток»: подзадачи
+- `FlowPage._subtasks` (сделано/всего по `checklist` квеста), ключи `flow_subtasks_count_<i>` и `flow_subtasks_<i>` (жёлтый «i» → `_showDetails`).
+
 ## 2026-12-14 — Единый поиск
 - `search/data/global_search.dart` (`searchRoutines`, `searchExercises`), `SearchPage` принимает `quests/routines/exercises` (блоки `search_quests/_routines/_exercises`); квесты — через `searchQuests`. Подсказка `searchHintAll`. Тест экрана: запись квестов/рутин — внутри `tester.runAsync` (иначе in-memory база виснет под fake async).
 
