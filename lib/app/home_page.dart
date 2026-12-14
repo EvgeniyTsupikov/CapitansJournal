@@ -52,6 +52,9 @@ import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
 import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/ui/trash_page.dart';
+import 'package:flutter_test_logger/features/export/data/auto_backup.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
+import 'package:flutter_test_logger/features/system_log/data/system_log_store.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
@@ -292,7 +295,55 @@ class _HomePageState extends State<HomePage>
   /// Запуск с виджета всегда открывает поле новой записи. По настройке
   /// клавиатуры при «Запоминать вкладку и положение» вкладка не меняется:
   /// клавиатура открывается, только если запомнена вкладка с полем.
+  /// При запуске: проверка базы и (раз в неделю) автокопия. Фоном, без
+  /// ожидания; сбой не мешает запуску.
+  Future<void> _maintainData() async {
+    try {
+      final db = await NotesRepository.instance.recordsDatabase();
+      if (db != null) {
+        final problems = await db.integrityProblems();
+        if (problems.isNotEmpty) {
+          DebugLog.instance.error(
+            'Проверка базы: ${problems.join('; ')}',
+            null,
+            StackTrace.current,
+          );
+          final log = SystemLogStore();
+          await log.load();
+          await log.add(SystemEventKind.integrityCheck, {
+            'problems': problems.length,
+          });
+          if (mounted) {
+            final l10n = AppLocalizations.of(context)!;
+            await showDialog<void>(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                key: const Key('integrity_dialog'),
+                title: Text(l10n.integrityTitle),
+                content: Text(l10n.integrityProblem),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(dialogContext),
+                    child: Text(l10n.close),
+                  ),
+                ],
+              ),
+            );
+          }
+          // Повреждённую базу не копируем поверх хороших копий.
+          return;
+        }
+      }
+      await AutoBackup().runIfDue(
+        notes: await NotesRepository.instance.loadAll(),
+      );
+    } catch (error, stack) {
+      DebugLog.instance.error('Обслуживание данных при запуске', error, stack);
+    }
+  }
+
   Future<void> _onLaunch() async {
+    unawaited(_maintainData());
     final firstLaunch = await showWelcomeOnFirstLaunch(
       context,
       onThemeChanged: widget.onThemeChanged,

@@ -2145,4 +2145,51 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get guideQuestsText =>
       'Задачи «Потока» — это квесты в папке по умолчанию. В меню «⋮» элемента «Потока» есть «Подробности». В «Архиве» у каждого квеста кнопки (i) — подробности и карандаш — правка; в архиве видны и выполненные, и ещё активные квесты.';
+
+  @override
+  String get autoBackup => 'Автокопия раз в неделю';
+
+  @override
+  String autoBackupHint(int count) {
+    return 'Полная копия данных при запуске, не чаще раза в неделю. Хранятся последние $count.';
+  }
+
+  @override
+  String get autoBackupFolder => 'Папка для копий';
+
+  @override
+  String get autoBackupFolderDefault =>
+      'Папка приложения (нажмите, чтобы выбрать свою)';
+
+  @override
+  String get autoBackupNow => 'Сделать копию сейчас';
+
+  @override
+  String get autoBackupNever => 'Копий ещё не было';
+
+  @override
+  String autoBackupLast(String date) {
+    return 'Последняя: $date';
+  }
+
+  @override
+  String get autoBackupSaved => 'Копия сохранена';
+
+  @override
+  String get autoBackupSavedFallback =>
+      'Выбранная папка недоступна — копия сохранена в папке приложения';
+
+  @override
+  String get autoBackupFailed => 'Не удалось сохранить копию';
+
+  @override
+  String get restoreQuestsUnchecked =>
+      'Квесты в копии есть, но не отмечены — они не будут восстановлены.';
+
+  @override
+  String get integrityTitle => 'Проверка базы';
+
+  @override
+  String get integrityProblem =>
+      'При проверке базы найдены проблемы. Данные не менялись. Рекомендуем сделать копию и при необходимости восстановить данные из последней автокопии (Экспорт → Восстановить из копии).';
 }

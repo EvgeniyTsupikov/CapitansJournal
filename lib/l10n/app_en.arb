@@ -611,5 +611,18 @@
   "guideTabsTitle": "Tabs: order",
   "guideTabsText": "To reorder tabs, press and hold a tab, drag it where you want and release — it stays there. You can turn the gesture off in Settings: “Tab Order”.",
   "guideQuestsTitle": "Quests and tasks",
-  "guideQuestsText": "Flow tasks are quests in the default folder. The “⋮” menu of a Flow item has “Details”. In the Archive every quest has an (i) button for details and a pencil for editing; the Archive shows both completed and still-active quests."
+  "guideQuestsText": "Flow tasks are quests in the default folder. The “⋮” menu of a Flow item has “Details”. In the Archive every quest has an (i) button for details and a pencil for editing; the Archive shows both completed and still-active quests.",
+  "autoBackup": "Weekly auto-backup",
+  "autoBackupHint": "A full data backup at launch, at most once a week. The last {count} are kept.",
+  "autoBackupFolder": "Backup folder",
+  "autoBackupFolderDefault": "App folder (tap to choose your own)",
+  "autoBackupNow": "Back up now",
+  "autoBackupNever": "No backups yet",
+  "autoBackupLast": "Last: {date}",
+  "autoBackupSaved": "Backup saved",
+  "autoBackupSavedFallback": "The chosen folder is unavailable — backup saved to the app folder",
+  "autoBackupFailed": "Could not save the backup",
+  "restoreQuestsUnchecked": "The backup has quests, but they are not selected — they will not be restored.",
+  "integrityTitle": "Database check",
+  "integrityProblem": "Problems were found while checking the database. Nothing was changed. We recommend making a backup and, if needed, restoring from the latest auto-backup (Export → Restore from backup)."
 }

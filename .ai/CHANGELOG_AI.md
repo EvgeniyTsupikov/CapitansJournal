@@ -2,6 +2,11 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-14 — Надёжность данных: автокопия, проверка базы
+- `export/data/auto_backup.dart` (`AutoBackup`: раз в 7 дней, папка из `auto_backup_dir`, запасная — папка приложения, `prune` оставляет 4, запись через `.tmp`), `export/ui/auto_backup_section.dart` на экране экспорта, запуск из `HomePage._maintainData`.
+- `JournalDatabase.integrityProblems()`; `SystemEventKind.integrityCheck`; диалог `integrity_dialog`. `RestorePage`: `restore_quests_warning`.
+- Ограничение: `FilePicker.getDirectoryPath` на Android 11+ часто даёт путь, в который нельзя писать, — тогда копия уходит в папку приложения (сообщение пользователю). Не проверено на устройстве.
+
 ## 2026-12-14 — Релиз 1.6.0
 - Версия `1.6.0+32`, CHANGELOG `[Unreleased]` → `[1.6.0]`, README. В релиз вошли: фото в квестах, перестановка вкладок зажатием, шапки дней и гайд, плавность вкладок, даты и подробности квестов, CI (отмена прогонов, arm64, повтор при 429), два APK в релизе.
 

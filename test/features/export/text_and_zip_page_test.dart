@@ -302,6 +302,49 @@ void main() {
     expect(store.categories.map((c) => c.name), ['Минералы']);
   });
 
+  testWidgets('restore: warns when quests in the backup are unchecked', (
+    tester,
+  ) async {
+    final bytes = MarkdownExport.buildZip(
+      notes: const [],
+      backup: {
+        'quests_json': jsonEncode([
+          {
+            'id': 'q1',
+            'title': 'Квест',
+            'createdAt': '2026-01-01T10:00:00.000',
+          },
+        ]),
+      },
+      exportedAt: DateTime(2026, 12, 1, 9, 30),
+    );
+    final notes = NotesController(
+      history: ActionLogStore(),
+      trash: TrashStore(),
+    );
+    await tester.runAsync(notes.load);
+    await tester.pumpWidget(
+      localizedApp(
+        ExportPage(
+          notes: notes,
+          pickZip: () async => ('old-phone.zip', Uint8List.fromList(bytes)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tapAndWait(
+      tester,
+      find.byKey(const Key('restore_backup_tile')),
+      find.byKey(const Key('restore_plan')),
+    );
+    final quests = find.byKey(const Key('restore_category_quests'));
+    expect(tester.widget<CheckboxListTile>(quests).value, isTrue);
+    expect(find.byKey(const Key('restore_quests_warning')), findsNothing);
+    await tester.tap(quests);
+    await tester.pump();
+    expect(find.byKey(const Key('restore_quests_warning')), findsOneWidget);
+  });
+
   testWidgets('restore: a ZIP without a backup is reported', (tester) async {
     final bytes = MarkdownExport.buildZip(
       notes: [Note(text: 'Утро', createdAt: DateTime(2025, 3, 14, 8))],

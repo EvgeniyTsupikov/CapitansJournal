@@ -2127,4 +2127,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideQuestsText =>
       'Flow tasks are quests in the default folder. The “⋮” menu of a Flow item has “Details”. In the Archive every quest has an (i) button for details and a pencil for editing; the Archive shows both completed and still-active quests.';
+
+  @override
+  String get autoBackup => 'Weekly auto-backup';
+
+  @override
+  String autoBackupHint(int count) {
+    return 'A full data backup at launch, at most once a week. The last $count are kept.';
+  }
+
+  @override
+  String get autoBackupFolder => 'Backup folder';
+
+  @override
+  String get autoBackupFolderDefault => 'App folder (tap to choose your own)';
+
+  @override
+  String get autoBackupNow => 'Back up now';
+
+  @override
+  String get autoBackupNever => 'No backups yet';
+
+  @override
+  String autoBackupLast(String date) {
+    return 'Last: $date';
+  }
+
+  @override
+  String get autoBackupSaved => 'Backup saved';
+
+  @override
+  String get autoBackupSavedFallback =>
+      'The chosen folder is unavailable — backup saved to the app folder';
+
+  @override
+  String get autoBackupFailed => 'Could not save the backup';
+
+  @override
+  String get restoreQuestsUnchecked =>
+      'The backup has quests, but they are not selected — they will not be restored.';
+
+  @override
+  String get integrityTitle => 'Database check';
+
+  @override
+  String get integrityProblem =>
+      'Problems were found while checking the database. Nothing was changed. We recommend making a backup and, if needed, restoring from the latest auto-backup (Export → Restore from backup).';
 }

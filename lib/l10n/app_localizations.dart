@@ -3773,6 +3773,84 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Задачи «Потока» — это квесты в папке по умолчанию. В меню «⋮» элемента «Потока» есть «Подробности». В «Архиве» у каждого квеста кнопки (i) — подробности и карандаш — правка; в архиве видны и выполненные, и ещё активные квесты.'**
   String get guideQuestsText;
+
+  /// No description provided for @autoBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автокопия раз в неделю'**
+  String get autoBackup;
+
+  /// No description provided for @autoBackupHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полная копия данных при запуске, не чаще раза в неделю. Хранятся последние {count}.'**
+  String autoBackupHint(int count);
+
+  /// No description provided for @autoBackupFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папка для копий'**
+  String get autoBackupFolder;
+
+  /// No description provided for @autoBackupFolderDefault.
+  ///
+  /// In ru, this message translates to:
+  /// **'Папка приложения (нажмите, чтобы выбрать свою)'**
+  String get autoBackupFolderDefault;
+
+  /// No description provided for @autoBackupNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сделать копию сейчас'**
+  String get autoBackupNow;
+
+  /// No description provided for @autoBackupNever.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копий ещё не было'**
+  String get autoBackupNever;
+
+  /// No description provided for @autoBackupLast.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последняя: {date}'**
+  String autoBackupLast(String date);
+
+  /// No description provided for @autoBackupSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия сохранена'**
+  String get autoBackupSaved;
+
+  /// No description provided for @autoBackupSavedFallback.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбранная папка недоступна — копия сохранена в папке приложения'**
+  String get autoBackupSavedFallback;
+
+  /// No description provided for @autoBackupFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить копию'**
+  String get autoBackupFailed;
+
+  /// No description provided for @restoreQuestsUnchecked.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квесты в копии есть, но не отмечены — они не будут восстановлены.'**
+  String get restoreQuestsUnchecked;
+
+  /// No description provided for @integrityTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверка базы'**
+  String get integrityTitle;
+
+  /// No description provided for @integrityProblem.
+  ///
+  /// In ru, this message translates to:
+  /// **'При проверке базы найдены проблемы. Данные не менялись. Рекомендуем сделать копию и при необходимости восстановить данные из последней автокопии (Экспорт → Восстановить из копии).'**
+  String get integrityProblem;
 }
 
 class _AppLocalizationsDelegate

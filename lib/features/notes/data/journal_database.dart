@@ -12,13 +12,14 @@ import 'package:flutter_test_logger/features/notes/models/note.dart';
 /// о днях (`day_facts`) — слой выводов над записями с их происхождением.
 class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
   JournalDatabase({QueryExecutor? executor, Uuid? uuid})
-      : _uuid = uuid ?? const Uuid(),
-        super(executor ?? openJournalExecutor());
+    : _uuid = uuid ?? const Uuid(),
+      super(executor ?? openJournalExecutor());
 
   final Uuid _uuid;
 
   static const String legacyNotesKey = 'notes_json';
-  static const String legacyMigrationMarker = 'legacy_notes_migration_completed';
+  static const String legacyMigrationMarker =
+      'legacy_notes_migration_completed';
 
   @override
   int get schemaVersion => 4;
@@ -31,16 +32,18 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (_) async {
-          await _createSchema();
-        },
-        onUpgrade: (Migrator m, int from, int to) async {
-          await customStatement('CREATE TABLE IF NOT EXISTS app_metadata ('
-              'key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    onCreate: (_) async {
+      await _createSchema();
+    },
+    onUpgrade: (Migrator m, int from, int to) async {
+      await customStatement(
+        'CREATE TABLE IF NOT EXISTS app_metadata ('
+        'key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+      );
 
-          if (from < 2) {
-            await customStatement('DROP TABLE IF EXISTS active_notes_new');
-            await customStatement('''
+      if (from < 2) {
+        await customStatement('DROP TABLE IF EXISTS active_notes_new');
+        await customStatement('''
               CREATE TABLE active_notes_new (
                 id TEXT PRIMARY KEY,
                 created_at_utc INTEGER NOT NULL,
@@ -52,7 +55,7 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
               )
             ''');
 
-            await customStatement('''
+        await customStatement('''
               INSERT INTO active_notes_new
                 (id, created_at_utc, entry_at_utc, entry_timezone, text)
               SELECT lower(hex(randomblob(16))),
@@ -63,15 +66,17 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
               FROM active_notes
             ''');
 
-            await customStatement('DROP TABLE active_notes');
-            await customStatement('ALTER TABLE active_notes_new RENAME TO active_notes');
-          }
+        await customStatement('DROP TABLE active_notes');
+        await customStatement(
+          'ALTER TABLE active_notes_new RENAME TO active_notes',
+        );
+      }
 
-          await _createRecordsTable();
-          await _createFactsTable();
-          await _createIndexes();
-        },
-      );
+      await _createRecordsTable();
+      await _createFactsTable();
+      await _createIndexes();
+    },
+  );
 
   /// Списки остальных функций: строка на объект, JSON объекта в `data`.
   Future<void> _createRecordsTable() async {
@@ -170,7 +175,10 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
 
       return rows.map(_noteFromRow).toList(growable: false);
     } catch (error) {
-      throw JournalStorageException('Не удалось загрузить записи за месяц', error);
+      throw JournalStorageException(
+        'Не удалось загрузить записи за месяц',
+        error,
+      );
     }
   }
 
@@ -358,8 +366,12 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
           final legacy = Map<String, dynamic>.from(item);
           final text = legacy['text'];
           final oldCreatedAt = legacy['createdAt'];
-          if (text is! String || text.trim().isEmpty || oldCreatedAt is! String) {
-            throw const FormatException('Устаревшая запись не содержит text/createdAt.');
+          if (text is! String ||
+              text.trim().isEmpty ||
+              oldCreatedAt is! String) {
+            throw const FormatException(
+              'Устаревшая запись не содержит text/createdAt.',
+            );
           }
 
           final approximateAt = DateTime.parse(oldCreatedAt).toUtc();
@@ -428,11 +440,50 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
     return [for (final row in rows) row.read<String>('collection')];
   }
 
+  /// Проверка целостности: сама база (`PRAGMA quick_check`) и разбор JSON
+  /// каждой строки `records`. Пустой список — всё в порядке; иначе — только
+  /// описания проблем (числа и названия коллекций, без текста записей).
+  Future<List<String>> integrityProblems() async {
+    final problems = <String>[];
+    final check = await customSelect('PRAGMA quick_check').get();
+    for (final row in check) {
+      final value = row.data.values.first;
+      if (value != 'ok') problems.add('quick_check: $value');
+    }
+    final rows = await customSelect(
+      'SELECT collection, data FROM records',
+    ).get();
+    final broken = <String, int>{};
+    for (final row in rows) {
+      try {
+        jsonDecode(row.read<String>('data'));
+      } catch (_) {
+        broken.update(
+          row.read<String>('collection'),
+          (n) => n + 1,
+          ifAbsent: () => 1,
+        );
+      }
+    }
+    broken.forEach((name, n) => problems.add('records $name: $n'));
+    return problems;
+  }
+
   // ── Таблица day_facts ───────────────────────────────────────
 
   static const List<String> _factColumns = [
-    'id', 'day', 'kind', 'value', 'source', 'source_detail', 'confidence',
-    'evidence', 'status', 'created_at_utc', 'decided_at_utc', 'supersedes',
+    'id',
+    'day',
+    'kind',
+    'value',
+    'source',
+    'source_detail',
+    'confidence',
+    'evidence',
+    'status',
+    'created_at_utc',
+    'decided_at_utc',
+    'supersedes',
   ];
 
   @override
@@ -461,18 +512,16 @@ class JournalDatabase extends GeneratedDatabase implements RecordsDatabase {
     await customInsert(
       'INSERT INTO day_facts (${_factColumns.join(', ')}) '
       'VALUES (${List.filled(_factColumns.length, '?').join(', ')})',
-      variables: [
-        for (final column in _factColumns) _variable(values[column]),
-      ],
+      variables: [for (final column in _factColumns) _variable(values[column])],
     );
   }
 
   static Variable<Object> _variable(Object? value) => switch (value) {
-        null => const Variable(null),
-        int v => Variable<int>(v),
-        double v => Variable<double>(v),
-        _ => Variable<String>('$value'),
-      };
+    null => const Variable(null),
+    int v => Variable<int>(v),
+    double v => Variable<double>(v),
+    _ => Variable<String>('$value'),
+  };
 
   @override
   Future<String?> getMetadata(String key) async {
@@ -509,5 +558,6 @@ class JournalStorageException implements Exception {
   final Object? cause;
 
   @override
-  String toString() => 'JournalStorageException: $message${cause == null ? '' : ' ($cause)'}';
+  String toString() =>
+      'JournalStorageException: $message${cause == null ? '' : ' ($cause)'}';
 }

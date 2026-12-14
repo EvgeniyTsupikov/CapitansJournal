@@ -611,5 +611,18 @@
   "guideTabsTitle": "Tabs: Reihenfolge",
   "guideTabsText": "Zum Umsortieren der Tabs einen Tab gedrückt halten, an die gewünschte Stelle ziehen und loslassen. Die Geste lässt sich in den Einstellungen abschalten: „Tab-Reihenfolge“.",
   "guideQuestsTitle": "Quests und Aufgaben",
-  "guideQuestsText": "Aufgaben im Ablauf sind Quests im Standardordner. Im „⋮“-Menü eines Ablauf-Elements gibt es „Details“. Im Archiv hat jede Quest einen (i)-Knopf für Details und einen Stift zum Bearbeiten; das Archiv zeigt erledigte und noch aktive Quests."
+  "guideQuestsText": "Aufgaben im Ablauf sind Quests im Standardordner. Im „⋮“-Menü eines Ablauf-Elements gibt es „Details“. Im Archiv hat jede Quest einen (i)-Knopf für Details und einen Stift zum Bearbeiten; das Archiv zeigt erledigte und noch aktive Quests.",
+  "autoBackup": "Wöchentliche Auto-Sicherung",
+  "autoBackupHint": "Vollständige Sicherung beim Start, höchstens einmal pro Woche. Die letzten {count} bleiben erhalten.",
+  "autoBackupFolder": "Sicherungsordner",
+  "autoBackupFolderDefault": "App-Ordner (tippen, um einen eigenen zu wählen)",
+  "autoBackupNow": "Jetzt sichern",
+  "autoBackupNever": "Noch keine Sicherung",
+  "autoBackupLast": "Zuletzt: {date}",
+  "autoBackupSaved": "Sicherung gespeichert",
+  "autoBackupSavedFallback": "Der gewählte Ordner ist nicht verfügbar — Sicherung im App-Ordner gespeichert",
+  "autoBackupFailed": "Sicherung konnte nicht gespeichert werden",
+  "restoreQuestsUnchecked": "Die Sicherung enthält Quests, sie sind aber nicht ausgewählt — sie werden nicht wiederhergestellt.",
+  "integrityTitle": "Datenbankprüfung",
+  "integrityProblem": "Bei der Prüfung der Datenbank wurden Probleme gefunden. Es wurde nichts geändert. Wir empfehlen eine Sicherung und bei Bedarf die Wiederherstellung aus der letzten Auto-Sicherung (Export → Aus Sicherung wiederherstellen)."
 }
