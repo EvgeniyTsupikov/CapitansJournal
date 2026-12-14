@@ -49,8 +49,20 @@ class NotesController extends ChangeNotifier {
     }
   }
 
-  /// Записи по дням (`ГГГГ-ММ-ДД`), внутри дня новые сверху.
-  Map<String, List<Note>> groupedByDay() {
+  Map<String, List<Note>>? _grouped;
+
+  /// Любое изменение записей сбрасывает кэш группировки по дням.
+  @override
+  void notifyListeners() {
+    _grouped = null;
+    super.notifyListeners();
+  }
+
+  /// Записи по дням (`ГГГГ-ММ-ДД`), внутри дня новые сверху. Результат
+  /// кэшируется до следующего изменения записей; его нельзя менять.
+  Map<String, List<Note>> groupedByDay() => _grouped ??= _group();
+
+  Map<String, List<Note>> _group() {
     final map = <String, List<Note>>{};
     for (final n in _notes) {
       map.putIfAbsent(dayKey(n.createdAt), () => []).add(n);
@@ -106,17 +118,21 @@ class NotesController extends ChangeNotifier {
   /// Новая дата (время остаётся прежним).
   void changeDate(Note note, DateTime newDateTime) {
     _moveTo(note, newDateTime);
-    history.log('change_date', note.text, metadata: {
-      'newDate': newDateTime.toIso8601String(),
-    });
+    history.log(
+      'change_date',
+      note.text,
+      metadata: {'newDate': newDateTime.toIso8601String()},
+    );
   }
 
   /// Новое время (дата остаётся прежней).
   void changeTime(Note note, DateTime newDateTime) {
     _moveTo(note, newDateTime);
-    history.log('change_time', note.text, metadata: {
-      'newTime': newDateTime.toIso8601String(),
-    });
+    history.log(
+      'change_time',
+      note.text,
+      metadata: {'newTime': newDateTime.toIso8601String()},
+    );
   }
 
   void moveToTrash(Note note) {

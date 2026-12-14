@@ -2,7 +2,7 @@ name: flutter_test_logger
 description: "CapitansJournal - A simple app for keeping a diary and notes."
 publish_to: 'none'
 
-version: 1.5.1+31
+version: 1.6.0+32
 
 environment:
   sdk: ^3.9.2
@@ -36,6 +36,7 @@ dependencies:
   cupertino_ui: ^1.1.7
   local_auth: ^3.0.2
   local_auth_android: ^2.3.1
+  cryptography: ^2.7.0
   flutter_secure_storage: ^11.2.0
   sqlite3: ^3.9.3
 

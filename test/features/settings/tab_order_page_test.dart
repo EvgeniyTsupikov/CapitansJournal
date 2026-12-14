@@ -26,7 +26,12 @@ void main() {
     await tester.pumpAndSettle();
 
     final titles = tester
-        .widgetList<ListTile>(find.byType(ListTile))
+        .widgetList<ListTile>(
+          find.descendant(
+            of: find.byType(ReorderableListView),
+            matching: find.byType(ListTile),
+          ),
+        )
         .map((t) => (t.title as Text).data)
         .toList();
     expect(titles, [
@@ -45,12 +50,28 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    // Первый переключатель — «Notes», она же вкладка по умолчанию.
-    await tester.tap(find.byType(Switch).first);
+    // Первый переключатель вкладки — «Notes», она же вкладка по умолчанию.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ReorderableListView),
+        matching: find.byType(Switch),
+      ).first,
+    );
     await tester.pumpAndSettle();
 
     final saved = await TabSettings.load();
     expect(saved.visibility['notes'], isFalse);
     expect(saved.defaultTab, 'calendar');
+  });
+
+  testWidgets('переключатель «долгое нажатие» сохраняется', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('tab_long_press_switch')));
+    await tester.pumpAndSettle();
+
+    expect((await TabSettings.load()).longPressReorder, isFalse);
   });
 }

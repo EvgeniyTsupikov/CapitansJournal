@@ -14,6 +14,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_test_logger/core/storage/data_restored.dart';
 import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
+import 'package:flutter_test_logger/app/keep_alive_tab.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
 import 'package:flutter_test_logger/features/places/ui/places_page.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
@@ -40,6 +41,7 @@ import 'package:flutter_test_logger/features/notes/ui/day_section.dart';
 import 'package:flutter_test_logger/features/notes/ui/launch_keyboard.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_dialogs.dart';
 import 'package:flutter_test_logger/features/notes/ui/notes_tab.dart';
+import 'package:flutter_test_logger/features/onboarding/ui/guide_page.dart';
 import 'package:flutter_test_logger/features/onboarding/ui/welcome_dialog.dart';
 import 'package:flutter_test_logger/features/quests/ui/quests_page.dart';
 import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
@@ -291,7 +293,7 @@ class _HomePageState extends State<HomePage>
   /// клавиатуры при «Запоминать вкладку и положение» вкладка не меняется:
   /// клавиатура открывается, только если запомнена вкладка с полем.
   Future<void> _onLaunch() async {
-    await showWelcomeOnFirstLaunch(
+    final firstLaunch = await showWelcomeOnFirstLaunch(
       context,
       onThemeChanged: widget.onThemeChanged,
       onLanguageChanged: widget.onLanguageChanged,
@@ -299,6 +301,9 @@ class _HomePageState extends State<HomePage>
         if (mounted) setState(() => _showVersion = value);
       },
     );
+    // Гайд «Как это работает» — только при первом запуске, после приветствия
+    // (тем, кто уже пользуется приложением, он доступен в настройках).
+    if (firstLaunch && mounted) await showGuideOnFirstLaunch(context);
     final keyboardOnLaunch = await keyboardOnLaunchEnabled();
     var fromWidget = await launchedFromNoteWidget();
     _widgetClicks = listenNoteWidgetClicks(_onNoteWidget);
@@ -411,6 +416,51 @@ class _HomePageState extends State<HomePage>
     });
   }
 
+  /// Растёт после возврата из настроек: вкладки пересобираются с нуля.
+  int _tabsEpoch = 0;
+
+  /// Ключи вкладок — чтобы при перетаскивании узнать, над какой вкладкой палец.
+  final Map<String, GlobalKey> _tabKeys = {};
+
+  /// Вкладка, которую сейчас тащат (null — никакую).
+  String? _dragTab;
+
+  /// Палец ведут по панели вкладок: как только он пересёк середину соседней
+  /// вкладки, вкладки меняются местами. Порядок сохраняется сразу.
+  void _dragTabTo(String id, double x) {
+    final visible = List.of(_tabs.visibleTabs);
+    final from = visible.indexOf(id);
+    if (from < 0) return;
+    for (var to = 0; to < visible.length; to++) {
+      if (to == from) continue;
+      final box = _tabKeys[visible[to]]?.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.attached) continue;
+      final left = box.localToGlobal(Offset.zero).dx;
+      final center = left + box.size.width / 2;
+      final crossed = to > from ? x > center : x < center;
+      final inside = x >= left && x <= left + box.size.width;
+      if (inside && crossed) {
+        visible.insert(to, visible.removeAt(from));
+        HapticFeedback.selectionClick();
+        _applyTabOrder(visible);
+        return;
+      }
+    }
+  }
+
+  /// Применяет новый порядок видимых вкладок, оставаясь на текущей вкладке.
+  void _applyTabOrder(List<String> visible) {
+    final controller = _tabController;
+    final currentId =
+        controller == null || controller.index >= _tabs.visibleTabs.length
+        ? null
+        : _tabs.visibleTabs[controller.index];
+    setState(() => _tabs.reorderVisible(visible));
+    _tabs.save();
+    final index = currentId == null ? -1 : visible.indexOf(currentId);
+    if (controller != null && index >= 0) controller.index = index;
+  }
+
   Future<void> _openSettings() async {
     await Navigator.push(
       context,
@@ -430,6 +480,7 @@ class _HomePageState extends State<HomePage>
     _showVersion = await loadShowVersionInTitle();
     await _loadAnimationsSetting();
     await _loadTabSettings();
+    if (mounted) setState(() => _tabsEpoch++);
     final visibleCount = _tabs.visibleTabs.length;
     if (_tabController == null || _tabController!.length != visibleCount) {
       await _initializeTabs();
@@ -846,7 +897,38 @@ class _HomePageState extends State<HomePage>
             : TabBar(
                 controller: _tabController!,
                 tabs: [
-                  for (final id in visibleTabs) Tab(text: tabName(l10n, id)),
+                  for (final id in visibleTabs)
+                    // Зажали вкладку и потащили — она встаёт на новое место
+                    // (можно выключить в «Порядке вкладок»).
+                    GestureDetector(
+                      key: Key('tab_$id'),
+                      behavior: HitTestBehavior.opaque,
+                      onLongPressStart: _tabs.longPressReorder
+                          ? (_) {
+                              HapticFeedback.mediumImpact();
+                              setState(() => _dragTab = id);
+                            }
+                          : null,
+                      onLongPressMoveUpdate: _tabs.longPressReorder
+                          ? (d) => _dragTabTo(id, d.globalPosition.dx)
+                          : null,
+                      onLongPressEnd: (_) => setState(() => _dragTab = null),
+                      onLongPressCancel: () => setState(() => _dragTab = null),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: _dragTab == id
+                              ? Theme.of(
+                                  context,
+                                ).colorScheme.primary.withValues(alpha: 0.2)
+                              : null,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Tab(
+                          key: _tabKeys.putIfAbsent(id, GlobalKey.new),
+                          text: tabName(l10n, id),
+                        ),
+                      ),
+                    ),
                 ],
               ),
         actions: [
@@ -877,7 +959,15 @@ class _HomePageState extends State<HomePage>
             )
           : TabBarView(
               controller: _tabController!,
-              children: [for (final id in visibleTabs) _tabWidget(id)],
+              // Вкладки не уничтожаются при уходе (KeepAliveTab); после настроек
+              // строятся заново (epoch), чтобы подхватить изменённые настройки.
+              children: [
+                for (final id in visibleTabs)
+                  KeepAliveTab(
+                    key: ValueKey('$id-$_tabsEpoch'),
+                    child: _tabWidget(id),
+                  ),
+              ],
             ),
     );
   }

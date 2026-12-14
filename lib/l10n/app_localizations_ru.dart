@@ -2050,4 +2050,99 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flowTasksFolder => 'Задачи из «Потока»';
+
+  @override
+  String get questPhotos => 'Фото';
+
+  @override
+  String get questPhotoAdd => 'Добавить фото';
+
+  @override
+  String get questPhotoRemove => 'Убрать фото';
+
+  @override
+  String get questPhotoError => 'Не удалось добавить фото';
+
+  @override
+  String get questEncryptPhotos => 'Шифровать новые фото';
+
+  @override
+  String get questEncryptPhotosHint =>
+      'Фото сохраняются зашифрованными ключом из защищённого хранилища телефона. Уже сохранённые фото не меняются. Фото не входят в резервные копии.';
+
+  @override
+  String get tabLongPressReorder => 'Менять порядок долгим нажатием';
+
+  @override
+  String get tabLongPressReorderHint =>
+      'Зажмите вкладку и перетащите на нужное место';
+
+  @override
+  String questCreatedOn(String date) {
+    return 'Создан $date';
+  }
+
+  @override
+  String get questActive => 'Активен';
+
+  @override
+  String get archiveNoQuests => 'Квестов пока нет';
+
+  @override
+  String get details => 'Подробности';
+
+  @override
+  String get flowKindTask => 'Задача';
+
+  @override
+  String get flowKindRoutine => 'Рутина';
+
+  @override
+  String get flowKindComplex => 'Комплекс';
+
+  @override
+  String get flowKindExercise => 'Упражнение';
+
+  @override
+  String flowInfoDay(String day) {
+    return 'День: $day';
+  }
+
+  @override
+  String flowInfoDoneAt(String time) {
+    return 'Выполнено в $time';
+  }
+
+  @override
+  String get flowInfoNotDone => 'Не выполнено';
+
+  @override
+  String get flowInfoSteps => 'Шаги';
+
+  @override
+  String get guideTitle => 'Как это работает';
+
+  @override
+  String get guideSubtitle => 'Жесты и подсказки: «Поток», вкладки, квесты';
+
+  @override
+  String get guideFlowTitle => '«Поток»: смена дней';
+
+  @override
+  String get guideFlowText =>
+      'Дни переключаются стрелками вверху. Жестами: потяните список снизу вверх и отпустите — следующий день, сверху вниз — предыдущий. Нажатие на «Следующий день» внизу делает то же. Так выглядят шапки соседних дней:';
+
+  @override
+  String get guideTabsTitle => 'Вкладки: порядок';
+
+  @override
+  String get guideTabsText =>
+      'Чтобы поменять порядок вкладок, зажмите вкладку и потащите на нужное место, отпустите — она там и останется. Отключить жест можно в настройках: «Порядок вкладок».';
+
+  @override
+  String get guideQuestsTitle => 'Квесты и задачи';
+
+  @override
+  String get guideQuestsText =>
+      'Задачи «Потока» — это квесты в папке по умолчанию. В меню «⋮» элемента «Потока» есть «Подробности». В «Архиве» у каждого квеста кнопки (i) — подробности и карандаш — правка; в архиве видны и выполненные, и ещё активные квесты.';
 }

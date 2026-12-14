@@ -2,6 +2,40 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-14 — Релиз 1.6.0
+- Версия `1.6.0+32`, CHANGELOG `[Unreleased]` → `[1.6.0]`, README. В релиз вошли: фото в квестах, перестановка вкладок зажатием, шапки дней и гайд, плавность вкладок, даты и подробности квестов, CI (отмена прогонов, arm64, повтор при 429), два APK в релизе.
+
+## 2026-12-13 — «Поток»: раскладка шапок дней; гайд
+- `FlowPage`: `CustomScrollView` (`SliverReorderableList` + `SliverFillRemaining`) — `FlowDayEdge` «Следующий день» внизу экрана; верхняя шапка убрана (жест протяжки остался). `FlowDayEdge` вынесен в `flow/ui/flow_day_edge.dart`.
+- `GuidePage` (`onboarding/ui/guide_page.dart`, флаг `guide_shown`): после приветствия при первом запуске (`showWelcomeOnFirstLaunch` теперь возвращает bool) и из настроек (`guide_tile`).
+
+## 2026-12-13 — Подробности квеста/элемента «Потока»
+- `showQuestPreview(..., onEdit:)` — кнопка «Править» (`quest_preview_edit`). Архив: кнопки `archive_quest_info_<id>`/`archive_quest_edit_<id>`. «Поток»: пункт `flow_details` → `_showDetails` (карточка квеста или `showFlowItemInfo` из `flow/ui/flow_item_info.dart`).
+
+## 2026-12-13 — Даты квестов; активные квесты в архиве
+- `showQuestPreview`: статус (выполнен/«Активен») и «Создан {date}»; `QuestEditPage`: строка `quest_dates_info` (создан · завершён).
+- Архив → «Квесты» (`_questsView`): все квесты, активные перед выполненными; ключ `archiveNoQuests` вместо `archiveNoCompletedQuests`.
+
+## 2026-12-13 — Плавность вкладок
+- `KeepAliveTab` (`app/keep_alive_tab.dart`) оборачивает вкладки в `TabBarView`; после возврата из настроек вкладки пересобираются (`_tabsEpoch`, ключ `<id>-<epoch>`).
+- `QuestsPage`/`ArchivePage` вызывают `load()` только если общее `QuestsStore` ещё не загружено (`isLoaded`); данные обновляются через слушателей.
+- `NotesController.groupedByDay()` кэшируется до `notifyListeners()`; возвращаемую карту менять нельзя.
+
+## 2026-12-13 — Перетаскивание вкладок без меню
+- Окно `_reorderTabsDialog` убрано: `GestureDetector` на каждой `Tab` (долгое нажатие + движение) вызывает `_dragTabTo` — вкладки меняются местами, когда палец пересёк середину соседней; порядок сохраняется сразу (`_applyTabOrder`). Ограничение: панель вкладок при перетаскивании сама не прокручивается.
+
+## 2026-12-13 — «Поток»: шапки соседних дней; анимации в «Интерфейс»
+- `FlowPage`: `_dayEdge` (header/footer списка, ключи `flow_prev_edge`/`flow_next_edge`), `_onScroll` — протяжка за край ≥72 px при касании листает день (инерция не считается).
+- Переключатель анимаций (`animations_switch`) перенесён в раздел «Интерфейс»; отдельная секция убрана.
+
+## 2026-12-13 — Порядок вкладок долгим нажатием
+- `TabSettings.longPressReorder` (pref `tab_long_press_reorder`, по умолчанию вкл.), `reorderVisible` (скрытые вкладки остаются на местах). Переключатель `tab_long_press_switch` в `TabOrderSettingsPage`; окно `_reorderTabsDialog` в `home_page.dart` (долгое нажатие на `Tab`, ключи `tab_<id>`).
+
+## 2026-12-13 — Фото в квестах; CI
+- `QuestPhotos` (`quests/data/quest_photos.dart`): файлы в `quest_photos/`, `.enc` = AES-256-GCM (пакет `cryptography`, Apache-2.0), ключ в Keystore (`quest_photos_key`). Чтение — по расширению, поэтому переключатель `encryptPhotos` касается только новых фото.
+- `Quest.photos` (имена файлов), блок «Фото» в `QuestEditPage`, просмотр `QuestPhotoViewer`; фото в резервные копии не входят.
+- CI: `concurrency` с отменой только для PR, arm64 на пушах, повтор сборок при 429.
+
 ## 2026-12-13 23:30 CET
 
 - **AI-агент и версия:** Claude Code

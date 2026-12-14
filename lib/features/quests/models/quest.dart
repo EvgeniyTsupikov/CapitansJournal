@@ -1,11 +1,7 @@
 // lib/features/quests/models/quest.dart
 import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 
-enum QuestPriority {
-  low,
-  medium,
-  high,
-}
+enum QuestPriority { low, medium, high }
 
 class Quest {
   /// folderId квеста, лежащего на первом экране, а не в папке.
@@ -25,6 +21,10 @@ class Quest {
 
   /// Теги: «здоровье», «финансы», «развитие».
   final List<String> tags;
+
+  /// Фото квеста: имена файлов в папке `quest_photos` (см. QuestPhotos).
+  /// Сами снимки в JSON и резервные копии не входят.
+  final List<String> photos;
 
   /// Номер квеста — короткий уникальный идентификатор «Q-12». Выдаётся
   /// хранилищем по порядку и не повторяется, даже после удаления.
@@ -52,6 +52,7 @@ class Quest {
     this.isCompleted = false,
     required this.folderId,
     this.tags = const [],
+    this.photos = const [],
     this.number,
     DateTime? dueDate,
     this.completedAt,
@@ -72,20 +73,21 @@ class Quest {
       dueDate == questDay(today ?? DateTime.now());
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'priority': priority.name,
-        'notes': notes,
-        'checklist': checklist.map((e) => e.toJson()).toList(),
-        'isCompleted': isCompleted,
-        'folderId': folderId,
-        if (tags.isNotEmpty) 'tags': tags,
-        if (number != null) 'number': number,
-        if (dueDate != null) 'dueDate': questDayKey(dueDate!),
-        if (completedAt != null) 'completedAt': completedAt!.toIso8601String(),
-        'createdAt': createdAt.toIso8601String(),
-        'updatedAt': updatedAt?.toIso8601String(),
-      };
+    'id': id,
+    'title': title,
+    'priority': priority.name,
+    'notes': notes,
+    'checklist': checklist.map((e) => e.toJson()).toList(),
+    'isCompleted': isCompleted,
+    'folderId': folderId,
+    if (tags.isNotEmpty) 'tags': tags,
+    if (photos.isNotEmpty) 'photos': photos,
+    if (number != null) 'number': number,
+    if (dueDate != null) 'dueDate': questDayKey(dueDate!),
+    if (completedAt != null) 'completedAt': completedAt!.toIso8601String(),
+    'createdAt': createdAt.toIso8601String(),
+    'updatedAt': updatedAt?.toIso8601String(),
+  };
 
   factory Quest.fromJson(Map<String, dynamic> json) {
     final priorityString = json['priority'] as String? ?? 'medium';
@@ -108,8 +110,11 @@ class Quest {
       title: json['title'] as String,
       priority: priority,
       notes: json['notes'] as String? ?? '',
-      checklist: (json['checklist'] as List<dynamic>?)
-              ?.map((e) => QuestChecklistItem.fromJson(e as Map<String, dynamic>))
+      checklist:
+          (json['checklist'] as List<dynamic>?)
+              ?.map(
+                (e) => QuestChecklistItem.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       isCompleted: json['isCompleted'] as bool? ?? false,
@@ -117,6 +122,10 @@ class Quest {
       tags: [
         for (final t in json['tags'] as List<dynamic>? ?? const [])
           if (t is String) t,
+      ],
+      photos: [
+        for (final p in json['photos'] as List<dynamic>? ?? const [])
+          if (p is String) p,
       ],
       number: (json['number'] as num?)?.toInt(),
       dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
@@ -137,6 +146,7 @@ class Quest {
     bool? isCompleted,
     String? folderId,
     List<String>? tags,
+    List<String>? photos,
     int? number,
     DateTime? Function()? dueDate,
     DateTime? Function()? completedAt,
@@ -152,6 +162,7 @@ class Quest {
       isCompleted: isCompleted ?? this.isCompleted,
       folderId: folderId ?? this.folderId,
       tags: tags ?? this.tags,
+      photos: photos ?? this.photos,
       number: number ?? this.number,
       dueDate: dueDate == null ? this.dueDate : dueDate(),
       completedAt: completedAt == null ? this.completedAt : completedAt(),
@@ -171,7 +182,6 @@ class Quest {
 /// Тег без лишних пробелов и «#» в начале: « #Здоровье » → «Здоровье».
 String normalizeQuestTag(String tag) =>
     tag.trim().replaceFirst(RegExp(r'^#+'), '').trim();
-
 
 /// День без времени: срок квеста хранится и сравнивается днями.
 DateTime questDay(DateTime d) => DateTime(d.year, d.month, d.day);

@@ -11,8 +11,9 @@ class TabSettings {
     List<String>? order,
     Map<String, bool>? visibility,
     this.defaultTab = 'notes',
-  })  : order = order ?? List.of(allTabs),
-        visibility = visibility ?? {for (final t in allTabs) t: true};
+    this.longPressReorder = true,
+  }) : order = order ?? List.of(allTabs),
+       visibility = visibility ?? {for (final t in allTabs) t: true};
 
   static const List<String> allTabs = [
     'notes',
@@ -26,10 +27,26 @@ class TabSettings {
   static const String orderKey = 'tab_order';
   static const String visibilityKey = 'tab_visibility';
   static const String defaultTabKey = 'default_tab';
+  static const String longPressReorderKey = 'tab_long_press_reorder';
 
   List<String> order;
   Map<String, bool> visibility;
   String defaultTab;
+
+  /// Долгое нажатие на вкладку открывает окно смены порядка.
+  bool longPressReorder;
+
+  /// Видимые вкладки в новом порядке: скрытые вкладки остаются на своих местах.
+  void reorderVisible(List<String> visibleInNewOrder) {
+    final slots = [
+      for (var i = 0; i < order.length; i++)
+        if (visibility[order[i]] ?? true) i,
+    ];
+    if (slots.length != visibleInNewOrder.length) return;
+    for (var i = 0; i < slots.length; i++) {
+      order[slots[i]] = visibleInNewOrder[i];
+    }
+  }
 
   /// Видимые вкладки в выбранном порядке.
   List<String> get visibleTabs =>
@@ -53,10 +70,13 @@ class TabSettings {
     }
     final visibilityJson = prefs.getString(visibilityKey);
     if (visibilityJson != null) {
-      settings.visibility = (jsonDecode(visibilityJson) as Map)
-          .map((key, value) => MapEntry(key as String, value as bool));
+      settings.visibility = (jsonDecode(visibilityJson) as Map).map(
+        (key, value) => MapEntry(key as String, value as bool),
+      );
     }
     settings.defaultTab = prefs.getString(defaultTabKey) ?? settings.defaultTab;
+    settings.longPressReorder =
+        prefs.getBool(longPressReorderKey) ?? settings.longPressReorder;
     return settings;
   }
 
@@ -65,5 +85,6 @@ class TabSettings {
     await prefs.setString(orderKey, jsonEncode(order));
     await prefs.setString(visibilityKey, jsonEncode(visibility));
     await prefs.setString(defaultTabKey, defaultTab);
+    await prefs.setBool(longPressReorderKey, longPressReorder);
   }
 }

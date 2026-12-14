@@ -32,7 +32,8 @@ class _QuestsPageState extends State<QuestsPage> {
   @override
   void initState() {
     super.initState();
-    _store.load();
+    // Общее хранилище приложения уже загружено на главном экране.
+    if (!_store.isLoaded) _store.load();
     _settings.load();
     dataRestored.addListener(_reload);
   }

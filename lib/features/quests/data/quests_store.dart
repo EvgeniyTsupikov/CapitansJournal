@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
+import 'package:flutter_test_logger/features/quests/data/quest_photos.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/core/storage/write_queue.dart';
@@ -454,6 +455,10 @@ class QuestsStore extends ChangeNotifier {
     final removed = _quests.removeAt(index);
     _saveQuests();
     _log('delete', removed);
+    // Файлы фото удаляются вместе с квестом.
+    if (removed.photos.isNotEmpty) {
+      QuestPhotos.instance.deleteAll(removed.photos);
+    }
   }
 
   /// Заменяет квесты папки новым списком (порядок сохраняется).

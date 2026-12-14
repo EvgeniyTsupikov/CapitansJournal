@@ -17,6 +17,8 @@ import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/notes/ui/note_input.dart';
 
+import 'package:flutter_test_logger/features/settings/data/tab_settings.dart';
+
 import '../helpers/in_memory_notes.dart';
 
 void main() {
@@ -571,5 +573,55 @@ void main() {
     expect(isNewNoteUri(Uri.parse('captainsjournal://other')), isFalse);
     expect(isNewNoteUri(Uri.parse('https://new-note')), isFalse);
     expect(isNewNoteUri(null), isFalse);
+  });
+
+  testWidgets('зажать вкладку и потащить — порядок меняется без меню', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'welcome_shown': true});
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final from = tester.getCenter(find.byKey(const Key('tab_quests')));
+    final to = tester.getCenter(find.byKey(const Key('tab_notes')));
+    final gesture = await tester.startGesture(from);
+    await tester.pump(const Duration(milliseconds: 600));
+    // Тянем влево по шагам, как палец.
+    for (var i = 1; i <= 10; i++) {
+      await gesture.moveTo(Offset.lerp(from, to, i / 10)! - const Offset(40, 0));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsNothing);
+    final tabs = await TabSettings.load();
+    expect(tabs.visibleTabs.indexOf('quests'),
+        lessThan(tabs.visibleTabs.indexOf('calendar')));
+    expect(tabs.visibleTabs.first, 'notes');
+  });
+
+  testWidgets('опция выключена — зажатие не меняет порядок', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'welcome_shown': true,
+      TabSettings.longPressReorderKey: false,
+    });
+    await tester.pumpWidget(
+      const MyApp(initialDark: false, initialLocale: Locale('ru')),
+    );
+    await tester.pumpAndSettle();
+
+    final from = tester.getCenter(find.byKey(const Key('tab_quests')));
+    final gesture = await tester.startGesture(from);
+    await tester.pump(const Duration(milliseconds: 600));
+    await gesture.moveBy(const Offset(-300, 0));
+    await gesture.up();
+    await tester.pumpAndSettle();
+    final tabs = await TabSettings.load();
+    expect(tabs.visibleTabs.indexOf('quests'), 2);
   });
 }

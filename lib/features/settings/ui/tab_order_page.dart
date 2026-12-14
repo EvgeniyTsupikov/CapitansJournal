@@ -73,6 +73,16 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
       body: Column(
         children: [
           _preview(context, l10n),
+          SwitchListTile(
+            key: const Key('tab_long_press_switch'),
+            title: Text(l10n.tabLongPressReorder),
+            subtitle: Text(l10n.tabLongPressReorderHint),
+            value: _tabs.longPressReorder,
+            onChanged: (value) {
+              setState(() => _tabs.longPressReorder = value);
+              _save();
+            },
+          ),
           Expanded(
             child: ReorderableListView.builder(
               itemCount: _tabs.order.length,
@@ -83,9 +93,7 @@ class _TabOrderSettingsPageState extends State<TabOrderSettingsPage> {
                 return ListTile(
                   key: ValueKey(tabId),
                   title: Text(tabName(l10n, tabId)),
-                  subtitle: Text(
-                    isVisible ? l10n.tabVisible : l10n.tabHidden,
-                  ),
+                  subtitle: Text(isVisible ? l10n.tabVisible : l10n.tabHidden),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

@@ -23,6 +23,7 @@ import 'package:flutter_test_logger/features/settings/data/notes_statistics.dart
 import 'package:flutter_test_logger/features/settings/data/ui_preferences.dart';
 import 'package:flutter_test_logger/features/settings/ui/about_app_dialog.dart';
 import 'package:flutter_test_logger/features/settings/ui/archive_counters_page.dart';
+import 'package:flutter_test_logger/features/onboarding/ui/guide_page.dart';
 import 'package:flutter_test_logger/features/settings/ui/tab_order_page.dart';
 import 'package:flutter_test_logger/features/system_log/ui/system_log_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
@@ -246,6 +247,21 @@ class _SettingsPageState extends State<SettingsPage> {
             },
             secondary: const Icon(Icons.new_releases_outlined),
           ),
+          SwitchListTile(
+            key: const Key('animations_switch'),
+            title: Text(l10n.enableAnimations),
+            subtitle: Text(l10n.animationsSubtitle),
+            value: _animationsEnabled,
+            onChanged: (value) {
+              setState(() {
+                _animationsEnabled = value;
+              });
+              saveAnimationsEnabled(value);
+            },
+            secondary: Icon(
+              _animationsEnabled ? Icons.animation : Icons.animation_outlined,
+            ),
+          ),
           ListTile(
             leading: const Icon(Icons.tab),
             title: Text(l10n.tabOrder),
@@ -274,6 +290,17 @@ class _SettingsPageState extends State<SettingsPage> {
               );
               _loadArchiveCounters();
             },
+          ),
+          ListTile(
+            key: const Key('guide_tile'),
+            leading: const Icon(Icons.help_outline),
+            title: Text(l10n.guideTitle),
+            subtitle: Text(l10n.guideSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const GuidePage()),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -325,27 +352,6 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             isThreeLine: true,
             onTap: () => _pickRouteFormat(l10n),
-          ),
-
-          const Divider(),
-
-          // ─────────────────────────────────────────────
-          // Анимации
-          // ─────────────────────────────────────────────
-          _SectionHeader(l10n.animations),
-          SwitchListTile(
-            title: Text(l10n.enableAnimations),
-            subtitle: Text(l10n.animationsSubtitle),
-            value: _animationsEnabled,
-            onChanged: (value) {
-              setState(() {
-                _animationsEnabled = value;
-              });
-              saveAnimationsEnabled(value);
-            },
-            secondary: Icon(
-              _animationsEnabled ? Icons.animation : Icons.animation_outlined,
-            ),
           ),
 
           const Divider(),

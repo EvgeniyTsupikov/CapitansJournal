@@ -132,18 +132,33 @@ jobs:
 
       - run: flutter pub get
       - run: flutter test
+      # Два APK: общий (любые телефоны, тяжелее) и arm64 (почти все современные
+      # телефоны, заметно легче). Установка любого поверх другого работает:
+      # applicationId и подпись одинаковые.
       - name: Собрать APK
         env:
           # Бета — отдельное приложение (см. android/app/build.gradle.kts).
           CJ_BETA: ${{ steps.meta.outputs.prerelease }}
-        run: flutter build apk --release
-
-      - name: Переименовать APK
         run: |
+          # Повтор: Maven Central иногда отвечает 429.
+          build() {
+            for attempt in 1 2 3; do
+              flutter build apk --release "$@" && return 0
+              echo "Попытка $attempt не удалась, повтор через 30 с"; sleep 30
+            done
+            return 1
+          }
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk \
-             "dist/captains-journal-${{ steps.meta.outputs.version }}.apk"
+          v="${{ steps.meta.outputs.version }}"
+          build
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/captains-journal-$v.apk"
+          build --target-platform android-arm64
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/captains-journal-$v-arm64.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          {
+            echo
+            echo "**Какой APK ставить:** \`captains-journal-$v-arm64.apk\` — для современных телефонов (arm64), он легче; \`captains-journal-$v.apk\` — общий, для любых телефонов."
+          } >> "$RUNNER_TEMP/notes.md"
 
       - name: Создать GitHub Release
         env:
