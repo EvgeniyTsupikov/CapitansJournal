@@ -2198,4 +2198,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flowDueToday => 'Срок сегодня';
+
+  @override
+  String get searchHintAll => 'Поиск по записям, квестам, рутинам';
+
+  @override
+  String get searchSectionExercises => 'Упражнения';
 }

@@ -2197,4 +2197,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get flowDueToday => 'Термін сьогодні';
+
+  @override
+  String get searchHintAll => 'Пошук у записах, квестах, рутинах';
+
+  @override
+  String get searchSectionExercises => 'Вправи';
 }

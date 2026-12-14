@@ -3863,6 +3863,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Срок сегодня'**
   String get flowDueToday;
+
+  /// No description provided for @searchHintAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по записям, квестам, рутинам'**
+  String get searchHintAll;
+
+  /// No description provided for @searchSectionExercises.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упражнения'**
+  String get searchSectionExercises;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-14 — Единый поиск
+- `search/data/global_search.dart` (`searchRoutines`, `searchExercises`), `SearchPage` принимает `quests/routines/exercises` (блоки `search_quests/_routines/_exercises`); квесты — через `searchQuests`. Подсказка `searchHintAll`. Тест экрана: запись квестов/рутин — внутри `tester.runAsync` (иначе in-memory база виснет под fake async).
+
 ## 2026-12-14 — «Сегодня» в «Потоке»
 - `flow/data/today_quests.dart` (`TodayQuests.of`: просроченные и срок сегодня без квестов, уже стоящих в плане); `FlowPage._todaySection` (`flow_today_section`, `today_overdue`, `today_due`, `today_check_<id>`). БАДы и быстрый ввод в блок пока не входят: быстрый ввод уже есть — «+» → «Задача».
 

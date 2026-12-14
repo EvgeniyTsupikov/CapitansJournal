@@ -784,7 +784,13 @@ class _HomePageState extends State<HomePage>
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => SearchPage(notes: _notes, actions: _noteActions),
+        builder: (_) => SearchPage(
+          notes: _notes,
+          actions: _noteActions,
+          quests: _quests,
+          routines: _routines,
+          exercises: _exercises,
+        ),
       ),
     ).then((_) => _rebuild());
   }

@@ -2179,4 +2179,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flowDueToday => 'Due today';
+
+  @override
+  String get searchHintAll => 'Search notes, quests, routines';
+
+  @override
+  String get searchSectionExercises => 'Exercises';
 }

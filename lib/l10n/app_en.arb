@@ -626,5 +626,7 @@
   "integrityTitle": "Database check",
   "integrityProblem": "Problems were found while checking the database. Nothing was changed. We recommend making a backup and, if needed, restoring from the latest auto-backup (Export → Restore from backup).",
   "flowOverdue": "Overdue",
-  "flowDueToday": "Due today"
+  "flowDueToday": "Due today",
+  "searchHintAll": "Search notes, quests, routines",
+  "searchSectionExercises": "Exercises"
 }
