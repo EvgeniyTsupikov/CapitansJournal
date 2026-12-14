@@ -55,6 +55,7 @@ import 'package:flutter_test_logger/features/trash/ui/trash_page.dart';
 import 'package:flutter_test_logger/features/export/data/auto_backup.dart';
 import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
 import 'package:flutter_test_logger/features/system_log/data/system_log_store.dart';
+import 'package:flutter_test_logger/features/review/ui/week_review_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
@@ -770,6 +771,8 @@ class _HomePageState extends State<HomePage>
           onRestore: _notes.restore,
           onPermanentDelete: _trash.remove,
         );
+      case 'week_review':
+        page = WeekReviewPage(notes: _notes, quests: _quests, flow: _flow);
       default:
         return;
     }
@@ -812,6 +815,11 @@ class _HomePageState extends State<HomePage>
       ),
       item('history', const Icon(Icons.history, size: 20), l10n.menuHistory),
       item('trash', const Icon(Icons.delete_outline, size: 20), l10n.menuTrash),
+      item(
+        'week_review',
+        const Icon(Icons.insights, size: 20),
+        l10n.weekReviewTitle,
+      ),
       // Вид календаря — только на вкладке «Календарь».
       if (_calendarTabShown) ...[
         const PopupMenuDivider(),

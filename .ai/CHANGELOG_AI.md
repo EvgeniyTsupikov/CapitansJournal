@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-14 — Недельный обзор
+- `review/data/week_review.dart` (`WeekReview.compute`, `weekStartOf`), `review/ui/week_review_page.dart` (ключи `review_prev/next/label/copy`), пункт меню `week_review` в `HomePage`. Экспорт — копирование текстом; отдельного файла в ZIP пока нет.
+
 ## 2026-12-14 — «Поток»: подзадачи
 - `FlowPage._subtasks` (сделано/всего по `checklist` квеста), ключи `flow_subtasks_count_<i>` и `flow_subtasks_<i>` (жёлтый «i» → `_showDetails`).
 

@@ -1127,5 +1127,17 @@
   "flowOverdue": "Просрочено",
   "flowDueToday": "Срок сегодня",
   "searchHintAll": "Поиск по записям, квестам, рутинам",
-  "searchSectionExercises": "Упражнения"
+  "searchSectionExercises": "Упражнения",
+  "weekReviewTitle": "Недельный обзор",
+  "weekReviewNotes": "Записей",
+  "weekReviewQuestsDone": "Квестов выполнено",
+  "weekReviewQuestsMissed": "Квестов пропущено",
+  "weekReviewPlan": "План «Потока»",
+  "weekReviewActiveDays": "Активных дней",
+  "weekReviewStreak": "Серия активных дней",
+  "weekReviewVsPrevious": "Справа — изменение к прошлой неделе",
+  "weekReviewCopy": "Копировать текстом",
+  "weekReviewCopied": "Обзор скопирован",
+  "weekReviewPrev": "Прошлая неделя",
+  "weekReviewNext": "Следующая неделя"
 }

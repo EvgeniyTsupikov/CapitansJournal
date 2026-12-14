@@ -2201,4 +2201,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchSectionExercises => 'Übungen';
+
+  @override
+  String get weekReviewTitle => 'Wochenrückblick';
+
+  @override
+  String get weekReviewNotes => 'Notizen';
+
+  @override
+  String get weekReviewQuestsDone => 'Quests erledigt';
+
+  @override
+  String get weekReviewQuestsMissed => 'Quests verpasst';
+
+  @override
+  String get weekReviewPlan => 'Flow-Plan';
+
+  @override
+  String get weekReviewActiveDays => 'Aktive Tage';
+
+  @override
+  String get weekReviewStreak => 'Serie aktiver Tage';
+
+  @override
+  String get weekReviewVsPrevious => 'Rechts: Änderung zur Vorwoche';
+
+  @override
+  String get weekReviewCopy => 'Als Text kopieren';
+
+  @override
+  String get weekReviewCopied => 'Rückblick kopiert';
+
+  @override
+  String get weekReviewPrev => 'Vorwoche';
+
+  @override
+  String get weekReviewNext => 'Nächste Woche';
 }

@@ -2203,4 +2203,40 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get searchSectionExercises => 'Вправи';
+
+  @override
+  String get weekReviewTitle => 'Тижневий огляд';
+
+  @override
+  String get weekReviewNotes => 'Записів';
+
+  @override
+  String get weekReviewQuestsDone => 'Квестів виконано';
+
+  @override
+  String get weekReviewQuestsMissed => 'Квестів пропущено';
+
+  @override
+  String get weekReviewPlan => 'План «Потоку»';
+
+  @override
+  String get weekReviewActiveDays => 'Активних днів';
+
+  @override
+  String get weekReviewStreak => 'Серія активних днів';
+
+  @override
+  String get weekReviewVsPrevious => 'Праворуч — зміна до минулого тижня';
+
+  @override
+  String get weekReviewCopy => 'Копіювати текстом';
+
+  @override
+  String get weekReviewCopied => 'Огляд скопійовано';
+
+  @override
+  String get weekReviewPrev => 'Минулий тиждень';
+
+  @override
+  String get weekReviewNext => 'Наступний тиждень';
 }

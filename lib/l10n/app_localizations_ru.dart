@@ -2204,4 +2204,40 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get searchSectionExercises => 'Упражнения';
+
+  @override
+  String get weekReviewTitle => 'Недельный обзор';
+
+  @override
+  String get weekReviewNotes => 'Записей';
+
+  @override
+  String get weekReviewQuestsDone => 'Квестов выполнено';
+
+  @override
+  String get weekReviewQuestsMissed => 'Квестов пропущено';
+
+  @override
+  String get weekReviewPlan => 'План «Потока»';
+
+  @override
+  String get weekReviewActiveDays => 'Активных дней';
+
+  @override
+  String get weekReviewStreak => 'Серия активных дней';
+
+  @override
+  String get weekReviewVsPrevious => 'Справа — изменение к прошлой неделе';
+
+  @override
+  String get weekReviewCopy => 'Копировать текстом';
+
+  @override
+  String get weekReviewCopied => 'Обзор скопирован';
+
+  @override
+  String get weekReviewPrev => 'Прошлая неделя';
+
+  @override
+  String get weekReviewNext => 'Следующая неделя';
 }

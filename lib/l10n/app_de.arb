@@ -628,5 +628,17 @@
   "flowOverdue": "Überfällig",
   "flowDueToday": "Heute fällig",
   "searchHintAll": "Notizen, Quests, Routinen durchsuchen",
-  "searchSectionExercises": "Übungen"
+  "searchSectionExercises": "Übungen",
+  "weekReviewTitle": "Wochenrückblick",
+  "weekReviewNotes": "Notizen",
+  "weekReviewQuestsDone": "Quests erledigt",
+  "weekReviewQuestsMissed": "Quests verpasst",
+  "weekReviewPlan": "Flow-Plan",
+  "weekReviewActiveDays": "Aktive Tage",
+  "weekReviewStreak": "Serie aktiver Tage",
+  "weekReviewVsPrevious": "Rechts: Änderung zur Vorwoche",
+  "weekReviewCopy": "Als Text kopieren",
+  "weekReviewCopied": "Rückblick kopiert",
+  "weekReviewPrev": "Vorwoche",
+  "weekReviewNext": "Nächste Woche"
 }

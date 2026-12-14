@@ -2185,4 +2185,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchSectionExercises => 'Exercises';
+
+  @override
+  String get weekReviewTitle => 'Weekly review';
+
+  @override
+  String get weekReviewNotes => 'Notes';
+
+  @override
+  String get weekReviewQuestsDone => 'Quests done';
+
+  @override
+  String get weekReviewQuestsMissed => 'Quests missed';
+
+  @override
+  String get weekReviewPlan => 'Flow plan';
+
+  @override
+  String get weekReviewActiveDays => 'Active days';
+
+  @override
+  String get weekReviewStreak => 'Active-day streak';
+
+  @override
+  String get weekReviewVsPrevious =>
+      'On the right: change from the previous week';
+
+  @override
+  String get weekReviewCopy => 'Copy as text';
+
+  @override
+  String get weekReviewCopied => 'Review copied';
+
+  @override
+  String get weekReviewPrev => 'Previous week';
+
+  @override
+  String get weekReviewNext => 'Next week';
 }

@@ -3875,6 +3875,78 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Упражнения'**
   String get searchSectionExercises;
+
+  /// No description provided for @weekReviewTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Недельный обзор'**
+  String get weekReviewTitle;
+
+  /// No description provided for @weekReviewNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Записей'**
+  String get weekReviewNotes;
+
+  /// No description provided for @weekReviewQuestsDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квестов выполнено'**
+  String get weekReviewQuestsDone;
+
+  /// No description provided for @weekReviewQuestsMissed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квестов пропущено'**
+  String get weekReviewQuestsMissed;
+
+  /// No description provided for @weekReviewPlan.
+  ///
+  /// In ru, this message translates to:
+  /// **'План «Потока»'**
+  String get weekReviewPlan;
+
+  /// No description provided for @weekReviewActiveDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активных дней'**
+  String get weekReviewActiveDays;
+
+  /// No description provided for @weekReviewStreak.
+  ///
+  /// In ru, this message translates to:
+  /// **'Серия активных дней'**
+  String get weekReviewStreak;
+
+  /// No description provided for @weekReviewVsPrevious.
+  ///
+  /// In ru, this message translates to:
+  /// **'Справа — изменение к прошлой неделе'**
+  String get weekReviewVsPrevious;
+
+  /// No description provided for @weekReviewCopy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать текстом'**
+  String get weekReviewCopy;
+
+  /// No description provided for @weekReviewCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обзор скопирован'**
+  String get weekReviewCopied;
+
+  /// No description provided for @weekReviewPrev.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прошлая неделя'**
+  String get weekReviewPrev;
+
+  /// No description provided for @weekReviewNext.
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующая неделя'**
+  String get weekReviewNext;
 }
 
 class _AppLocalizationsDelegate

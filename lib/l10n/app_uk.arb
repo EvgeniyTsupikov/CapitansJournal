@@ -628,5 +628,17 @@
   "flowOverdue": "Прострочено",
   "flowDueToday": "Термін сьогодні",
   "searchHintAll": "Пошук у записах, квестах, рутинах",
-  "searchSectionExercises": "Вправи"
+  "searchSectionExercises": "Вправи",
+  "weekReviewTitle": "Тижневий огляд",
+  "weekReviewNotes": "Записів",
+  "weekReviewQuestsDone": "Квестів виконано",
+  "weekReviewQuestsMissed": "Квестів пропущено",
+  "weekReviewPlan": "План «Потоку»",
+  "weekReviewActiveDays": "Активних днів",
+  "weekReviewStreak": "Серія активних днів",
+  "weekReviewVsPrevious": "Праворуч — зміна до минулого тижня",
+  "weekReviewCopy": "Копіювати текстом",
+  "weekReviewCopied": "Огляд скопійовано",
+  "weekReviewPrev": "Минулий тиждень",
+  "weekReviewNext": "Наступний тиждень"
 }

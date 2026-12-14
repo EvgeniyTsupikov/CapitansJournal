@@ -628,5 +628,17 @@
   "flowOverdue": "Overdue",
   "flowDueToday": "Due today",
   "searchHintAll": "Search notes, quests, routines",
-  "searchSectionExercises": "Exercises"
+  "searchSectionExercises": "Exercises",
+  "weekReviewTitle": "Weekly review",
+  "weekReviewNotes": "Notes",
+  "weekReviewQuestsDone": "Quests done",
+  "weekReviewQuestsMissed": "Quests missed",
+  "weekReviewPlan": "Flow plan",
+  "weekReviewActiveDays": "Active days",
+  "weekReviewStreak": "Active-day streak",
+  "weekReviewVsPrevious": "On the right: change from the previous week",
+  "weekReviewCopy": "Copy as text",
+  "weekReviewCopied": "Review copied",
+  "weekReviewPrev": "Previous week",
+  "weekReviewNext": "Next week"
 }
