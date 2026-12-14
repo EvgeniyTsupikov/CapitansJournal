@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-14
+
 ### Добавлено
 - Гайд «Как это работает» (жесты «Потока», порядок вкладок, квесты): открывается один раз при первом запуске после приветствия и всегда — в настройках, раздел «Интерфейс».
 - Архив → «Квесты»: у каждого квеста кнопки (i) — подробности и «Править»; окно подробностей тоже ведёт к правке.
@@ -246,7 +248,8 @@
 - Журнал действий (последние 1000 операций).
 - Светлая и тёмная тема, русский и английский язык, статистика.
 
-[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/EvgeniyTsupikov/CapitansJournal/compare/v1.3.0...v1.4.0
