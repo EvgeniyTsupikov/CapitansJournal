@@ -2191,4 +2191,10 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get integrityProblem =>
       'Під час перевірки бази знайдено проблеми. Дані не змінювалися. Радимо зробити копію та за потреби відновити дані з останньої автокопії (Експорт → Відновити з копії).';
+
+  @override
+  String get flowOverdue => 'Прострочено';
+
+  @override
+  String get flowDueToday => 'Термін сьогодні';
 }

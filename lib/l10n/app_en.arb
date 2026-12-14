@@ -624,5 +624,7 @@
   "autoBackupFailed": "Could not save the backup",
   "restoreQuestsUnchecked": "The backup has quests, but they are not selected — they will not be restored.",
   "integrityTitle": "Database check",
-  "integrityProblem": "Problems were found while checking the database. Nothing was changed. We recommend making a backup and, if needed, restoring from the latest auto-backup (Export → Restore from backup)."
+  "integrityProblem": "Problems were found while checking the database. Nothing was changed. We recommend making a backup and, if needed, restoring from the latest auto-backup (Export → Restore from backup).",
+  "flowOverdue": "Overdue",
+  "flowDueToday": "Due today"
 }

@@ -3851,6 +3851,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'При проверке базы найдены проблемы. Данные не менялись. Рекомендуем сделать копию и при необходимости восстановить данные из последней автокопии (Экспорт → Восстановить из копии).'**
   String get integrityProblem;
+
+  /// No description provided for @flowOverdue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Просрочено'**
+  String get flowOverdue;
+
+  /// No description provided for @flowDueToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок сегодня'**
+  String get flowDueToday;
 }
 
 class _AppLocalizationsDelegate

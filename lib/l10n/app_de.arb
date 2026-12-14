@@ -624,5 +624,7 @@
   "autoBackupFailed": "Sicherung konnte nicht gespeichert werden",
   "restoreQuestsUnchecked": "Die Sicherung enthält Quests, sie sind aber nicht ausgewählt — sie werden nicht wiederhergestellt.",
   "integrityTitle": "Datenbankprüfung",
-  "integrityProblem": "Bei der Prüfung der Datenbank wurden Probleme gefunden. Es wurde nichts geändert. Wir empfehlen eine Sicherung und bei Bedarf die Wiederherstellung aus der letzten Auto-Sicherung (Export → Aus Sicherung wiederherstellen)."
+  "integrityProblem": "Bei der Prüfung der Datenbank wurden Probleme gefunden. Es wurde nichts geändert. Wir empfehlen eine Sicherung und bei Bedarf die Wiederherstellung aus der letzten Auto-Sicherung (Export → Aus Sicherung wiederherstellen).",
+  "flowOverdue": "Überfällig",
+  "flowDueToday": "Heute fällig"
 }

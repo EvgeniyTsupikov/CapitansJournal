@@ -2173,4 +2173,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get integrityProblem =>
       'Problems were found while checking the database. Nothing was changed. We recommend making a backup and, if needed, restoring from the latest auto-backup (Export → Restore from backup).';
+
+  @override
+  String get flowOverdue => 'Overdue';
+
+  @override
+  String get flowDueToday => 'Due today';
 }

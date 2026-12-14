@@ -15,6 +15,7 @@ import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart
 import 'package:flutter_test_logger/features/exercises/ui/exercise_dialogs.dart';
 import 'package:flutter_test_logger/features/archive/ui/quest_preview_dialog.dart';
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
+import 'package:flutter_test_logger/features/flow/data/today_quests.dart';
 import 'package:flutter_test_logger/features/flow/ui/flow_day_edge.dart';
 import 'package:flutter_test_logger/features/flow/ui/flow_item_info.dart';
 import 'package:flutter_test_logger/features/flow/models/flow_item.dart';
@@ -161,6 +162,18 @@ class _FlowPageState extends State<FlowPage> {
         _tasksFolder = l10n.flowTasksFolder;
         final items = widget.flow.itemsOn(_key);
         final done = items.where(widget.flow.isDone).length;
+        // «Сегодня»: просроченные квесты и квесты со сроком сегодня, которых
+        // ещё нет в плане дня (только на сегодняшнем дне).
+        final today = _day == _today() && widget.quests != null
+            ? TodayQuests.of(
+                widget.quests!.quests,
+                _today(),
+                planned: {
+                  for (final i in items)
+                    if (i.questId != null) i.questId!,
+                },
+              )
+            : const TodayQuests(overdue: [], dueToday: []);
         return Scaffold(
           body: Column(
             children: [
@@ -193,7 +206,11 @@ class _FlowPageState extends State<FlowPage> {
                   child: CustomScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     slivers: [
-                      if (items.isEmpty)
+                      if (!today.isEmpty)
+                        SliverToBoxAdapter(
+                          child: _todaySection(context, l10n, today),
+                        ),
+                      if (items.isEmpty && today.isEmpty)
                         SliverToBoxAdapter(
                           child: Padding(
                             padding: const EdgeInsets.all(24),
@@ -204,7 +221,7 @@ class _FlowPageState extends State<FlowPage> {
                             ),
                           ),
                         )
-                      else
+                      else if (items.isNotEmpty)
                         SliverReorderableList(
                           itemCount: items.length,
                           onReorderItem: (from, to) =>
@@ -239,6 +256,84 @@ class _FlowPageState extends State<FlowPage> {
           ),
         );
       },
+    );
+  }
+
+  /// Блок «Просрочено» и «Срок сегодня»: галочка выполняет квест,
+  /// нажатие открывает карточку.
+  Widget _todaySection(
+    BuildContext context,
+    AppLocalizations l10n,
+    TodayQuests today,
+  ) {
+    final store = widget.quests!;
+    Widget group(
+      String key,
+      String title,
+      List<Quest> quests, {
+      bool late = false,
+    }) {
+      if (quests.isEmpty) return const SizedBox.shrink();
+      final color = late
+          ? Theme.of(context).colorScheme.error
+          : Theme.of(context).colorScheme.primary;
+      return Column(
+        key: Key(key),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text(
+              '$title · ${quests.length}',
+              style: TextStyle(fontWeight: FontWeight.w600, color: color),
+            ),
+          ),
+          for (final q in quests)
+            ListTile(
+              key: Key('today_quest_${q.id}'),
+              contentPadding: const EdgeInsets.only(left: 8, right: 8),
+              leading: Checkbox(
+                key: Key('today_check_${q.id}'),
+                value: false,
+                onChanged: (_) => store.updateQuest(
+                  q.copyWith(isCompleted: true, updatedAt: DateTime.now()),
+                ),
+              ),
+              title: Text(q.title),
+              subtitle: late ? Text(formatDate(q.dueDate!)) : null,
+              onTap: () => showQuestPreview(
+                context,
+                q,
+                onEdit: () async {
+                  final result = await Navigator.push<Quest>(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => QuestEditPage(
+                        quest: q,
+                        knownTags: store.allTags,
+                        store: store,
+                      ),
+                    ),
+                  );
+                  if (result != null) {
+                    store.updateQuest(
+                      result.copyWith(updatedAt: DateTime.now()),
+                    );
+                  }
+                },
+              ),
+            ),
+        ],
+      );
+    }
+
+    return Column(
+      key: const Key('flow_today_section'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        group('today_overdue', l10n.flowOverdue, today.overdue, late: true),
+        group('today_due', l10n.flowDueToday, today.dueToday),
+      ],
     );
   }
 

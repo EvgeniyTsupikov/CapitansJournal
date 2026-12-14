@@ -2189,4 +2189,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get integrityProblem =>
       'Bei der Prüfung der Datenbank wurden Probleme gefunden. Es wurde nichts geändert. Wir empfehlen eine Sicherung und bei Bedarf die Wiederherstellung aus der letzten Auto-Sicherung (Export → Aus Sicherung wiederherstellen).';
+
+  @override
+  String get flowOverdue => 'Überfällig';
+
+  @override
+  String get flowDueToday => 'Heute fällig';
 }

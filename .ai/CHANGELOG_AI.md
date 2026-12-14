@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-14 — «Сегодня» в «Потоке»
+- `flow/data/today_quests.dart` (`TodayQuests.of`: просроченные и срок сегодня без квестов, уже стоящих в плане); `FlowPage._todaySection` (`flow_today_section`, `today_overdue`, `today_due`, `today_check_<id>`). БАДы и быстрый ввод в блок пока не входят: быстрый ввод уже есть — «+» → «Задача».
+
 ## 2026-12-14 — Надёжность данных: автокопия, проверка базы
 - `export/data/auto_backup.dart` (`AutoBackup`: раз в 7 дней, папка из `auto_backup_dir`, запасная — папка приложения, `prune` оставляет 4, запись через `.tmp`), `export/ui/auto_backup_section.dart` на экране экспорта, запуск из `HomePage._maintainData`.
 - `JournalDatabase.integrityProblems()`; `SystemEventKind.integrityCheck`; диалог `integrity_dialog`. `RestorePage`: `restore_quests_warning`.

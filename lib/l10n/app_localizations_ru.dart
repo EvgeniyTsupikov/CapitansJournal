@@ -2192,4 +2192,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get integrityProblem =>
       'При проверке базы найдены проблемы. Данные не менялись. Рекомендуем сделать копию и при необходимости восстановить данные из последней автокопии (Экспорт → Восстановить из копии).';
+
+  @override
+  String get flowOverdue => 'Просрочено';
+
+  @override
+  String get flowDueToday => 'Срок сегодня';
 }
