@@ -1139,5 +1139,10 @@
   "weekReviewCopy": "Копировать текстом",
   "weekReviewCopied": "Обзор скопирован",
   "weekReviewPrev": "Прошлая неделя",
-  "weekReviewNext": "Следующая неделя"
+  "weekReviewNext": "Следующая неделя",
+  "questRepeat": "Повтор",
+  "questRepeatNone": "Не повторять",
+  "questRepeatDaily": "Каждый день",
+  "questRepeatWeekly": "Каждую неделю",
+  "questRepeatMonthly": "Каждый месяц"
 }

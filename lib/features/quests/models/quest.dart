@@ -3,6 +3,29 @@ import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.
 
 enum QuestPriority { low, medium, high }
 
+/// Как часто квест повторяется: после выполнения создаётся следующий.
+enum QuestRepeat { none, daily, weekly, monthly }
+
+/// Срок следующего экземпляра: [from] + период. Месяц — тот же день
+/// следующего месяца (31-е → последний день месяца).
+DateTime nextQuestDue(DateTime from, QuestRepeat repeat) {
+  switch (repeat) {
+    case QuestRepeat.none:
+      return from;
+    case QuestRepeat.daily:
+      return DateTime(from.year, from.month, from.day + 1);
+    case QuestRepeat.weekly:
+      return DateTime(from.year, from.month, from.day + 7);
+    case QuestRepeat.monthly:
+      final lastDay = DateTime(from.year, from.month + 2, 0).day;
+      return DateTime(
+        from.year,
+        from.month + 1,
+        from.day > lastDay ? lastDay : from.day,
+      );
+  }
+}
+
 class Quest {
   /// folderId квеста, лежащего на первом экране, а не в папке.
   static const String rootFolderId = '';
@@ -25,6 +48,9 @@ class Quest {
   /// Фото квеста: имена файлов в папке `quest_photos` (см. QuestPhotos).
   /// Сами снимки в JSON и резервные копии не входят.
   final List<String> photos;
+
+  /// Повтор: после выполнения создаётся следующий экземпляр.
+  final QuestRepeat repeat;
 
   /// Номер квеста — короткий уникальный идентификатор «Q-12». Выдаётся
   /// хранилищем по порядку и не повторяется, даже после удаления.
@@ -53,6 +79,7 @@ class Quest {
     required this.folderId,
     this.tags = const [],
     this.photos = const [],
+    this.repeat = QuestRepeat.none,
     this.number,
     DateTime? dueDate,
     this.completedAt,
@@ -82,6 +109,7 @@ class Quest {
     'folderId': folderId,
     if (tags.isNotEmpty) 'tags': tags,
     if (photos.isNotEmpty) 'photos': photos,
+    if (repeat != QuestRepeat.none) 'repeat': repeat.name,
     if (number != null) 'number': number,
     if (dueDate != null) 'dueDate': questDayKey(dueDate!),
     if (completedAt != null) 'completedAt': completedAt!.toIso8601String(),
@@ -127,6 +155,10 @@ class Quest {
         for (final p in json['photos'] as List<dynamic>? ?? const [])
           if (p is String) p,
       ],
+      repeat: QuestRepeat.values.firstWhere(
+        (r) => r.name == json['repeat'],
+        orElse: () => QuestRepeat.none,
+      ),
       number: (json['number'] as num?)?.toInt(),
       dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
       completedAt: DateTime.tryParse(json['completedAt'] as String? ?? ''),
@@ -147,6 +179,7 @@ class Quest {
     String? folderId,
     List<String>? tags,
     List<String>? photos,
+    QuestRepeat? repeat,
     int? number,
     DateTime? Function()? dueDate,
     DateTime? Function()? completedAt,
@@ -163,6 +196,7 @@ class Quest {
       folderId: folderId ?? this.folderId,
       tags: tags ?? this.tags,
       photos: photos ?? this.photos,
+      repeat: repeat ?? this.repeat,
       number: number ?? this.number,
       dueDate: dueDate == null ? this.dueDate : dueDate(),
       completedAt: completedAt == null ? this.completedAt : completedAt(),

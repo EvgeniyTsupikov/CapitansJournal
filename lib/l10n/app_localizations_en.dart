@@ -2222,4 +2222,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Next week';
+
+  @override
+  String get questRepeat => 'Repeat';
+
+  @override
+  String get questRepeatNone => 'No repeat';
+
+  @override
+  String get questRepeatDaily => 'Every day';
+
+  @override
+  String get questRepeatWeekly => 'Every week';
+
+  @override
+  String get questRepeatMonthly => 'Every month';
 }

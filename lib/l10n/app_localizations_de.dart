@@ -2237,4 +2237,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Nächste Woche';
+
+  @override
+  String get questRepeat => 'Wiederholung';
+
+  @override
+  String get questRepeatNone => 'Nicht wiederholen';
+
+  @override
+  String get questRepeatDaily => 'Täglich';
+
+  @override
+  String get questRepeatWeekly => 'Wöchentlich';
+
+  @override
+  String get questRepeatMonthly => 'Monatlich';
 }

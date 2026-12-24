@@ -3947,6 +3947,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Следующая неделя'**
   String get weekReviewNext;
+
+  /// No description provided for @questRepeat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повтор'**
+  String get questRepeat;
+
+  /// No description provided for @questRepeatNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не повторять'**
+  String get questRepeatNone;
+
+  /// No description provided for @questRepeatDaily.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый день'**
+  String get questRepeatDaily;
+
+  /// No description provided for @questRepeatWeekly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждую неделю'**
+  String get questRepeatWeekly;
+
+  /// No description provided for @questRepeatMonthly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый месяц'**
+  String get questRepeatMonthly;
 }
 
 class _AppLocalizationsDelegate

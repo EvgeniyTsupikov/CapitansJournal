@@ -640,5 +640,10 @@
   "weekReviewCopy": "Copy as text",
   "weekReviewCopied": "Review copied",
   "weekReviewPrev": "Previous week",
-  "weekReviewNext": "Next week"
+  "weekReviewNext": "Next week",
+  "questRepeat": "Repeat",
+  "questRepeatNone": "No repeat",
+  "questRepeatDaily": "Every day",
+  "questRepeatWeekly": "Every week",
+  "questRepeatMonthly": "Every month"
 }

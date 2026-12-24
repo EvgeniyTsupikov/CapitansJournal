@@ -2239,4 +2239,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Наступний тиждень';
+
+  @override
+  String get questRepeat => 'Повтор';
+
+  @override
+  String get questRepeatNone => 'Не повторювати';
+
+  @override
+  String get questRepeatDaily => 'Щодня';
+
+  @override
+  String get questRepeatWeekly => 'Щотижня';
+
+  @override
+  String get questRepeatMonthly => 'Щомісяця';
 }

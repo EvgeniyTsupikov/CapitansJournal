@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-24 — Квесты 2.0: повторы (1/4)
+- `QuestRepeat`, `nextQuestDue`, `Quest.repeat`; `QuestsStore._nextInstance` (создаёт следующий при переходе в «выполнен»); `quest_repeat_menu` в `QuestEditPage`. Дальше: срок подзадач, связи «блокирует/зависит», вложения.
+
 ## 2026-12-14 — Недельный обзор
 - `review/data/week_review.dart` (`WeekReview.compute`, `weekStartOf`), `review/ui/week_review_page.dart` (ключи `review_prev/next/label/copy`), пункт меню `week_review` в `HomePage`. Экспорт — копирование текстом; отдельного файла в ZIP пока нет.
 

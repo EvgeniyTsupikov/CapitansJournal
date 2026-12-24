@@ -640,5 +640,10 @@
   "weekReviewCopy": "Копіювати текстом",
   "weekReviewCopied": "Огляд скопійовано",
   "weekReviewPrev": "Минулий тиждень",
-  "weekReviewNext": "Наступний тиждень"
+  "weekReviewNext": "Наступний тиждень",
+  "questRepeat": "Повтор",
+  "questRepeatNone": "Не повторювати",
+  "questRepeatDaily": "Щодня",
+  "questRepeatWeekly": "Щотижня",
+  "questRepeatMonthly": "Щомісяця"
 }

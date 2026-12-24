@@ -48,6 +48,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late List<QuestChecklistItem> _checklist;
   late bool _isCompleted;
   DateTime? _dueDate;
+  late QuestRepeat _repeat;
   late String _folderId;
   late List<String> _tags;
   late List<String> _photos;
@@ -68,6 +69,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _checklist = List.from(widget.quest.checklist);
     _isCompleted = widget.quest.isCompleted;
     _dueDate = widget.quest.dueDate;
+    _repeat = widget.quest.repeat;
     _folderId = widget.quest.folderId;
     _tags = List.of(widget.quest.tags);
     _photos = List.of(widget.quest.photos);
@@ -81,6 +83,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _priority != q.priority ||
         _isCompleted != q.isCompleted ||
         _dueDate != q.dueDate ||
+        _repeat != q.repeat ||
         _folderId != q.folderId ||
         _pendingTags.isNotEmpty ||
         _newItemController.text.trim().isNotEmpty ||
@@ -274,6 +277,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
       ],
       isCompleted: _isCompleted,
       dueDate: () => _dueDate,
+      repeat: _repeat,
       folderId: _folderId,
       tags: [..._tags, ..._pendingTags],
       photos: _photos,
@@ -411,6 +415,30 @@ class _QuestEditPageState extends State<QuestEditPage> {
                 onPressed: () => setState(() => _dueDate = null),
               ),
         onTap: _pickDueDate,
+      ),
+      ListTile(
+        key: const Key('quest_repeat'),
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.repeat),
+        title: Text(l10n.questRepeat),
+        trailing: DropdownButton<QuestRepeat>(
+          key: const Key('quest_repeat_menu'),
+          value: _repeat,
+          underline: const SizedBox.shrink(),
+          items: [
+            for (final r in QuestRepeat.values)
+              DropdownMenuItem(
+                value: r,
+                child: Text(switch (r) {
+                  QuestRepeat.none => l10n.questRepeatNone,
+                  QuestRepeat.daily => l10n.questRepeatDaily,
+                  QuestRepeat.weekly => l10n.questRepeatWeekly,
+                  QuestRepeat.monthly => l10n.questRepeatMonthly,
+                }),
+              ),
+          ],
+          onChanged: (r) => setState(() => _repeat = r ?? QuestRepeat.none),
+        ),
       ),
       if (_isCompleted && widget.quest.isCompleted && done != null)
         Padding(

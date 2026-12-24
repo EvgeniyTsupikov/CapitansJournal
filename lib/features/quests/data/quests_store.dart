@@ -16,6 +16,7 @@ import 'package:flutter_test_logger/core/storage/db_list_store.dart';
 import 'package:flutter_test_logger/core/storage/json_list_store.dart';
 import 'package:flutter_test_logger/features/quests/data/quest_photos.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 import 'package:flutter_test_logger/features/quests/models/quest_folder.dart';
 import 'package:flutter_test_logger/core/storage/write_queue.dart';
 import 'package:flutter_test_logger/features/history/data/action_log_store.dart';
@@ -396,6 +397,36 @@ class QuestsStore extends ChangeNotifier {
     if (old.isCompleted != updated.isCompleted) {
       _log(updated.isCompleted ? 'complete' : 'uncomplete', updated);
     }
+    if (!old.isCompleted &&
+        updated.isCompleted &&
+        updated.repeat != QuestRepeat.none) {
+      addQuest(_nextInstance(updated));
+    }
+  }
+
+  /// Следующий экземпляр повторяющегося квеста: те же название, папка,
+  /// теги и подзадачи (снова не отмечены), срок сдвинут на период от
+  /// прежнего срока — а если он уже в прошлом, то от сегодня.
+  Quest _nextInstance(Quest done) {
+    final today = questDay(DateTime.now());
+    final base = done.dueDate ?? today;
+    var due = nextQuestDue(base, done.repeat);
+    if (!due.isAfter(today)) due = nextQuestDue(today, done.repeat);
+    return Quest(
+      id: generateId(),
+      title: done.title,
+      priority: done.priority,
+      notes: done.notes,
+      checklist: [
+        for (final c in done.checklist)
+          QuestChecklistItem(id: generateId(), text: c.text),
+      ],
+      folderId: done.folderId,
+      tags: done.tags,
+      repeat: done.repeat,
+      dueDate: due,
+      createdAt: DateTime.now(),
+    );
   }
 
   /// Время выполнения: ставится, когда квест только что отметили,

@@ -2240,4 +2240,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Следующая неделя';
+
+  @override
+  String get questRepeat => 'Повтор';
+
+  @override
+  String get questRepeatNone => 'Не повторять';
+
+  @override
+  String get questRepeatDaily => 'Каждый день';
+
+  @override
+  String get questRepeatWeekly => 'Каждую неделю';
+
+  @override
+  String get questRepeatMonthly => 'Каждый месяц';
 }
