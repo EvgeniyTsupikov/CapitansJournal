@@ -52,6 +52,10 @@ import 'package:flutter_test_logger/features/settings/ui/tab_names.dart';
 import 'package:flutter_test_logger/features/templates/data/templates_store.dart';
 import 'package:flutter_test_logger/features/trash/data/trash_store.dart';
 import 'package:flutter_test_logger/features/trash/ui/trash_page.dart';
+import 'package:flutter_test_logger/features/export/data/auto_backup.dart';
+import 'package:flutter_test_logger/features/notes/data/notes_repository.dart';
+import 'package:flutter_test_logger/features/system_log/data/system_log_store.dart';
+import 'package:flutter_test_logger/features/review/ui/week_review_page.dart';
 import 'package:flutter_test_logger/l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
@@ -292,7 +296,55 @@ class _HomePageState extends State<HomePage>
   /// Запуск с виджета всегда открывает поле новой записи. По настройке
   /// клавиатуры при «Запоминать вкладку и положение» вкладка не меняется:
   /// клавиатура открывается, только если запомнена вкладка с полем.
+  /// При запуске: проверка базы и (раз в неделю) автокопия. Фоном, без
+  /// ожидания; сбой не мешает запуску.
+  Future<void> _maintainData() async {
+    try {
+      final db = await NotesRepository.instance.recordsDatabase();
+      if (db != null) {
+        final problems = await db.integrityProblems();
+        if (problems.isNotEmpty) {
+          DebugLog.instance.error(
+            'Проверка базы: ${problems.join('; ')}',
+            null,
+            StackTrace.current,
+          );
+          final log = SystemLogStore();
+          await log.load();
+          await log.add(SystemEventKind.integrityCheck, {
+            'problems': problems.length,
+          });
+          if (mounted) {
+            final l10n = AppLocalizations.of(context)!;
+            await showDialog<void>(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                key: const Key('integrity_dialog'),
+                title: Text(l10n.integrityTitle),
+                content: Text(l10n.integrityProblem),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(dialogContext),
+                    child: Text(l10n.close),
+                  ),
+                ],
+              ),
+            );
+          }
+          // Повреждённую базу не копируем поверх хороших копий.
+          return;
+        }
+      }
+      await AutoBackup().runIfDue(
+        notes: await NotesRepository.instance.loadAll(),
+      );
+    } catch (error, stack) {
+      DebugLog.instance.error('Обслуживание данных при запуске', error, stack);
+    }
+  }
+
   Future<void> _onLaunch() async {
+    unawaited(_maintainData());
     final firstLaunch = await showWelcomeOnFirstLaunch(
       context,
       onThemeChanged: widget.onThemeChanged,
@@ -719,6 +771,8 @@ class _HomePageState extends State<HomePage>
           onRestore: _notes.restore,
           onPermanentDelete: _trash.remove,
         );
+      case 'week_review':
+        page = WeekReviewPage(notes: _notes, quests: _quests, flow: _flow);
       default:
         return;
     }
@@ -733,7 +787,13 @@ class _HomePageState extends State<HomePage>
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => SearchPage(notes: _notes, actions: _noteActions),
+        builder: (_) => SearchPage(
+          notes: _notes,
+          actions: _noteActions,
+          quests: _quests,
+          routines: _routines,
+          exercises: _exercises,
+        ),
       ),
     ).then((_) => _rebuild());
   }
@@ -755,6 +815,11 @@ class _HomePageState extends State<HomePage>
       ),
       item('history', const Icon(Icons.history, size: 20), l10n.menuHistory),
       item('trash', const Icon(Icons.delete_outline, size: 20), l10n.menuTrash),
+      item(
+        'week_review',
+        const Icon(Icons.insights, size: 20),
+        l10n.weekReviewTitle,
+      ),
       // Вид календаря — только на вкладке «Календарь».
       if (_calendarTabShown) ...[
         const PopupMenuDivider(),

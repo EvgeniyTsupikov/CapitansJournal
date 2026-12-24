@@ -246,6 +246,16 @@ class _RestorePageState extends State<RestorePage> {
                 title: Text(l10n.restoreSettings),
                 subtitle: Text(l10n.restoreSettingsHint),
               ),
+            if (_counts(plan, DataCategory.quests).$2 > 0 &&
+                !(_chosen ?? const {}).contains(DataCategory.quests))
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  l10n.restoreQuestsUnchecked,
+                  key: const Key('restore_quests_warning'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
             const SizedBox(height: 8),
             if (!_anyChosen(plan))
               Text(l10n.restoreNothing, key: const Key('restore_nothing'))

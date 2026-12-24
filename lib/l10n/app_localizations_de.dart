@@ -2142,4 +2142,99 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideQuestsText =>
       'Aufgaben im Ablauf sind Quests im Standardordner. Im „⋮“-Menü eines Ablauf-Elements gibt es „Details“. Im Archiv hat jede Quest einen (i)-Knopf für Details und einen Stift zum Bearbeiten; das Archiv zeigt erledigte und noch aktive Quests.';
+
+  @override
+  String get autoBackup => 'Wöchentliche Auto-Sicherung';
+
+  @override
+  String autoBackupHint(int count) {
+    return 'Vollständige Sicherung beim Start, höchstens einmal pro Woche. Die letzten $count bleiben erhalten.';
+  }
+
+  @override
+  String get autoBackupFolder => 'Sicherungsordner';
+
+  @override
+  String get autoBackupFolderDefault =>
+      'App-Ordner (tippen, um einen eigenen zu wählen)';
+
+  @override
+  String get autoBackupNow => 'Jetzt sichern';
+
+  @override
+  String get autoBackupNever => 'Noch keine Sicherung';
+
+  @override
+  String autoBackupLast(String date) {
+    return 'Zuletzt: $date';
+  }
+
+  @override
+  String get autoBackupSaved => 'Sicherung gespeichert';
+
+  @override
+  String get autoBackupSavedFallback =>
+      'Der gewählte Ordner ist nicht verfügbar — Sicherung im App-Ordner gespeichert';
+
+  @override
+  String get autoBackupFailed => 'Sicherung konnte nicht gespeichert werden';
+
+  @override
+  String get restoreQuestsUnchecked =>
+      'Die Sicherung enthält Quests, sie sind aber nicht ausgewählt — sie werden nicht wiederhergestellt.';
+
+  @override
+  String get integrityTitle => 'Datenbankprüfung';
+
+  @override
+  String get integrityProblem =>
+      'Bei der Prüfung der Datenbank wurden Probleme gefunden. Es wurde nichts geändert. Wir empfehlen eine Sicherung und bei Bedarf die Wiederherstellung aus der letzten Auto-Sicherung (Export → Aus Sicherung wiederherstellen).';
+
+  @override
+  String get flowOverdue => 'Überfällig';
+
+  @override
+  String get flowDueToday => 'Heute fällig';
+
+  @override
+  String get searchHintAll => 'Notizen, Quests, Routinen durchsuchen';
+
+  @override
+  String get searchSectionExercises => 'Übungen';
+
+  @override
+  String get weekReviewTitle => 'Wochenrückblick';
+
+  @override
+  String get weekReviewNotes => 'Notizen';
+
+  @override
+  String get weekReviewQuestsDone => 'Quests erledigt';
+
+  @override
+  String get weekReviewQuestsMissed => 'Quests verpasst';
+
+  @override
+  String get weekReviewPlan => 'Flow-Plan';
+
+  @override
+  String get weekReviewActiveDays => 'Aktive Tage';
+
+  @override
+  String get weekReviewStreak => 'Serie aktiver Tage';
+
+  @override
+  String get weekReviewVsPrevious => 'Rechts: Änderung zur Vorwoche';
+
+  @override
+  String get weekReviewCopy => 'Als Text kopieren';
+
+  @override
+  String get weekReviewCopied => 'Rückblick kopiert';
+
+  @override
+  String get weekReviewPrev => 'Vorwoche';
+
+  @override
+  String get weekReviewNext => 'Nächste Woche';
 }

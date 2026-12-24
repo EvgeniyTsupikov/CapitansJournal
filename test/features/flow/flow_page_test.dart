@@ -10,6 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_test_logger/features/flow/data/flow_store.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
+import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 import 'package:flutter_test_logger/features/flow/ui/flow_page.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
@@ -243,5 +245,73 @@ void main() {
     expect(find.textContaining('Created'), findsOneWidget);
     // Из карточки можно перейти к правке квеста.
     expect(find.byKey(const Key('quest_preview_edit')), findsOneWidget);
+  });
+
+  testWidgets('«Сегодня»: просроченные и срок сегодня; галочка выполняет',
+      (tester) async {
+    final quests = QuestsStore();
+    await tester.runAsync(quests.load);
+    final flowWithQuests = prefsFlowStore(quests: quests);
+    await tester.runAsync(flowWithQuests.load);
+    final folder = quests.ensureFlowFolder('Задачи');
+    Quest make(String id, String title, DateTime? due) => Quest(
+      id: id,
+      title: title,
+      folderId: folder,
+      dueDate: due,
+      createdAt: DateTime(2026, 11, 1),
+    );
+    quests.addQuest(make('old', 'Старый долг', DateTime(2026, 12, 1)));
+    quests.addQuest(make('now', 'На сегодня', DateTime(2026, 12, 6)));
+    quests.addQuest(make('later', 'Потом', DateTime(2026, 12, 20)));
+    await tester.pumpWidget(localizedApp(FlowPage(
+      flow: flowWithQuests,
+      routines: routines,
+      quests: quests,
+      now: () => DateTime(2026, 12, 6, 9),
+    )));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('today_overdue')), findsOneWidget);
+    expect(find.text('Старый долг'), findsOneWidget);
+    expect(find.byKey(const Key('today_due')), findsOneWidget);
+    expect(find.text('На сегодня'), findsOneWidget);
+    expect(find.text('Потом'), findsNothing);
+    // Пустой день не говорит «ничего нет», когда есть что сделать.
+    expect(find.byKey(const Key('flow_empty')), findsNothing);
+
+    await _tapKey(tester, 'today_check_old');
+    expect(find.text('Старый долг'), findsNothing);
+    expect(
+      quests.quests.firstWhere((q) => q.id == 'old').isCompleted,
+      isTrue,
+    );
+  });
+
+  testWidgets('у задачи с подзадачами справа жёлтый «i»', (tester) async {
+    final quests = QuestsStore();
+    await tester.runAsync(quests.load);
+    final flowWithQuests = prefsFlowStore(quests: quests);
+    await tester.runAsync(flowWithQuests.load);
+    final plain = flowWithQuests.addTask('2026-12-06', 'Без подзадач');
+    final withSubs = flowWithQuests.addTask('2026-12-06', 'С подзадачами');
+    final quest = quests.quests.firstWhere((q) => q.id == withSubs.questId);
+    quests.updateQuest(
+      quest.copyWith(checklist: [QuestChecklistItem(id: 'c1', text: 'Шаг 1')]),
+    );
+    await tester.pumpWidget(localizedApp(FlowPage(
+      flow: flowWithQuests,
+      routines: routines,
+      quests: quests,
+      now: () => DateTime(2026, 12, 6, 9),
+    )));
+    await tester.pumpAndSettle();
+    expect(plain.questId, isNotNull);
+    expect(find.byKey(const Key('flow_subtasks_0')), findsNothing);
+    expect(find.byKey(const Key('flow_subtasks_1')), findsOneWidget);
+    expect(find.text('0/1'), findsOneWidget);
+    expect(find.byKey(const Key('flow_subtasks_count_0')), findsNothing);
+    await _tapKey(tester, 'flow_subtasks_1');
+    expect(find.byType(AlertDialog), findsOneWidget);
   });
 }
