@@ -2261,4 +2261,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flowSubtasksDue => 'Подзадачи со сроком';
+
+  @override
+  String get questBlockedBy => 'Зависит от';
+
+  @override
+  String get questBlockedByNone => 'Ни от кого не зависит';
+
+  @override
+  String get questBlocks => 'Блокирует';
+
+  @override
+  String get questBlockedByNoOptions => 'Нет других квестов для выбора';
+
+  @override
+  String get questBlockedTitle => 'Квест ждёт другие';
+
+  @override
+  String get questBlockedMessage => 'Сначала нужно выполнить:';
 }

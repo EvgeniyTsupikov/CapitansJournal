@@ -52,6 +52,10 @@ class Quest {
   /// Повтор: после выполнения создаётся следующий экземпляр.
   final QuestRepeat repeat;
 
+  /// Квесты, от которых этот зависит (id): пока они не выполнены, квест
+  /// «заблокирован». Мягкая связь — выполнить можно, но с предупреждением.
+  final List<String> blockedBy;
+
   /// Номер квеста — короткий уникальный идентификатор «Q-12». Выдаётся
   /// хранилищем по порядку и не повторяется, даже после удаления.
   final int? number;
@@ -80,6 +84,7 @@ class Quest {
     this.tags = const [],
     this.photos = const [],
     this.repeat = QuestRepeat.none,
+    this.blockedBy = const [],
     this.number,
     DateTime? dueDate,
     this.completedAt,
@@ -110,6 +115,7 @@ class Quest {
     if (tags.isNotEmpty) 'tags': tags,
     if (photos.isNotEmpty) 'photos': photos,
     if (repeat != QuestRepeat.none) 'repeat': repeat.name,
+    if (blockedBy.isNotEmpty) 'blockedBy': blockedBy,
     if (number != null) 'number': number,
     if (dueDate != null) 'dueDate': questDayKey(dueDate!),
     if (completedAt != null) 'completedAt': completedAt!.toIso8601String(),
@@ -159,6 +165,10 @@ class Quest {
         (r) => r.name == json['repeat'],
         orElse: () => QuestRepeat.none,
       ),
+      blockedBy: [
+        for (final b in json['blockedBy'] as List<dynamic>? ?? const [])
+          if (b is String) b,
+      ],
       number: (json['number'] as num?)?.toInt(),
       dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
       completedAt: DateTime.tryParse(json['completedAt'] as String? ?? ''),
@@ -180,6 +190,7 @@ class Quest {
     List<String>? tags,
     List<String>? photos,
     QuestRepeat? repeat,
+    List<String>? blockedBy,
     int? number,
     DateTime? Function()? dueDate,
     DateTime? Function()? completedAt,
@@ -197,6 +208,7 @@ class Quest {
       tags: tags ?? this.tags,
       photos: photos ?? this.photos,
       repeat: repeat ?? this.repeat,
+      blockedBy: blockedBy ?? this.blockedBy,
       number: number ?? this.number,
       dueDate: dueDate == null ? this.dueDate : dueDate(),
       completedAt: completedAt == null ? this.completedAt : completedAt(),

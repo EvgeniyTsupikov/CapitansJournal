@@ -49,6 +49,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late bool _isCompleted;
   DateTime? _dueDate;
   late QuestRepeat _repeat;
+  late List<String> _blockedBy;
   late String _folderId;
   late List<String> _tags;
   late List<String> _photos;
@@ -70,6 +71,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _isCompleted = widget.quest.isCompleted;
     _dueDate = widget.quest.dueDate;
     _repeat = widget.quest.repeat;
+    _blockedBy = List.of(widget.quest.blockedBy);
     _folderId = widget.quest.folderId;
     _tags = List.of(widget.quest.tags);
     _photos = List.of(widget.quest.photos);
@@ -84,6 +86,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _isCompleted != q.isCompleted ||
         _dueDate != q.dueDate ||
         _repeat != q.repeat ||
+        !listEquals(_blockedBy, q.blockedBy) ||
         _folderId != q.folderId ||
         _pendingTags.isNotEmpty ||
         _newItemController.text.trim().isNotEmpty ||
@@ -296,6 +299,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
       isCompleted: _isCompleted,
       dueDate: () => _dueDate,
       repeat: _repeat,
+      blockedBy: _blockedBy,
       folderId: _folderId,
       tags: [..._tags, ..._pendingTags],
       photos: _photos,
@@ -468,6 +472,112 @@ class _QuestEditPageState extends State<QuestEditPage> {
           ),
         ),
     ];
+  }
+
+  /// Есть невыполненные блокирующие квесты — спросить, всё равно ли
+  /// отметить выполненным. true — можно продолжать.
+  Future<bool> _confirmDespiteBlockers() async {
+    final store = widget.store;
+    if (store == null) return true;
+    final blockers = store.unfinishedBlockers(
+      widget.quest.copyWith(blockedBy: _blockedBy),
+    );
+    if (blockers.isEmpty) return true;
+    return askCompleteDespiteBlockers(context, blockers);
+  }
+
+  /// «Зависит от»: выбор квестов, которые нужно сделать раньше.
+  Widget _blockedByRow(AppLocalizations l10n, QuestsStore store) {
+    final titles = [
+      for (final id in _blockedBy)
+        if (store.quests.where((q) => q.id == id).firstOrNull case final q?)
+          q.title.isEmpty ? l10n.untitled : q.title,
+    ];
+    final dependents = store.dependentsOf(widget.quest.id);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ListTile(
+          key: const Key('quest_blocked_by'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.lock_clock_outlined),
+          title: Text(l10n.questBlockedBy),
+          subtitle: Text(
+            titles.isEmpty ? l10n.questBlockedByNone : titles.join(', '),
+          ),
+          onTap: () async {
+            final picked = await _pickBlockers(store, l10n);
+            if (picked != null && mounted) setState(() => _blockedBy = picked);
+          },
+        ),
+        if (dependents.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              '${l10n.questBlocks}: ${dependents.map((q) => q.title).join(', ')}',
+              key: const Key('quest_blocks'),
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<List<String>?> _pickBlockers(
+    QuestsStore store,
+    AppLocalizations l10n,
+  ) {
+    final chosen = {..._blockedBy};
+    final options = [
+      for (final q in store.quests)
+        if (store.canBlock(widget.quest, q.id)) q,
+    ];
+    return showDialog<List<String>>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (dialog, setInner) => AlertDialog(
+          title: Text(l10n.questBlockedBy),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: options.isEmpty
+                ? Text(l10n.questBlockedByNoOptions)
+                : ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final q in options)
+                        CheckboxListTile(
+                          key: Key('quest_blocker_${q.id}'),
+                          dense: true,
+                          value: chosen.contains(q.id),
+                          title: Text(
+                            q.title.isEmpty ? l10n.untitled : q.title,
+                          ),
+                          subtitle: q.number == null ? null : Text(q.code),
+                          onChanged: (v) => setInner(() {
+                            if (v ?? false) {
+                              chosen.add(q.id);
+                            } else {
+                              chosen.remove(q.id);
+                            }
+                          }),
+                        ),
+                    ],
+                  ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: Text(l10n.cancel),
+            ),
+            TextButton(
+              key: const Key('quest_blockers_save'),
+              onPressed: () => Navigator.pop(dialog, chosen.toList()),
+              child: Text(l10n.save),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Папка квеста; нажатие — выбор другой.
@@ -734,11 +844,15 @@ class _QuestEditPageState extends State<QuestEditPage> {
                 controlAffinity: ListTileControlAffinity.leading,
                 title: Text(l10n.questDone),
                 value: _isCompleted,
-                onChanged: (value) =>
-                    setState(() => _isCompleted = value ?? false),
+                onChanged: (value) async {
+                  final done = value ?? false;
+                  if (done && !await _confirmDespiteBlockers()) return;
+                  if (mounted) setState(() => _isCompleted = done);
+                },
               ),
               ..._dueSection(l10n),
               if (widget.store case final store?) _folderRow(l10n, store),
+              if (widget.store case final store?) _blockedByRow(l10n, store),
               const SizedBox(height: 8),
 
               // Приоритет

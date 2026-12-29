@@ -3989,6 +3989,42 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Подзадачи со сроком'**
   String get flowSubtasksDue;
+
+  /// No description provided for @questBlockedBy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Зависит от'**
+  String get questBlockedBy;
+
+  /// No description provided for @questBlockedByNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ни от кого не зависит'**
+  String get questBlockedByNone;
+
+  /// No description provided for @questBlocks.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блокирует'**
+  String get questBlocks;
+
+  /// No description provided for @questBlockedByNoOptions.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет других квестов для выбора'**
+  String get questBlockedByNoOptions;
+
+  /// No description provided for @questBlockedTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квест ждёт другие'**
+  String get questBlockedTitle;
+
+  /// No description provided for @questBlockedMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала нужно выполнить:'**
+  String get questBlockedMessage;
 }
 
 class _AppLocalizationsDelegate

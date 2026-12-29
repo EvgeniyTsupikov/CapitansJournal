@@ -35,6 +35,38 @@ Future<bool> askCompleteQuest(BuildContext context) async {
   return yes ?? false;
 }
 
+/// «Квест ждёт других квестов — всё равно отметить выполненным?»
+Future<bool> askCompleteDespiteBlockers(
+  BuildContext context,
+  List<Quest> blockers,
+) async {
+  final l10n = AppLocalizations.of(context)!;
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      key: const Key('quest_blocked_dialog'),
+      title: Text(l10n.questBlockedTitle),
+      content: Text(
+        '${l10n.questBlockedMessage}\n\n'
+        '${blockers.map((q) => '• ${q.title}').join('\n')}',
+      ),
+      actions: [
+        TextButton(
+          key: const Key('quest_blocked_no'),
+          onPressed: () => Navigator.pop(dialog, false),
+          child: Text(l10n.questNotYet),
+        ),
+        TextButton(
+          key: const Key('quest_blocked_yes'),
+          onPressed: () => Navigator.pop(dialog, true),
+          child: Text(l10n.questMarkDone),
+        ),
+      ],
+    ),
+  );
+  return yes ?? false;
+}
+
 /// Отметили последний пункт: до правки были невыполненные, после — нет,
 /// а сам квест ещё не выполнен.
 bool justFinishedChecklist(
@@ -53,7 +85,7 @@ class QuestCardChecklist extends StatefulWidget {
   /// Пункт отмечен или снят: новый чеклист и, если пользователь
   /// согласился, «квест выполнен».
   final void Function(List<QuestChecklistItem> checklist, bool complete)
-      onChanged;
+  onChanged;
 
   const QuestCardChecklist({
     super.key,

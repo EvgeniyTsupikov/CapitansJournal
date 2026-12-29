@@ -2260,4 +2260,22 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get flowSubtasksDue => 'Підзадачі зі строком';
+
+  @override
+  String get questBlockedBy => 'Залежить від';
+
+  @override
+  String get questBlockedByNone => 'Ні від кого не залежить';
+
+  @override
+  String get questBlocks => 'Блокує';
+
+  @override
+  String get questBlockedByNoOptions => 'Немає інших квестів для вибору';
+
+  @override
+  String get questBlockedTitle => 'Квест чекає на інші';
+
+  @override
+  String get questBlockedMessage => 'Спершу потрібно виконати:';
 }

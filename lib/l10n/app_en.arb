@@ -647,5 +647,11 @@
   "questRepeatWeekly": "Every week",
   "questRepeatMonthly": "Every month",
   "questChecklistDue": "Due date",
-  "flowSubtasksDue": "Subtasks due"
+  "flowSubtasksDue": "Subtasks due",
+  "questBlockedBy": "Depends on",
+  "questBlockedByNone": "Depends on nothing",
+  "questBlocks": "Blocks",
+  "questBlockedByNoOptions": "No other quests to choose",
+  "questBlockedTitle": "Quest is waiting",
+  "questBlockedMessage": "These come first:"
 }

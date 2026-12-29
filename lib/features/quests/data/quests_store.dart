@@ -263,6 +263,37 @@ class QuestsStore extends ChangeNotifier {
   }
 
   /// Квест с номером [number] («Q-12» → 12).
+  /// Невыполненные квесты, от которых зависит [quest] (удалённые не
+  /// считаются).
+  List<Quest> unfinishedBlockers(Quest quest) => [
+    for (final id in quest.blockedBy)
+      for (final q in _quests)
+        if (q.id == id && !q.isCompleted) q,
+  ];
+
+  /// Квесты, которые зависят от [questId].
+  List<Quest> dependentsOf(String questId) => [
+    for (final q in _quests)
+      if (q.blockedBy.contains(questId)) q,
+  ];
+
+  /// Можно ли сделать [candidate] блокирующим для [quest]: не он сам и не
+  /// тот, кто (прямо или через цепочку) зависит от [quest] — иначе кольцо.
+  bool canBlock(Quest quest, String candidateId) {
+    if (candidateId == quest.id) return false;
+    final seen = <String>{};
+    bool dependsOn(String id) {
+      if (id == quest.id) return true;
+      if (!seen.add(id)) return false;
+      for (final q in _quests) {
+        if (q.id == id && q.blockedBy.any(dependsOn)) return true;
+      }
+      return false;
+    }
+
+    return !dependsOn(candidateId);
+  }
+
   Quest? byNumber(int number) {
     for (final q in _quests) {
       if (q.number == number) return q;

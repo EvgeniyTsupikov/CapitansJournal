@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-29 — Квесты 2.0: связи (3/4)
+- `Quest.blockedBy` (JSON `blockedBy`), `QuestsStore.unfinishedBlockers/dependentsOf/canBlock` (запрет колец), строка `quest_blocked_by` в редакторе, значок `quest_blocked_<id>` и `askCompleteDespiteBlockers` в списке. Тест: `quest_blockers_test.dart`.
+
 ## 2026-12-29 — Квесты 2.0: сроки подзадач (2/4)
 - `QuestChecklistItem.dueDate` (JSON `dueDate`, `isOverdue`), меню `quest_checklist_due_<id>` в редакторе, `TodayQuests.subtasks` и блок `today_subtasks` в «Потоке». Тесты: `quest_repeat_test.dart`, `today_quests_test.dart`.
 

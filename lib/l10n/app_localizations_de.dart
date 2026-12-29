@@ -2258,4 +2258,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get flowSubtasksDue => 'Fällige Teilaufgaben';
+
+  @override
+  String get questBlockedBy => 'Hängt ab von';
+
+  @override
+  String get questBlockedByNone => 'Hängt von nichts ab';
+
+  @override
+  String get questBlocks => 'Blockiert';
+
+  @override
+  String get questBlockedByNoOptions => 'Keine anderen Quests zur Auswahl';
+
+  @override
+  String get questBlockedTitle => 'Quest wartet';
+
+  @override
+  String get questBlockedMessage => 'Zuerst erledigen:';
 }

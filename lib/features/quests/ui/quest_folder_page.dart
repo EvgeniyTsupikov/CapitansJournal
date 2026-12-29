@@ -408,7 +408,14 @@ class QuestFolderPage extends StatelessWidget {
   }
 
   /// Галочка «Выполнено» прямо в списке — сохраняется сразу.
-  void _toggleCompleted(Quest quest) {
+  Future<void> _toggleCompleted(BuildContext context, Quest quest) async {
+    if (!quest.isCompleted) {
+      final blockers = store.unfinishedBlockers(quest);
+      if (blockers.isNotEmpty &&
+          !await askCompleteDespiteBlockers(context, blockers)) {
+        return;
+      }
+    }
     store.updateQuest(
       quest.copyWith(
         isCompleted: !quest.isCompleted,
@@ -441,7 +448,7 @@ class QuestFolderPage extends StatelessWidget {
           value: quest.isCompleted,
           activeColor: priorityColor,
           side: BorderSide(color: priorityColor, width: 2),
-          onChanged: (_) => _toggleCompleted(quest),
+          onChanged: (_) => _toggleCompleted(context, quest),
         ),
         title: Text(
           quest.title.isEmpty ? l10n.untitled : quest.title,
@@ -488,6 +495,13 @@ class QuestFolderPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (store.unfinishedBlockers(quest).isNotEmpty)
+                  Icon(
+                    Icons.lock_outline,
+                    key: Key('quest_blocked_${quest.id}'),
+                    size: 16,
+                    color: Colors.orange,
+                  ),
                 if (quest.dueDate != null) _dueChip(context, l10n, quest),
                 if (_settings.showTags)
                   for (final tag in quest.tags)

@@ -1146,5 +1146,11 @@
   "questRepeatWeekly": "Каждую неделю",
   "questRepeatMonthly": "Каждый месяц",
   "questChecklistDue": "Срок",
-  "flowSubtasksDue": "Подзадачи со сроком"
+  "flowSubtasksDue": "Подзадачи со сроком",
+  "questBlockedBy": "Зависит от",
+  "questBlockedByNone": "Ни от кого не зависит",
+  "questBlocks": "Блокирует",
+  "questBlockedByNoOptions": "Нет других квестов для выбора",
+  "questBlockedTitle": "Квест ждёт другие",
+  "questBlockedMessage": "Сначала нужно выполнить:"
 }
