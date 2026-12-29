@@ -16,6 +16,8 @@ import 'package:flutter_test_logger/core/debug/debug_log.dart';
 import 'package:flutter_test_logger/core/utils/date_format.dart';
 import 'package:flutter_test_logger/app/keep_alive_tab.dart';
 import 'package:flutter_test_logger/features/archive/ui/archive_page.dart';
+import 'package:flutter_test_logger/features/inventory/data/inventory_store.dart';
+import 'package:flutter_test_logger/features/inventory/ui/inventory_page.dart';
 import 'package:flutter_test_logger/features/places/ui/places_page.dart';
 import 'package:flutter_test_logger/features/facts/data/facts_store.dart';
 import 'package:flutter_test_logger/features/calendar/data/calendar_view_mode.dart';
@@ -92,6 +94,7 @@ class _HomePageState extends State<HomePage>
   final SupplementsStore _supplements = SupplementsStore();
   late final RoutinesStore _routines = RoutinesStore(history: _history);
   late final ExercisesStore _exercises = ExercisesStore(history: _history);
+  late final InventoryStore _inventory = InventoryStore(history: _history);
   // Квесты общие для вкладок «Квесты» и «Поток»: задача «Потока» — квест.
   late final QuestsStore _quests = QuestsStore(history: _history);
   late final FlowStore _flow = FlowStore(
@@ -191,6 +194,7 @@ class _HomePageState extends State<HomePage>
     _supplements.load();
     _routines.load();
     _exercises.load();
+    _inventory.load();
     _quests.load();
     _flow.load();
     dataRestored.addListener(_reloadRestored);
@@ -228,6 +232,7 @@ class _HomePageState extends State<HomePage>
       _supplements.load(),
       _routines.load(),
       _exercises.load(),
+      _inventory.load(),
       _quests.load(),
       _flow.load(),
     ]);
@@ -934,6 +939,8 @@ class _HomePageState extends State<HomePage>
         );
       case 'places':
         return PlacesPage(notes: _notes.notes, facts: _facts);
+      case 'inventory':
+        return InventoryPage(store: _inventory);
       default:
         return const SizedBox();
     }

@@ -2290,4 +2290,53 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get questAttachmentMissing => 'Файла немає на цьому телефоні';
+
+  @override
+  String get tabInventory => 'Речі';
+
+  @override
+  String get dataInventory => 'Інвентар';
+
+  @override
+  String get logKindInventory => 'Річ';
+
+  @override
+  String get inventorySearchHint => 'Пошук: назва, бренд, I-7…';
+
+  @override
+  String get inventoryEmpty =>
+      'Речей поки немає.\n\nНатисніть «+», щоб додати першу.';
+
+  @override
+  String get inventoryNew => 'Нова річ';
+
+  @override
+  String get inventoryName => 'Назва';
+
+  @override
+  String get inventoryBrand => 'Бренд';
+
+  @override
+  String get inventorySize => 'Розмір';
+
+  @override
+  String get inventoryColor => 'Колір';
+
+  @override
+  String get inventoryTags => 'Теги (через кому)';
+
+  @override
+  String get inventoryNotes => 'Нотатки';
+
+  @override
+  String get inventoryLinks => 'Посилання на покупку';
+
+  @override
+  String get inventoryLinkHint => 'Посилання (https://…)';
+
+  @override
+  String get inventoryLinkError => 'Не вдалося відкрити посилання';
+
+  @override
+  String get inventoryDeleteTitle => 'Видалити річ?';
 }

@@ -657,5 +657,21 @@
   "questAttachments": "Вкладення",
   "questAttachmentAdd": "Додати файл",
   "questAttachmentError": "Не вдалося додати файл",
-  "questAttachmentMissing": "Файла немає на цьому телефоні"
+  "questAttachmentMissing": "Файла немає на цьому телефоні",
+  "tabInventory": "Речі",
+  "dataInventory": "Інвентар",
+  "logKindInventory": "Річ",
+  "inventorySearchHint": "Пошук: назва, бренд, I-7…",
+  "inventoryEmpty": "Речей поки немає.\n\nНатисніть «+», щоб додати першу.",
+  "inventoryNew": "Нова річ",
+  "inventoryName": "Назва",
+  "inventoryBrand": "Бренд",
+  "inventorySize": "Розмір",
+  "inventoryColor": "Колір",
+  "inventoryTags": "Теги (через кому)",
+  "inventoryNotes": "Нотатки",
+  "inventoryLinks": "Посилання на покупку",
+  "inventoryLinkHint": "Посилання (https://…)",
+  "inventoryLinkError": "Не вдалося відкрити посилання",
+  "inventoryDeleteTitle": "Видалити річ?"
 }

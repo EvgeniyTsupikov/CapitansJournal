@@ -432,6 +432,7 @@ void main() {
       DataCategory.notes,
       DataCategory.quests,
       DataCategory.routines,
+      DataCategory.inventory,
     });
     await saveExportCategories({DataCategory.notes});
     expect(await loadExportCategories(), {DataCategory.notes});

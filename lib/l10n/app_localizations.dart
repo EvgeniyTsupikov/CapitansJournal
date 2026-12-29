@@ -4049,6 +4049,102 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Файла нет на этом телефоне'**
   String get questAttachmentMissing;
+
+  /// No description provided for @tabInventory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вещи'**
+  String get tabInventory;
+
+  /// No description provided for @dataInventory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Инвентарь'**
+  String get dataInventory;
+
+  /// No description provided for @logKindInventory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вещь'**
+  String get logKindInventory;
+
+  /// No description provided for @inventorySearchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск: название, бренд, I-7…'**
+  String get inventorySearchHint;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вещей пока нет.\n\nНажмите «+», чтобы добавить первую.'**
+  String get inventoryEmpty;
+
+  /// No description provided for @inventoryNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая вещь'**
+  String get inventoryNew;
+
+  /// No description provided for @inventoryName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get inventoryName;
+
+  /// No description provided for @inventoryBrand.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бренд'**
+  String get inventoryBrand;
+
+  /// No description provided for @inventorySize.
+  ///
+  /// In ru, this message translates to:
+  /// **'Размер'**
+  String get inventorySize;
+
+  /// No description provided for @inventoryColor.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цвет'**
+  String get inventoryColor;
+
+  /// No description provided for @inventoryTags.
+  ///
+  /// In ru, this message translates to:
+  /// **'Теги (через запятую)'**
+  String get inventoryTags;
+
+  /// No description provided for @inventoryNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметки'**
+  String get inventoryNotes;
+
+  /// No description provided for @inventoryLinks.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ссылки на покупку'**
+  String get inventoryLinks;
+
+  /// No description provided for @inventoryLinkHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ссылка (https://…)'**
+  String get inventoryLinkHint;
+
+  /// No description provided for @inventoryLinkError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось открыть ссылку'**
+  String get inventoryLinkError;
+
+  /// No description provided for @inventoryDeleteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить вещь?'**
+  String get inventoryDeleteTitle;
 }
 
 class _AppLocalizationsDelegate

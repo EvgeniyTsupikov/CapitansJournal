@@ -46,6 +46,8 @@ import 'package:flutter_test_logger/features/trash/models/deleted_note.dart';
 import 'package:flutter_test_logger/features/security/data/app_lock_store.dart';
 import 'package:flutter_test_logger/features/exercises/data/exercises_store.dart';
 import 'package:flutter_test_logger/features/exercises/models/exercise.dart';
+import 'package:flutter_test_logger/features/inventory/data/inventory_store.dart';
+import 'package:flutter_test_logger/features/inventory/models/inventory_item.dart';
 import 'package:flutter_test_logger/features/routines/data/routines_store.dart';
 import 'package:flutter_test_logger/features/routines/models/routine.dart';
 import 'package:flutter_test_logger/features/supplements/models/slang_entry.dart';
@@ -71,6 +73,7 @@ enum RestoreSection {
   routineComplexes,
   exercises,
   flow,
+  inventory,
   settings,
 }
 
@@ -195,6 +198,7 @@ class RestorePlan {
   List<RoutineComplex>? _routineComplexes;
   List<Exercise>? _exercises;
   List<FlowItem>? _flow;
+  List<InventoryItem>? _inventory;
   late List<DayFact> _facts;
   late Map<String, Object?> _settings;
 
@@ -401,6 +405,13 @@ class RestorePlan {
       contents.list(storages.exercises.key),
       (e) => e.id,
     );
+    plan._inventory = await _merge(
+      plan,
+      RestoreSection.inventory,
+      storages.inventory,
+      contents.list(storages.inventory.key),
+      (i) => i.id,
+    );
     plan._flow = await _merge(
       plan,
       RestoreSection.flow,
@@ -495,6 +506,7 @@ class RestorePlan {
     );
     await save(RestoreSection.exercises, _exercises, storages.exercises);
     await save(RestoreSection.flow, _flow, storages.flow);
+    await save(RestoreSection.inventory, _inventory, storages.inventory);
     if (chosen(RestoreSection.facts)) {
       if (_facts.isNotEmpty) {
         final facts = FactsStore();
@@ -620,4 +632,5 @@ class RestoreStorages {
       RoutinesStore.defaultComplexStorage;
   JsonListStore<Exercise> get exercises => ExercisesStore.defaultStorage;
   JsonListStore<FlowItem> get flow => FlowStore.defaultStorage;
+  JsonListStore<InventoryItem> get inventory => InventoryStore.defaultStorage;
 }

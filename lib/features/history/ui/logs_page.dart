@@ -116,6 +116,7 @@ class _LogsPageState extends State<LogsPage> {
     'task' => l10n.logKindTask,
     'routine' => l10n.logKindRoutine,
     'exercise' => l10n.logKindExercise,
+    'inventory' => l10n.logKindInventory,
     _ => l10n.logKindNote,
   };
 
@@ -156,6 +157,7 @@ class _LogsPageState extends State<LogsPage> {
       'task' => l10n.logKindTask,
       'routine' => l10n.logKindRoutine,
       'exercise' => l10n.logKindExercise,
+      'inventory' => l10n.logKindInventory,
       _ => null,
     };
     final name = _actionName(l10n, log.action);

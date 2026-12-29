@@ -14,6 +14,7 @@ void main() {
       'flow',
       'archive',
       'places',
+      'inventory',
     ]);
     expect(tabs.defaultTab, 'notes');
   });
@@ -34,6 +35,7 @@ void main() {
       'flow',
       'archive',
       'places',
+      'inventory',
     ]);
     expect(loaded.defaultTab, 'quests');
   });
@@ -54,6 +56,7 @@ void main() {
         'flow',
         'archive',
         'places',
+        'inventory',
       ]);
       expect(loaded.visibleTabs, [
         'calendar',
@@ -61,6 +64,7 @@ void main() {
         'flow',
         'archive',
         'places',
+        'inventory',
       ]);
     },
   );

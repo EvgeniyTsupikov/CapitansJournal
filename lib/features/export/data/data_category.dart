@@ -21,6 +21,7 @@ enum DataCategory {
   places,
   supplements,
   routines,
+  inventory,
   settings,
 }
 
@@ -43,6 +44,7 @@ const Map<String, DataCategory> _keyCategories = {
   'routine_complexes_json': DataCategory.routines,
   'exercises_json': DataCategory.routines,
   'flow_items_json': DataCategory.routines,
+  'inventory_json': DataCategory.inventory,
 };
 
 /// Категория ключа полной копии; прочие списки (`…_json`) — null (входят
@@ -84,6 +86,7 @@ DataCategory categoryOfSection(RestoreSection section) => switch (section) {
   RestoreSection.routineComplexes ||
   RestoreSection.exercises ||
   RestoreSection.flow => DataCategory.routines,
+  RestoreSection.inventory => DataCategory.inventory,
   RestoreSection.settings => DataCategory.settings,
 };
 
@@ -97,6 +100,7 @@ String dataCategoryName(AppLocalizations l10n, DataCategory c) => switch (c) {
   DataCategory.places => l10n.dataPlaces,
   DataCategory.supplements => l10n.dataSupplements,
   DataCategory.routines => l10n.dataRoutines,
+  DataCategory.inventory => l10n.dataInventory,
   DataCategory.settings => l10n.dataSettings,
 };
 

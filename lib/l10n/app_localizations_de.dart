@@ -2288,4 +2288,53 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questAttachmentMissing => 'Die Datei ist nicht auf diesem Handy';
+
+  @override
+  String get tabInventory => 'Dinge';
+
+  @override
+  String get dataInventory => 'Inventar';
+
+  @override
+  String get logKindInventory => 'Ding';
+
+  @override
+  String get inventorySearchHint => 'Suche: Name, Marke, I-7…';
+
+  @override
+  String get inventoryEmpty =>
+      'Noch keine Dinge.\n\nMit „+“ die erste hinzufügen.';
+
+  @override
+  String get inventoryNew => 'Neues Ding';
+
+  @override
+  String get inventoryName => 'Name';
+
+  @override
+  String get inventoryBrand => 'Marke';
+
+  @override
+  String get inventorySize => 'Größe';
+
+  @override
+  String get inventoryColor => 'Farbe';
+
+  @override
+  String get inventoryTags => 'Tags (kommagetrennt)';
+
+  @override
+  String get inventoryNotes => 'Notizen';
+
+  @override
+  String get inventoryLinks => 'Kauflinks';
+
+  @override
+  String get inventoryLinkHint => 'Link (https://…)';
+
+  @override
+  String get inventoryLinkError => 'Link konnte nicht geöffnet werden';
+
+  @override
+  String get inventoryDeleteTitle => 'Dieses Ding löschen?';
 }

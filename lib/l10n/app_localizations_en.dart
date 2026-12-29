@@ -2273,4 +2273,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questAttachmentMissing => 'The file is not on this phone';
+
+  @override
+  String get tabInventory => 'Items';
+
+  @override
+  String get dataInventory => 'Inventory';
+
+  @override
+  String get logKindInventory => 'Item';
+
+  @override
+  String get inventorySearchHint => 'Search: name, brand, I-7…';
+
+  @override
+  String get inventoryEmpty => 'No items yet.\n\nTap “+” to add the first one.';
+
+  @override
+  String get inventoryNew => 'New item';
+
+  @override
+  String get inventoryName => 'Name';
+
+  @override
+  String get inventoryBrand => 'Brand';
+
+  @override
+  String get inventorySize => 'Size';
+
+  @override
+  String get inventoryColor => 'Colour';
+
+  @override
+  String get inventoryTags => 'Tags (comma-separated)';
+
+  @override
+  String get inventoryNotes => 'Notes';
+
+  @override
+  String get inventoryLinks => 'Purchase links';
+
+  @override
+  String get inventoryLinkHint => 'Link (https://…)';
+
+  @override
+  String get inventoryLinkError => 'Could not open the link';
+
+  @override
+  String get inventoryDeleteTitle => 'Delete this item?';
 }
