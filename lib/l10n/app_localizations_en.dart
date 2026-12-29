@@ -2222,4 +2222,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Next week';
+
+  @override
+  String get questRepeat => 'Repeat';
+
+  @override
+  String get questRepeatNone => 'No repeat';
+
+  @override
+  String get questRepeatDaily => 'Every day';
+
+  @override
+  String get questRepeatWeekly => 'Every week';
+
+  @override
+  String get questRepeatMonthly => 'Every month';
+
+  @override
+  String get questChecklistDue => 'Due date';
+
+  @override
+  String get flowSubtasksDue => 'Subtasks due';
+
+  @override
+  String get questBlockedBy => 'Depends on';
+
+  @override
+  String get questBlockedByNone => 'Depends on nothing';
+
+  @override
+  String get questBlocks => 'Blocks';
+
+  @override
+  String get questBlockedByNoOptions => 'No other quests to choose';
+
+  @override
+  String get questBlockedTitle => 'Quest is waiting';
+
+  @override
+  String get questBlockedMessage => 'These come first:';
+
+  @override
+  String get questAttachments => 'Attachments';
+
+  @override
+  String get questAttachmentAdd => 'Add a file';
+
+  @override
+  String get questAttachmentError => 'Could not add the file';
+
+  @override
+  String get questAttachmentMissing => 'The file is not on this phone';
 }

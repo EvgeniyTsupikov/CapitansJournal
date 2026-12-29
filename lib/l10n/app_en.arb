@@ -640,5 +640,22 @@
   "weekReviewCopy": "Copy as text",
   "weekReviewCopied": "Review copied",
   "weekReviewPrev": "Previous week",
-  "weekReviewNext": "Next week"
+  "weekReviewNext": "Next week",
+  "questRepeat": "Repeat",
+  "questRepeatNone": "No repeat",
+  "questRepeatDaily": "Every day",
+  "questRepeatWeekly": "Every week",
+  "questRepeatMonthly": "Every month",
+  "questChecklistDue": "Due date",
+  "flowSubtasksDue": "Subtasks due",
+  "questBlockedBy": "Depends on",
+  "questBlockedByNone": "Depends on nothing",
+  "questBlocks": "Blocks",
+  "questBlockedByNoOptions": "No other quests to choose",
+  "questBlockedTitle": "Quest is waiting",
+  "questBlockedMessage": "These come first:",
+  "questAttachments": "Attachments",
+  "questAttachmentAdd": "Add a file",
+  "questAttachmentError": "Could not add the file",
+  "questAttachmentMissing": "The file is not on this phone"
 }

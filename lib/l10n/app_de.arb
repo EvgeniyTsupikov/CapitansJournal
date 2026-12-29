@@ -640,5 +640,22 @@
   "weekReviewCopy": "Als Text kopieren",
   "weekReviewCopied": "Rückblick kopiert",
   "weekReviewPrev": "Vorwoche",
-  "weekReviewNext": "Nächste Woche"
+  "weekReviewNext": "Nächste Woche",
+  "questRepeat": "Wiederholung",
+  "questRepeatNone": "Nicht wiederholen",
+  "questRepeatDaily": "Täglich",
+  "questRepeatWeekly": "Wöchentlich",
+  "questRepeatMonthly": "Monatlich",
+  "questChecklistDue": "Fälligkeit",
+  "flowSubtasksDue": "Fällige Teilaufgaben",
+  "questBlockedBy": "Hängt ab von",
+  "questBlockedByNone": "Hängt von nichts ab",
+  "questBlocks": "Blockiert",
+  "questBlockedByNoOptions": "Keine anderen Quests zur Auswahl",
+  "questBlockedTitle": "Quest wartet",
+  "questBlockedMessage": "Zuerst erledigen:",
+  "questAttachments": "Anhänge",
+  "questAttachmentAdd": "Datei hinzufügen",
+  "questAttachmentError": "Datei konnte nicht hinzugefügt werden",
+  "questAttachmentMissing": "Die Datei ist nicht auf diesem Handy"
 }

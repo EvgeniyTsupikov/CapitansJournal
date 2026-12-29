@@ -2239,4 +2239,55 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Наступний тиждень';
+
+  @override
+  String get questRepeat => 'Повтор';
+
+  @override
+  String get questRepeatNone => 'Не повторювати';
+
+  @override
+  String get questRepeatDaily => 'Щодня';
+
+  @override
+  String get questRepeatWeekly => 'Щотижня';
+
+  @override
+  String get questRepeatMonthly => 'Щомісяця';
+
+  @override
+  String get questChecklistDue => 'Термін';
+
+  @override
+  String get flowSubtasksDue => 'Підзадачі зі строком';
+
+  @override
+  String get questBlockedBy => 'Залежить від';
+
+  @override
+  String get questBlockedByNone => 'Ні від кого не залежить';
+
+  @override
+  String get questBlocks => 'Блокує';
+
+  @override
+  String get questBlockedByNoOptions => 'Немає інших квестів для вибору';
+
+  @override
+  String get questBlockedTitle => 'Квест чекає на інші';
+
+  @override
+  String get questBlockedMessage => 'Спершу потрібно виконати:';
+
+  @override
+  String get questAttachments => 'Вкладення';
+
+  @override
+  String get questAttachmentAdd => 'Додати файл';
+
+  @override
+  String get questAttachmentError => 'Не вдалося додати файл';
+
+  @override
+  String get questAttachmentMissing => 'Файла немає на цьому телефоні';
 }

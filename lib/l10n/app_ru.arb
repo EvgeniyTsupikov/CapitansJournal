@@ -1139,5 +1139,22 @@
   "weekReviewCopy": "Копировать текстом",
   "weekReviewCopied": "Обзор скопирован",
   "weekReviewPrev": "Прошлая неделя",
-  "weekReviewNext": "Следующая неделя"
+  "weekReviewNext": "Следующая неделя",
+  "questRepeat": "Повтор",
+  "questRepeatNone": "Не повторять",
+  "questRepeatDaily": "Каждый день",
+  "questRepeatWeekly": "Каждую неделю",
+  "questRepeatMonthly": "Каждый месяц",
+  "questChecklistDue": "Срок",
+  "flowSubtasksDue": "Подзадачи со сроком",
+  "questBlockedBy": "Зависит от",
+  "questBlockedByNone": "Ни от кого не зависит",
+  "questBlocks": "Блокирует",
+  "questBlockedByNoOptions": "Нет других квестов для выбора",
+  "questBlockedTitle": "Квест ждёт другие",
+  "questBlockedMessage": "Сначала нужно выполнить:",
+  "questAttachments": "Вложения",
+  "questAttachmentAdd": "Добавить файл",
+  "questAttachmentError": "Не удалось добавить файл",
+  "questAttachmentMissing": "Файла нет на этом телефоне"
 }

@@ -3947,6 +3947,108 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Следующая неделя'**
   String get weekReviewNext;
+
+  /// No description provided for @questRepeat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повтор'**
+  String get questRepeat;
+
+  /// No description provided for @questRepeatNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не повторять'**
+  String get questRepeatNone;
+
+  /// No description provided for @questRepeatDaily.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый день'**
+  String get questRepeatDaily;
+
+  /// No description provided for @questRepeatWeekly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждую неделю'**
+  String get questRepeatWeekly;
+
+  /// No description provided for @questRepeatMonthly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждый месяц'**
+  String get questRepeatMonthly;
+
+  /// No description provided for @questChecklistDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок'**
+  String get questChecklistDue;
+
+  /// No description provided for @flowSubtasksDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подзадачи со сроком'**
+  String get flowSubtasksDue;
+
+  /// No description provided for @questBlockedBy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Зависит от'**
+  String get questBlockedBy;
+
+  /// No description provided for @questBlockedByNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ни от кого не зависит'**
+  String get questBlockedByNone;
+
+  /// No description provided for @questBlocks.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блокирует'**
+  String get questBlocks;
+
+  /// No description provided for @questBlockedByNoOptions.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет других квестов для выбора'**
+  String get questBlockedByNoOptions;
+
+  /// No description provided for @questBlockedTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Квест ждёт другие'**
+  String get questBlockedTitle;
+
+  /// No description provided for @questBlockedMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала нужно выполнить:'**
+  String get questBlockedMessage;
+
+  /// No description provided for @questAttachments.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вложения'**
+  String get questAttachments;
+
+  /// No description provided for @questAttachmentAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить файл'**
+  String get questAttachmentAdd;
+
+  /// No description provided for @questAttachmentError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось добавить файл'**
+  String get questAttachmentError;
+
+  /// No description provided for @questAttachmentMissing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файла нет на этом телефоне'**
+  String get questAttachmentMissing;
 }
 
 class _AppLocalizationsDelegate

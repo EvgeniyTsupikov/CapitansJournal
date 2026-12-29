@@ -3,6 +3,57 @@ import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.
 
 enum QuestPriority { low, medium, high }
 
+/// Вложение квеста (PDF, чек …): [file] — имя файла в хранилище
+/// (`quest_photos`, зашифрованный `.enc`), [name] — как показывать.
+/// Сами файлы в JSON и резервные копии не входят.
+class QuestAttachment {
+  const QuestAttachment({required this.file, required this.name});
+
+  final String file;
+  final String name;
+
+  Map<String, dynamic> toJson() => {'file': file, 'name': name};
+
+  static QuestAttachment? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final file = json['file'];
+    final name = json['name'];
+    return file is String && name is String
+        ? QuestAttachment(file: file, name: name)
+        : null;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is QuestAttachment && other.file == file && other.name == name;
+
+  @override
+  int get hashCode => Object.hash(file, name);
+}
+
+/// Как часто квест повторяется: после выполнения создаётся следующий.
+enum QuestRepeat { none, daily, weekly, monthly }
+
+/// Срок следующего экземпляра: [from] + период. Месяц — тот же день
+/// следующего месяца (31-е → последний день месяца).
+DateTime nextQuestDue(DateTime from, QuestRepeat repeat) {
+  switch (repeat) {
+    case QuestRepeat.none:
+      return from;
+    case QuestRepeat.daily:
+      return DateTime(from.year, from.month, from.day + 1);
+    case QuestRepeat.weekly:
+      return DateTime(from.year, from.month, from.day + 7);
+    case QuestRepeat.monthly:
+      final lastDay = DateTime(from.year, from.month + 2, 0).day;
+      return DateTime(
+        from.year,
+        from.month + 1,
+        from.day > lastDay ? lastDay : from.day,
+      );
+  }
+}
+
 class Quest {
   /// folderId квеста, лежащего на первом экране, а не в папке.
   static const String rootFolderId = '';
@@ -25,6 +76,16 @@ class Quest {
   /// Фото квеста: имена файлов в папке `quest_photos` (см. QuestPhotos).
   /// Сами снимки в JSON и резервные копии не входят.
   final List<String> photos;
+
+  /// Повтор: после выполнения создаётся следующий экземпляр.
+  final QuestRepeat repeat;
+
+  /// Квесты, от которых этот зависит (id): пока они не выполнены, квест
+  /// «заблокирован». Мягкая связь — выполнить можно, но с предупреждением.
+  final List<String> blockedBy;
+
+  /// Вложения (PDF, чеки): файлы в том же зашифрованном хранилище, что фото.
+  final List<QuestAttachment> attachments;
 
   /// Номер квеста — короткий уникальный идентификатор «Q-12». Выдаётся
   /// хранилищем по порядку и не повторяется, даже после удаления.
@@ -53,6 +114,9 @@ class Quest {
     required this.folderId,
     this.tags = const [],
     this.photos = const [],
+    this.repeat = QuestRepeat.none,
+    this.blockedBy = const [],
+    this.attachments = const [],
     this.number,
     DateTime? dueDate,
     this.completedAt,
@@ -82,6 +146,10 @@ class Quest {
     'folderId': folderId,
     if (tags.isNotEmpty) 'tags': tags,
     if (photos.isNotEmpty) 'photos': photos,
+    if (repeat != QuestRepeat.none) 'repeat': repeat.name,
+    if (blockedBy.isNotEmpty) 'blockedBy': blockedBy,
+    if (attachments.isNotEmpty)
+      'attachments': [for (final a in attachments) a.toJson()],
     if (number != null) 'number': number,
     if (dueDate != null) 'dueDate': questDayKey(dueDate!),
     if (completedAt != null) 'completedAt': completedAt!.toIso8601String(),
@@ -127,6 +195,18 @@ class Quest {
         for (final p in json['photos'] as List<dynamic>? ?? const [])
           if (p is String) p,
       ],
+      repeat: QuestRepeat.values.firstWhere(
+        (r) => r.name == json['repeat'],
+        orElse: () => QuestRepeat.none,
+      ),
+      blockedBy: [
+        for (final b in json['blockedBy'] as List<dynamic>? ?? const [])
+          if (b is String) b,
+      ],
+      attachments: [
+        for (final a in json['attachments'] as List<dynamic>? ?? const [])
+          if (QuestAttachment.fromJson(a) case final att?) att,
+      ],
       number: (json['number'] as num?)?.toInt(),
       dueDate: DateTime.tryParse(json['dueDate'] as String? ?? ''),
       completedAt: DateTime.tryParse(json['completedAt'] as String? ?? ''),
@@ -147,6 +227,9 @@ class Quest {
     String? folderId,
     List<String>? tags,
     List<String>? photos,
+    QuestRepeat? repeat,
+    List<String>? blockedBy,
+    List<QuestAttachment>? attachments,
     int? number,
     DateTime? Function()? dueDate,
     DateTime? Function()? completedAt,
@@ -163,6 +246,9 @@ class Quest {
       folderId: folderId ?? this.folderId,
       tags: tags ?? this.tags,
       photos: photos ?? this.photos,
+      repeat: repeat ?? this.repeat,
+      blockedBy: blockedBy ?? this.blockedBy,
+      attachments: attachments ?? this.attachments,
       number: number ?? this.number,
       dueDate: dueDate == null ? this.dueDate : dueDate(),
       completedAt: completedAt == null ? this.completedAt : completedAt(),

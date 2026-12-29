@@ -2,6 +2,21 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-29 — Квесты 2.0: вложения (4/4)
+- `QuestAttachment` (`file` в `quest_photos`, `name`), `Quest.attachments` (JSON `attachments`), блок `quest_attachment_add/_<file>/remove_<file>` в редакторе, открытие через `SharePlus` с временной копией; `QuestsStore.deleteQuest` стирает файлы. Без новых зависимостей. Не проверено на устройстве: выбор файла и открытие в просмотрщике.
+
+## 2026-12-29 — Квесты 2.0: связи (3/4)
+- `Quest.blockedBy` (JSON `blockedBy`), `QuestsStore.unfinishedBlockers/dependentsOf/canBlock` (запрет колец), строка `quest_blocked_by` в редакторе, значок `quest_blocked_<id>` и `askCompleteDespiteBlockers` в списке. Тест: `quest_blockers_test.dart`.
+
+## 2026-12-29 — Квесты 2.0: сроки подзадач (2/4)
+- `QuestChecklistItem.dueDate` (JSON `dueDate`, `isOverdue`), меню `quest_checklist_due_<id>` в редакторе, `TodayQuests.subtasks` и блок `today_subtasks` в «Потоке». Тесты: `quest_repeat_test.dart`, `today_quests_test.dart`.
+
+## 2026-12-29 — Файл идей и планов
+- Добавлен `.ai/TODO_PLANNED.md` (идеи и планы с датами внесения/начала/готовности): «Инвентарь» (следующая фича, утверждено), «Продукты и блюда» (дальний ящик, ИИ-поддержка меню по наличию продуктов), идеи Garmin/PocketBook/e2e, сделанное. `CONTEXT.md`: файл в обязательном чтении и правило ведения; `ARCHITECTURE.md` — строка про `.ai/`.
+
+## 2026-12-24 — Квесты 2.0: повторы (1/4)
+- `QuestRepeat`, `nextQuestDue`, `Quest.repeat`; `QuestsStore._nextInstance` (создаёт следующий при переходе в «выполнен»); `quest_repeat_menu` в `QuestEditPage`. Дальше: срок подзадач, связи «блокирует/зависит», вложения.
+
 ## 2026-12-14 — Недельный обзор
 - `review/data/week_review.dart` (`WeekReview.compute`, `weekStartOf`), `review/ui/week_review_page.dart` (ключи `review_prev/next/label/copy`), пункт меню `week_review` в `HomePage`. Экспорт — копирование текстом; отдельного файла в ZIP пока нет.
 

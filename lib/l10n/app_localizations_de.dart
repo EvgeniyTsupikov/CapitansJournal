@@ -2237,4 +2237,55 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Nächste Woche';
+
+  @override
+  String get questRepeat => 'Wiederholung';
+
+  @override
+  String get questRepeatNone => 'Nicht wiederholen';
+
+  @override
+  String get questRepeatDaily => 'Täglich';
+
+  @override
+  String get questRepeatWeekly => 'Wöchentlich';
+
+  @override
+  String get questRepeatMonthly => 'Monatlich';
+
+  @override
+  String get questChecklistDue => 'Fälligkeit';
+
+  @override
+  String get flowSubtasksDue => 'Fällige Teilaufgaben';
+
+  @override
+  String get questBlockedBy => 'Hängt ab von';
+
+  @override
+  String get questBlockedByNone => 'Hängt von nichts ab';
+
+  @override
+  String get questBlocks => 'Blockiert';
+
+  @override
+  String get questBlockedByNoOptions => 'Keine anderen Quests zur Auswahl';
+
+  @override
+  String get questBlockedTitle => 'Quest wartet';
+
+  @override
+  String get questBlockedMessage => 'Zuerst erledigen:';
+
+  @override
+  String get questAttachments => 'Anhänge';
+
+  @override
+  String get questAttachmentAdd => 'Datei hinzufügen';
+
+  @override
+  String get questAttachmentError => 'Datei konnte nicht hinzugefügt werden';
+
+  @override
+  String get questAttachmentMissing => 'Die Datei ist nicht auf diesem Handy';
 }

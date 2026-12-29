@@ -4,9 +4,12 @@
 // чеклист. Теги вводятся в поле (Enter или запятая — новый тег), ниже —
 // подсказки из тегов других квестов.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
@@ -48,12 +51,16 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late List<QuestChecklistItem> _checklist;
   late bool _isCompleted;
   DateTime? _dueDate;
+  late QuestRepeat _repeat;
+  late List<String> _blockedBy;
   late String _folderId;
   late List<String> _tags;
   late List<String> _photos;
+  late List<QuestAttachment> _attachments;
 
   /// Фото, добавленные на этом экране: при выходе без сохранения удаляются.
   final List<String> _addedPhotos = [];
+  final List<String> _addedAttachments = [];
   bool _saved = false;
   final TextEditingController _tagController = TextEditingController();
   final TextEditingController _newItemController = TextEditingController();
@@ -68,9 +75,12 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _checklist = List.from(widget.quest.checklist);
     _isCompleted = widget.quest.isCompleted;
     _dueDate = widget.quest.dueDate;
+    _repeat = widget.quest.repeat;
+    _blockedBy = List.of(widget.quest.blockedBy);
     _folderId = widget.quest.folderId;
     _tags = List.of(widget.quest.tags);
     _photos = List.of(widget.quest.photos);
+    _attachments = List.of(widget.quest.attachments);
   }
 
   /// Есть ли изменения относительно открытого квеста.
@@ -81,18 +91,24 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _priority != q.priority ||
         _isCompleted != q.isCompleted ||
         _dueDate != q.dueDate ||
+        _repeat != q.repeat ||
+        !listEquals(_blockedBy, q.blockedBy) ||
         _folderId != q.folderId ||
         _pendingTags.isNotEmpty ||
         _newItemController.text.trim().isNotEmpty ||
         !listEquals(_tags, q.tags) ||
         !listEquals(_photos, q.photos) ||
+        !listEquals(_attachments, q.attachments) ||
         _checklist.length != q.checklist.length) {
       return true;
     }
     for (var i = 0; i < _checklist.length; i++) {
       final a = _checklist[i];
       final b = q.checklist[i];
-      if (a.id != b.id || a.text != b.text || a.isCompleted != b.isCompleted) {
+      if (a.id != b.id ||
+          a.text != b.text ||
+          a.isCompleted != b.isCompleted ||
+          a.dueDate != b.dueDate) {
         return true;
       }
     }
@@ -138,7 +154,10 @@ class _QuestEditPageState extends State<QuestEditPage> {
 
   @override
   void dispose() {
-    if (!_saved) QuestPhotos.instance.deleteAll(_addedPhotos);
+    if (!_saved) {
+      QuestPhotos.instance.deleteAll(_addedPhotos);
+      QuestPhotos.instance.deleteAll(_addedAttachments);
+    }
     _titleController.dispose();
     _notesController.dispose();
     _tagController.dispose();
@@ -251,6 +270,21 @@ class _QuestEditPageState extends State<QuestEditPage> {
     );
   }
 
+  /// Срок подзадачи: выбор даты (начиная с текущего срока или сегодня).
+  Future<void> _pickChecklistDue(int index) async {
+    final item = _checklist[index];
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: item.dueDate ?? questDay(DateTime.now()),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _checklist[index] = item.copyWith(dueDate: () => questDay(picked));
+    });
+  }
+
   void _deleteChecklistItem(int index) {
     setState(() {
       _checklist.removeAt(index);
@@ -274,9 +308,12 @@ class _QuestEditPageState extends State<QuestEditPage> {
       ],
       isCompleted: _isCompleted,
       dueDate: () => _dueDate,
+      repeat: _repeat,
+      blockedBy: _blockedBy,
       folderId: _folderId,
       tags: [..._tags, ..._pendingTags],
       photos: _photos,
+      attachments: _attachments,
       updatedAt: DateTime.now(),
     );
 
@@ -285,6 +322,10 @@ class _QuestEditPageState extends State<QuestEditPage> {
     QuestPhotos.instance.deleteAll(
       widget.quest.photos.where((p) => !_photos.contains(p)),
     );
+    QuestPhotos.instance.deleteAll([
+      for (final a in widget.quest.attachments)
+        if (!_attachments.contains(a)) a.file,
+    ]);
     Navigator.pop(context, updatedQuest);
   }
 
@@ -330,6 +371,120 @@ class _QuestEditPageState extends State<QuestEditPage> {
       MaterialPageRoute(builder: (_) => QuestPhotoViewer(name: name)),
     );
     if (remove == true && mounted) setState(() => _photos.remove(name));
+  }
+
+  /// Шифровать ли новые файлы — тот же переключатель, что у фото.
+  Future<bool> _encryptNew() async {
+    final prefs = await SharedPreferences.getInstance();
+    final settings = QuestSettings();
+    final raw = prefs.getString(QuestSettings.prefsKey);
+    if (raw != null) {
+      try {
+        settings.applyJson(jsonDecode(raw) as Map<String, dynamic>);
+      } on Object {
+        // Испорченная строка — настройки по умолчанию (шифровать).
+      }
+    }
+    return settings.encryptPhotos;
+  }
+
+  Future<void> _addAttachment() async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final file = await AppLock.instance.whileAway(
+        () => FilePicker.pickFile(type: FileType.any),
+      );
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      final ext = file.name.contains('.')
+          ? file.name.split('.').last.toLowerCase()
+          : 'bin';
+      final stored = await QuestPhotos.instance.add(
+        bytes,
+        encrypt: await _encryptNew(),
+        extension: RegExp(r'^[a-z0-9]{1,5}$').hasMatch(ext) ? ext : 'bin',
+      );
+      if (!mounted) {
+        await QuestPhotos.instance.delete(stored);
+        return;
+      }
+      setState(() {
+        _attachments.add(QuestAttachment(file: stored, name: file.name));
+        _addedAttachments.add(stored);
+      });
+    } on Object {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.questAttachmentError)),
+      );
+    }
+  }
+
+  /// Открыть: расшифрованная копия во временной папке уходит в системное
+  /// меню «Открыть/Поделиться» (просмотрщик PDF и т. п.) и после удаляется.
+  Future<void> _openAttachment(QuestAttachment attachment) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final bytes = await QuestPhotos.instance.read(attachment.file);
+    if (bytes == null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.questAttachmentMissing)),
+      );
+      return;
+    }
+    final dir = await getTemporaryDirectory();
+    final safe = attachment.name.replaceAll(RegExp(r'[\\/]'), '_');
+    final temp = File('${dir.path}/$safe');
+    try {
+      await temp.writeAsBytes(bytes, flush: true);
+      await AppLock.instance.whileAway(
+        () => SharePlus.instance.share(
+          ShareParams(files: [XFile(temp.path)], subject: attachment.name),
+        ),
+      );
+    } finally {
+      try {
+        if (await temp.exists()) await temp.delete();
+      } on Object {
+        // Не удалилась — лежит во временной папке до очистки системой.
+      }
+    }
+  }
+
+  Widget _attachmentsSection(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.questAttachments,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        ),
+        for (final a in _attachments)
+          ListTile(
+            key: Key('quest_attachment_${a.file}'),
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              a.name.toLowerCase().endsWith('.pdf')
+                  ? Icons.picture_as_pdf_outlined
+                  : Icons.attach_file,
+            ),
+            title: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            onTap: () => _openAttachment(a),
+            trailing: IconButton(
+              key: Key('quest_attachment_remove_${a.file}'),
+              tooltip: l10n.delete,
+              icon: const Icon(Icons.close),
+              onPressed: () => setState(() => _attachments.remove(a)),
+            ),
+          ),
+        TextButton.icon(
+          key: const Key('quest_attachment_add'),
+          onPressed: _addAttachment,
+          icon: const Icon(Icons.attach_file),
+          label: Text(l10n.questAttachmentAdd),
+        ),
+      ],
+    );
   }
 
   Widget _photosSection(AppLocalizations l10n) {
@@ -412,6 +567,30 @@ class _QuestEditPageState extends State<QuestEditPage> {
               ),
         onTap: _pickDueDate,
       ),
+      ListTile(
+        key: const Key('quest_repeat'),
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.repeat),
+        title: Text(l10n.questRepeat),
+        trailing: DropdownButton<QuestRepeat>(
+          key: const Key('quest_repeat_menu'),
+          value: _repeat,
+          underline: const SizedBox.shrink(),
+          items: [
+            for (final r in QuestRepeat.values)
+              DropdownMenuItem(
+                value: r,
+                child: Text(switch (r) {
+                  QuestRepeat.none => l10n.questRepeatNone,
+                  QuestRepeat.daily => l10n.questRepeatDaily,
+                  QuestRepeat.weekly => l10n.questRepeatWeekly,
+                  QuestRepeat.monthly => l10n.questRepeatMonthly,
+                }),
+              ),
+          ],
+          onChanged: (r) => setState(() => _repeat = r ?? QuestRepeat.none),
+        ),
+      ),
       if (_isCompleted && widget.quest.isCompleted && done != null)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
@@ -422,6 +601,112 @@ class _QuestEditPageState extends State<QuestEditPage> {
           ),
         ),
     ];
+  }
+
+  /// Есть невыполненные блокирующие квесты — спросить, всё равно ли
+  /// отметить выполненным. true — можно продолжать.
+  Future<bool> _confirmDespiteBlockers() async {
+    final store = widget.store;
+    if (store == null) return true;
+    final blockers = store.unfinishedBlockers(
+      widget.quest.copyWith(blockedBy: _blockedBy),
+    );
+    if (blockers.isEmpty) return true;
+    return askCompleteDespiteBlockers(context, blockers);
+  }
+
+  /// «Зависит от»: выбор квестов, которые нужно сделать раньше.
+  Widget _blockedByRow(AppLocalizations l10n, QuestsStore store) {
+    final titles = [
+      for (final id in _blockedBy)
+        if (store.quests.where((q) => q.id == id).firstOrNull case final q?)
+          q.title.isEmpty ? l10n.untitled : q.title,
+    ];
+    final dependents = store.dependentsOf(widget.quest.id);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ListTile(
+          key: const Key('quest_blocked_by'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.lock_clock_outlined),
+          title: Text(l10n.questBlockedBy),
+          subtitle: Text(
+            titles.isEmpty ? l10n.questBlockedByNone : titles.join(', '),
+          ),
+          onTap: () async {
+            final picked = await _pickBlockers(store, l10n);
+            if (picked != null && mounted) setState(() => _blockedBy = picked);
+          },
+        ),
+        if (dependents.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              '${l10n.questBlocks}: ${dependents.map((q) => q.title).join(', ')}',
+              key: const Key('quest_blocks'),
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<List<String>?> _pickBlockers(
+    QuestsStore store,
+    AppLocalizations l10n,
+  ) {
+    final chosen = {..._blockedBy};
+    final options = [
+      for (final q in store.quests)
+        if (store.canBlock(widget.quest, q.id)) q,
+    ];
+    return showDialog<List<String>>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (dialog, setInner) => AlertDialog(
+          title: Text(l10n.questBlockedBy),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: options.isEmpty
+                ? Text(l10n.questBlockedByNoOptions)
+                : ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final q in options)
+                        CheckboxListTile(
+                          key: Key('quest_blocker_${q.id}'),
+                          dense: true,
+                          value: chosen.contains(q.id),
+                          title: Text(
+                            q.title.isEmpty ? l10n.untitled : q.title,
+                          ),
+                          subtitle: q.number == null ? null : Text(q.code),
+                          onChanged: (v) => setInner(() {
+                            if (v ?? false) {
+                              chosen.add(q.id);
+                            } else {
+                              chosen.remove(q.id);
+                            }
+                          }),
+                        ),
+                    ],
+                  ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: Text(l10n.cancel),
+            ),
+            TextButton(
+              key: const Key('quest_blockers_save'),
+              onPressed: () => Navigator.pop(dialog, chosen.toList()),
+              child: Text(l10n.save),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Папка квеста; нажатие — выбор другой.
@@ -548,6 +833,15 @@ class _QuestEditPageState extends State<QuestEditPage> {
             color: item.isCompleted ? Colors.grey : null,
           ),
         ),
+        subtitle: item.dueDate == null
+            ? null
+            : Text(
+                formatQuestDay(item.dueDate!, l10n.localeName),
+                key: Key('quest_checklist_due_text_${item.id}'),
+                style: TextStyle(
+                  color: item.isOverdue() ? Colors.red : Colors.grey.shade600,
+                ),
+              ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -556,6 +850,12 @@ class _QuestEditPageState extends State<QuestEditPage> {
                 switch (value) {
                   case 'edit':
                     _editChecklistItem(index);
+                  case 'due':
+                    _pickChecklistDue(index);
+                  case 'due_clear':
+                    setState(() {
+                      _checklist[index] = item.copyWith(dueDate: () => null);
+                    });
                   case 'delete':
                     _deleteChecklistItem(index);
                 }
@@ -571,6 +871,28 @@ class _QuestEditPageState extends State<QuestEditPage> {
                     ],
                   ),
                 ),
+                PopupMenuItem(
+                  key: Key('quest_checklist_due_${item.id}'),
+                  value: 'due',
+                  child: Row(
+                    children: [
+                      const Icon(Icons.event_outlined, size: 20),
+                      const SizedBox(width: 12),
+                      Text(l10n.questChecklistDue),
+                    ],
+                  ),
+                ),
+                if (item.dueDate != null)
+                  PopupMenuItem(
+                    value: 'due_clear',
+                    child: Row(
+                      children: [
+                        const Icon(Icons.event_busy_outlined, size: 20),
+                        const SizedBox(width: 12),
+                        Text(l10n.questDueClear),
+                      ],
+                    ),
+                  ),
                 PopupMenuItem(
                   value: 'delete',
                   child: Row(
@@ -651,11 +973,15 @@ class _QuestEditPageState extends State<QuestEditPage> {
                 controlAffinity: ListTileControlAffinity.leading,
                 title: Text(l10n.questDone),
                 value: _isCompleted,
-                onChanged: (value) =>
-                    setState(() => _isCompleted = value ?? false),
+                onChanged: (value) async {
+                  final done = value ?? false;
+                  if (done && !await _confirmDespiteBlockers()) return;
+                  if (mounted) setState(() => _isCompleted = done);
+                },
               ),
               ..._dueSection(l10n),
               if (widget.store case final store?) _folderRow(l10n, store),
+              if (widget.store case final store?) _blockedByRow(l10n, store),
               const SizedBox(height: 8),
 
               // Приоритет
@@ -745,6 +1071,8 @@ class _QuestEditPageState extends State<QuestEditPage> {
               const SizedBox(height: 24),
 
               _photosSection(l10n),
+              const SizedBox(height: 16),
+              _attachmentsSection(l10n),
               const SizedBox(height: 24),
 
               // Чеклист

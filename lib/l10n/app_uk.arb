@@ -640,5 +640,22 @@
   "weekReviewCopy": "Копіювати текстом",
   "weekReviewCopied": "Огляд скопійовано",
   "weekReviewPrev": "Минулий тиждень",
-  "weekReviewNext": "Наступний тиждень"
+  "weekReviewNext": "Наступний тиждень",
+  "questRepeat": "Повтор",
+  "questRepeatNone": "Не повторювати",
+  "questRepeatDaily": "Щодня",
+  "questRepeatWeekly": "Щотижня",
+  "questRepeatMonthly": "Щомісяця",
+  "questChecklistDue": "Термін",
+  "flowSubtasksDue": "Підзадачі зі строком",
+  "questBlockedBy": "Залежить від",
+  "questBlockedByNone": "Ні від кого не залежить",
+  "questBlocks": "Блокує",
+  "questBlockedByNoOptions": "Немає інших квестів для вибору",
+  "questBlockedTitle": "Квест чекає на інші",
+  "questBlockedMessage": "Спершу потрібно виконати:",
+  "questAttachments": "Вкладення",
+  "questAttachmentAdd": "Додати файл",
+  "questAttachmentError": "Не вдалося додати файл",
+  "questAttachmentMissing": "Файла немає на цьому телефоні"
 }

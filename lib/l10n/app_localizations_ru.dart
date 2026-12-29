@@ -2240,4 +2240,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get weekReviewNext => 'Следующая неделя';
+
+  @override
+  String get questRepeat => 'Повтор';
+
+  @override
+  String get questRepeatNone => 'Не повторять';
+
+  @override
+  String get questRepeatDaily => 'Каждый день';
+
+  @override
+  String get questRepeatWeekly => 'Каждую неделю';
+
+  @override
+  String get questRepeatMonthly => 'Каждый месяц';
+
+  @override
+  String get questChecklistDue => 'Срок';
+
+  @override
+  String get flowSubtasksDue => 'Подзадачи со сроком';
+
+  @override
+  String get questBlockedBy => 'Зависит от';
+
+  @override
+  String get questBlockedByNone => 'Ни от кого не зависит';
+
+  @override
+  String get questBlocks => 'Блокирует';
+
+  @override
+  String get questBlockedByNoOptions => 'Нет других квестов для выбора';
+
+  @override
+  String get questBlockedTitle => 'Квест ждёт другие';
+
+  @override
+  String get questBlockedMessage => 'Сначала нужно выполнить:';
+
+  @override
+  String get questAttachments => 'Вложения';
+
+  @override
+  String get questAttachmentAdd => 'Добавить файл';
+
+  @override
+  String get questAttachmentError => 'Не удалось добавить файл';
+
+  @override
+  String get questAttachmentMissing => 'Файла нет на этом телефоне';
 }
