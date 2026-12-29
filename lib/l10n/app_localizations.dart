@@ -4025,6 +4025,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Сначала нужно выполнить:'**
   String get questBlockedMessage;
+
+  /// No description provided for @questAttachments.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вложения'**
+  String get questAttachments;
+
+  /// No description provided for @questAttachmentAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить файл'**
+  String get questAttachmentAdd;
+
+  /// No description provided for @questAttachmentError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось добавить файл'**
+  String get questAttachmentError;
+
+  /// No description provided for @questAttachmentMissing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файла нет на этом телефоне'**
+  String get questAttachmentMissing;
 }
 
 class _AppLocalizationsDelegate

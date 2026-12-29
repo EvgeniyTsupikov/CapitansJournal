@@ -2278,4 +2278,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get questBlockedMessage => 'Спершу потрібно виконати:';
+
+  @override
+  String get questAttachments => 'Вкладення';
+
+  @override
+  String get questAttachmentAdd => 'Додати файл';
+
+  @override
+  String get questAttachmentError => 'Не вдалося додати файл';
+
+  @override
+  String get questAttachmentMissing => 'Файла немає на цьому телефоні';
 }

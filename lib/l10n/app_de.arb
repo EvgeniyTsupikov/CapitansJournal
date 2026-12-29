@@ -653,5 +653,9 @@
   "questBlocks": "Blockiert",
   "questBlockedByNoOptions": "Keine anderen Quests zur Auswahl",
   "questBlockedTitle": "Quest wartet",
-  "questBlockedMessage": "Zuerst erledigen:"
+  "questBlockedMessage": "Zuerst erledigen:",
+  "questAttachments": "Anhänge",
+  "questAttachmentAdd": "Datei hinzufügen",
+  "questAttachmentError": "Datei konnte nicht hinzugefügt werden",
+  "questAttachmentMissing": "Die Datei ist nicht auf diesem Handy"
 }

@@ -2261,4 +2261,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questBlockedMessage => 'These come first:';
+
+  @override
+  String get questAttachments => 'Attachments';
+
+  @override
+  String get questAttachmentAdd => 'Add a file';
+
+  @override
+  String get questAttachmentError => 'Could not add the file';
+
+  @override
+  String get questAttachmentMissing => 'The file is not on this phone';
 }

@@ -1152,5 +1152,9 @@
   "questBlocks": "Блокирует",
   "questBlockedByNoOptions": "Нет других квестов для выбора",
   "questBlockedTitle": "Квест ждёт другие",
-  "questBlockedMessage": "Сначала нужно выполнить:"
+  "questBlockedMessage": "Сначала нужно выполнить:",
+  "questAttachments": "Вложения",
+  "questAttachmentAdd": "Добавить файл",
+  "questAttachmentError": "Не удалось добавить файл",
+  "questAttachmentMissing": "Файла нет на этом телефоне"
 }

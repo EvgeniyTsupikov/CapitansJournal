@@ -2279,4 +2279,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questBlockedMessage => 'Сначала нужно выполнить:';
+
+  @override
+  String get questAttachments => 'Вложения';
+
+  @override
+  String get questAttachmentAdd => 'Добавить файл';
+
+  @override
+  String get questAttachmentError => 'Не удалось добавить файл';
+
+  @override
+  String get questAttachmentMissing => 'Файла нет на этом телефоне';
 }

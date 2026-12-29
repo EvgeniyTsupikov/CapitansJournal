@@ -4,9 +4,12 @@
 // чеклист. Теги вводятся в поле (Enter или запятая — новый тег), ниже —
 // подсказки из тегов других квестов.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test_logger/features/quests/data/quests_store.dart';
@@ -53,9 +56,11 @@ class _QuestEditPageState extends State<QuestEditPage> {
   late String _folderId;
   late List<String> _tags;
   late List<String> _photos;
+  late List<QuestAttachment> _attachments;
 
   /// Фото, добавленные на этом экране: при выходе без сохранения удаляются.
   final List<String> _addedPhotos = [];
+  final List<String> _addedAttachments = [];
   bool _saved = false;
   final TextEditingController _tagController = TextEditingController();
   final TextEditingController _newItemController = TextEditingController();
@@ -75,6 +80,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
     _folderId = widget.quest.folderId;
     _tags = List.of(widget.quest.tags);
     _photos = List.of(widget.quest.photos);
+    _attachments = List.of(widget.quest.attachments);
   }
 
   /// Есть ли изменения относительно открытого квеста.
@@ -92,6 +98,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
         _newItemController.text.trim().isNotEmpty ||
         !listEquals(_tags, q.tags) ||
         !listEquals(_photos, q.photos) ||
+        !listEquals(_attachments, q.attachments) ||
         _checklist.length != q.checklist.length) {
       return true;
     }
@@ -147,7 +154,10 @@ class _QuestEditPageState extends State<QuestEditPage> {
 
   @override
   void dispose() {
-    if (!_saved) QuestPhotos.instance.deleteAll(_addedPhotos);
+    if (!_saved) {
+      QuestPhotos.instance.deleteAll(_addedPhotos);
+      QuestPhotos.instance.deleteAll(_addedAttachments);
+    }
     _titleController.dispose();
     _notesController.dispose();
     _tagController.dispose();
@@ -303,6 +313,7 @@ class _QuestEditPageState extends State<QuestEditPage> {
       folderId: _folderId,
       tags: [..._tags, ..._pendingTags],
       photos: _photos,
+      attachments: _attachments,
       updatedAt: DateTime.now(),
     );
 
@@ -311,6 +322,10 @@ class _QuestEditPageState extends State<QuestEditPage> {
     QuestPhotos.instance.deleteAll(
       widget.quest.photos.where((p) => !_photos.contains(p)),
     );
+    QuestPhotos.instance.deleteAll([
+      for (final a in widget.quest.attachments)
+        if (!_attachments.contains(a)) a.file,
+    ]);
     Navigator.pop(context, updatedQuest);
   }
 
@@ -356,6 +371,120 @@ class _QuestEditPageState extends State<QuestEditPage> {
       MaterialPageRoute(builder: (_) => QuestPhotoViewer(name: name)),
     );
     if (remove == true && mounted) setState(() => _photos.remove(name));
+  }
+
+  /// Шифровать ли новые файлы — тот же переключатель, что у фото.
+  Future<bool> _encryptNew() async {
+    final prefs = await SharedPreferences.getInstance();
+    final settings = QuestSettings();
+    final raw = prefs.getString(QuestSettings.prefsKey);
+    if (raw != null) {
+      try {
+        settings.applyJson(jsonDecode(raw) as Map<String, dynamic>);
+      } on Object {
+        // Испорченная строка — настройки по умолчанию (шифровать).
+      }
+    }
+    return settings.encryptPhotos;
+  }
+
+  Future<void> _addAttachment() async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final file = await AppLock.instance.whileAway(
+        () => FilePicker.pickFile(type: FileType.any),
+      );
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      final ext = file.name.contains('.')
+          ? file.name.split('.').last.toLowerCase()
+          : 'bin';
+      final stored = await QuestPhotos.instance.add(
+        bytes,
+        encrypt: await _encryptNew(),
+        extension: RegExp(r'^[a-z0-9]{1,5}$').hasMatch(ext) ? ext : 'bin',
+      );
+      if (!mounted) {
+        await QuestPhotos.instance.delete(stored);
+        return;
+      }
+      setState(() {
+        _attachments.add(QuestAttachment(file: stored, name: file.name));
+        _addedAttachments.add(stored);
+      });
+    } on Object {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.questAttachmentError)),
+      );
+    }
+  }
+
+  /// Открыть: расшифрованная копия во временной папке уходит в системное
+  /// меню «Открыть/Поделиться» (просмотрщик PDF и т. п.) и после удаляется.
+  Future<void> _openAttachment(QuestAttachment attachment) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final bytes = await QuestPhotos.instance.read(attachment.file);
+    if (bytes == null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.questAttachmentMissing)),
+      );
+      return;
+    }
+    final dir = await getTemporaryDirectory();
+    final safe = attachment.name.replaceAll(RegExp(r'[\\/]'), '_');
+    final temp = File('${dir.path}/$safe');
+    try {
+      await temp.writeAsBytes(bytes, flush: true);
+      await AppLock.instance.whileAway(
+        () => SharePlus.instance.share(
+          ShareParams(files: [XFile(temp.path)], subject: attachment.name),
+        ),
+      );
+    } finally {
+      try {
+        if (await temp.exists()) await temp.delete();
+      } on Object {
+        // Не удалилась — лежит во временной папке до очистки системой.
+      }
+    }
+  }
+
+  Widget _attachmentsSection(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.questAttachments,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        ),
+        for (final a in _attachments)
+          ListTile(
+            key: Key('quest_attachment_${a.file}'),
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              a.name.toLowerCase().endsWith('.pdf')
+                  ? Icons.picture_as_pdf_outlined
+                  : Icons.attach_file,
+            ),
+            title: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            onTap: () => _openAttachment(a),
+            trailing: IconButton(
+              key: Key('quest_attachment_remove_${a.file}'),
+              tooltip: l10n.delete,
+              icon: const Icon(Icons.close),
+              onPressed: () => setState(() => _attachments.remove(a)),
+            ),
+          ),
+        TextButton.icon(
+          key: const Key('quest_attachment_add'),
+          onPressed: _addAttachment,
+          icon: const Icon(Icons.attach_file),
+          label: Text(l10n.questAttachmentAdd),
+        ),
+      ],
+    );
   }
 
   Widget _photosSection(AppLocalizations l10n) {
@@ -942,6 +1071,8 @@ class _QuestEditPageState extends State<QuestEditPage> {
               const SizedBox(height: 24),
 
               _photosSection(l10n),
+              const SizedBox(height: 16),
+              _attachmentsSection(l10n),
               const SizedBox(height: 24),
 
               // Чеклист

@@ -521,6 +521,11 @@ class QuestsStore extends ChangeNotifier {
     if (removed.photos.isNotEmpty) {
       QuestPhotos.instance.deleteAll(removed.photos);
     }
+    if (removed.attachments.isNotEmpty) {
+      QuestPhotos.instance.deleteAll([
+        for (final a in removed.attachments) a.file,
+      ]);
+    }
   }
 
   /// Заменяет квесты папки новым списком (порядок сохраняется).

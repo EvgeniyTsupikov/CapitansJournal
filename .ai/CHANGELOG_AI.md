@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-29 — Квесты 2.0: вложения (4/4)
+- `QuestAttachment` (`file` в `quest_photos`, `name`), `Quest.attachments` (JSON `attachments`), блок `quest_attachment_add/_<file>/remove_<file>` в редакторе, открытие через `SharePlus` с временной копией; `QuestsStore.deleteQuest` стирает файлы. Без новых зависимостей. Не проверено на устройстве: выбор файла и открытие в просмотрщике.
+
 ## 2026-12-29 — Квесты 2.0: связи (3/4)
 - `Quest.blockedBy` (JSON `blockedBy`), `QuestsStore.unfinishedBlockers/dependentsOf/canBlock` (запрет колец), строка `quest_blocked_by` в редакторе, значок `quest_blocked_<id>` и `askCompleteDespiteBlockers` в списке. Тест: `quest_blockers_test.dart`.
 

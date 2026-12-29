@@ -2276,4 +2276,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questBlockedMessage => 'Zuerst erledigen:';
+
+  @override
+  String get questAttachments => 'Anhänge';
+
+  @override
+  String get questAttachmentAdd => 'Datei hinzufügen';
+
+  @override
+  String get questAttachmentError => 'Datei konnte nicht hinzugefügt werden';
+
+  @override
+  String get questAttachmentMissing => 'Die Datei ist nicht auf diesem Handy';
 }

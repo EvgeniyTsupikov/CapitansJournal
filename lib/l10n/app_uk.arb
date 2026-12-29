@@ -653,5 +653,9 @@
   "questBlocks": "Блокує",
   "questBlockedByNoOptions": "Немає інших квестів для вибору",
   "questBlockedTitle": "Квест чекає на інші",
-  "questBlockedMessage": "Спершу потрібно виконати:"
+  "questBlockedMessage": "Спершу потрібно виконати:",
+  "questAttachments": "Вкладення",
+  "questAttachmentAdd": "Додати файл",
+  "questAttachmentError": "Не вдалося додати файл",
+  "questAttachmentMissing": "Файла немає на цьому телефоні"
 }

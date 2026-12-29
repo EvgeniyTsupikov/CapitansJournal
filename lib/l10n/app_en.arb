@@ -653,5 +653,9 @@
   "questBlocks": "Blocks",
   "questBlockedByNoOptions": "No other quests to choose",
   "questBlockedTitle": "Quest is waiting",
-  "questBlockedMessage": "These come first:"
+  "questBlockedMessage": "These come first:",
+  "questAttachments": "Attachments",
+  "questAttachmentAdd": "Add a file",
+  "questAttachmentError": "Could not add the file",
+  "questAttachmentMissing": "The file is not on this phone"
 }
