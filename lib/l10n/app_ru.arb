@@ -1156,5 +1156,21 @@
   "questAttachments": "Вложения",
   "questAttachmentAdd": "Добавить файл",
   "questAttachmentError": "Не удалось добавить файл",
-  "questAttachmentMissing": "Файла нет на этом телефоне"
+  "questAttachmentMissing": "Файла нет на этом телефоне",
+  "tabInventory": "Вещи",
+  "dataInventory": "Инвентарь",
+  "logKindInventory": "Вещь",
+  "inventorySearchHint": "Поиск: название, бренд, I-7…",
+  "inventoryEmpty": "Вещей пока нет.\n\nНажмите «+», чтобы добавить первую.",
+  "inventoryNew": "Новая вещь",
+  "inventoryName": "Название",
+  "inventoryBrand": "Бренд",
+  "inventorySize": "Размер",
+  "inventoryColor": "Цвет",
+  "inventoryTags": "Теги (через запятую)",
+  "inventoryNotes": "Заметки",
+  "inventoryLinks": "Ссылки на покупку",
+  "inventoryLinkHint": "Ссылка (https://…)",
+  "inventoryLinkError": "Не удалось открыть ссылку",
+  "inventoryDeleteTitle": "Удалить вещь?"
 }

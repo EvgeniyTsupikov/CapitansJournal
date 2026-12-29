@@ -2291,4 +2291,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questAttachmentMissing => 'Файла нет на этом телефоне';
+
+  @override
+  String get tabInventory => 'Вещи';
+
+  @override
+  String get dataInventory => 'Инвентарь';
+
+  @override
+  String get logKindInventory => 'Вещь';
+
+  @override
+  String get inventorySearchHint => 'Поиск: название, бренд, I-7…';
+
+  @override
+  String get inventoryEmpty =>
+      'Вещей пока нет.\n\nНажмите «+», чтобы добавить первую.';
+
+  @override
+  String get inventoryNew => 'Новая вещь';
+
+  @override
+  String get inventoryName => 'Название';
+
+  @override
+  String get inventoryBrand => 'Бренд';
+
+  @override
+  String get inventorySize => 'Размер';
+
+  @override
+  String get inventoryColor => 'Цвет';
+
+  @override
+  String get inventoryTags => 'Теги (через запятую)';
+
+  @override
+  String get inventoryNotes => 'Заметки';
+
+  @override
+  String get inventoryLinks => 'Ссылки на покупку';
+
+  @override
+  String get inventoryLinkHint => 'Ссылка (https://…)';
+
+  @override
+  String get inventoryLinkError => 'Не удалось открыть ссылку';
+
+  @override
+  String get inventoryDeleteTitle => 'Удалить вещь?';
 }

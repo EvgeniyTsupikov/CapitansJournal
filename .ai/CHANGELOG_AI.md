@@ -2,6 +2,9 @@
 
 Записи добавляются в хронологическом порядке, новая запись — сверху.
 
+## 2026-12-29 — «Инвентарь» (вкладка `inventory`)
+- `features/inventory`: `InventoryItem` (код I-n), `InventoryStore` (`inventory_json`, номер = max+1), `InventoryPage`/`InventoryEditPage`. Вкладка в `TabSettings.allTabs`/`tabName`/`HomePage`; `DataCategory.inventory` + `RestoreSection.inventory`; вид журнала `inventory`. Тесты: `test/features/inventory/inventory_test.dart`. Не сделано: фото вещей, связь с квестами/продуктами.
+
 ## 2026-12-29 — Квесты 2.0: вложения (4/4)
 - `QuestAttachment` (`file` в `quest_photos`, `name`), `Quest.attachments` (JSON `attachments`), блок `quest_attachment_add/_<file>/remove_<file>` в редакторе, открытие через `SharePlus` с временной копией; `QuestsStore.deleteQuest` стирает файлы. Без новых зависимостей. Не проверено на устройстве: выбор файла и открытие в просмотрщике.
 

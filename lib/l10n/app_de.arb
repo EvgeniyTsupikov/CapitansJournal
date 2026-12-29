@@ -657,5 +657,21 @@
   "questAttachments": "Anhänge",
   "questAttachmentAdd": "Datei hinzufügen",
   "questAttachmentError": "Datei konnte nicht hinzugefügt werden",
-  "questAttachmentMissing": "Die Datei ist nicht auf diesem Handy"
+  "questAttachmentMissing": "Die Datei ist nicht auf diesem Handy",
+  "tabInventory": "Dinge",
+  "dataInventory": "Inventar",
+  "logKindInventory": "Ding",
+  "inventorySearchHint": "Suche: Name, Marke, I-7…",
+  "inventoryEmpty": "Noch keine Dinge.\n\nMit „+“ die erste hinzufügen.",
+  "inventoryNew": "Neues Ding",
+  "inventoryName": "Name",
+  "inventoryBrand": "Marke",
+  "inventorySize": "Größe",
+  "inventoryColor": "Farbe",
+  "inventoryTags": "Tags (kommagetrennt)",
+  "inventoryNotes": "Notizen",
+  "inventoryLinks": "Kauflinks",
+  "inventoryLinkHint": "Link (https://…)",
+  "inventoryLinkError": "Link konnte nicht geöffnet werden",
+  "inventoryDeleteTitle": "Dieses Ding löschen?"
 }

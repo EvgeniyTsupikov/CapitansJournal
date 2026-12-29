@@ -22,6 +22,7 @@ class TabSettings {
     'flow',
     'archive',
     'places',
+    'inventory',
   ];
 
   static const String orderKey = 'tab_order';

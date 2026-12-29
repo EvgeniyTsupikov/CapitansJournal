@@ -657,5 +657,21 @@
   "questAttachments": "Attachments",
   "questAttachmentAdd": "Add a file",
   "questAttachmentError": "Could not add the file",
-  "questAttachmentMissing": "The file is not on this phone"
+  "questAttachmentMissing": "The file is not on this phone",
+  "tabInventory": "Items",
+  "dataInventory": "Inventory",
+  "logKindInventory": "Item",
+  "inventorySearchHint": "Search: name, brand, I-7…",
+  "inventoryEmpty": "No items yet.\n\nTap “+” to add the first one.",
+  "inventoryNew": "New item",
+  "inventoryName": "Name",
+  "inventoryBrand": "Brand",
+  "inventorySize": "Size",
+  "inventoryColor": "Colour",
+  "inventoryTags": "Tags (comma-separated)",
+  "inventoryNotes": "Notes",
+  "inventoryLinks": "Purchase links",
+  "inventoryLinkHint": "Link (https://…)",
+  "inventoryLinkError": "Could not open the link",
+  "inventoryDeleteTitle": "Delete this item?"
 }

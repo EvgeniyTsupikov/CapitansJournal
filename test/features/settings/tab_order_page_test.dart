@@ -41,6 +41,7 @@ void main() {
       'Flow',
       'Archive',
       'Places',
+      'Items',
     ]);
   });
 
