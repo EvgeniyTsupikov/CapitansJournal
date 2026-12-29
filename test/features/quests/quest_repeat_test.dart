@@ -7,6 +7,7 @@ import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  subtaskDueTests();
 
   test('сдвиг срока: день, неделя, месяц (конец месяца)', () {
     final d = DateTime(2026, 1, 31);
@@ -88,5 +89,25 @@ void main() {
     );
     final next = store.quests.firstWhere((q) => q.id != 'old');
     expect(next.dueDate!.isAfter(questDay(DateTime.now())), isTrue);
+  });
+}
+
+// Сроки подзадач (часть «Квесты 2.0»).
+void subtaskDueTests() {
+  test('срок подзадачи: JSON и просрочка', () {
+    final item = QuestChecklistItem(
+      id: 'c',
+      text: 'Шаг',
+      dueDate: DateTime(2026, 12, 1, 15),
+    );
+    expect(item.dueDate, DateTime(2026, 12, 1));
+    expect(QuestChecklistItem.fromJson(item.toJson()).dueDate, item.dueDate);
+    expect(item.isOverdue(DateTime(2026, 12, 2)), isTrue);
+    expect(item.isOverdue(DateTime(2026, 12, 1)), isFalse);
+    expect(item.copyWith(isCompleted: true).isOverdue(DateTime(2027)), isFalse);
+    expect(
+      item.copyWith(dueDate: () => null).toJson().containsKey('dueDate'),
+      isFalse,
+    );
   });
 }

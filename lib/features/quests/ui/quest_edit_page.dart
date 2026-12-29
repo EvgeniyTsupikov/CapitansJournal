@@ -95,7 +95,10 @@ class _QuestEditPageState extends State<QuestEditPage> {
     for (var i = 0; i < _checklist.length; i++) {
       final a = _checklist[i];
       final b = q.checklist[i];
-      if (a.id != b.id || a.text != b.text || a.isCompleted != b.isCompleted) {
+      if (a.id != b.id ||
+          a.text != b.text ||
+          a.isCompleted != b.isCompleted ||
+          a.dueDate != b.dueDate) {
         return true;
       }
     }
@@ -252,6 +255,21 @@ class _QuestEditPageState extends State<QuestEditPage> {
         ],
       ),
     );
+  }
+
+  /// Срок подзадачи: выбор даты (начиная с текущего срока или сегодня).
+  Future<void> _pickChecklistDue(int index) async {
+    final item = _checklist[index];
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: item.dueDate ?? questDay(DateTime.now()),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _checklist[index] = item.copyWith(dueDate: () => questDay(picked));
+    });
   }
 
   void _deleteChecklistItem(int index) {
@@ -576,6 +594,15 @@ class _QuestEditPageState extends State<QuestEditPage> {
             color: item.isCompleted ? Colors.grey : null,
           ),
         ),
+        subtitle: item.dueDate == null
+            ? null
+            : Text(
+                formatQuestDay(item.dueDate!, l10n.localeName),
+                key: Key('quest_checklist_due_text_${item.id}'),
+                style: TextStyle(
+                  color: item.isOverdue() ? Colors.red : Colors.grey.shade600,
+                ),
+              ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -584,6 +611,12 @@ class _QuestEditPageState extends State<QuestEditPage> {
                 switch (value) {
                   case 'edit':
                     _editChecklistItem(index);
+                  case 'due':
+                    _pickChecklistDue(index);
+                  case 'due_clear':
+                    setState(() {
+                      _checklist[index] = item.copyWith(dueDate: () => null);
+                    });
                   case 'delete':
                     _deleteChecklistItem(index);
                 }
@@ -599,6 +632,28 @@ class _QuestEditPageState extends State<QuestEditPage> {
                     ],
                   ),
                 ),
+                PopupMenuItem(
+                  key: Key('quest_checklist_due_${item.id}'),
+                  value: 'due',
+                  child: Row(
+                    children: [
+                      const Icon(Icons.event_outlined, size: 20),
+                      const SizedBox(width: 12),
+                      Text(l10n.questChecklistDue),
+                    ],
+                  ),
+                ),
+                if (item.dueDate != null)
+                  PopupMenuItem(
+                    value: 'due_clear',
+                    child: Row(
+                      children: [
+                        const Icon(Icons.event_busy_outlined, size: 20),
+                        const SizedBox(width: 12),
+                        Text(l10n.questDueClear),
+                      ],
+                    ),
+                  ),
                 PopupMenuItem(
                   value: 'delete',
                   child: Row(

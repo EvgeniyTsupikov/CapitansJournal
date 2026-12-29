@@ -333,6 +333,47 @@ class _FlowPageState extends State<FlowPage> {
       children: [
         group('today_overdue', l10n.flowOverdue, today.overdue, late: true),
         group('today_due', l10n.flowDueToday, today.dueToday),
+        if (today.subtasks.isNotEmpty)
+          Column(
+            key: const Key('today_subtasks'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Text(
+                  '${l10n.flowSubtasksDue} · ${today.subtasks.length}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+              ),
+              for (final s in today.subtasks)
+                ListTile(
+                  key: Key('today_subtask_${s.item.id}'),
+                  contentPadding: const EdgeInsets.only(left: 8, right: 8),
+                  leading: Checkbox(
+                    key: Key('today_subtask_check_${s.item.id}'),
+                    value: false,
+                    onChanged: (_) => store.updateQuest(
+                      s.quest.copyWith(
+                        checklist: [
+                          for (final c in s.quest.checklist)
+                            c.id == s.item.id
+                                ? c.copyWith(isCompleted: true)
+                                : c,
+                        ],
+                        updatedAt: DateTime.now(),
+                      ),
+                    ),
+                  ),
+                  title: Text(s.item.text),
+                  subtitle: Text(
+                    '${s.quest.title} · ${formatDate(s.item.dueDate!)}',
+                  ),
+                ),
+            ],
+          ),
       ],
     );
   }

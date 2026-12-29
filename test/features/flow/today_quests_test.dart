@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_test_logger/features/flow/data/today_quests.dart';
 import 'package:flutter_test_logger/features/quests/models/quest.dart';
+import 'package:flutter_test_logger/features/quests/models/quest_checklist_item.dart';
 
 Quest _q(String id, DateTime? due, {bool done = false}) => Quest(
   id: id,
@@ -39,5 +40,32 @@ void main() {
     );
     expect(t.overdue, isEmpty);
     expect(t.dueToday.map((q) => q.id), ['open']);
+  });
+
+  test('подзадачи со сроком до сегодня — у невыполненных квестов', () {
+    final q = Quest(
+      id: 'q',
+      title: 'q',
+      folderId: 'f',
+      createdAt: DateTime(2026, 1, 1),
+      checklist: [
+        QuestChecklistItem(id: 'a', text: 'a', dueDate: DateTime(2026, 12, 5)),
+        QuestChecklistItem(id: 'b', text: 'b', dueDate: DateTime(2026, 12, 6)),
+        QuestChecklistItem(id: 'c', text: 'c', dueDate: DateTime(2026, 12, 9)),
+        QuestChecklistItem(
+          id: 'd',
+          text: 'd',
+          isCompleted: true,
+          dueDate: DateTime(2026, 12, 1),
+        ),
+      ],
+    );
+    final t = TodayQuests.of([q], today);
+    expect(t.subtasks.map((s) => s.item.id), ['a', 'b']);
+    expect(t.isEmpty, isFalse);
+    expect(
+      TodayQuests.of([_q('done', null, done: true)], today).isEmpty,
+      isTrue,
+    );
   });
 }

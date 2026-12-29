@@ -2254,4 +2254,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get questRepeatMonthly => 'Щомісяця';
+
+  @override
+  String get questChecklistDue => 'Термін';
+
+  @override
+  String get flowSubtasksDue => 'Підзадачі зі строком';
 }

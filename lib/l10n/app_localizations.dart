@@ -3977,6 +3977,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Каждый месяц'**
   String get questRepeatMonthly;
+
+  /// No description provided for @questChecklistDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок'**
+  String get questChecklistDue;
+
+  /// No description provided for @flowSubtasksDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подзадачи со сроком'**
+  String get flowSubtasksDue;
 }
 
 class _AppLocalizationsDelegate

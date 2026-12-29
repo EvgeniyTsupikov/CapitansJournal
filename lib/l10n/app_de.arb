@@ -645,5 +645,7 @@
   "questRepeatNone": "Nicht wiederholen",
   "questRepeatDaily": "Täglich",
   "questRepeatWeekly": "Wöchentlich",
-  "questRepeatMonthly": "Monatlich"
+  "questRepeatMonthly": "Monatlich",
+  "questChecklistDue": "Fälligkeit",
+  "flowSubtasksDue": "Fällige Teilaufgaben"
 }

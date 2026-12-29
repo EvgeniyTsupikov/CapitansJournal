@@ -1144,5 +1144,7 @@
   "questRepeatNone": "Не повторять",
   "questRepeatDaily": "Каждый день",
   "questRepeatWeekly": "Каждую неделю",
-  "questRepeatMonthly": "Каждый месяц"
+  "questRepeatMonthly": "Каждый месяц",
+  "questChecklistDue": "Срок",
+  "flowSubtasksDue": "Подзадачи со сроком"
 }

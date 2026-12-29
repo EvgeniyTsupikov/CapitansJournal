@@ -645,5 +645,7 @@
   "questRepeatNone": "Не повторювати",
   "questRepeatDaily": "Щодня",
   "questRepeatWeekly": "Щотижня",
-  "questRepeatMonthly": "Щомісяця"
+  "questRepeatMonthly": "Щомісяця",
+  "questChecklistDue": "Термін",
+  "flowSubtasksDue": "Підзадачі зі строком"
 }

@@ -2237,4 +2237,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questRepeatMonthly => 'Every month';
+
+  @override
+  String get questChecklistDue => 'Due date';
+
+  @override
+  String get flowSubtasksDue => 'Subtasks due';
 }

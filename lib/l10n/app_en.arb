@@ -645,5 +645,7 @@
   "questRepeatNone": "No repeat",
   "questRepeatDaily": "Every day",
   "questRepeatWeekly": "Every week",
-  "questRepeatMonthly": "Every month"
+  "questRepeatMonthly": "Every month",
+  "questChecklistDue": "Due date",
+  "flowSubtasksDue": "Subtasks due"
 }

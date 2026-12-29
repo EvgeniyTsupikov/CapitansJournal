@@ -2255,4 +2255,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get questRepeatMonthly => 'Каждый месяц';
+
+  @override
+  String get questChecklistDue => 'Срок';
+
+  @override
+  String get flowSubtasksDue => 'Подзадачи со сроком';
 }
