@@ -210,7 +210,7 @@ test/                                           # Повторяет струк�
 | `tool/build_places.py` | Собирает словарь городов `assets/places/` (GeoNames, CC BY 4.0) |
 | `assets/places/` | Словарь городов (`cities.tsv.gz`) и названия стран (`countries.json`) для вкладки «Локации» |
 | `.run/` | Конфигурация запуска для Android Studio |
-| `.ai/` | Контекст и журнал для AI-ассистентов |
+| `.ai/` | Контекст, журнал и список идей/планов (`TODO_PLANNED.md`) для AI-ассистентов |
 | `l10n.yaml` | Настройки генерации переводов из ARB |
 | `CHANGELOG.md` | История версий для пользователей |
 | `ARCHITECTURE.md` | Этот файл |
